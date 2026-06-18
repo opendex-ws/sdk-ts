@@ -7,7 +7,7 @@ import type * as DrakulaTradeApi from "../index.js";
  */
 export interface WithdrawDestination {
     /** The wallet address that earned the commission. */
-    address: string;
+    address: DrakulaTradeApi.Address;
     /** Accrued commission balance in the chain's native peg token (e.g. WSOL, WETH). */
     balance: DrakulaTradeApi.StringEncodedDecimal;
     /** The blockchain network the commission was earned on. */

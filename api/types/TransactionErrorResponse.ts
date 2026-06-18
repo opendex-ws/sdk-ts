@@ -2,18 +2,34 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A failed transaction error record.
+ */
 export interface TransactionErrorResponse {
+    /** Name of the copy-trade caller that triggered the trade, if applicable. */
     callerName?: (string | null) | undefined;
+    /** Blockchain the transaction was on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Name of the copy-trade wallet used, if applicable. */
     copyWalletName?: (string | null) | undefined;
+    /** When the error occurred. */
     createdAt: string;
+    /** Error message describing the failure. */
     error: string;
+    /** Whether the failed transaction was a buy or sell. */
     side: DrakulaTradeApi.SwapType;
+    /** Source type of the intention (e.g. "AUTO_BUY", "COPY_TRADE"). */
     sourceType?: (string | null) | undefined;
+    /** ID of the specific swap that failed. */
     swapId: number;
-    tokenAddress: string;
+    /** Contract address of the token involved. */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** Human-readable token name. */
     tokenName?: (string | null) | undefined;
+    /** Ticker symbol of the token. */
     tokenSymbol?: (string | null) | undefined;
+    /** ID of the parent trade. */
     tradeId: number;
+    /** On-chain transaction hash, if the transaction was submitted. */
     transactionHash?: (string | null) | undefined;
 }

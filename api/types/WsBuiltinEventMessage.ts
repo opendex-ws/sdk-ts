@@ -2,20 +2,41 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `BUILTIN` events on the v2 WebSocket.
+ */
 export interface WsBuiltinEventMessage {
-    data: DrakulaTradeApi.WsBuiltinTokenCall;
+    data: DrakulaTradeApi.WatchlistCallItem;
+    /** Wire event name for this broadcast frame. */
     event: WsBuiltinEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsBuiltinEventMessage.EventType;
-    topic: string;
+    /** Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged. */
+    topic: WsBuiltinEventMessage.Topic;
 }
 
 export namespace WsBuiltinEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Call: "call",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         Builtin: "BUILTIN",
     } as const;
     export type EventType = (typeof EventType)[keyof typeof EventType];
+    /**
+     * Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged.
+     */
+    export type Topic =
+        /**
+         * Global watchlist catch-all topic. */
+        | "watchlist:all"
+        /**
+         * Watchlist category topic. */
+        | "watchlist:builtin"
+        /**
+         * Specific built-in caller watchlist topic. */
+        | string;
 }

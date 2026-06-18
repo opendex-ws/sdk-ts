@@ -2,10 +2,17 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Paginated per-token PNL breakdown for a wallet.
+ */
 export interface WalletTokensResponse {
+    /** Per-token PNL entries for the current page. */
     data: DrakulaTradeApi.WalletTokenPnl[];
+    /** Whether additional pages are available. */
     hasMore: boolean;
+    /** Page size used for this response. */
     limit: number;
+    /** Current zero-based page index. */
     page: number;
     walletBalance?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
 }

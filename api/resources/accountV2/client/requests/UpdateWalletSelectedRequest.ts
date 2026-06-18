@@ -15,5 +15,6 @@ export interface UpdateWalletSelectedRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     /** Wallet address */
     address: DrakulaTradeApi.Address;
+    /** Whether the wallet should be marked as selected. */
     selected: boolean;
 }

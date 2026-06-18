@@ -2,17 +2,28 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Full representation of a copytrade bot returned by list/get endpoints.
+ */
 export interface CopytradeBotResponse {
+    /** Copy amount configuration. */
     amount: DrakulaTradeApi.V2CopyTradeAmountType;
+    /** Blockchain network the bot operates on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Tracked wallet this bot copies. */
     copyWallet: DrakulaTradeApi.CopyWalletInfo;
+    /** Timestamp when the bot was created. */
     createdAt: string;
+    /** Unique bot identifier. */
     id: string;
+    /** Whether the bot is currently enabled. */
     isActive: boolean;
+    /** Position settings (slippage, gas, sell targets, stop loss, etc.). */
     position: DrakulaTradeApi.PositionResponse;
     /** Number of open positions created by this bot. */
     positionCount: number;
     /** Total USD value of open positions (4 dp). */
     positionValueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Trading wallet (slot) address that executes the copied trades. */
     walletAddress: DrakulaTradeApi.Address;
 }

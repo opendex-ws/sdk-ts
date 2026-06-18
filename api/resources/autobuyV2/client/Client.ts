@@ -91,7 +91,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -112,11 +115,12 @@ export class AutobuyV2Client {
      *
      * @example
      *     await client.autobuyV2.autobuyCreateBot({
-     *         autoBuyType: "ALGO",
+     *         autoBuyType: "builtin",
      *         chainConfigs: [{
      *                 amount: {
      *                     amountType: "NATIVE",
-     *                     amount: "1000000000000000000"
+     *                     amount: "123456789012345678901234567890",
+     *                     amountType: "NATIVE"
      *                 },
      *                 chain: "ETH",
      *                 prioritySettings: {
@@ -181,7 +185,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -246,9 +253,15 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -312,7 +325,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -380,7 +396,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -453,7 +472,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -472,6 +494,18 @@ export class AutobuyV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Trade changes can invalidate stats, but no bot stats payload exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.AutobuyGetBotStatsRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -525,7 +559,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -598,7 +635,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -671,7 +711,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -748,7 +791,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -818,7 +864,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -896,7 +945,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -986,7 +1038,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1076,7 +1131,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1095,6 +1153,18 @@ export class AutobuyV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Trade changes can invalidate aggregate stats, but no stats payload exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.UnauthorizedError}
@@ -1139,7 +1209,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1222,7 +1295,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1305,7 +1381,10 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1317,6 +1396,42 @@ export class AutobuyV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/autobuy/trades/completed");
     }
+    /**
+     * Trade changes can invalidate stats, but no bot stats payload exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/autobuy/bots/{botId}/stats`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public autobuyGetBotStatsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.AutobuyGetBotStatsRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for autobuy_get_bot_stats`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
     /**
      * autobuy_get_bot_active_trades live WebSocket subscriptions.
      *
@@ -1370,6 +1485,41 @@ export class AutobuyV2Client {
             const value = requestValues[name] ?? topicParams[name];
             if (value == null) {
                 throw new Error(`Missing WebSocket topic param "${name}" for autobuy_get_bot_completed_trades`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Trade changes can invalidate aggregate stats, but no stats payload exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/autobuy/stats`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public autobuyGetStatsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for autobuy_get_stats`);
             }
             return String(value);
         };

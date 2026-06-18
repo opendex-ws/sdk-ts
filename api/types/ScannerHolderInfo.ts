@@ -2,16 +2,24 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Holder breakdown and wallet concentration metrics for a token.
+ */
 export interface ScannerHolderInfo {
-    bundlerPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    bundlerPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Number of bundler wallets (multi-wallet coordinated buyers). */
     bundlers: number;
-    devPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
-    insiderPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    devPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    insiderPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Number of insider wallets (snipers + bundlers combined). */
     insiders: number;
-    sniperPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    sniperPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Number of sniper wallets (bought in the first block/seconds). */
     snipers: number;
-    top10Pct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    top10Percent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Total number of token holders. */
     total: number;
-    traderPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    traderPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Number of unique trader wallets that have traded this token. */
     traders: number;
 }

@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Aggregated commission summary with per-chain totals and top-earning referrals.
+ */
 export interface CommissionSummaryResponse {
+    /** Commission totals broken down by blockchain network. */
     byChain: DrakulaTradeApi.ChainCommissionSummary[];
+    /** Top referred users ranked by revenue generated, up to 100 entries. */
     topReferrals: DrakulaTradeApi.ReferralRevenue[];
 }

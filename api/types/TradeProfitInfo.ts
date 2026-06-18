@@ -2,9 +2,13 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Profit and loss summary for a trade.
+ */
 export interface TradeProfitInfo {
     /** Percentage change as a plain decimal. `50.0` = +50%, `-25.0` = -25%. */
     percentChange: DrakulaTradeApi.StringEncodedDecimal;
+    /** `true` when the trade is in net profit (total profit > 0). */
     profitable: boolean;
     /** Realised profit in chain peg token. */
     realizedProfitPeg: DrakulaTradeApi.StringEncodedDecimal;

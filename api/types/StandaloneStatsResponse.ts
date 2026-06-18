@@ -2,13 +2,25 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Lightweight stats response returned by the dedicated stats endpoint.
+ */
 export interface StandaloneStatsResponse {
-    ath: DrakulaTradeApi.StringEncodedDecimal;
+    /** All-time high market cap in USD. */
+    athMcap: DrakulaTradeApi.StringEncodedDecimal;
     athMultiplier?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    athPricePeg?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    athPriceUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Estimated auto-slippage percentage derived from recent volatility and liquidity. */
     autoSlippage: number;
+    /** Whether the authenticated user has favourited this token. Absent when unauthenticated. */
     isFavourited?: (boolean | null) | undefined;
+    /** Current total liquidity in USD (2 dp). */
     liquidity: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current fully-diluted market cap in USD (2 dp). */
     marketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current token price in USD (12 dp). */
     price: DrakulaTradeApi.StringEncodedDecimal;
+    /** Rolling trade statistics across multiple timeframes. */
     stats: DrakulaTradeApi.StatsInfo;
 }

@@ -2,14 +2,25 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Contract security flags and tax rates for a token pair.
+ */
 export interface ScannerSecurityInfo {
+    /** Buy tax percentage. Null when unknown. */
     buyTax?: (number | null) | undefined;
+    /** Whether the contract ownership has been renounced (EVM). */
     contractRenounced: boolean;
+    /** Whether the contract source code is verified (EVM). */
     contractVerified: boolean;
+    /** Whether the SPL freeze authority is disabled (Solana). */
     freezeAuthorityDisabled: boolean;
+    /** Whether the token is detected as a honeypot. */
     isHoneypot?: (boolean | null) | undefined;
+    /** Whether the liquidity pool tokens are locked. */
     lpLocked: boolean;
-    lpLockedPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    lpLockedPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Whether the SPL mint authority is disabled (Solana). */
     mintAuthorityDisabled: boolean;
+    /** Sell tax percentage. Null when unknown. */
     sellTax?: (number | null) | undefined;
 }

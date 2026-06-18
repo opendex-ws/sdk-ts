@@ -13,5 +13,6 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 export interface WalletOverviewRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: DrakulaTradeApi.Address;
+    /** Time window for the PNL summary. */
     timeRange: DrakulaTradeApi.WalletTimeRange;
 }

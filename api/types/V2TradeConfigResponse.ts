@@ -2,11 +2,20 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A saved trade config preset.
+ */
 export interface V2TradeConfigResponse {
+    /** When this config was created. */
     createdAt?: (string | null) | undefined;
+    /** The trade configuration parameters. */
     data: DrakulaTradeApi.V2TradeConfig;
+    /** Whether this is the user's default config (used when no explicit config is specified). */
     default: boolean;
+    /** Unique identifier of this config. */
     id: string;
+    /** User-defined name for this config preset. */
     name: string;
+    /** When this config was last updated. */
     updatedAt?: (string | null) | undefined;
 }

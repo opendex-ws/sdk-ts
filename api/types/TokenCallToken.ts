@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Minimal token metadata within a caller entry.
+ */
 export interface TokenCallToken {
+    /** Token contract/mint address. */
     address: DrakulaTradeApi.Address;
+    /** Number of decimal places the token uses on-chain. */
     decimals: number;
+    /** Human-readable token name. */
     name: string;
+    /** Token ticker symbol. */
     symbol: string;
 }

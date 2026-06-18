@@ -2,8 +2,13 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Partial position update. Only provided fields override the existing position settings.
+ */
 export interface PartialPosition {
+    /** Whether to use automatic slippage calculation. */
     autoSlippage?: (boolean | null) | undefined;
+    /** Number of blocks to wait before submitting the buy transaction. */
     blockDelay?: (number | null) | undefined;
     buyAt?: (DrakulaTradeApi.V2BuyAtType | null) | undefined;
     buyGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
@@ -17,6 +22,7 @@ export interface PartialPosition {
     sellGasPriceType?: (DrakulaTradeApi.GasPriceType | null) | undefined;
     slippageBuy?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     slippageSell?: (DrakulaTradeApi.HumanPercent | null) | undefined;
+    /** Transaction confirmation timeout in seconds. */
     timeout?: (number | null) | undefined;
     transactionTransport?: (DrakulaTradeApi.TransactionTransport | null) | undefined;
 }

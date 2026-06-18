@@ -2,18 +2,29 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * An individual swap (buy or sell) transaction within a trade.
+ */
 export interface SwapResponse {
     amountPeg?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Swap value in USD (4 dp). Zero for unconfirmed swaps. */
     amountUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Blockchain the swap was executed on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Timestamp when the swap was created. */
     createdAt: string;
     enterPrice?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Token price in chain peg token at the time the swap was created (12 dp). */
     firstPrice: DrakulaTradeApi.StringEncodedDecimal;
+    /** What triggered this swap (user, strategy, stoploss, copytrade, etc.). */
     origin: DrakulaTradeApi.SwapOrigin;
     pegUsdRate?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** On-chain confirmation status of this swap. */
     status: DrakulaTradeApi.SwapStatus;
+    /** Whether this swap is a buy or sell. */
     swapType: DrakulaTradeApi.SwapType;
     tokenAmountFormatted?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     transactionFeePeg?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** On-chain transaction hash. Present only when confirmed or submitted. */
     transactionHash?: (string | null) | undefined;
 }

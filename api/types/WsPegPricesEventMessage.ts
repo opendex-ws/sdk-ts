@@ -2,15 +2,26 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `PEG_PRICES` events on the v2 WebSocket.
+ */
 export interface WsPegPricesEventMessage {
     data: DrakulaTradeApi.WsPegPrices;
+    /** Wire event name for this broadcast frame. */
     event: WsPegPricesEventMessage.Event;
-    topic: string;
+    /** Peg-price broadcast topic. */
+    topic: WsPegPricesEventMessage.Topic;
 }
 
 export namespace WsPegPricesEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         PegPrices: "peg_prices",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Peg-price broadcast topic. */
+    export const Topic = {
+        PegPrices: "peg-prices",
+    } as const;
+    export type Topic = (typeof Topic)[keyof typeof Topic];
 }

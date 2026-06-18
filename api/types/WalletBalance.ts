@@ -2,12 +2,22 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Balance of a single token held in a wallet.
+ */
 export interface WalletBalance {
+    /** Human-readable token balance (already adjusted for decimals). */
     balance: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current price of one token unit in USD. */
     priceUsd: DrakulaTradeApi.StringEncodedDecimal;
-    tokenAddress: string;
+    /** Contract address of the token. */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** Number of decimal places the token uses. */
     tokenDecimals: number;
+    /** Full display name of the token. */
     tokenName: string;
+    /** Ticker symbol of the token (e.g. "USDC"). */
     tokenSymbol: string;
+    /** Total value of this token balance in USD (balance * price_usd). */
     valueUsd: DrakulaTradeApi.StringEncodedDecimal;
 }

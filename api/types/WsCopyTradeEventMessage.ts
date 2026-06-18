@@ -2,20 +2,41 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `COPY_TRADE` events on the v2 WebSocket.
+ */
 export interface WsCopyTradeEventMessage {
-    data: DrakulaTradeApi.WsCopyTradeTokenCall;
+    data: DrakulaTradeApi.WatchlistCallItem;
+    /** Wire event name for this broadcast frame. */
     event: WsCopyTradeEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsCopyTradeEventMessage.EventType;
-    topic: string;
+    /** Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged. */
+    topic: WsCopyTradeEventMessage.Topic;
 }
 
 export namespace WsCopyTradeEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Call: "call",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         CopyTrade: "COPY_TRADE",
     } as const;
     export type EventType = (typeof EventType)[keyof typeof EventType];
+    /**
+     * Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged.
+     */
+    export type Topic =
+        /**
+         * Global watchlist catch-all topic. */
+        | "watchlist:all"
+        /**
+         * Watchlist category topic. */
+        | "watchlist:wallets"
+        /**
+         * Specific watched-wallet topic. */
+        | string;
 }

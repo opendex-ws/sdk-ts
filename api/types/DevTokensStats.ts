@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Aggregate statistics across all tokens created by a developer.
+ */
 export interface DevTokensStats {
+    /** Highest market cap in USD among all dev tokens (2 dp). */
     highestMcap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Ticker symbol of the dev token with the highest market cap. */
     highestMcapSymbol: string;
+    /** Number of tokens that graduated from bonding curve to DEX. */
     migrated: number;
+    /** Number of tokens still on a bonding curve. */
     notMigrated: number;
+    /** Total number of tokens created by the developer. */
     total: number;
 }

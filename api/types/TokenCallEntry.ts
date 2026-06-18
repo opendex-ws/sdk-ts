@@ -2,24 +2,45 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single caller/alert entry for a token.
+ */
 export interface TokenCallEntry {
+    /** All-time high market cap in USD since the call was made (2 dp). */
     athMarketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** All-time high token price in USD since the call was made. */
     athPrice: DrakulaTradeApi.StringEncodedDecimal;
+    /** Timestamp when the ATH price was reached. */
     athTimestamp: string;
-    callType: DrakulaTradeApi.V2TokenCallType;
+    /** Source type of the call (builtin, telegram, copy-trade, etc.). */
+    callType: DrakulaTradeApi.CallerSource;
+    /** Unique identifier of the caller. */
     callerId: string;
+    /** Display name of the caller/channel. */
     callerName: string;
+    /** Blockchain where the token is deployed. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Current token price in USD at response time. */
     currentPrice: DrakulaTradeApi.StringEncodedDecimal;
-    initialMarketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total losing calls by this caller. */
     losses: number;
+    /** Market cap in USD at the time the call was made (2 dp). */
+    marketCapInitial: DrakulaTradeApi.StringEncodedDecimal;
     multiplier?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Primary pair address for the called token. */
     pairAddress: DrakulaTradeApi.Address;
+    /** Whether the token has been flagged as rugged. */
     rugged: boolean;
+    /** Timestamp when the call was made. */
     timestamp: string;
+    /** Quote/base token in the pair (token0). */
     token0: DrakulaTradeApi.TokenCallToken;
+    /** Traded token in the pair (token1). */
     token1: DrakulaTradeApi.TokenCallToken;
+    /** Token contract/mint address that was called. */
     tokenAddress: DrakulaTradeApi.Address;
+    /** Caller's overall win rate as a percentage (e.g. 65.00). */
     winRate: number;
+    /** Total winning calls by this caller. */
     wins: number;
 }

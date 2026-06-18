@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Aggregated trade statistics grouped by chain plus recent swap activity.
+ */
 export interface TradeStatsResponse {
+    /** Per-chain trade statistics. */
     chains: DrakulaTradeApi.ChainTradeStats[];
+    /** Most recent confirmed swaps (up to 50). */
     recentSwaps: DrakulaTradeApi.RecentSwap[];
 }

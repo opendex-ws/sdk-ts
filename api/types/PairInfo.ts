@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Primary trading pair metadata.
+ */
 export interface PairInfo {
+    /** On-chain pair/pool contract address. */
     address: DrakulaTradeApi.Address;
+    /** Blockchain where the pair is deployed. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Pair creation timestamp in seconds since Unix epoch. */
     createdAt: number;
+    /** DEX platform identifier (e.g. Raydium, Uniswap, PumpFun). */
     platform: DrakulaTradeApi.DexFilter;
-    router: string;
+    /** Router or AMM program address that created the pair. */
+    router: DrakulaTradeApi.Address;
 }

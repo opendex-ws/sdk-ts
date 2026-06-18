@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single day's highest trade multiplier.
+ */
 export interface DailyMaxMultiplier {
+    /** UTC date of the record. */
     date: string;
+    /** Highest multiplier achieved on this date. */
     multiplier: DrakulaTradeApi.StringEncodedDecimal;
 }

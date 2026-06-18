@@ -2,15 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A trigger rule within a user list, linking a caller source to the list.
+ */
 export interface UserListTriggerInfo {
-    callType?: (DrakulaTradeApi.V2TokenCallType | null) | undefined;
+    callType?: (DrakulaTradeApi.CallerSource | null) | undefined;
     /**
      * The caller ID that triggers this list. Format depends on `callType`:
-     * - `CALL`: a builtin caller ID from `GET /v2/callers/builtin`
-     * - `ALGO`: an algorithm caller ID
-     * - `TELEGRAM_CONNECTION`: a filter ID from `GET /v2/callers/telegram-chats`
-     * - `COPY_TRADE`: a wallet ID from `GET /v2/callers/wallets`
+     * - `builtin`: a builtin caller ID from `GET /v2/callers/builtin`
+     * - `telegram`: a filter ID from `GET /v2/callers/telegram-chats`
+     * - `copy_trade`: a wallet ID from `GET /v2/callers/wallets`
      */
     callerId?: (string | null) | undefined;
+    /** How this trigger fires: `TOKEN_CALL` for token call events, `PAIR_UPDATE` for new pair detection. */
     triggerType: DrakulaTradeApi.UserListTriggerType;
 }

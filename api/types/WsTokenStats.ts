@@ -2,11 +2,31 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Live token statistics update for `TOKEN_STATS`.
+ */
 export interface WsTokenStats {
+    /** Estimated automatic slippage percentage. */
     autoSlippage: number;
-    liquidity: string;
-    marketCap: string;
-    migrationProgress: string;
-    price: string;
-    stats: DrakulaTradeApi.WsTokenStatsInfo;
+    /** Current pool liquidity in USD. */
+    liquidity: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current fully diluted market cap for the selected live pair. */
+    marketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Bonding-curve migration progress percentage when available. */
+    migrationProgress: DrakulaTradeApi.StringEncodedDecimal;
+    /**
+     * Current token price in USD and the chain's canonical peg asset.
+     *
+     * Swap deltas only carry the USD side; the peg side comes from the current
+     * pair snapshot and is refreshed by the ticker resync path.
+     */
+    price: DrakulaTradeApi.PriceInfo;
+    /**
+     * Time-windowed trade statistics using the same item schema as REST stats responses.
+     *
+     * REST-only `StandaloneStatsResponse` fields that are not live-updated by
+     * this ticker (`ath`, `athMultiplier`, and `isFavourited`) are intentionally
+     * absent from this partial live update.
+     */
+    stats: DrakulaTradeApi.StatsInfo;
 }

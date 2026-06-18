@@ -2,12 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Buy-side execution settings that override the position defaults for a single buy order.
+ */
 export interface V2OrderSetting {
+    /** When `true`, slippage is calculated dynamically from recent price volatility. */
     autoSlippage?: (boolean | null) | undefined;
     buyAt?: (DrakulaTradeApi.V2BuyAtType | null) | undefined;
     buyGasLimit?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     buyGasPrice?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Gas price strategy for the buy transaction. */
     buyGasPriceType: DrakulaTradeApi.GasPriceType;
     slippageBuy?: (DrakulaTradeApi.HumanPercent | null) | undefined;
+    /** Transaction submission method (mempool broadcast or block-builder). */
     transactionTransport: DrakulaTradeApi.TransactionTransport;
 }

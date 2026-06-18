@@ -2,12 +2,22 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single recent confirmed swap.
+ */
 export interface RecentSwap {
+    /** Blockchain the swap occurred on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Whether this was a buy or sell. */
     side: DrakulaTradeApi.SwapType;
+    /** Unix timestamp in seconds when the swap was created. */
     timestamp: number;
+    /** Contract address of the swapped token. */
     tokenAddress: DrakulaTradeApi.Address;
+    /** Amount of tokens swapped (adjusted for decimals). */
     tokenAmount: DrakulaTradeApi.StringEncodedDecimal;
+    /** USD price of the token at swap time. */
     tokenPriceUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Ticker symbol of the swapped token. */
     tokenSymbol: string;
 }

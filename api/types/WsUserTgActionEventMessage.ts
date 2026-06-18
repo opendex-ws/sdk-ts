@@ -2,18 +2,26 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `USER_TG_ACTION` events on the v2 WebSocket.
+ */
 export interface WsUserTgActionEventMessage {
     data: DrakulaTradeApi.WsTgAction;
+    /** Wire event name for this broadcast frame. */
     event: WsUserTgActionEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsUserTgActionEventMessage.EventType;
+    /** Authenticated user topic emitted as `user:{userId}`. */
     topic: string;
 }
 
 export namespace WsUserTgActionEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         TgAction: "tg_action",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         UserTgAction: "USER_TG_ACTION",
     } as const;

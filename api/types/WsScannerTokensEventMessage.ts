@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `SCANNER_TOKENS` events on the v2 WebSocket.
+ */
 export interface WsScannerTokensEventMessage {
-    data: DrakulaTradeApi.WsScannerTokensData;
+    data: DrakulaTradeApi.ScannerWsTokensPayload;
+    /** Wire event name for this broadcast frame. */
     event: WsScannerTokensEventMessage.Event;
+    /** Scanner result topic emitted as `scanner:{shortHash}`. */
     topic: string;
 }
 
 export namespace WsScannerTokensEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Tokens: "tokens",
     } as const;

@@ -2,15 +2,27 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * PNL summary for a single wallet over a selected time range.
+ */
 export interface WalletOverviewResponse {
+    /** Total buy transaction count in the time range. */
     buyTransactions: number;
+    /** Blockchain the data belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Realized PNL in USD for the time range (2 dp). */
     pnl: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total sell transaction count in the time range. */
     sellTransactions: number;
+    /** Total trading volume (buys + sells) in USD (2 dp). */
     totalCost: DrakulaTradeApi.StringEncodedDecimal;
+    /** Sum of all transaction fees in USD (2 dp). */
     totalFees: DrakulaTradeApi.StringEncodedDecimal;
+    /** Count of distinct tokens bought in the time range. */
     uniqueTokensBought: number;
+    /** On-chain wallet address. */
     walletAddress: DrakulaTradeApi.Address;
     walletBalance?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Win rate as a percentage (2 dp, 0–100). */
     winRate: DrakulaTradeApi.StringEncodedDecimal;
 }

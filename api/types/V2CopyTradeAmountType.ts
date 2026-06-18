@@ -2,14 +2,24 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * How much to copy per trade. Discriminated by `copyTradeAmountType`.
+ */
 export type V2CopyTradeAmountType =
+    /**
+     * Use a fixed buy amount (native token or USD) regardless of the tracked wallet's trade size. */
     | DrakulaTradeApi.V2CopyTradeAmountType.Fixed
+    /**
+     * Mirror a proportion of the tracked wallet's trade size. */
     | DrakulaTradeApi.V2CopyTradeAmountType.Proportion
+    /**
+     * Mirror a percentage of the user's own wallet balance per trade. */
     | DrakulaTradeApi.V2CopyTradeAmountType.Percentage;
 
 export namespace V2CopyTradeAmountType {
     export interface Fixed {
         copyTradeAmountType: "FIXED";
+        /** Fixed swap amount (native or fiat). */
         amount: DrakulaTradeApi.SwapAmountType;
     }
 

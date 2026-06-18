@@ -9,5 +9,6 @@
  */
 export interface UpdateCopytradeBotStatusRequest {
     botId: string;
+    /** `true` to enable the bot, `false` to disable it. */
     isActive: boolean;
 }

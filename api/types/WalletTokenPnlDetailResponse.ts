@@ -2,8 +2,13 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Detailed PNL breakdown for a specific wallet + token pair.
+ */
 export interface WalletTokenPnlDetailResponse extends DrakulaTradeApi.TokenPnlBase {
+    /** Blockchain the data belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** On-chain wallet address. */
     walletAddress: DrakulaTradeApi.Address;
     walletBalance?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
 }

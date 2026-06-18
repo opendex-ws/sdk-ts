@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A wallet address belonging to a referrer on a specific chain.
+ */
 export interface ReferrerWallet {
+    /** The wallet address on the given chain. */
     address: DrakulaTradeApi.Address;
+    /** The blockchain network this wallet belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
 }

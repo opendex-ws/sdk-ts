@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Request body to withdraw affiliate commissions or cashback.
+ */
 export interface WithdrawRequest {
+    /** The wallet address to withdraw to. Must belong to the authenticated user. */
     address: DrakulaTradeApi.Address;
+    /** The blockchain network to withdraw on. */
     chain: DrakulaTradeApi.SupportedChainName;
 }

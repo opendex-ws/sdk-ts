@@ -2,9 +2,32 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
-export interface WsBroadcastEvent {
-    data?: DrakulaTradeApi.Value | undefined;
-    event: string;
-    eventType?: (DrakulaTradeApi.WsEventType | null) | undefined;
-    topic: string;
-}
+/**
+ * Async broadcast frame emitted after subscribing to v2 WebSocket topics.
+ */
+export type WsBroadcastEvent =
+    | DrakulaTradeApi.WsBroadcastPegPricesEvent
+    | DrakulaTradeApi.WsBroadcastTokenCandleEvent
+    | DrakulaTradeApi.WsBroadcastTokenPriceEvent
+    | DrakulaTradeApi.WsBroadcastTokenStatsEvent
+    | DrakulaTradeApi.WsBroadcastTokenSwapsEvent
+    | DrakulaTradeApi.WsBroadcastTokenHolderCountEvent
+    | DrakulaTradeApi.WsBroadcastTokenHolderBalancesEvent
+    | DrakulaTradeApi.WsBroadcastTokenHoldersChangeEvent
+    | DrakulaTradeApi.WsBroadcastTokenTopTradersEvent
+    | DrakulaTradeApi.WsBroadcastTokenMigrationEvent
+    | DrakulaTradeApi.WsBroadcastUserTradeUpdateEvent
+    | DrakulaTradeApi.WsBroadcastUserTradeUpdateErrorEvent
+    | DrakulaTradeApi.WsBroadcastUserSolSwapQuickConfirmEvent
+    | DrakulaTradeApi.WsBroadcastUserBalanceEvent
+    | DrakulaTradeApi.WsBroadcastUserTradesUpdateEvent
+    | DrakulaTradeApi.WsBroadcastUserTgQrLoginEvent
+    | DrakulaTradeApi.WsBroadcastUserTgActionEvent
+    | DrakulaTradeApi.WsBroadcastBuiltinCallEvent
+    | DrakulaTradeApi.WsBroadcastTelegramCallEvent
+    | DrakulaTradeApi.WsBroadcastCopyTradeCallEvent
+    | DrakulaTradeApi.WsBroadcastUserListCallEvent
+    | DrakulaTradeApi.WsBroadcastScannerTokensEvent
+    | DrakulaTradeApi.WsBroadcastScannerUpdateEvent
+    | DrakulaTradeApi.WsBroadcastScannerNewTokenEvent
+    | DrakulaTradeApi.WsBroadcastScannerRemoveEvent;

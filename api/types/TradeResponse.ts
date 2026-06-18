@@ -2,32 +2,50 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Full trade details including buy/sell info, profit, position config, swaps, and sell history.
+ */
 export interface TradeResponse {
     avgEntryMcap?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     avgEntryPriceUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
-    bestPairAddress?: (string | null) | undefined;
+    bestPairAddress?: (DrakulaTradeApi.Address | null) | undefined;
+    /** Aggregated buy-side information. */
     bought: DrakulaTradeApi.TradeBoughtInfo;
+    /** Blockchain the trade was executed on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Timestamp when the trade was created. */
     createdAt: string;
     currentMcapUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     currentValuePeg?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     currentValueUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Unique trade identifier. */
     id: number;
+    /** Sell targets that have been triggered and executed. */
     metTargets: DrakulaTradeApi.MetTargetResponse[];
     multiplier?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     orderAmountPeg?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** How the trade was initiated (manual, autobuy, or copytrade). */
     origin: DrakulaTradeApi.TradeOrigin;
     pnlUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     position?: (DrakulaTradeApi.PositionResponse | null) | undefined;
+    /** Profit and loss summary. */
     profit: DrakulaTradeApi.TradeProfitInfo;
+    /** Sell history grouped by trigger type (manual, target, stop-loss). */
     sellHistory: DrakulaTradeApi.SellHistoryResponse;
+    /** Aggregated sell-side information. */
     sold: DrakulaTradeApi.TradeSoldInfo;
+    /** Current lifecycle status of the trade. */
     status: DrakulaTradeApi.TradeStatus;
+    /** Individual swap transactions (buys and sells) for this trade. */
     swaps: DrakulaTradeApi.SwapResponse[];
+    /** Token metadata for the traded token. */
     token: DrakulaTradeApi.TradeTokenInfo;
     tokenPrice?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     totalSupplyFormatted?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Type of buy order used to enter the trade. */
     tradeType: DrakulaTradeApi.OrderType;
+    /** Timestamp of the most recent update. Absent if never updated after creation. */
     updatedAt?: (string | null) | undefined;
+    /** On-chain wallet (slot) address that holds the tokens. */
     walletAddress: DrakulaTradeApi.Address;
 }

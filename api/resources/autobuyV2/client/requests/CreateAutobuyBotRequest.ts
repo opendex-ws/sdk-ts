@@ -5,11 +5,12 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         autoBuyType: "ALGO",
+ *         autoBuyType: "builtin",
  *         chainConfigs: [{
  *                 amount: {
  *                     amountType: "NATIVE",
- *                     amount: "1000000000000000000"
+ *                     amount: "123456789012345678901234567890",
+ *                     amountType: "NATIVE"
  *                 },
  *                 chain: "ETH",
  *                 prioritySettings: {
@@ -33,9 +34,12 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface CreateAutobuyBotRequest {
-    autoBuyType: DrakulaTradeApi.V2TokenCallType;
+    /** Source family that determines where token calls originate. */
+    autoBuyType: DrakulaTradeApi.CallerSource;
+    /** Per-chain buy configurations. At least one entry is required. */
     chainConfigs: DrakulaTradeApi.CreateChainConfig[];
     /** Caller ID from /v2/callers/* endpoints matching the autoBuyType */
     identifier: string;
+    /** Shared position settings (gas, slippage, sell targets, stop loss) applied to every trade the bot creates. */
     position: DrakulaTradeApi.V2PositionRequest;
 }

@@ -3,6 +3,8 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface PriceInfo {
+    /** Current token price in the chain's canonical peg asset. */
     peg: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current token price in USD. */
     usd: DrakulaTradeApi.StringEncodedDecimal;
 }

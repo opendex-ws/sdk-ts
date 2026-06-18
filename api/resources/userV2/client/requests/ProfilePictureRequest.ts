@@ -7,5 +7,6 @@
  *     }
  */
 export interface ProfilePictureRequest {
+    /** Base64-encoded image data. */
     imageData: string;
 }

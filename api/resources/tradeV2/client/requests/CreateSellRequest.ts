@@ -18,7 +18,9 @@ export interface CreateSellRequest {
     /** Target blockchain */
     chain: DrakulaTradeApi.SupportedChainName;
     executionSettings?: DrakulaTradeApi.SellExecutionSettings | null;
+    /** Determines whether to sell from a specific trade or from the wallet's total holdings. */
     sellType: DrakulaTradeApi.CreateSellType;
+    /** Contract address of the token to sell. */
     tokenAddress: DrakulaTradeApi.Address;
     walletAddress?: DrakulaTradeApi.Address | null;
 }

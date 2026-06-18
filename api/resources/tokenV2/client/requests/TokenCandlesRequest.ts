@@ -7,14 +7,18 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     {
  *         chain: "ETH",
  *         address: "address",
- *         frame: "1s"
+ *         timeframe: "1s"
  *     }
  */
 export interface TokenCandlesRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: string;
-    frame: DrakulaTradeApi.CandleFrame;
+    /** Candle interval (e.g. 1m, 5m, 15m, 1h, 4h, 1d). */
+    timeframe: DrakulaTradeApi.CandleFrame;
+    /** Upper-bound Unix timestamp (seconds). Defaults to now. */
     to?: number;
+    /** Number of candles to return (default 300, max 5000). */
     count?: number;
-    marketcap?: boolean;
+    /** Whether candle values are price or market cap. Defaults to price. */
+    type?: DrakulaTradeApi.CandleType;
 }

@@ -2,17 +2,32 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single swap transaction for a specific token within a wallet.
+ */
 export interface TokenSwap {
+    /** Amount of the output token received (2 dp USD). */
     amountReceived: DrakulaTradeApi.StringEncodedDecimal;
+    /** Amount of the input token spent (2 dp USD). */
     amountSpent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Swap value in USD (2 dp). */
     amountUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Cashback rebate in USD (2 dp). */
     cashbackUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Creator fee in USD (2 dp). */
     creatorFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Gas fee in USD (2 dp). */
     gasFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** MEV protection fee in USD (2 dp). */
     mevFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Platform fee in USD (2 dp). */
     platformFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Token price in USD at swap time (12 dp). */
     priceUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Whether this swap was a buy or sell. */
     swapType: DrakulaTradeApi.SwapType;
+    /** UTC timestamp of the swap. */
     timestamp: string;
+    /** On-chain transaction hash. */
     transactionHash: string;
 }

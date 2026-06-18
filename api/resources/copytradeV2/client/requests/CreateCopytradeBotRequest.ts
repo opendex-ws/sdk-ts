@@ -9,7 +9,8 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *             copyTradeAmountType: "FIXED",
  *             amount: {
  *                 amountType: "NATIVE",
- *                 amount: "1000000000000000000"
+ *                 amount: "123456789012345678901234567890",
+ *                 amountType: "NATIVE"
  *             }
  *         },
  *         chain: "ETH",
@@ -28,9 +29,14 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface CreateCopytradeBotRequest {
+    /** How much to copy per trade. */
     amount: DrakulaTradeApi.V2CopyTradeAmountType;
+    /** Blockchain network the bot operates on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** ID of the tracked wallet to copy (returned by `POST /wallets`). */
     copyWalletId: string;
+    /** Position settings (slippage, gas, sell targets, stop loss, etc.). */
     position: DrakulaTradeApi.V2PositionRequest;
+    /** Trading wallet (slot) address that executes the copied trades. */
     walletAddress: DrakulaTradeApi.Address;
 }

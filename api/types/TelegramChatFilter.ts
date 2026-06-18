@@ -2,18 +2,29 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A message filter on a Telegram chat, controlling which message types are scanned for token calls.
+ */
 export interface TelegramChatFilter {
+    /** Whether messages from chat admins are included. */
     admin: boolean;
+    /** Whether messages from bots are included. */
     bot: boolean;
     /**
      * The filter identifier. Use this value in `sources.telegramConnections` when creating a user list via `POST /v2/user-list`,
-     * or as `identifier` with `type: TELEGRAM_CONNECTION` when creating an autobuy bot via `POST /v2/autobuy`.
+     * or as `identifier` with `autoBuyType: telegram` when creating an autobuy bot via `POST /v2/autobuy`.
      */
     filterId: string;
+    /** Whether forwarded messages are included. */
     forwarded: boolean;
+    /** Whether this filter is currently active. */
     isActive: boolean;
+    /** Whether pinned messages are included. */
     pinned: boolean;
+    /** Whether reply messages are included. */
     reply: boolean;
+    /** Telegram senders whose messages pass this filter. */
     senders: DrakulaTradeApi.TelegramSender[];
+    /** Whether messages from regular users are included. */
     users: boolean;
 }

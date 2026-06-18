@@ -2,12 +2,22 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Trade statistics for a single blockchain.
+ */
 export interface ChainTradeStats {
+    /** Blockchain identifier. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Number of unprofitable trades. */
     losses: number;
+    /** Cumulative cost basis in USD. */
     totalCostUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Cumulative return value in USD. */
     totalReturnUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Cumulative revenue (return minus cost) in USD. */
     totalRevenueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total number of closed trades on this chain. */
     totalTrades: number;
+    /** Number of profitable trades. */
     wins: number;
 }

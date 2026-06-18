@@ -9,8 +9,12 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface TradeListActiveRequest {
+    /** Zero-based page index. Defaults to `0`. */
     page?: number;
+    /** Maximum number of items per page. Defaults to `20`, clamped to `100`. */
     limit?: number;
+    /** Filter trades by token contract address. */
     token?: DrakulaTradeApi.Address;
+    /** Filter trades by blockchain network. */
     chain?: DrakulaTradeApi.SupportedChainName;
 }

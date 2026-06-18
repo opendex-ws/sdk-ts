@@ -9,5 +9,6 @@
  */
 export interface SetEnabledRequest {
     chatId: number;
+    /** `true` to enable monitoring, `false` to disable. */
     enabled: boolean;
 }

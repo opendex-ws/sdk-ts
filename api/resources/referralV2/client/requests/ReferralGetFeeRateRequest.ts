@@ -9,5 +9,6 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface ReferralGetFeeRateRequest {
+    /** The blockchain network to query. */
     chain: DrakulaTradeApi.SupportedChainName;
 }

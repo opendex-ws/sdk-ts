@@ -2,4 +2,7 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Telegram action event forwarded to the user via `USER_TG_ACTION`.
+ */
 export type WsTgAction = DrakulaTradeApi.TgConnectionActionSerde;

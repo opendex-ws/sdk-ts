@@ -2,13 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Read-only representation of a position's stop-loss configuration.
+ */
 export interface StopLossResponse {
     percent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellAtMarketcap?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellAtPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellAtUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** The sell-target type used for the stop-loss (multiple, percentage, marketcap, or USD). */
     targetType: DrakulaTradeApi.PgSellTargetType;
     trailingAth?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     trigger?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Whether this is a normal or trailing stop-loss. */
     type: DrakulaTradeApi.StopLossTypeResult;
 }

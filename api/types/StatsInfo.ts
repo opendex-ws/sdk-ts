@@ -3,8 +3,12 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface StatsInfo {
+    /** Rolling stats for the last 1 hour. */
     "1h": DrakulaTradeApi.TimeframeStats;
+    /** Rolling stats for the last 24 hours. */
     "24h": DrakulaTradeApi.TimeframeStats;
+    /** Rolling stats for the last 5 minutes. */
     "5m": DrakulaTradeApi.TimeframeStats;
+    /** Rolling stats for the last 6 hours. */
     "6h": DrakulaTradeApi.TimeframeStats;
 }

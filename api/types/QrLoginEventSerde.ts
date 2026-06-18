@@ -2,6 +2,9 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Telegram QR login progress event discriminated by `eventType`.
+ */
 export type QrLoginEventSerde =
     | DrakulaTradeApi.QrLoginEventSerde.NewQr
     | DrakulaTradeApi.QrLoginEventSerde.Success
@@ -10,31 +13,23 @@ export type QrLoginEventSerde =
     | DrakulaTradeApi.QrLoginEventSerde.Error;
 
 export namespace QrLoginEventSerde {
-    export interface NewQr {
+    export interface NewQr extends DrakulaTradeApi.QrLoginNewQrEvent {
         eventType: "new_qr";
-        qrCodeUrl: string;
-        sessionId: string;
     }
 
-    export interface Success {
+    export interface Success extends DrakulaTradeApi.QrLoginSuccessEvent {
         eventType: "success";
-        phoneNumber: string;
-        sessionId: string;
     }
 
-    export interface PasswordRequired {
+    export interface PasswordRequired extends DrakulaTradeApi.QrLoginPasswordRequiredEvent {
         eventType: "password_required";
-        sessionId: string;
     }
 
-    export interface InvalidPassword {
+    export interface InvalidPassword extends DrakulaTradeApi.QrLoginInvalidPasswordEvent {
         eventType: "invalid_password";
-        sessionId: string;
     }
 
-    export interface Error {
+    export interface Error extends DrakulaTradeApi.QrLoginErrorEvent {
         eventType: "error";
-        errorMessage: string;
-        sessionId: string;
     }
 }

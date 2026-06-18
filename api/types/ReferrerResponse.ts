@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * The user who referred the authenticated user, including their wallets.
+ */
 export interface ReferrerResponse {
+    /** The referrer's unique identifier. */
     userId: string;
+    /** The referrer's username, if set. */
     username?: (string | null) | undefined;
+    /** The referrer's wallet addresses across supported chains. */
     wallets: DrakulaTradeApi.ReferrerWallet[];
 }

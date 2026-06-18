@@ -2,10 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Trading activity metrics for a single time window.
+ */
 export interface ScannerActivityWindow {
+    /** Number of buy transactions over this window. */
     buys?: (number | null) | undefined;
     priceChangePercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Number of sell transactions over this window. */
     sells?: (number | null) | undefined;
+    /** Total transaction count (buys + sells) over this window. */
     transactions?: (number | null) | undefined;
     volume?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
 }

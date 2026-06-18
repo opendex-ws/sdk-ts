@@ -2,20 +2,41 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TELEGRAM` events on the v2 WebSocket.
+ */
 export interface WsTelegramEventMessage {
-    data: DrakulaTradeApi.WsTgConnectionTokenCall;
+    data: DrakulaTradeApi.WatchlistCallItem;
+    /** Wire event name for this broadcast frame. */
     event: WsTelegramEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsTelegramEventMessage.EventType;
-    topic: string;
+    /** Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged. */
+    topic: WsTelegramEventMessage.Topic;
 }
 
 export namespace WsTelegramEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Call: "call",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         Telegram: "TELEGRAM",
     } as const;
     export type EventType = (typeof EventType)[keyof typeof EventType];
+    /**
+     * Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged.
+     */
+    export type Topic =
+        /**
+         * Global watchlist catch-all topic. */
+        | "watchlist:all"
+        /**
+         * Watchlist category topic. */
+        | "watchlist:tg"
+        /**
+         * Specific Telegram watchlist topic. */
+        | string;
 }

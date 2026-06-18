@@ -2,7 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Stop-loss wrapper discriminated by `stopLossType`.
+ *
+ * Selects between a fixed stop-loss and a trailing stop-loss.
+ */
 export type V2StopLossType =
+    /**
+     * Fixed stop-loss: triggers at the configured price/multiplier. */
     | {
           stopLossPercent?: DrakulaTradeApi.HumanPercent | undefined;
           stopLossTargetType?: "MARKETCAP" | undefined;
@@ -12,6 +19,8 @@ export type V2StopLossType =
           stopLossSellAtMarketcap?: DrakulaTradeApi.StringEncodedDecimal | undefined;
           stopLossType: "NORMAL";
       }
+    /**
+     * Trailing stop-loss: the trigger follows the all-time-high price upward. */
     | {
           stopLossPercent?: DrakulaTradeApi.HumanPercent | undefined;
           stopLossTargetType?: "MARKETCAP" | undefined;

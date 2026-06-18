@@ -2,10 +2,23 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Sell-target definition discriminated by the `sellTargetType` tag.
+ *
+ * Each variant specifies when and how much of the position to sell.
+ */
 export type V2SellTargetType =
+    /**
+     * Sell when the token price reaches a multiplier of the entry price. */
     | DrakulaTradeApi.V2SellTargetType.Multiple
+    /**
+     * Sell a fixed percentage of tokens when the price reaches a multiplier of entry. */
     | DrakulaTradeApi.V2SellTargetType.Percentage
+    /**
+     * Sell when the token's market cap reaches an absolute USD threshold. */
     | DrakulaTradeApi.V2SellTargetType.Marketcap
+    /**
+     * Sell when the token reaches an absolute USD price. */
     | DrakulaTradeApi.V2SellTargetType.Usd;
 
 export namespace V2SellTargetType {
@@ -31,6 +44,7 @@ export namespace V2SellTargetType {
         sellTargetType: "MARKETCAP";
         /** Percentage: `1.0` = 1%, `100.0` = 100%. */
         percentage: DrakulaTradeApi.HumanPercent;
+        /** Target market cap in USD at which to trigger the sell. */
         sellAtMarketcap: DrakulaTradeApi.StringEncodedDecimal;
     }
 
@@ -38,6 +52,7 @@ export namespace V2SellTargetType {
         sellTargetType: "USD";
         /** Percentage: `1.0` = 1%, `100.0` = 100%. */
         percentage: DrakulaTradeApi.HumanPercent;
+        /** Target token price in USD at which to trigger the sell. */
         sellAtUsd: DrakulaTradeApi.StringEncodedDecimal;
     }
 }

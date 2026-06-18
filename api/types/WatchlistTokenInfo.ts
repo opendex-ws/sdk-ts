@@ -3,9 +3,14 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface WatchlistTokenInfo {
+    /** Token address. */
     address: DrakulaTradeApi.Address;
+    /** Chain where the token exists. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Token decimal precision. */
     decimals: number;
+    /** Token display name. */
     name: string;
+    /** Token ticker symbol. */
     symbol: string;
 }

@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Summary info for the tracked wallet referenced by a copytrade bot.
+ */
 export interface CopyWalletInfo {
+    /** On-chain address of the tracked wallet. */
     address: DrakulaTradeApi.Address;
+    /** Tracked wallet ID (from `POST /wallets`). */
     id: string;
+    /** User-defined label for the tracked wallet. */
     name: string;
 }

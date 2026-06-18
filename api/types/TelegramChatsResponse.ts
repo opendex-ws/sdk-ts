@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Wrapper containing a list of Telegram chats.
+ */
 export interface TelegramChatsResponse {
+    /** List of Telegram chats for the authenticated user. */
     data: DrakulaTradeApi.TelegramChatResponse[];
 }

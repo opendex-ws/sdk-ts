@@ -19,7 +19,9 @@ export declare namespace WatchlistV2Client {
  *
  * ## Endpoints
  * - **Built-in callers** (`GET /builtin`): Recent calls from all built-in callers, with enriched token data (current price, market cap, ATH, price change since call).
- * - **Typed watchlist** (`GET /{watchlistType}`): Recent calls filtered by source type. Supported types: `TELEGRAM_CONNECTION`, `USER_LIST`, `COPY_TRADE`.
+ * - **Telegram watchlist** (`GET /telegram`): Recent calls from connected Telegram chats. Requires auth.
+ * - **User-list watchlist** (`GET /user_list`): Recent calls from matching user lists. Requires auth.
+ * - **Copy-trade watchlist** (`GET /copy_trade`): Recent calls from tracked wallets. Requires auth.
  *
  * ## Real-time Updates
  * For live call notifications, subscribe to the appropriate watchlist topic on the v2 WebSocket:
@@ -42,6 +44,8 @@ export class WatchlistV2Client {
 
     /**
      * ### Live updates
+     *
+     * Current baseline covers built-in call events. Market fields embedded in rows need token subscriptions from the response.
      *
      * WebSocket relation: `related`.
      *
@@ -134,7 +138,10 @@ export class WatchlistV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -150,30 +157,25 @@ export class WatchlistV2Client {
     /**
      * ### Live updates
      *
+     * Current baseline covers copytrade call events. Market fields embedded in rows need token subscriptions from the response.
+     *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `watchlist_tg` (`watchlist:tg`)
-     * - `watchlist_tg_chat` (`watchlist:tg:{chatId}`)
-     * - `watchlist_lists` (`watchlist:lists`)
-     * - `watchlist_lists_id` (`watchlist:lists:{id}`)
      * - `watchlist_wallets` (`watchlist:wallets`)
      * - `watchlist_wallets_id` (`watchlist:wallets:{id}`)
      *
      * Related messages:
-     * - `TELEGRAM`
-     * - `USER_LIST`
      * - `COPY_TRADE`
      *
-     * @param {DrakulaTradeApi.WatchlistGetCallsRequest} request
+     * @param {DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.UnauthorizedError}
      * @throws {@link DrakulaTradeApi.NotFoundError}
      *
      * @example
-     *     await client.watchlistV2.watchlistGetCalls({
-     *         watchlistType: "TELEGRAM_CONNECTION",
+     *     await client.watchlistV2.watchlistGetCopyTradeCalls({
      *         minPrice: "1234567890.123456789",
      *         maxPrice: "1234567890.123456789",
      *         minMultiplier: "1234567890.123456789",
@@ -182,19 +184,18 @@ export class WatchlistV2Client {
      *         maxMarketcap: "1234567890.123456789"
      *     })
      */
-    public watchlistGetCalls(
-        request: DrakulaTradeApi.WatchlistGetCallsRequest,
+    public watchlistGetCopyTradeCalls(
+        request: DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
     ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__watchlistGetCalls(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__watchlistGetCopyTradeCalls(request, requestOptions));
     }
 
-    private async __watchlistGetCalls(
-        request: DrakulaTradeApi.WatchlistGetCallsRequest,
+    private async __watchlistGetCopyTradeCalls(
+        request: DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
         const {
-            watchlistType,
             callerId,
             minPrice,
             maxPrice,
@@ -230,7 +231,7 @@ export class WatchlistV2Client {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `v2/watchlist/${core.url.encodePathParam(watchlistType)}`,
+                "v2/watchlist/copy_trade",
             ),
             method: "GET",
             headers: _headers,
@@ -255,9 +256,15 @@ export class WatchlistV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -267,10 +274,256 @@ export class WatchlistV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/{watchlistType}");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/copy_trade");
+    }
+
+    /**
+     * ### Live updates
+     *
+     * Current baseline covers Telegram call events. Market fields embedded in rows need token subscriptions from the response.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `watchlist_tg` (`watchlist:tg`)
+     * - `watchlist_tg_chat` (`watchlist:tg:{chatId}`)
+     *
+     * Related messages:
+     * - `TELEGRAM`
+     *
+     * @param {DrakulaTradeApi.WatchlistGetTelegramCallsRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link DrakulaTradeApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.watchlistGetTelegramCalls({
+     *         minPrice: "1234567890.123456789",
+     *         maxPrice: "1234567890.123456789",
+     *         minMultiplier: "1234567890.123456789",
+     *         maxMultiplier: "1234567890.123456789",
+     *         minMarketcap: "1234567890.123456789",
+     *         maxMarketcap: "1234567890.123456789"
+     *     })
+     */
+    public watchlistGetTelegramCalls(
+        request: DrakulaTradeApi.WatchlistGetTelegramCallsRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__watchlistGetTelegramCalls(request, requestOptions));
+    }
+
+    private async __watchlistGetTelegramCalls(
+        request: DrakulaTradeApi.WatchlistGetTelegramCallsRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
+        const {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains,
+            limit,
+            cursorTimestamp,
+            swapType,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
+            limit,
+            cursorTimestamp,
+            swapType: swapType != null ? swapType : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/telegram",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as DrakulaTradeApi.WatchlistCallResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.DrakulaTradeApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/telegram");
+    }
+
+    /**
+     * ### Live updates
+     *
+     * Current baseline covers user-list call events. Market fields embedded in rows need token subscriptions from the response.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `watchlist_lists` (`watchlist:lists`)
+     * - `watchlist_lists_id` (`watchlist:lists:{id}`)
+     *
+     * Related messages:
+     * - `USER_LIST`
+     *
+     * @param {DrakulaTradeApi.WatchlistGetUserListCallsRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link DrakulaTradeApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.watchlistGetUserListCalls({
+     *         minPrice: "1234567890.123456789",
+     *         maxPrice: "1234567890.123456789",
+     *         minMultiplier: "1234567890.123456789",
+     *         maxMultiplier: "1234567890.123456789",
+     *         minMarketcap: "1234567890.123456789",
+     *         maxMarketcap: "1234567890.123456789"
+     *     })
+     */
+    public watchlistGetUserListCalls(
+        request: DrakulaTradeApi.WatchlistGetUserListCallsRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__watchlistGetUserListCalls(request, requestOptions));
+    }
+
+    private async __watchlistGetUserListCalls(
+        request: DrakulaTradeApi.WatchlistGetUserListCallsRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
+        const {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains,
+            limit,
+            cursorTimestamp,
+            swapType,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
+            limit,
+            cursorTimestamp,
+            swapType: swapType != null ? swapType : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/user_list",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as DrakulaTradeApi.WatchlistCallResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.DrakulaTradeApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/user_list");
     }
     /**
-     * watchlist_get_builtin_calls live WebSocket subscriptions.
+     * Current baseline covers built-in call events. Market fields embedded in rows need token subscriptions from the response.
      *
      * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/builtin`.
      * The socket lifecycle remains owned by the caller.
@@ -307,14 +560,14 @@ export class WatchlistV2Client {
 
 
     /**
-     * watchlist_get_calls live WebSocket subscriptions.
+     * Current baseline covers copytrade call events. Market fields embedded in rows need token subscriptions from the response.
      *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/{watchlistType}`.
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/copy_trade`.
      * The socket lifecycle remains owned by the caller.
      */
-    public watchlistGetCallsLive(
+    public watchlistGetCopyTradeCallsLive(
         socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.WatchlistGetCallsRequest,
+        request: DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -322,22 +575,90 @@ export class WatchlistV2Client {
         const resolveTopicParam = (name: string): string => {
             const value = requestValues[name] ?? topicParams[name];
             if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_calls`);
+                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_copy_trade_calls`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `watchlist:wallets`,
+            `watchlist:wallets:${resolveTopicParam("id")}`,
+        ];
+        const messages = [
+            "COPY_TRADE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Current baseline covers Telegram call events. Market fields embedded in rows need token subscriptions from the response.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/telegram`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public watchlistGetTelegramCallsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.WatchlistGetTelegramCallsRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_telegram_calls`);
             }
             return String(value);
         };
         const topics = [
             `watchlist:tg`,
             `watchlist:tg:${resolveTopicParam("chatId")}`,
-            `watchlist:lists`,
-            `watchlist:lists:${resolveTopicParam("id")}`,
-            `watchlist:wallets`,
-            `watchlist:wallets:${resolveTopicParam("id")}`,
         ];
         const messages = [
             "TELEGRAM",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Current baseline covers user-list call events. Market fields embedded in rows need token subscriptions from the response.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/user_list`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public watchlistGetUserListCallsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.WatchlistGetUserListCallsRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_user_list_calls`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `watchlist:lists`,
+            `watchlist:lists:${resolveTopicParam("id")}`,
+        ];
+        const messages = [
             "USER_LIST",
-            "COPY_TRADE",
         ];
         for (const topic of topics) {
             socket.sendSubscribe({

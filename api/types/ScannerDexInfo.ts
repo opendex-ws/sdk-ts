@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * DEX platform and router details for a token pair.
+ */
 export interface ScannerDexInfo {
+    /** Whether the project paid for a DEX listing promotion. */
     dexPaid: boolean;
+    /** DEX or launchpad platform the pair trades on. */
     platform: DrakulaTradeApi.DexFilter;
-    routerAddress: string;
+    /** On-chain router/program address for the DEX. */
+    routerAddress: DrakulaTradeApi.Address;
 }

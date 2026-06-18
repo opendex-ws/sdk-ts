@@ -6,7 +6,7 @@ import type * as DrakulaTradeApi from "../index.js";
  * Full token terminal page payload.
  *
  * Aggregates token info, live stats, recent trades, top traders, holder distribution,
- * 1-second candles, developer tokens, safety analysis, and caller signals. Each field
+ * 1s price candles, developer tokens, safety analysis, and caller signals. Each field
  * is independently fetched — a failure in one (e.g. holders DB timeout) returns `null`
  * for that field while the rest of the page data is still returned.
  */

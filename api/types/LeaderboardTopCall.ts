@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A caller's top-performing token call on the leaderboard.
+ */
 export interface LeaderboardTopCall {
+    /** Unix timestamp (seconds) when the call was made. */
     callTimestamp: number;
+    /** Blockchain network where the token was called. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Return percentage achieved on this call (e.g. 150.0 means +150%). */
     returnPercent: number;
+    /** Contract address of the called token. */
     tokenAddress: DrakulaTradeApi.Address;
+    /** Ticker symbol of the called token. */
     tokenSymbol: string;
 }

@@ -3,21 +3,38 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface TradeItem {
+    /** Age in seconds at response or emission time. */
     ageSeconds: number;
+    /** Amount of the pair base/quote token. */
     amountBase: DrakulaTradeApi.StringEncodedDecimal;
+    /** Trade notional in USD. */
     amountUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Bot program name when available. */
     botProgram?: (string | null) | undefined;
+    /** Cashback in USD. */
     cashbackUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Creator fee in USD. */
     creatorFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Gas fee in USD. */
     gasFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Stable trade id for patching REST trade lists. */
     id: string;
-    maker: string;
+    /** Maker wallet address. */
+    maker: DrakulaTradeApi.Address;
+    /** MEV fee in USD. */
     mevFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Platform fee in USD. */
     platformFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Token price in USD. */
     priceUsd: DrakulaTradeApi.StringEncodedDecimal;
-    router: string;
+    /** Router contract/program address. */
+    router: DrakulaTradeApi.Address;
+    /** Trade timestamp in seconds since Unix epoch. */
     timestamp: number;
+    /** Amount of the traded token. */
     tokenAmount: DrakulaTradeApi.StringEncodedDecimal;
+    /** Transaction hash. */
     txHash: string;
+    /** Trade side. ( BUY / SELL ) */
     type: DrakulaTradeApi.SwapType;
 }

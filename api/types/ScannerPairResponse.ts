@@ -2,34 +2,65 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Full scanner data for a single token pair.
+ */
 export interface ScannerPairResponse {
+    /** Windowed activity metrics (volume, txns, price change). */
     activity: DrakulaTradeApi.ScannerActivityStats;
-    age: string;
+    /** Pair age in seconds from creation to now. */
     ageSeconds: number;
+    /** Base (peg) token symbol (e.g. SOL, ETH, WBNB). */
     baseTokenSymbol: string;
+    /** Number of caller/signal channel mentions for this token. */
     callCount: number;
+    /** Blockchain network the pair lives on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** UTC timestamp when the pair was created on-chain. */
+    createdAt: string;
+    /** DEX platform and router information. */
     dex: DrakulaTradeApi.ScannerDexInfo;
+    /** Fully diluted valuation in USD (2 dp). */
     fdv: DrakulaTradeApi.StringEncodedDecimal;
+    /** Holder breakdown and wallet concentration metrics. */
     holders: DrakulaTradeApi.ScannerHolderInfo;
-    initialMarketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Whether this token was created by a Pump.fun agent. */
     isPumpfunAgent: boolean;
+    /** Whether this token is a Pump.fun Mayhem token. */
     isPumpfunMayhem: boolean;
+    /** Current liquidity pool value in USD (2 dp). */
     liquidity: DrakulaTradeApi.StringEncodedDecimal;
-    liquidityChangePct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    liquidityChangePercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Current market cap in USD (2 dp). */
     marketCap: DrakulaTradeApi.StringEncodedDecimal;
-    mcapChangePct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    marketCapChangePercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Market cap at pair creation in USD (2 dp). */
+    marketCapInitial: DrakulaTradeApi.StringEncodedDecimal;
     migration?: (DrakulaTradeApi.ScannerMigrationInfo | null) | undefined;
-    pairAddress: string;
+    /** On-chain pair/pool address. */
+    pairAddress: DrakulaTradeApi.Address;
+    /** Current token price in base token units (12 dp). */
     price: DrakulaTradeApi.StringEncodedDecimal;
+    /** Pump.fun cashback rate in basis points (0 = no cashback). */
     pumpfunCashbackBps: number;
+    /** Contract security flags and tax rates. */
     security: DrakulaTradeApi.ScannerSecurityInfo;
+    /** Arbitrary social/metadata JSON blob from the scanner. */
     socialData?: unknown | undefined;
+    /** Social media links for the token project. */
     socials: DrakulaTradeApi.ScannerSocialsInfo;
-    tokenAddress: string;
+    /** Recent price data points for a mini chart (12 dp each). */
+    sparkline?: string[] | undefined;
+    /** Token contract address (quote token). */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** Token decimal places. */
     tokenDecimals: number;
+    /** URL to the token logo image. */
     tokenImage?: (string | null) | undefined;
+    /** Token display name. */
     tokenName: string;
+    /** Token ticker symbol. */
     tokenSymbol: string;
+    /** Total supply of the token (4 dp). */
     totalSupply: DrakulaTradeApi.StringEncodedDecimal;
 }

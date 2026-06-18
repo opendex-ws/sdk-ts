@@ -11,18 +11,32 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface WalletLeaderboardRequest {
+    /** Zero-based page index. */
     page?: number;
+    /** Time window for period-specific PNL stats. */
     timeRange: DrakulaTradeApi.WalletTimeRange;
+    /** Blockchain to query. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Minimum all-time PNL in USD. */
     minPnl?: number;
+    /** Maximum all-time PNL in USD. */
     maxPnl?: number;
+    /** Minimum win rate (0.0 – 1.0). */
     minWinRate?: number;
+    /** Maximum win rate (0.0 – 1.0). */
     maxWinRate?: number;
+    /** Minimum total buy transaction count. */
     minBuys?: number;
+    /** Maximum total buy transaction count. */
     maxBuys?: number;
+    /** Minimum total sell transaction count. */
     minSells?: number;
+    /** Maximum total sell transaction count. */
     maxSells?: number;
+    /** Minimum minutes since the wallet's latest swap (lower bound on recency). */
     minLastSwapMinutesAgo?: number;
+    /** Maximum minutes since the wallet's latest swap (upper bound on recency). */
     maxLastSwapMinutesAgo?: number;
+    /** Filter to a single wallet address. */
     walletAddress?: DrakulaTradeApi.Address;
 }

@@ -2,25 +2,34 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Configurable trade parameters for buy/sell execution.
+ */
 export interface V2TradeConfig {
+    /** Whether automatic slippage calculation is enabled. */
     autoSlippage?: (boolean | null) | undefined;
+    /** Number of blocks to wait before submitting the transaction. */
     blockDelay?: (number | null) | undefined;
     buyAt?: (DrakulaTradeApi.V2BuyAtType | null) | undefined;
     buyGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     buyGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
     buyGasPriceType?: (DrakulaTradeApi.GasPriceType | null) | undefined;
+    /** Fixed buy value amount for orders (in the chain's native smallest unit). */
     buyValue?: (number | null) | undefined;
     defender?: (DrakulaTradeApi.V2DefenderConfig | null) | undefined;
+    /** Whether Defender anti-rug protection is enabled. */
     isDefender?: (boolean | null) | undefined;
     maxBuyFee?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     maxSellFee?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     sellGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     sellGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
     sellGasPriceType?: (DrakulaTradeApi.GasPriceType | null) | undefined;
+    /** Ordered list of take-profit sell targets. */
     sellTargets?: (DrakulaTradeApi.V2SellTargetType[] | null) | undefined;
     slippageBuy?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     slippageSell?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     stopLoss?: (DrakulaTradeApi.V2StopLossType | null) | undefined;
+    /** Trade timeout in seconds. Position is closed if not filled within this duration. */
     timeout?: (number | null) | undefined;
     transactionTransport?: (DrakulaTradeApi.TransactionTransport | null) | undefined;
 }

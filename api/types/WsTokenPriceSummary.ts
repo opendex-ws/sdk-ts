@@ -2,10 +2,22 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Live token price update for `TOKEN_PRICE`.
+ *
+ * Mirrors the live-updatable token overview price fields. Numeric values use
+ * the same `BigDecimal` JSON/schema behavior as REST DTOs, while `price` reuses
+ * the REST `PriceInfo` component.
+ */
 export interface WsTokenPriceSummary {
+    /** Token age in seconds based on the selected pair creation time. */
     ageSeconds: number;
-    liquidity: string;
-    marketCap: string;
-    price: DrakulaTradeApi.WsPrice;
-    volume24h: string;
+    /** Current pool liquidity in USD. */
+    liquidity: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current fully diluted market cap for the selected live pair. */
+    marketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current token price in USD and the chain's canonical peg asset. */
+    price: DrakulaTradeApi.PriceInfo;
+    /** Rolling 24h volume in USD across known pairs for the token. */
+    volume24h: DrakulaTradeApi.StringEncodedDecimal;
 }

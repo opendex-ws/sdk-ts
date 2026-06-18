@@ -2,13 +2,24 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A wallet belonging to the authenticated user, including its on-chain balances.
+ */
 export interface WalletResponse {
+    /** On-chain address of the wallet. */
     address: DrakulaTradeApi.Address;
+    /** Token balances held in this wallet. */
     balances: DrakulaTradeApi.WalletBalance[];
+    /** Blockchain network the wallet belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Whether the wallet's underlying slot is active. */
     isActive: boolean;
+    /** Whether the wallet is currently selected by the user. */
     isSelected: boolean;
+    /** Optional human-readable name (slot title) for the wallet. */
     name?: (string | null) | undefined;
+    /** Sum of all token balances converted to USD. */
     totalValueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Whether this is a platform-managed or user-connected wallet. */
     type: DrakulaTradeApi.WalletType;
 }

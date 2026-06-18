@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response containing a chat's message filter configuration.
+ */
 export interface FilterResponse {
+    /** The active filter for the chat. */
     filter: DrakulaTradeApi.TelegramChatFilter;
 }

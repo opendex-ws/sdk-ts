@@ -6,17 +6,25 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  * @example
  *     {
  *         chain: "ETH",
- *         address: "address"
+ *         address: "address",
+ *         maker: "So11111111111111111111111111111111111111112"
  *     }
  */
 export interface TokenTradesRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: string;
+    /** Zero-based page index. */
     page?: number;
+    /** Maximum number of trades per page (clamped to 100). */
     limit?: number;
+    /** Filter by trade side (BUY or SELL). Omit for both. */
     type?: DrakulaTradeApi.SwapType;
+    /** Minimum trade notional in USD. Omit for no lower bound. */
     minUsd?: number;
+    /** Maximum trade notional in USD. Omit for no upper bound. */
     maxUsd?: number;
-    maker?: string;
+    /** Filter trades by maker wallet address. Omit for all makers. */
+    maker?: DrakulaTradeApi.Address;
+    /** Include outlier trades (e.g. abnormally large swaps). Defaults to false. */
     includeOutlier?: boolean;
 }

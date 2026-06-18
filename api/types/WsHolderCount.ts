@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Live holder count update for `TOKEN_HOLDER_COUNT`, carrying non-zero and unique holder totals for a token.
+ */
 export interface WsHolderCount {
+    /** Chain for the holder count update. */
     chain: DrakulaTradeApi.SupportedChainName;
-    nonZeroHolders: number;
-    tokenAddress: string;
+    /** REST-compatible non-zero holder count. */
+    holdersCount: number;
+    /** Token address for the holder count update. */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** Total unique holders tracked by the holder count indexer. */
     uniqueHolders: number;
 }

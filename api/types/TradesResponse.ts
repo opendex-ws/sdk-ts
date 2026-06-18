@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Paginated list of trades for a token pair.
+ */
 export interface TradesResponse {
+    /** Trade items for this page. */
     data: DrakulaTradeApi.TradeItem[];
+    /** Whether another page is available. */
     hasMore: boolean;
+    /** Page size that was applied. */
     limit: number;
+    /** Zero-based page index that was requested. */
     page: number;
 }

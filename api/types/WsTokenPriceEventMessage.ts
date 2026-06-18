@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TOKEN_PRICE` events on the v2 WebSocket.
+ */
 export interface WsTokenPriceEventMessage {
     data: DrakulaTradeApi.WsTokenPriceSummary;
+    /** Wire event name for this broadcast frame. */
     event: WsTokenPriceEventMessage.Event;
+    /** Token price topic emitted as `token:{chain}:{address}:price`. */
     topic: string;
 }
 
 export namespace WsTokenPriceEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Price: "price",
     } as const;

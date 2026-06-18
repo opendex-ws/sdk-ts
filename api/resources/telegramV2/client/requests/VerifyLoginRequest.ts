@@ -8,7 +8,10 @@
  *     }
  */
 export interface VerifyLoginRequest {
+    /** Two-step verification cloud password, required only if the account has 2FA enabled. */
     cloudPassword?: string | null;
+    /** Verification code received in the user's Telegram app. */
     code: string;
+    /** Phone number used in the initial login request. */
     phoneNumber: string;
 }

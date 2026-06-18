@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single wallet entry used in bulk wallet registration.
+ */
 export interface WalletEntry {
+    /** On-chain address of the wallet to track. */
     address: DrakulaTradeApi.Address;
+    /** User-defined label for this tracked wallet. */
     name: string;
 }

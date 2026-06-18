@@ -3,19 +3,34 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface TraderItem {
+    /** Trader wallet address. */
     address: DrakulaTradeApi.Address;
-    balancePct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Remaining token balance as a percentage of total bought tokens. */
+    balancePercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of buy swaps. */
     buys: number;
+    /** First swap timestamp in seconds since Unix epoch when available. */
     holderSince?: (number | null) | undefined;
+    /** Total token amount bought by the trader. */
     investedTokens: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total USD invested by the trader. */
     investedUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Whether the trader still holds a non-zero token balance. */
     isActive: boolean;
+    /** Realized PnL in USD for the selected trader window. */
     pnlUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Rank within the returned top-trader list. */
     rank: number;
+    /** Remaining token balance. */
     remainingTokens: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current USD value of the remaining token balance. */
     remainingUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of sell swaps. */
     sells: number;
+    /** Total token amount sold by the trader. */
     soldTokens: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total USD sold by the trader. */
     soldUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total token amount bought, before sells. */
     totalTokens: DrakulaTradeApi.StringEncodedDecimal;
 }

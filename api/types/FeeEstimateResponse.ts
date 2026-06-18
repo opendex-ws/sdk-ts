@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Estimated gas fee for a transaction.
+ */
 export interface FeeEstimateResponse {
+    /** Estimated gas fee in chain peg token. */
     gasFeePeg: DrakulaTradeApi.StringEncodedDecimal;
+    /** Estimated gas fee in USD. */
     gasFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
 }

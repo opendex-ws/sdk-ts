@@ -2,20 +2,37 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single entry in the caller leaderboard with full performance metrics.
+ */
 export interface LeaderboardEntry {
+    /** Average return percentage across all calls. */
     averageReturn: number;
+    /** Unique identifier of the caller. */
     callerId: string;
+    /** Highest single-call return percentage. */
     highestReturn: number;
+    /** Unix timestamp (seconds) of the caller's most recent call. */
     latestCallAt: number;
+    /** Number of losing calls. */
     losses: number;
+    /** Display name of the caller. */
     name: string;
+    /** Composite performance score combining win rate, returns, and call volume. */
     performanceScore: number;
+    /** Photo ID for the caller's avatar, if available. */
     photoId?: (string | null) | undefined;
+    /** Source type of the caller (builtin, telegram, user_list, or copy_trade). */
     source: DrakulaTradeApi.CallerSource;
     topCall?: (DrakulaTradeApi.LeaderboardTopCall | null) | undefined;
+    /** Up to five of the caller's best-performing calls. */
     topCalls: DrakulaTradeApi.LeaderboardTopCall[];
+    /** Total number of token calls made by this caller. */
     totalCalls: number;
+    /** Distribution of wins grouped by return multiplier buckets. */
     winBuckets: DrakulaTradeApi.LeaderboardWinBucket[];
+    /** Win rate as a decimal percentage (e.g. 65.50 means 65.50%). */
     winRate: number;
+    /** Number of winning calls. */
     wins: number;
 }

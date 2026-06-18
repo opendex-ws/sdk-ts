@@ -2,20 +2,32 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Token safety and contract audit information.
+ */
 export interface SafetyResponse {
-    burnedSupplyPct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of total supply that has been burned (2 dp). */
+    burnedSupplyPercent: DrakulaTradeApi.StringEncodedDecimal;
     buyFee?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Whether the token listing has been paid/promoted on a DEX aggregator. */
     dexPaid: boolean;
+    /** Whether the token freeze authority is still active (can freeze accounts). */
     freezable: boolean;
+    /** Whether the token is flagged as a honeypot (sells may fail). */
     honeypot: boolean;
+    /** Whether any LP tokens are locked. */
     lpLocked: boolean;
-    lpLockedPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
-    maxTxPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
-    maxWalletPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    lpLockedPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    maxTxPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    maxWalletPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Whether the token mint authority is still active (can mint new supply). */
     mintable: boolean;
+    /** Whether the token contract is a proxy (upgradeable). */
     proxy: boolean;
+    /** Whether contract ownership has been renounced. */
     renounced: boolean;
     sellFee?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     transferFee?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Whether the token contract source code is verified. */
     verified: boolean;
 }

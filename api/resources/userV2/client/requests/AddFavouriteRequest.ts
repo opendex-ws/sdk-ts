@@ -10,6 +10,8 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface AddFavouriteRequest {
+    /** Blockchain the token is on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Contract address of the token to favourite. */
     tokenAddress: DrakulaTradeApi.Address;
 }

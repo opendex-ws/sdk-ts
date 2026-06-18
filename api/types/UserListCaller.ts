@@ -2,16 +2,23 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A user-created custom list that aggregates calls from multiple sources with trigger rules.
+ */
 export interface UserListCaller {
-    /** The user list identifier. Use this value as `identifier` with `type: USER_LIST` when creating an autobuy bot via `POST /v2/autobuy`. */
+    /** The user list identifier. Use this value as `identifier` with `autoBuyType: user_list` when creating an autobuy bot via `POST /v2/autobuy`. */
     id: string;
+    /** Whether the user list is currently active. */
     isActive: boolean;
+    /** Display name of the user list. */
     name: string;
+    /** Photo ID for the user list, if set. */
     photoId?: (string | null) | undefined;
     /**
      * Telegram sender IDs this list filters by. These are sender IDs from `GET /v2/callers/senders`.
      * If empty or null, the list accepts calls from all senders.
      */
     senderFilter?: (number[] | null) | undefined;
+    /** Trigger rules that define which callers feed into this list. */
     triggers: DrakulaTradeApi.UserListTriggerInfo[];
 }

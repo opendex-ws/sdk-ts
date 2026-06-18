@@ -10,12 +10,14 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *             copyTradeAmountType: "FIXED",
  *             amount: {
  *                 amountType: "NATIVE",
- *                 amount: "1000000000000000000"
+ *                 amount: "123456789012345678901234567890",
+ *                 amountType: "NATIVE"
  *             }
  *         }
  *     }
  */
 export interface UpdateCopyAmountRequest {
     botId: string;
+    /** New copy amount configuration. */
     amount: DrakulaTradeApi.V2CopyTradeAmountType;
 }

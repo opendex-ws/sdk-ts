@@ -16,9 +16,12 @@ export interface CreateBuyRequest {
     amount?: DrakulaTradeApi.SwapAmountType | null;
     /** ID of a saved trade config preset. Mutually exclusive with `position`. The config's position settings are used and cannot be overridden; pass `amount` to override the config's default buy amount. */
     configId?: string | null;
+    /** When `true`, the buy is added to an existing open trade for the same token/wallet (DCA). Defaults to the user's `useDca` setting. */
     isDca?: boolean | null;
     orderSetting?: DrakulaTradeApi.V2OrderSetting | null;
     position?: DrakulaTradeApi.V2PositionRequest | null;
+    /** Contract address of the token to buy. */
     tokenAddress: DrakulaTradeApi.Address;
+    /** On-chain wallet (slot) address to buy from. */
     walletAddress: DrakulaTradeApi.Address;
 }

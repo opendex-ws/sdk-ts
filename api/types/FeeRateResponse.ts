@@ -2,9 +2,13 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Current fee rates, cashback rate, and available cashback for a specific chain.
+ */
 export interface FeeRateResponse {
     /** Affiliate commission rate as a percentage: `1.0` = 1%. */
     affiliateRate: DrakulaTradeApi.StringEncodedDecimal;
+    /** Cashback amount currently available for withdrawal, denominated in the chain's peg token. */
     cashbackAvailable: DrakulaTradeApi.StringEncodedDecimal;
     /** Cashback rate as a percentage: `1.0` = 1%. Scales with trading volume. */
     cashbackRate: DrakulaTradeApi.StringEncodedDecimal;

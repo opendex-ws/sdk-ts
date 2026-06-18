@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response wrapper for scanner token search results.
+ */
 export interface SearchResponse {
+    /** Matching token search results. */
     data: DrakulaTradeApi.ScannerSearchResult[];
 }

@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response containing forum topics of a Telegram supergroup chat.
+ */
 export interface TopicsResponse {
+    /** List of forum topics. */
     data: DrakulaTradeApi.TopicEntry[];
 }

@@ -3,9 +3,14 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface HolderItem {
+    /** Holder wallet address. */
     address: DrakulaTradeApi.Address;
+    /** Current token balance formatted with token decimals. */
     balance: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current USD value of the holder balance. */
     balanceUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Optional holder label when backend classification is available. */
     label?: (string | null) | undefined;
-    pct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Holder balance as a percentage of total token supply. */
+    percent: DrakulaTradeApi.StringEncodedDecimal;
 }

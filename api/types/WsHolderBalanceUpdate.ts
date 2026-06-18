@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Live holder balance update for `TOKEN_HOLDER_BALANCES`, carrying per-holder balance rows for a token.
+ */
 export interface WsHolderBalanceUpdate {
+    /** Chain for the holder balance update. */
     chain: DrakulaTradeApi.SupportedChainName;
-    holders: DrakulaTradeApi.WsHolderBalance[];
-    tokenAddress: string;
+    /** REST-compatible holder rows affected by this live balance update. */
+    data: DrakulaTradeApi.WsHolderBalance[];
+    /** Token address for the holder balance update. */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** Token decimals used to format balances. */
     tokenDecimals?: (number | null) | undefined;
 }

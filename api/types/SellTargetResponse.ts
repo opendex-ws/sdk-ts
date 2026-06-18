@@ -2,7 +2,11 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Read-only representation of a single sell target within a position.
+ */
 export interface SellTargetResponse {
+    /** Unique sell-target identifier. */
     id: string;
     multiple?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     /** Percentage: `50.0` = 50%, `100.0` = 100%. */
@@ -10,6 +14,8 @@ export interface SellTargetResponse {
     sellAtMarketcap?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellAtPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellAtUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** The type of sell target (multiple, percentage, marketcap, or USD). */
     sellTargetType: DrakulaTradeApi.PgSellTargetType;
+    /** Current execution status of this sell target. */
     status: DrakulaTradeApi.SellTargetStatus;
 }

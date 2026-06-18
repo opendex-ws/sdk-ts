@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Live wallet balance update for a single chain, derived from indexer holder data.
+ */
 export interface V2BalanceUpdate {
+    /** Per-token balance entries for this wallet on this chain. */
     balances: DrakulaTradeApi.V2TokenBalance[];
+    /** Chain identifier for the balance update. */
     chain: string;
+    /** Wallet address whose balances changed. */
     walletAddress: DrakulaTradeApi.Address;
 }

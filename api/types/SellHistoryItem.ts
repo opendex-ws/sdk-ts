@@ -2,6 +2,9 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single sell event within the trade's sell history.
+ */
 export interface SellHistoryItem {
     /** Market cap at time of sell in USD. */
     mcapAtSell: DrakulaTradeApi.StringEncodedDecimal;
@@ -11,8 +14,10 @@ export interface SellHistoryItem {
     soldPeg: DrakulaTradeApi.StringEncodedDecimal;
     /** Amount received in USD (4 dp). */
     soldUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Timestamp when the sell was executed. */
     timestamp: string;
     /** Token amount sold, formatted with token decimals. */
     tokenAmount: DrakulaTradeApi.StringEncodedDecimal;
+    /** On-chain transaction hash for this sell. */
     txHash: string;
 }

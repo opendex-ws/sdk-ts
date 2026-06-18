@@ -12,6 +12,8 @@ export interface V2UpdateTradeConfigRequest {
     /** Trade config ID */
     configId: string;
     data?: DrakulaTradeApi.V2TradeConfig | null;
+    /** Set or unset this config as the default. Setting `true` clears any existing default. */
     default?: boolean | null;
+    /** New name for the config. Must be 1-255 characters and unique per user. */
     name?: string | null;
 }

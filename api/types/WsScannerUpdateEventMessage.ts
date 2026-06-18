@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `SCANNER_UPDATE` events on the v2 WebSocket.
+ */
 export interface WsScannerUpdateEventMessage {
     data: DrakulaTradeApi.WsScannerPartialUpdate[];
+    /** Wire event name for this broadcast frame. */
     event: WsScannerUpdateEventMessage.Event;
+    /** Scanner result topic emitted as `scanner:{shortHash}`. */
     topic: string;
 }
 
 export namespace WsScannerUpdateEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Update: "update",
     } as const;

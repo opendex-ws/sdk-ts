@@ -2,16 +2,28 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Full autobuy bot representation returned by list and detail endpoints.
+ */
 export interface AutobuyBotResponse {
-    autoBuyType: DrakulaTradeApi.V2TokenCallType;
+    /** Source family the bot listens to for token calls. */
+    autoBuyType: DrakulaTradeApi.CallerSource;
+    /** Per-chain configurations (wallet, amount, priority settings). */
     chainConfigs: DrakulaTradeApi.ChainConfigResponse[];
+    /** Timestamp when the bot was created. */
     createdAt: string;
+    /** Unique bot identifier. */
     id: string;
     /** Caller ID — see `/v2/callers/*` endpoints for ID discovery */
     identifier: string;
+    /** Whether the bot is currently active and processing calls. */
     isActive: boolean;
+    /** Shared position settings (gas, slippage, sell targets, stop loss) for all trades. */
     position: DrakulaTradeApi.PositionResponse;
+    /** Total number of open trades created by this bot. */
     positionCount: number;
+    /** Aggregate USD value of all open positions held by this bot. */
     positionValueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Human-readable name of the signal source (e.g. Telegram channel name). Absent when unnamed. */
     sourceName?: (string | null) | undefined;
 }

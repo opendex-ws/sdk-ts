@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TOKEN_SWAPS` events on the v2 WebSocket.
+ */
 export interface WsTokenSwapsEventMessage {
-    data: DrakulaTradeApi.WsSwapTick;
+    data: DrakulaTradeApi.WsSwapTradeItem;
+    /** Wire event name for this broadcast frame. */
     event: WsTokenSwapsEventMessage.Event;
+    /** Token swaps topic emitted as `token:{chain}:{address}:swaps`. */
     topic: string;
 }
 
 export namespace WsTokenSwapsEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Swaps: "swaps",
     } as const;

@@ -3,20 +3,36 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface TimeframeStats {
-    buyVolPct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of timeframe volume that was buy volume. */
+    buyVolPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Buy-side traded volume in USD. */
     buyVolume: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of buy transactions in the timeframe. */
     buys: number;
+    /** Total cashback in USD. */
     cashbackUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total creator fees in USD. */
     creatorFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total gas fees in USD. */
     gasFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of distinct makers in the timeframe. */
     makers: number;
+    /** Total MEV fees in USD. */
     mevFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Buy volume minus sell volume in USD. */
     netVolume: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total platform fees in USD. */
     platformFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Price change percentage over the timeframe. */
     priceChange: DrakulaTradeApi.StringEncodedDecimal;
-    sellVolPct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of timeframe volume that was sell volume. */
+    sellVolPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Sell-side traded volume in USD. */
     sellVolume: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of sell transactions in the timeframe. */
     sells: number;
+    /** Total transaction count in the timeframe. */
     txns: number;
+    /** Total traded volume in USD for the timeframe. */
     volume: DrakulaTradeApi.StringEncodedDecimal;
 }

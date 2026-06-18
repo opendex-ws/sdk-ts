@@ -2,6 +2,9 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Partial update for per-chain priority settings. Only supplied fields are overwritten.
+ */
 export interface PartialChainAutoBuyPrioritySettings {
     buyGasLimit?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     buyGasPrice?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;

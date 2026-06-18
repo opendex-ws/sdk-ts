@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TOKEN_CANDLE` events on the v2 WebSocket.
+ */
 export interface WsTokenCandleEventMessage {
-    data: DrakulaTradeApi.WsCandle;
+    data: DrakulaTradeApi.WsCandleSeries;
+    /** Wire event name for this broadcast frame. */
     event: WsTokenCandleEventMessage.Event;
+    /** Token candle topic emitted as `token:{chain}:{address}:candle:{timeframe}:{type}`. */
     topic: string;
 }
 
 export namespace WsTokenCandleEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Candle: "candle",
     } as const;

@@ -2,20 +2,41 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `USER_LIST` events on the v2 WebSocket.
+ */
 export interface WsUserListEventMessage {
-    data: DrakulaTradeApi.WsUserListTokenCall;
+    data: DrakulaTradeApi.WatchlistCallItem;
+    /** Wire event name for this broadcast frame. */
     event: WsUserListEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsUserListEventMessage.EventType;
-    topic: string;
+    /** Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged. */
+    topic: WsUserListEventMessage.Topic;
 }
 
 export namespace WsUserListEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Call: "call",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         UserList: "USER_LIST",
     } as const;
     export type EventType = (typeof EventType)[keyof typeof EventType];
+    /**
+     * Concrete topic on the emitted broadcast frame. Catch-all subscribers receive this original source topic unchanged.
+     */
+    export type Topic =
+        /**
+         * Global watchlist catch-all topic. */
+        | "watchlist:all"
+        /**
+         * Watchlist category topic. */
+        | "watchlist:lists"
+        /**
+         * Specific user-list watchlist topic. */
+        | string;
 }

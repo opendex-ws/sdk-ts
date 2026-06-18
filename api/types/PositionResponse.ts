@@ -2,24 +2,36 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Read-only representation of a position's configuration returned by the API.
+ */
 export interface PositionResponse {
+    /** Whether automatic slippage calculation is enabled. */
     autoSlippage?: (boolean | null) | undefined;
+    /** Number of blocks to wait before submitting the buy transaction. */
     blockDelay?: (number | null) | undefined;
     buyAt?: (DrakulaTradeApi.V2BuyAtType | null) | undefined;
     buyGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     buyGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
+    /** Gas price strategy used for the buy transaction. */
     buyGasPriceType: DrakulaTradeApi.GasPriceType;
     buySlippage?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Unique position identifier. */
     id: string;
+    /** Whether the anti-rug defender is enabled. */
     isDefender: boolean;
     maxBuyFee?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     maxSellFee?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     sellGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
+    /** Gas price strategy used for sell transactions. */
     sellGasPriceType: DrakulaTradeApi.GasPriceType;
     sellSlippage?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** List of configured sell targets. */
     sellTargets: DrakulaTradeApi.SellTargetResponse[];
     stopLoss?: (DrakulaTradeApi.StopLossResponse | null) | undefined;
+    /** Transaction confirmation timeout in seconds. */
     timeout?: (number | null) | undefined;
+    /** How the transaction is submitted to the network. */
     transactionTransport: DrakulaTradeApi.TransactionTransport;
 }

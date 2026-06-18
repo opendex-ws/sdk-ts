@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Detailed performance stats for a single copytrade bot.
+ */
 export interface CopytradeBotDetailedStatsResponse {
+    /** Historical balance change entries for charting. */
     balanceChanges: DrakulaTradeApi.BotBalanceChange[];
+    /** Aggregate trading statistics (buys, sells, profit, fees, win/loss). */
     stats: DrakulaTradeApi.BotDetailedStats;
 }

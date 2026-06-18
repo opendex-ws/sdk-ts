@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TOKEN_HOLDER_BALANCES` events on the v2 WebSocket.
+ */
 export interface WsTokenHolderBalancesEventMessage {
     data: DrakulaTradeApi.WsHolderBalanceUpdate;
+    /** Wire event name for this broadcast frame. */
     event: WsTokenHolderBalancesEventMessage.Event;
+    /** Token holders topic emitted as `token:{chain}:{address}:holders`. */
     topic: string;
 }
 
 export namespace WsTokenHolderBalancesEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         HolderBalances: "holder_balances",
     } as const;

@@ -10,7 +10,10 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface V2CreateTradeConfigRequest {
+    /** Trade configuration parameters. */
     data: DrakulaTradeApi.V2TradeConfig;
+    /** Mark this config as the default. Clears any existing default. */
     default?: boolean;
+    /** Name for the config. Must be 1-255 characters and unique per user. */
     name: string;
 }

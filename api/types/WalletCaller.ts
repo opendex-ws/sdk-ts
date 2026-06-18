@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A wallet tracked for copytrade, representing an on-chain address the user follows.
+ */
 export interface WalletCaller {
+    /** On-chain wallet address being tracked. */
     address: DrakulaTradeApi.Address;
+    /** Blockchain network this wallet belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
     /**
      * The wallet list identifier. Use this value in `sources.wallets` when creating a user list via `POST /v2/user-list`,
      * or as the `copyWalletId` when creating a copytrade bot via `POST /v2/copytrade`.
      */
     id: string;
+    /** User-assigned name for this wallet. */
     name: string;
 }

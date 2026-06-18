@@ -3,8 +3,12 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface WatchlistCallResponse {
+    /** Timestamp cursor for the next REST page. */
     cursorTimestamp?: (number | null) | undefined;
-    data: DrakulaTradeApi.WatchlistCall[];
+    /** Watchlist call rows for the requested feed. */
+    data: DrakulaTradeApi.WatchlistCallItem[];
+    /** Whether another REST page is available. */
     hasMore: boolean;
+    /** Photo identifier for source-scoped REST feeds when available. */
     photoId?: (string | null) | undefined;
 }

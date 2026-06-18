@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Per-token PNL entry in the wallet tokens list.
+ */
 export interface WalletTokenPnl extends DrakulaTradeApi.TokenPnlBase {
+    /** Whether the wallet still holds >= 1% of the tokens bought. */
     isActive: boolean;
+    /** Token display name. */
     tokenName: string;
+    /** Token ticker symbol. */
     tokenSymbol: string;
 }

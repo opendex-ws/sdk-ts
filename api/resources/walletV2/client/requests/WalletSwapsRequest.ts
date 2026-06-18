@@ -12,6 +12,8 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 export interface WalletSwapsRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: DrakulaTradeApi.Address;
+    /** Zero-based page index. */
     page?: number;
+    /** Items per page (default 20, max 100). */
     limit?: number;
 }

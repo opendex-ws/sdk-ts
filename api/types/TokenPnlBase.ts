@@ -2,27 +2,47 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Core per-token PNL fields shared across token PNL responses.
+ */
 export interface TokenPnlBase {
+    /** Average cost per token bought in USD. */
     avgCostBought: DrakulaTradeApi.StringEncodedDecimal;
     avgCostSold?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Current value of remaining tokens in USD (2 dp). */
     balanceUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total USD spent buying this token (2 dp). */
     boughtUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total number of buy transactions. */
     buys: number;
+    /** Current token price in USD (12 dp). */
     currentPrice: DrakulaTradeApi.StringEncodedDecimal;
+    /** Time the position has been held, in seconds. */
     holdingDurationSeconds?: (number | null) | undefined;
+    /** Token market cap in USD at current price (2 dp). */
     marketCap: DrakulaTradeApi.StringEncodedDecimal;
     pnlVolumeRatio?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
-    positionPct: number;
+    /** Percentage of total token supply held by this wallet (6 dp). */
+    positionPercent: number;
+    /** Realized PNL in USD (2 dp). */
     profit: DrakulaTradeApi.StringEncodedDecimal;
-    profitPct?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    profitPercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Tokens still held, formatted with token decimals. Clamped to >= 0. */
     remainingTokens: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total number of sell transactions. */
     sells: number;
     soldUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Token contract address. */
     token: string;
+    /** Sum of all transaction fees in USD (2 dp). */
     totalFees: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total tokens bought, formatted with token decimals. */
     totalTokens: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of calendar days with trading activity. */
     totalTradingDays?: (number | null) | undefined;
     totalVolume?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
-    unrealizedProfitPct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Unrealized profit as a percentage of cost basis for remaining tokens (2 dp). */
+    unrealizedProfitPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Unrealized profit in USD on remaining tokens (2 dp). */
     unrealizedProfitUsd: DrakulaTradeApi.StringEncodedDecimal;
 }

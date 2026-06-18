@@ -2,7 +2,11 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * One-shot sell-side execution overrides. Fields left `null` fall back to the trade's position config.
+ */
 export interface SellExecutionSettings {
+    /** When `true`, slippage is calculated dynamically from recent price volatility. */
     autoSlippage?: (boolean | null) | undefined;
     maxSellFee?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     sellGasLimit?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;

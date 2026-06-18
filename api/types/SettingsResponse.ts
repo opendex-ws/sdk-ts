@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * User settings with metadata timestamps.
+ */
 export interface SettingsResponse {
+    /** When the settings record was first created. */
     createdAt: string;
+    /** The user's current settings object. */
     settings: DrakulaTradeApi.UserSettings;
+    /** When the settings were last modified. */
     updatedAt: string;
 }

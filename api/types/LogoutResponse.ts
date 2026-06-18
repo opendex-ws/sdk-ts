@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response from a Telegram logout request.
+ */
 export interface LogoutResponse {
+    /** Outcome of the logout attempt. */
     message: DrakulaTradeApi.LogoutStatus;
 }

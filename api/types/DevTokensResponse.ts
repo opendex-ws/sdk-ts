@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response listing all tokens created by a developer wallet.
+ */
 export interface DevTokensResponse {
-    devAddress: string;
+    /** Developer wallet address. */
+    devAddress: DrakulaTradeApi.Address;
+    /** Aggregate stats across the developer's tokens. */
     stats: DrakulaTradeApi.DevTokensStats;
+    /** Tokens created by this developer, sorted by market cap descending. */
     tokens: DrakulaTradeApi.DevTokenItem[];
 }

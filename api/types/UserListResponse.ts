@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A saved user list with its token filters.
+ */
 export interface UserListResponse {
+    /** S3 key of the user list avatar image. */
     avatar?: (string | null) | undefined;
+    /** Token filters applied to this list. */
     filter: DrakulaTradeApi.TokenFilter;
+    /** Unique identifier for this user list. */
     id: string;
+    /** Display name of the user list. */
     name: string;
 }

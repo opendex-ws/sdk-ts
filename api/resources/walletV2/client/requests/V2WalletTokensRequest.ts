@@ -13,8 +13,12 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 export interface V2WalletTokensRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: DrakulaTradeApi.Address;
+    /** Zero-based page index. */
     page?: number;
+    /** Items per page (default 20, max 100). */
     limit?: number;
+    /** Time window for per-token PNL computation. */
     timeRange: DrakulaTradeApi.TokenTimeRange;
+    /** Filter by active position status. Active means >= 1% of bought tokens still held. */
     isActive?: boolean;
 }

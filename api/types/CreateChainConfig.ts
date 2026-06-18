@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Per-chain configuration for an autobuy bot at creation time.
+ */
 export interface CreateChainConfig {
+    /** Buy amount per trade, expressed in native token (raw integer) or USD. */
     amount: DrakulaTradeApi.SwapAmountType;
+    /** Blockchain network to buy on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Gas, slippage, and transport settings for buys and sells on this chain. */
     prioritySettings: DrakulaTradeApi.PrioritySettings;
+    /** Wallet (slot) address used for buying on this chain. */
     walletAddress: DrakulaTradeApi.Address;
 }

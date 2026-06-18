@@ -2,18 +2,26 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `USER_TG_QR_LOGIN` events on the v2 WebSocket.
+ */
 export interface WsUserTgQrLoginEventMessage {
     data: DrakulaTradeApi.QrLoginEventSerde;
+    /** Wire event name for this broadcast frame. */
     event: WsUserTgQrLoginEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsUserTgQrLoginEventMessage.EventType;
+    /** Authenticated user topic emitted as `user:{userId}`. */
     topic: string;
 }
 
 export namespace WsUserTgQrLoginEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         TgAction: "tg_action",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         UserTgQrLogin: "USER_TG_QR_LOGIN",
     } as const;

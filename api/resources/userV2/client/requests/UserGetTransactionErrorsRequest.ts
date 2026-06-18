@@ -7,8 +7,12 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     {}
  */
 export interface UserGetTransactionErrorsRequest {
+    /** Zero-based page number. Defaults to 0. */
     page?: number;
+    /** Maximum number of results per page. Defaults to 20, capped at 100. */
     limit?: number;
+    /** Filter by a specific bot (auto-buy or copy-trade) ID. */
     botId?: string;
+    /** Filter by bot type. */
     botType?: DrakulaTradeApi.BotType;
 }

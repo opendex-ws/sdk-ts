@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Paginated leaderboard response.
+ */
 export interface LeaderboardResponse {
+    /** Leaderboard entries for the current page. */
     data: DrakulaTradeApi.LeaderboardEntry[];
+    /** Whether additional pages are available. */
     hasMore: boolean;
+    /** Page size used for this response. */
     limit: number;
+    /** Current zero-based page index. */
     page: number;
 }

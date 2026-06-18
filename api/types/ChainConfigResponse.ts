@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Per-chain configuration as returned by the API.
+ */
 export interface ChainConfigResponse {
+    /** Buy amount per trade, in native token (raw integer) or USD. */
     amount: DrakulaTradeApi.SwapAmountType;
+    /** Blockchain network this config applies to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Gas, slippage, and transport settings for this chain. */
     prioritySettings: DrakulaTradeApi.ChainPrioritySettingsResponse;
+    /** Wallet (slot) address used for trading on this chain. */
     walletAddress: DrakulaTradeApi.Address;
 }

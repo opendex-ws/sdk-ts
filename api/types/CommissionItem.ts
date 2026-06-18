@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single commission fee earned from a referred user's activity.
+ */
 export interface CommissionItem {
+    /** The blockchain network where the fee was generated. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** The type of fee (e.g. `AffiliateTrade`, `AffiliateNodeSubscribe`, `NodeTrade`). */
     feeType: string;
+    /** Username or user ID of the referred user who generated the fee. */
     fromUser: string;
+    /** The commission amount in USD. */
     revenueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Unix timestamp (seconds) when the commission was recorded. */
     timestamp: number;
 }

@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Memecoin migration event for `TOKEN_MIGRATION`, indicating a pair has migrated to a new DEX.
+ */
 export interface WsMemecoinMigration {
+    /** Chain on which the migration occurred. */
     chain: DrakulaTradeApi.SupportedChainName;
-    migratedToPairAddress: string;
+    /** New pair address after migration. */
+    migratedToPairAddress: DrakulaTradeApi.Address;
+    /** Router type of the destination DEX, if known. */
     migratedToRouterType?: (string | null) | undefined;
-    pairAddress: string;
-    tokenAddress: string;
+    /** Original pair address before migration. */
+    pairAddress: DrakulaTradeApi.Address;
+    /** Token contract address that migrated. */
+    tokenAddress: DrakulaTradeApi.Address;
 }

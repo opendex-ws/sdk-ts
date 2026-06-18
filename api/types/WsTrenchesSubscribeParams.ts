@@ -2,118 +2,206 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Parameters for subscribing to a trenches scanner feed.
+ */
 export interface WsTrenchesSubscribeParams {
+    /** Filter by algorithm/signal names. */
     algos?: (string[] | null) | undefined;
+    /** Filter by caller channel names. */
     callers?: (string[] | null) | undefined;
     chain?: (DrakulaTradeApi.SupportedChainName | null) | undefined;
+    /** If true, only show pairs where the project paid for DEX listing. */
     dexPaid?: (boolean | null) | undefined;
+    /** If true, only show tokens with freeze authority disabled (Solana). */
     freezeAuthorityDisabled?: (boolean | null) | undefined;
+    /** If true, only show tokens with at least one social link. */
     hasAnySocial?: (boolean | null) | undefined;
+    /** If true, only show tokens with a Discord link. */
     hasDiscord?: (boolean | null) | undefined;
+    /** If true, only show tokens with a Telegram link. */
     hasTelegram?: (boolean | null) | undefined;
+    /** If true, only show tokens with a Twitter/X link. */
     hasTwitter?: (boolean | null) | undefined;
+    /** If true, only show tokens with a website link. */
     hasWebsite?: (boolean | null) | undefined;
+    /** If true, hide tokens still on a bonding curve. */
     hideBondingCurve?: (boolean | null) | undefined;
+    /** If true, hide tokens that graduated from a bonding curve. */
     hideBondingCurveGraduated?: (boolean | null) | undefined;
+    /** If true, only show tokens with renounced contract ownership (EVM). */
     isRenounced?: (boolean | null) | undefined;
+    /** If true, only show tokens with a verified contract (EVM). */
     isVerified?: (boolean | null) | undefined;
+    /** If true, only show tokens with locked liquidity. */
     lpLocked?: (boolean | null) | undefined;
+    /** Maximum pair age in hours. */
     maxAgeHours?: (number | null) | undefined;
     /** Maximum percentage of total supply held by bundlers (0.00–100.00). */
-    maxBundlerHoldingPct?: (number | null) | undefined;
+    maxBundlerHoldingPercent?: (number | null) | undefined;
+    /** Maximum number of bundler wallets. */
     maxBundlers?: (number | null) | undefined;
+    /** Maximum buy tax percentage (EVM). */
     maxBuyTax?: (number | null) | undefined;
+    /** Maximum buy count in the 1-hour window. */
     maxBuys1h?: (number | null) | undefined;
+    /** Maximum buy count in the 24-hour window. */
     maxBuys24h?: (number | null) | undefined;
+    /** Maximum buy count in the 5-minute window. */
     maxBuys5m?: (number | null) | undefined;
+    /** Maximum buy count in the 6-hour window. */
     maxBuys6h?: (number | null) | undefined;
+    /** Maximum number of caller signals for the token. */
     maxCallCount?: (number | null) | undefined;
     /** Maximum percentage of total supply held by the dev wallet (0.00–100.00). */
-    maxDevHoldingPct?: (number | null) | undefined;
+    maxDevHoldingPercent?: (number | null) | undefined;
+    /** Maximum dev wallet share of total supply (percent). */
     maxDevWalletPercent?: (number | null) | undefined;
     /** Maximum percentage of total supply held by insiders (0.00–100.00). */
-    maxInsiderHoldingPct?: (number | null) | undefined;
+    maxInsiderHoldingPercent?: (number | null) | undefined;
+    /** Maximum number of insider wallets. */
     maxInsiders?: (number | null) | undefined;
+    /** Maximum liquidity in USD. */
     maxLiquidity?: (number | null) | undefined;
+    /** Maximum market cap in USD. */
     maxMarketCap?: (number | null) | undefined;
+    /** Maximum price change percent in the 1-hour window. */
     maxPriceChange1h?: (number | null) | undefined;
+    /** Maximum price change percent in the 24-hour window. */
     maxPriceChange24h?: (number | null) | undefined;
+    /** Maximum price change percent in the 5-minute window. */
     maxPriceChange5m?: (number | null) | undefined;
+    /** Maximum price change percent in the 6-hour window. */
     maxPriceChange6h?: (number | null) | undefined;
+    /** Maximum sell tax percentage (EVM). */
     maxSellTax?: (number | null) | undefined;
+    /** Maximum sell count in the 1-hour window. */
     maxSells1h?: (number | null) | undefined;
+    /** Maximum sell count in the 24-hour window. */
     maxSells24h?: (number | null) | undefined;
+    /** Maximum sell count in the 5-minute window. */
     maxSells5m?: (number | null) | undefined;
+    /** Maximum sell count in the 6-hour window. */
     maxSells6h?: (number | null) | undefined;
     /** Maximum percentage of total supply held by snipers (0.00–100.00). */
-    maxSniperHoldingPct?: (number | null) | undefined;
+    maxSniperHoldingPercent?: (number | null) | undefined;
+    /** Maximum number of sniper wallets. */
     maxSnipers?: (number | null) | undefined;
     /** Maximum percentage of total supply held by top 10 wallets (0.00–100.00). */
-    maxTop10HoldingPct?: (number | null) | undefined;
+    maxTop10HoldingPercent?: (number | null) | undefined;
     /** Maximum percentage of total supply held by traders (0.00–100.00). */
-    maxTraderHoldingPct?: (number | null) | undefined;
+    maxTraderHoldingPercent?: (number | null) | undefined;
+    /** Maximum number of unique trader wallets. */
     maxTraders?: (number | null) | undefined;
+    /** Maximum transfer tax percentage (EVM). */
     maxTransferTax?: (number | null) | undefined;
+    /** Maximum single-transaction share of total supply (percent). */
     maxTxPercent?: (number | null) | undefined;
+    /** Maximum transaction count in the 1-hour window. */
     maxTxns1h?: (number | null) | undefined;
+    /** Maximum transaction count in the 24-hour window. */
     maxTxns24h?: (number | null) | undefined;
+    /** Maximum transaction count in the 5-minute window. */
     maxTxns5m?: (number | null) | undefined;
+    /** Maximum transaction count in the 6-hour window. */
     maxTxns6h?: (number | null) | undefined;
+    /** Maximum traded volume in USD in the 1-hour window. */
     maxVolume1h?: (number | null) | undefined;
+    /** Maximum traded volume in USD in the 24-hour window. */
     maxVolume24h?: (number | null) | undefined;
+    /** Maximum traded volume in USD in the 5-minute window. */
     maxVolume5m?: (number | null) | undefined;
+    /** Maximum traded volume in USD in the 6-hour window. */
     maxVolume6h?: (number | null) | undefined;
+    /** Maximum single-wallet share of total supply (percent). */
     maxWalletPercent?: (number | null) | undefined;
+    /** Minimum pair age in hours. */
     minAgeHours?: (number | null) | undefined;
     /** Minimum percentage of total supply held by bundlers (0.00–100.00). */
-    minBundlerHoldingPct?: (number | null) | undefined;
+    minBundlerHoldingPercent?: (number | null) | undefined;
+    /** Minimum number of bundler wallets. */
     minBundlers?: (number | null) | undefined;
+    /** Minimum buy count in the 1-hour window. */
     minBuys1h?: (number | null) | undefined;
+    /** Minimum buy count in the 24-hour window. */
     minBuys24h?: (number | null) | undefined;
+    /** Minimum buy count in the 5-minute window. */
     minBuys5m?: (number | null) | undefined;
+    /** Minimum buy count in the 6-hour window. */
     minBuys6h?: (number | null) | undefined;
+    /** Minimum number of caller signals for the token. */
     minCallCount?: (number | null) | undefined;
     /** Minimum percentage of total supply held by the dev wallet (0.00–100.00). */
-    minDevHoldingPct?: (number | null) | undefined;
+    minDevHoldingPercent?: (number | null) | undefined;
     /** Minimum percentage of total supply held by insiders (0.00–100.00). */
-    minInsiderHoldingPct?: (number | null) | undefined;
+    minInsiderHoldingPercent?: (number | null) | undefined;
+    /** Minimum number of insider wallets. */
     minInsiders?: (number | null) | undefined;
+    /** Minimum liquidity in USD. */
     minLiquidity?: (number | null) | undefined;
+    /** Minimum market cap in USD. */
     minMarketCap?: (number | null) | undefined;
+    /** Minimum price change percent in the 1-hour window. */
     minPriceChange1h?: (number | null) | undefined;
+    /** Minimum price change percent in the 24-hour window. */
     minPriceChange24h?: (number | null) | undefined;
+    /** Minimum price change percent in the 5-minute window. */
     minPriceChange5m?: (number | null) | undefined;
+    /** Minimum price change percent in the 6-hour window. */
     minPriceChange6h?: (number | null) | undefined;
+    /** Minimum sell count in the 1-hour window. */
     minSells1h?: (number | null) | undefined;
+    /** Minimum sell count in the 24-hour window. */
     minSells24h?: (number | null) | undefined;
+    /** Minimum sell count in the 5-minute window. */
     minSells5m?: (number | null) | undefined;
+    /** Minimum sell count in the 6-hour window. */
     minSells6h?: (number | null) | undefined;
     /** Minimum percentage of total supply held by snipers (0.00–100.00). */
-    minSniperHoldingPct?: (number | null) | undefined;
+    minSniperHoldingPercent?: (number | null) | undefined;
+    /** Minimum number of sniper wallets. */
     minSnipers?: (number | null) | undefined;
     /** Minimum percentage of total supply held by top 10 wallets (0.00–100.00). */
-    minTop10HoldingPct?: (number | null) | undefined;
+    minTop10HoldingPercent?: (number | null) | undefined;
     /** Minimum percentage of total supply held by traders (0.00–100.00). */
-    minTraderHoldingPct?: (number | null) | undefined;
+    minTraderHoldingPercent?: (number | null) | undefined;
+    /** Minimum number of unique trader wallets. */
     minTraders?: (number | null) | undefined;
+    /** Minimum transaction count in the 1-hour window. */
     minTxns1h?: (number | null) | undefined;
+    /** Minimum transaction count in the 24-hour window. */
     minTxns24h?: (number | null) | undefined;
+    /** Minimum transaction count in the 5-minute window. */
     minTxns5m?: (number | null) | undefined;
+    /** Minimum transaction count in the 6-hour window. */
     minTxns6h?: (number | null) | undefined;
+    /** Minimum traded volume in USD in the 1-hour window. */
     minVolume1h?: (number | null) | undefined;
+    /** Minimum traded volume in USD in the 24-hour window. */
     minVolume24h?: (number | null) | undefined;
+    /** Minimum traded volume in USD in the 5-minute window. */
     minVolume5m?: (number | null) | undefined;
+    /** Minimum traded volume in USD in the 6-hour window. */
     minVolume6h?: (number | null) | undefined;
+    /** If true, only show tokens with mint authority disabled (Solana). */
     mintAuthorityDisabled?: (boolean | null) | undefined;
+    /** If true, exclude honeypot tokens. */
     notHoneypot?: (boolean | null) | undefined;
+    /** If true, exclude proxy contracts. */
     notProxy?: (boolean | null) | undefined;
     orderBy?: (DrakulaTradeApi.OrderBy | null) | undefined;
+    /** Zero-based page index for pagination. */
     page?: (number | null) | undefined;
+    /** Filter by DEX / launchpad platforms. */
     platforms?: (DrakulaTradeApi.DexFilter[] | null) | undefined;
     rankBy?: (DrakulaTradeApi.RankBy | null) | undefined;
+    /** Filter by Telegram connection UUIDs (user-linked bots). */
     telegramConnections?: (string[] | null) | undefined;
+    /** Filter by Telegram sender user IDs. */
     telegramSenders?: (number[] | null) | undefined;
     timeFrame?: (DrakulaTradeApi.TimeFrame | null) | undefined;
+    /** Filter by tracked wallet UUIDs. */
     wallets?: (string[] | null) | undefined;
+    /** Trenches lifecycle phase to subscribe to. */
     phase: DrakulaTradeApi.TrenchesPhase;
 }

@@ -11,7 +11,10 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface AddCopyWalletRequest {
+    /** On-chain address of the wallet to track. */
     address: DrakulaTradeApi.Address;
+    /** Blockchain network the wallet belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** User-defined label for this tracked wallet. */
     name: string;
 }

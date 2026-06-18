@@ -64,6 +64,18 @@ export class TelegramV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Connection/chat actions can affect chat list. No paginated chat-list payload exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TG_ACTION`
+     *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.BadRequestError}
@@ -117,7 +129,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -131,6 +146,18 @@ export class TelegramV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Sync can result in chat actions. No full sync-complete list event exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TG_ACTION`
+     *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.BadRequestError}
@@ -184,7 +211,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -198,6 +228,18 @@ export class TelegramV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Enabled state affects Telegram monitoring. Existing event is action-level, not a filter/config payload.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TG_ACTION`
+     *
      * @param {DrakulaTradeApi.SetEnabledRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -258,7 +300,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -328,9 +373,15 @@ export class TelegramV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -409,9 +460,15 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -486,7 +543,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -561,7 +621,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -638,7 +701,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -652,6 +718,19 @@ export class TelegramV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * QR login status is pushed on USER_TG_QR_LOGIN; phone login remains polling-oriented.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TG_ACTION`
+     * - `USER_TG_QR_LOGIN`
+     *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.UnauthorizedError}
@@ -696,7 +775,10 @@ export class TelegramV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -710,6 +792,18 @@ export class TelegramV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Successful verification can change Telegram connection state.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TG_ACTION`
+     *
      * @param {DrakulaTradeApi.VerifyLoginRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -769,7 +863,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -783,6 +880,18 @@ export class TelegramV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Logout changes Telegram connection state.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TG_ACTION`
+     *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.BadRequestError}
@@ -833,7 +942,10 @@ export class TelegramV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -845,4 +957,216 @@ export class TelegramV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/telegram/logout");
     }
+    /**
+     * Connection/chat actions can affect chat list. No paginated chat-list payload exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/telegram/chats`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public telegramListChatsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for telegram_list_chats`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TG_ACTION",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Sync can result in chat actions. No full sync-complete list event exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/telegram/chats/sync`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public telegramSyncChatsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for telegram_sync_chats`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TG_ACTION",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Enabled state affects Telegram monitoring. Existing event is action-level, not a filter/config payload.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/telegram/chats/{chatId}/enabled`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public telegramSetChatEnabledLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.SetEnabledRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for telegram_set_chat_enabled`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TG_ACTION",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * QR login status is pushed on USER_TG_QR_LOGIN; phone login remains polling-oriented.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/telegram/login/status`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public telegramLoginStatusLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for telegram_login_status`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TG_ACTION",
+            "USER_TG_QR_LOGIN",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Successful verification can change Telegram connection state.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/telegram/login/verify`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public telegramVerifyLoginLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.VerifyLoginRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for telegram_verify_login`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TG_ACTION",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Logout changes Telegram connection state.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/telegram/logout`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public telegramLogoutLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for telegram_logout`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TG_ACTION",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
 }

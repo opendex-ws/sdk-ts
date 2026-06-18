@@ -60,14 +60,14 @@ export class ReferralV2Client {
     public referralCashback(
         request: DrakulaTradeApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WithdrawResponse> {
+    ): core.HttpResponsePromise<DrakulaTradeApi.V2WithdrawResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralCashback(request, requestOptions));
     }
 
     private async __referralCashback(
         request: DrakulaTradeApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WithdrawResponse>> {
+    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2WithdrawResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -93,7 +93,7 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.WithdrawResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as DrakulaTradeApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -160,7 +160,10 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -233,7 +236,10 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -294,7 +300,10 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -370,7 +379,10 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -428,7 +440,10 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -500,7 +515,10 @@ export class ReferralV2Client {
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -569,7 +587,10 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -597,14 +618,14 @@ export class ReferralV2Client {
     public referralWithdraw(
         request: DrakulaTradeApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WithdrawResponse> {
+    ): core.HttpResponsePromise<DrakulaTradeApi.V2WithdrawResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralWithdraw(request, requestOptions));
     }
 
     private async __referralWithdraw(
         request: DrakulaTradeApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WithdrawResponse>> {
+    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2WithdrawResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -630,7 +651,7 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.WithdrawResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as DrakulaTradeApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

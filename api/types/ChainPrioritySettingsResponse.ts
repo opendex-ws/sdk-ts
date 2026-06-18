@@ -2,14 +2,20 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Per-chain priority settings as returned by the API.
+ */
 export interface ChainPrioritySettingsResponse {
     buyGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     buyGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
+    /** Gas price strategy for buy transactions. */
     buyGasPriceType: DrakulaTradeApi.GasPriceType;
     buySlippage?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     sellGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     sellGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
+    /** Gas price strategy for sell transactions. */
     sellGasPriceType: DrakulaTradeApi.GasPriceType;
     sellSlippage?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Transaction submission method: `MEMPOOL` or `BUILDER`. */
     transactionTransport: DrakulaTradeApi.TransactionTransport;
 }

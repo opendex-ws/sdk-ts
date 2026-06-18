@@ -2,19 +2,27 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A sell target that has been triggered and executed.
+ */
 export interface MetTargetResponse {
+    /** Unique identifier of the sell target. */
     id: string;
     /** USD price at time target was met (4 dp). */
     metPegPriceUsd: DrakulaTradeApi.StringEncodedDecimal;
     /** Price in chain peg token at time target was met. */
     metPrice: DrakulaTradeApi.StringEncodedDecimal;
+    /** Timestamp when the target was triggered. */
     metTime: string;
     multiple?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
     /** Percentage: portion sold. `50.0` = 50%, `100.0` = 100%. */
     percentToSell: DrakulaTradeApi.StringEncodedDecimal;
+    /** Type of sell target (multiple, marketcap, usd, percentage). */
     sellTargetType: DrakulaTradeApi.PgSellTargetType;
+    /** Current status of the sell target (e.g. `MET`). */
     status: DrakulaTradeApi.SellTargetStatus;
     /** Token amount sold, formatted with token decimals. */
     tokenAmountFormatted: DrakulaTradeApi.StringEncodedDecimal;
+    /** On-chain transaction hash for the target sell. */
     transactionHash: string;
 }

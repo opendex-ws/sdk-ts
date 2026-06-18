@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Sell history grouped by trigger type.
+ */
 export interface SellHistoryResponse {
+    /** Sells initiated manually by the user. */
     manual: DrakulaTradeApi.SellHistoryItem[];
+    /** Sells triggered by stop-loss rules. */
     stopLoss: DrakulaTradeApi.SellHistoryItem[];
+    /** Sells triggered by position sell targets (take-profit). */
     target: DrakulaTradeApi.SellHistoryItem[];
 }

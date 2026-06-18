@@ -2,18 +2,34 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single liquidity pool/pair for a token.
+ */
 export interface LiquidityPairItem {
+    /** Blockchain where the pair is deployed. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Pair creation timestamp in seconds since Unix epoch. Absent when unknown. */
     createdAt?: (number | null) | undefined;
+    /** Whether this pair is the canonical/best pair for the token. */
     isBestPair: boolean;
+    /** Current total liquidity in USD (2 dp). */
     liquidity: DrakulaTradeApi.StringEncodedDecimal;
-    pairAddress: string;
+    /** On-chain pair/pool contract address. */
+    pairAddress: DrakulaTradeApi.Address;
+    /** Current token price in USD derived from pool reserves (12 dp). */
     priceUsd: DrakulaTradeApi.StringEncodedDecimal;
-    routerAddress: string;
+    /** Router or AMM program address. */
+    routerAddress: DrakulaTradeApi.Address;
+    /** Human-readable router/DEX name. */
     routerName: string;
-    token0Address: string;
+    /** Contract address of token0. */
+    token0Address: DrakulaTradeApi.Address;
+    /** Ticker symbol of token0 (quote/base side). */
     token0Symbol: string;
-    token1Address: string;
+    /** Contract address of token1. */
+    token1Address: DrakulaTradeApi.Address;
+    /** Ticker symbol of token1 (traded token side). */
     token1Symbol: string;
+    /** 24-hour traded volume in USD (2 dp). */
     volume24h: DrakulaTradeApi.StringEncodedDecimal;
 }

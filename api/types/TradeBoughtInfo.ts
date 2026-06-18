@@ -2,9 +2,15 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Aggregated buy-side information for a trade.
+ */
 export interface TradeBoughtInfo {
+    /** Total tokens purchased, formatted with token decimals. */
     amountTokenBoughtFormatted: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total cost of all buys in chain peg token (12 dp). */
     buyCostPeg: DrakulaTradeApi.StringEncodedDecimal;
     pegUsdRate?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Total gas/transaction fees paid for buys in chain peg token (12 dp). */
     totalFeesPeg: DrakulaTradeApi.StringEncodedDecimal;
 }

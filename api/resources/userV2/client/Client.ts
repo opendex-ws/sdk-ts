@@ -128,7 +128,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -195,7 +198,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -260,7 +266,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -338,7 +347,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -411,7 +423,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -425,6 +440,18 @@ export class UserV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Trade-derived stats can change after trade updates, but no profile payload exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.UnauthorizedError}
@@ -469,7 +496,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -610,7 +640,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -668,7 +701,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -756,6 +792,18 @@ export class UserV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Trade-derived stats can change after trade updates, but no stats payload exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link DrakulaTradeApi.UnauthorizedError}
@@ -800,7 +848,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -858,7 +909,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1003,9 +1057,15 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1082,7 +1142,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1151,7 +1214,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1170,6 +1236,16 @@ export class UserV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE_ERROR`
+     *
      * @param {DrakulaTradeApi.UserGetTransactionErrorsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1231,7 +1307,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1326,6 +1405,18 @@ export class UserV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * Public profile trade stats can change, but no public profile stream exists.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.UserGetProfileByIdRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1377,9 +1468,15 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1449,7 +1546,10 @@ export class UserV2Client {
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1513,7 +1613,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1525,4 +1628,145 @@ export class UserV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/v2/user/{userId}/follow");
     }
+    /**
+     * Trade-derived stats can change after trade updates, but no profile payload exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/profile`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public userGetProfileLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for user_get_profile`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Trade-derived stats can change after trade updates, but no stats payload exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/stats`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public userGetStatsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for user_get_stats`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * user_get_transaction_errors live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/transaction-errors`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public userGetTransactionErrorsLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.UserGetTransactionErrorsRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for user_get_transaction_errors`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE_ERROR",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Public profile trade stats can change, but no public profile stream exists.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/{idOrUsername}`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public userGetProfileByIdLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.UserGetProfileByIdRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for user_get_profile_by_id`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
 }

@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response containing participants of a Telegram chat.
+ */
 export interface ParticipantsResponse {
+    /** List of chat participants. */
     data: DrakulaTradeApi.SenderEntry[];
 }

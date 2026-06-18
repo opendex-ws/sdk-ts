@@ -12,7 +12,10 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 export interface TokenTradersRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: string;
+    /** Zero-based page index. */
     page?: number;
+    /** Maximum number of traders per page (default 20, clamped to 100). */
     limit?: number;
+    /** Aggregation time range. Defaults to ONE_DAY. */
     timeRange?: DrakulaTradeApi.TradersTimeRange;
 }

@@ -3,27 +3,16 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 /**
- * Buy amount specification, discriminated by `amountType`.
- *
- * - `NATIVE`: `amount` is a raw on-chain integer (U256) in the chain's smallest unit (e.g. lamports for SOL, wei for ETH). Use this when the user picks an amount in the native token.
- * - `FIAT`: `amount` is a decimal USD value (e.g. `"25.00"`). The backend converts to the native amount at the current peg price before submitting the swap.
+ * Buy amount specification discriminated by `amountType`. Use `NATIVE` for raw chain units or `FIAT` for a USD notional.
  */
-export type SwapAmountType =
-    /**
-     * Amount in the chain's native token, as a raw integer (lamports, wei, etc.). */
-    | DrakulaTradeApi.SwapAmountType.Native
-    /**
-     * Amount in USD. Converted to the native token at the current peg price. */
-    | DrakulaTradeApi.SwapAmountType.Fiat;
+export type SwapAmountType = DrakulaTradeApi.SwapAmountType.Native | DrakulaTradeApi.SwapAmountType.Fiat;
 
 export namespace SwapAmountType {
-    export interface Native {
+    export interface Native extends DrakulaTradeApi.NativeSwapAmount {
         amountType: "NATIVE";
-        amount: DrakulaTradeApi.U256;
     }
 
-    export interface Fiat {
+    export interface Fiat extends DrakulaTradeApi.FiatSwapAmount {
         amountType: "FIAT";
-        amount: DrakulaTradeApi.StringEncodedDecimal;
     }
 }

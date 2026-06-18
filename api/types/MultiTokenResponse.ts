@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response for batch token lookup. Each entry matches the request order; null when token not found.
+ */
 export interface MultiTokenResponse {
+    /** Token info for each requested token. Null for tokens that could not be resolved. */
     data: (DrakulaTradeApi.TokenInfoResponse | null)[];
 }

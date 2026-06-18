@@ -23,7 +23,6 @@ export declare namespace WebsocketV2Socket {
         | DrakulaTradeApi.WsTokenSwapsEventMessage
         | DrakulaTradeApi.WsTokenHolderCountEventMessage
         | DrakulaTradeApi.WsTokenHolderBalancesEventMessage
-        | DrakulaTradeApi.WsTokenHoldersTop10EventMessage
         | DrakulaTradeApi.WsTokenHoldersChangeEventMessage
         | DrakulaTradeApi.WsTokenTopTradersEventMessage
         | DrakulaTradeApi.WsTokenMigrationEventMessage

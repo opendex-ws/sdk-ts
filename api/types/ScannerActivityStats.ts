@@ -3,8 +3,12 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface ScannerActivityStats {
+    /** Five-minute activity window. */
     fiveMin: DrakulaTradeApi.ScannerActivityWindow;
+    /** One-hour activity window. */
     oneHour: DrakulaTradeApi.ScannerActivityWindow;
+    /** Six-hour activity window. */
     sixHours: DrakulaTradeApi.ScannerActivityWindow;
+    /** Twenty-four-hour activity window. */
     twentyFourHours: DrakulaTradeApi.ScannerActivityWindow;
 }

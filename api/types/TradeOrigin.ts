@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Describes the origin of a trade (manual, autobuy bot, or copytrade).
+ */
 export interface TradeOrigin {
+    /** Display name of the originating bot or copied trader, if applicable. */
     name?: (string | null) | undefined;
+    /** How the trade was initiated. */
     type: DrakulaTradeApi.TradeOriginType;
 }

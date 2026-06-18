@@ -2,8 +2,14 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * List of all trade configs for the user with quota info.
+ */
 export interface TradeConfigsResponse {
+    /** All trade config presets owned by the user. */
     configs: DrakulaTradeApi.V2TradeConfigResponse[];
+    /** Number of additional configs the user can create before hitting the limit. */
     limitRemaining: number;
+    /** Total number of configs the user currently has. */
     total: number;
 }

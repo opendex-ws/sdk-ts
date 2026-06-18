@@ -2,11 +2,20 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Single OHLCV candle.
+ */
 export interface CandleItem {
+    /** Closing price/mcap for the candle interval. */
     close: DrakulaTradeApi.StringEncodedDecimal;
+    /** Highest price/mcap during the candle interval. */
     high: DrakulaTradeApi.StringEncodedDecimal;
+    /** Lowest price/mcap during the candle interval. */
     low: DrakulaTradeApi.StringEncodedDecimal;
+    /** Opening price/mcap for the candle interval. */
     open: DrakulaTradeApi.StringEncodedDecimal;
+    /** Candle open timestamp in seconds since Unix epoch. */
     time: number;
+    /** Traded volume in USD during the candle interval (4 dp). */
     volume: DrakulaTradeApi.StringEncodedDecimal;
 }

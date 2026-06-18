@@ -2,18 +2,26 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `USER_SOL_SWAP_QUICK_CONFIRM` events on the v2 WebSocket.
+ */
 export interface WsUserSolSwapQuickConfirmEventMessage {
     data: DrakulaTradeApi.WsSolSwapQuickConfirm;
+    /** Wire event name for this broadcast frame. */
     event: WsUserSolSwapQuickConfirmEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsUserSolSwapQuickConfirmEventMessage.EventType;
+    /** Authenticated user topic emitted as `user:{userId}`. */
     topic: string;
 }
 
 export namespace WsUserSolSwapQuickConfirmEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         TradeUpdate: "trade_update",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         UserSolSwapQuickConfirm: "USER_SOL_SWAP_QUICK_CONFIRM",
     } as const;

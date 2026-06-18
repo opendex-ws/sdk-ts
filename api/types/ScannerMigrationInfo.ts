@@ -2,10 +2,15 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Bonding-curve migration progress and origin details.
+ */
 export interface ScannerMigrationInfo {
+    /** Creation timestamp of the original bonding-curve pair. */
     migratedFromCreatedAt?: (string | null) | undefined;
-    migratedFromPair?: (string | null) | undefined;
+    migratedFromPair?: (DrakulaTradeApi.Address | null) | undefined;
     migratedFromPlatform?: (DrakulaTradeApi.DexFilter | null) | undefined;
-    migratedFromRouter?: (string | null) | undefined;
+    migratedFromRouter?: (DrakulaTradeApi.Address | null) | undefined;
+    /** Migration progress percentage (0.00–100.00). 0 if not yet started. */
     progress: DrakulaTradeApi.StringEncodedDecimal;
 }

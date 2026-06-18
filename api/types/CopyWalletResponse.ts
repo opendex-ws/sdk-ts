@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A tracked wallet returned by the wallet list endpoint.
+ */
 export interface CopyWalletResponse {
+    /** On-chain address of the tracked wallet. */
     address: DrakulaTradeApi.Address;
+    /** Blockchain network the wallet belongs to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Tracked wallet ID. */
     id: string;
+    /** User-defined label for the tracked wallet. */
     name: string;
 }

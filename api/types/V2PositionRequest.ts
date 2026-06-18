@@ -2,23 +2,41 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Full position configuration submitted when creating a trade.
+ */
 export interface V2PositionRequest {
+    /** Whether to use automatic slippage calculation. `None` = server default. */
     autoSlippage?: (boolean | null) | undefined;
+    /** Number of blocks to wait before submitting the buy transaction. */
     blockDelay?: (number | null) | undefined;
     buyAt?: (DrakulaTradeApi.V2BuyAtType | null) | undefined;
+    /**
+     * Dispatch deadline (seconds) — how long this buy is worth SENDING to the
+     * engine before the dispatcher fails it `timeout` (NOT the on-chain confirm
+     * `timeout`). `None` → server default. Per strategy.
+     */
+    buyDispatchTimeoutSecs?: (number | null) | undefined;
     buyGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     buyGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
+    /** Gas price strategy for the buy transaction. */
     buyGasPriceType: DrakulaTradeApi.GasPriceType;
     defender?: (DrakulaTradeApi.V2DefenderSettings | null) | undefined;
     maxBuyFee?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     maxSellFee?: (DrakulaTradeApi.HumanPercent | null) | undefined;
+    /** Dispatch deadline (seconds) for the sell side. `None` → server default. */
+    sellDispatchTimeoutSecs?: (number | null) | undefined;
     sellGasLimit?: (DrakulaTradeApi.U256 | null) | undefined;
     sellGasPrice?: (DrakulaTradeApi.U256 | null) | undefined;
+    /** Gas price strategy for sell transactions. */
     sellGasPriceType: DrakulaTradeApi.GasPriceType;
+    /** Ordered list of sell targets for the position. */
     sellTargets: DrakulaTradeApi.V2SellTargetType[];
     slippageBuy?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     slippageSell?: (DrakulaTradeApi.HumanPercent | null) | undefined;
     stopLoss?: (DrakulaTradeApi.V2StopLossType | null) | undefined;
+    /** Transaction confirmation timeout in seconds. */
     timeout?: (number | null) | undefined;
+    /** How the transaction is submitted to the network (mempool, private, etc.). */
     transactionTransport: DrakulaTradeApi.TransactionTransport;
 }

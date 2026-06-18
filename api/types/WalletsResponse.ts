@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response containing all wallets for the authenticated user.
+ */
 export interface WalletsResponse {
+    /** List of the user's wallets with balances. */
     wallets: DrakulaTradeApi.WalletResponse[];
 }

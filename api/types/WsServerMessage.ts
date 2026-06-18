@@ -2,42 +2,7 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
-export type WsServerMessage =
-    | DrakulaTradeApi.WsServerMessage.Subscribed
-    | DrakulaTradeApi.WsServerMessage.Unsubscribed
-    | DrakulaTradeApi.WsServerMessage.AuthSuccess
-    | DrakulaTradeApi.WsServerMessage.AuthError
-    | DrakulaTradeApi.WsServerMessage.Error
-    | DrakulaTradeApi.WsServerMessage.Pong;
-
-export namespace WsServerMessage {
-    export interface Subscribed {
-        type: "subscribed";
-        subId: string;
-        topic: string;
-    }
-
-    export interface Unsubscribed {
-        type: "unsubscribed";
-        subId: string;
-    }
-
-    export interface AuthSuccess {
-        type: "auth_success";
-        userId: string;
-    }
-
-    export interface AuthError {
-        type: "auth_error";
-        message: string;
-    }
-
-    export interface Error {
-        type: "error";
-        message: string;
-    }
-
-    export interface Pong {
-        type: "pong";
-    }
-}
+/**
+ * Any server-to-client frame on the v2 WebSocket: direct control replies or async broadcast events.
+ */
+export type WsServerMessage = DrakulaTradeApi.WsServerControlMessage | DrakulaTradeApi.WsBroadcastEvent;

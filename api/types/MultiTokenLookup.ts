@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A single chain+address pair for batch token lookup.
+ */
 export interface MultiTokenLookup {
-    address: string;
+    /** Token or pair address to look up. */
+    address: DrakulaTradeApi.Address;
+    /** Blockchain to query. */
     chain: DrakulaTradeApi.SupportedChainName;
 }

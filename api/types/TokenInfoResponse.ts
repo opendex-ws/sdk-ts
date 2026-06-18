@@ -2,35 +2,67 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Full token overview including price, market data, stats, socials, and safety info.
+ */
 export interface TokenInfoResponse {
+    /** Token age in seconds since pair creation. */
     ageSeconds: number;
-    ath: DrakulaTradeApi.StringEncodedDecimal;
+    /** All-time high market cap in USD. */
+    athMcap: DrakulaTradeApi.StringEncodedDecimal;
     athMultiplier?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    athPricePeg?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    athPriceUsd?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Estimated auto-slippage percentage derived from recent volatility and liquidity. */
     autoSlippage: number;
+    /** Price change percentage over the last 1 hour (2 dp). */
     diff1h: DrakulaTradeApi.StringEncodedDecimal;
+    /** Price change percentage over the last 24 hours (2 dp). */
     diff24h: DrakulaTradeApi.StringEncodedDecimal;
+    /** Price change percentage over the last 5 minutes (2 dp). */
     diff5m: DrakulaTradeApi.StringEncodedDecimal;
+    /** Price change percentage over the last 6 hours (2 dp). */
     diff6h: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of addresses holding a non-zero token balance. */
+    holdersCount: number;
+    /** Whether the authenticated user has favourited this token. Absent when unauthenticated. */
     isFavourited?: (boolean | null) | undefined;
+    /** Current total liquidity in USD (2x one-sided reserves, 2 dp). */
     liquidity: DrakulaTradeApi.StringEncodedDecimal;
+    /** Liquidity at pair creation in USD (2 dp). */
     liquidityInitial: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current fully-diluted market cap in USD (2 dp). */
     marketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Market cap at pair creation in USD (2 dp). */
     marketCapInitial: DrakulaTradeApi.StringEncodedDecimal;
     migration?: (DrakulaTradeApi.ScannerMigrationInfo | null) | undefined;
     /** Bonding curve graduation progress as a percentage (0–100). `0` means the token is already on a DEX (not a bonding curve), values between `0` and `100` indicate an active bonding curve (e.g. Pump.fun, Meteora bonding, Raydium LaunchLab, Moonshot, 4Meme), and `100` means fully graduated/migrated. */
     migrationProgress: DrakulaTradeApi.StringEncodedDecimal;
+    /** Primary trading pair metadata. */
     pair: DrakulaTradeApi.PairInfo;
+    /** Native/peg token amount held in the liquidity pool (native decimals applied). */
     pooledNative: DrakulaTradeApi.StringEncodedDecimal;
+    /** Token amount held in the liquidity pool (token decimals applied). */
     pooledToken: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current token price in USD and chain peg token. */
     price: DrakulaTradeApi.PriceInfo;
+    /** Pump.fun cashback in basis points (100 bps = 1%). */
     pumpfunCashbackBps: number;
+    /** Symbol of the chain's canonical quote/peg asset (e.g. "SOL", "WETH", "WBNB"). */
     quoteSymbol: string;
     socialData?: (DrakulaTradeApi.SocialData | null) | undefined;
+    /** Token social links (website, twitter, telegram, discord). */
     socials: DrakulaTradeApi.TokenSocials;
+    /** Rolling trade statistics across multiple timeframes. */
     stats: DrakulaTradeApi.StatsInfo;
+    /** Buy-side tax/fee percentage applied by the token contract. */
     taxBuy: DrakulaTradeApi.StringEncodedDecimal;
+    /** Sell-side tax/fee percentage applied by the token contract. */
     taxSell: DrakulaTradeApi.StringEncodedDecimal;
+    /** Core token metadata (address, name, symbol, decimals, image). */
     token: DrakulaTradeApi.TokenInfo;
+    /** Formatted total token supply (token decimals applied). */
     totalSupply: DrakulaTradeApi.StringEncodedDecimal;
+    /** 24-hour traded volume in USD (2 dp). */
     volume24h: DrakulaTradeApi.StringEncodedDecimal;
 }

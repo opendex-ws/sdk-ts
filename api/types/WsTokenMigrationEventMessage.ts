@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TOKEN_MIGRATION` events on the v2 WebSocket.
+ */
 export interface WsTokenMigrationEventMessage {
     data: DrakulaTradeApi.WsMemecoinMigration;
+    /** Wire event name for this broadcast frame. */
     event: WsTokenMigrationEventMessage.Event;
+    /** Token migration topic emitted as `token:{chain}:{address}:migration`. */
     topic: string;
 }
 
 export namespace WsTokenMigrationEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Migration: "migration",
     } as const;

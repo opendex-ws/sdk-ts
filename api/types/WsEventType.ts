@@ -8,7 +8,6 @@ export const WsEventType = {
     TokenSwaps: "TOKEN_SWAPS",
     TokenHolderCount: "TOKEN_HOLDER_COUNT",
     TokenHolderBalances: "TOKEN_HOLDER_BALANCES",
-    TokenHoldersTop10: "TOKEN_HOLDERS_TOP10",
     TokenHoldersChange: "TOKEN_HOLDERS_CHANGE",
     TokenTopTraders: "TOKEN_TOP_TRADERS",
     TokenMigration: "TOKEN_MIGRATION",

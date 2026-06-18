@@ -2,16 +2,28 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Summary of a token created by the same developer.
+ */
 export interface DevTokenItem {
+    /** Token contract/mint address. */
     address: DrakulaTradeApi.Address;
+    /** All-time high token price in USD. Zero when unavailable. */
     ath: DrakulaTradeApi.StringEncodedDecimal;
+    /** Blockchain where the token is deployed. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Token creation timestamp in seconds since Unix epoch. */
     createdAt: number;
+    /** Current fully-diluted market cap in USD (2 dp). */
     marketcap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Whether the token has graduated from its bonding curve to a DEX. */
     migrated: boolean;
     /** Bonding curve graduation progress (0–100). See `TokenInfoResponse.migrationProgress`. */
     migrationProgress: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current token price in USD (12 dp). */
     priceUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Token ticker symbol. */
     symbol: string;
+    /** URL to the token image. Absent when no image is available. */
     tokenImage?: (string | null) | undefined;
 }

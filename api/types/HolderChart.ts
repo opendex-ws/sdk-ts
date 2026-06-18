@@ -3,12 +3,20 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface HolderChart {
-    bundlerPct: DrakulaTradeApi.StringEncodedDecimal;
-    devPct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of supply held by bundler wallets. */
+    bundlerPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of supply held by developer wallets. */
+    devPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of insider wallets. */
     insiderCount: number;
-    insiderPct: DrakulaTradeApi.StringEncodedDecimal;
-    othersPct: DrakulaTradeApi.StringEncodedDecimal;
-    sniperPct: DrakulaTradeApi.StringEncodedDecimal;
-    top10Pct: DrakulaTradeApi.StringEncodedDecimal;
-    traderPct: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of supply held by insider wallets. */
+    insiderPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Remaining supply percentage outside the tracked holder classes. */
+    othersPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of supply held by sniper wallets. */
+    sniperPercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of supply held by the top 10 holders. */
+    top10Percent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Percentage of supply held by trader wallets. */
+    traderPercent: DrakulaTradeApi.StringEncodedDecimal;
 }

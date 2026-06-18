@@ -14,6 +14,8 @@ export interface TokenCallsRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     /** Token or pair address */
     address: string;
+    /** Zero-based page index. */
     page?: number;
+    /** Maximum number of items per page (clamped to 100). */
     limit?: number;
 }

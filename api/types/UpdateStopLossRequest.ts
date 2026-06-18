@@ -2,6 +2,9 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Request body for updating a trade's stop-loss configuration.
+ */
 export interface UpdateStopLossRequest {
     stopLoss?: (DrakulaTradeApi.V2StopLossType | null) | undefined;
 }

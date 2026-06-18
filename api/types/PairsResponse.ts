@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response listing all liquidity pools for a token.
+ */
 export interface PairsResponse {
+    /** All known liquidity pools for the token. */
     pairs: DrakulaTradeApi.LiquidityPairItem[];
 }

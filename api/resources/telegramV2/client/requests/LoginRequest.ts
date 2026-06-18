@@ -7,5 +7,6 @@
  *     }
  */
 export interface LoginRequest {
+    /** International phone number including country code (e.g. `+1234567890`). */
     phoneNumber: string;
 }

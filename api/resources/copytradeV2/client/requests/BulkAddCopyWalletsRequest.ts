@@ -13,6 +13,8 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface BulkAddCopyWalletsRequest {
+    /** Blockchain network all wallets belong to. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** List of wallets to register. */
     wallets: DrakulaTradeApi.WalletEntry[];
 }

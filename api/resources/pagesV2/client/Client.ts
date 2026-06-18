@@ -29,13 +29,18 @@ export class PagesV2Client {
      *
      * ### Live updates
      *
+     * Covers trades and connected wallet balances. Bot configs, source catalogs, and copy wallets need new catalog/config events.
+     *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `page_autobots` (`page:autobots`)
+     * - `user` (`user:{userId}`)
+     * - `trades`
      *
      * Related messages:
      * - `USER_TRADES_UPDATE`
+     * - `USER_BALANCE`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -81,7 +86,10 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -124,7 +132,12 @@ export class PagesV2Client {
     private async __pagesMemepool(
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<DrakulaTradeApi.MemepoolPageResponse>> {
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -185,7 +198,12 @@ export class PagesV2Client {
     private async __pagesScanner(
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerPageResponse>> {
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -221,24 +239,31 @@ export class PagesV2Client {
      *
      * ### Live updates
      *
-     * Subscribe to page_terminal for live updates to the data loaded by this terminal page.
+     * Page topic covers token market, swaps, holders, traders, migration, and candles. Calls require broad watchlist topics plus token filtering. ATH, dev tokens, and safety are not live.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_terminal` (`page:terminal:{chain}:{address}`): Composite terminal-page stream for token price, stats, swaps, holder, trader, migration, and 1s candle updates.
+     * - `page_terminal` (`page:terminal:{chain}:{address}`)
+     * - `watchlist_builtin` (`watchlist:builtin`)
+     * - `watchlist_wallets` (`watchlist:wallets`)
+     * - `watchlist_tg` (`watchlist:tg`)
+     * - `watchlist_lists` (`watchlist:lists`)
      *
      * Related messages:
-     * - `TOKEN_PRICE`: Updates live price fields from the initial page payload.
+     * - `TOKEN_PRICE`
      * - `TOKEN_STATS`
      * - `TOKEN_SWAPS`
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_HOLDER_BALANCES`
-     * - `TOKEN_HOLDERS_TOP10`
      * - `TOKEN_HOLDERS_CHANGE`
      * - `TOKEN_TOP_TRADERS`
      * - `TOKEN_MIGRATION`
-     * - `TOKEN_CANDLE`: Updates the terminal chart candle series.
+     * - `TOKEN_CANDLE`
+     * - `BUILTIN`
+     * - `TELEGRAM`
+     * - `COPY_TRADE`
+     * - `USER_LIST`
      *
      * @param {DrakulaTradeApi.PagesTerminalRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -261,7 +286,12 @@ export class PagesV2Client {
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<DrakulaTradeApi.TerminalPageResponse>> {
         const { chain, address } = request;
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -302,13 +332,21 @@ export class PagesV2Client {
      *
      * ### Live updates
      *
+     * Covers trade list/detail flow and wallet balances. Trade configs and settings have no config events.
+     *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `page_trading` (`page:trading`)
+     * - `user` (`user:{userId}`)
+     * - `trades`
      *
      * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
+     * - `USER_BALANCE`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -354,7 +392,10 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -369,6 +410,22 @@ export class PagesV2Client {
 
     /**
      * Aggregates profile (stats, PnL, rank), wallets, favourites, trade config presets, settings, referral code, commission summary, fee rates for all chains (ETH, SOL, BASE, BSC), Telegram login status, and Telegram chats into a single response. Requires authentication. Each field is nullable — individual sub-call failures do not fail the entire request. Use the dedicated endpoints for pagination, mutations, or per-resource actions.
+     *
+     * ### Live updates
+     *
+     * Covers wallets, Telegram actions, QR login, and trade-derived profile invalidation. Profile, favourites, configs, settings, referral, and fee rates lack direct events.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_BALANCE`
+     * - `USER_TG_ACTION`
+     * - `USER_TG_QR_LOGIN`
+     * - `USER_TRADES_UPDATE`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -414,7 +471,10 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -429,6 +489,18 @@ export class PagesV2Client {
 
     /**
      * Returns the authenticated user's connected wallets with per-token balances, the aggregate total value across all wallets, referral commission withdraw destinations (current + legacy fee balances merged), and fee rates for all supported chains. All sub-queries run concurrently. Requires authentication.
+     *
+     * ### Live updates
+     *
+     * Covers connected wallet balances. Withdraw destinations and fee rates lack direct events.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_BALANCE`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -474,7 +546,10 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -492,6 +567,18 @@ export class PagesV2Client {
      *
      * The `x-org-id` header is injected by the gateway based on the request domain — the frontend does not need to send it explicitly.
      *
+     * ### Live updates
+     *
+     * After login/connect, wallet balances are live on the user topic.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_BALANCE`
+     *
      * @param {DrakulaTradeApi.WalletConnectRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -499,7 +586,7 @@ export class PagesV2Client {
      *
      * @example
      *     await client.pagesV2.pagesWalletConnect({
-     *         address: "address",
+     *         address: "So11111111111111111111111111111111111111112",
      *         signature: "signature"
      *     })
      */
@@ -540,7 +627,10 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -558,16 +648,21 @@ export class PagesV2Client {
      *
      * ### Live updates
      *
+     * Covers call feeds and Telegram connection status. Source catalogs need separate catalog events.
+     *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `page_watchlist` (`page:watchlist`)
+     * - `user` (`user:{userId}`)
      *
      * Related messages:
      * - `BUILTIN`
      * - `TELEGRAM`
      * - `COPY_TRADE`
      * - `USER_LIST`
+     * - `USER_TG_ACTION`
+     * - `USER_TG_QR_LOGIN`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -583,7 +678,12 @@ export class PagesV2Client {
     private async __pagesWatchlist(
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistPageResponse>> {
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -617,7 +717,7 @@ export class PagesV2Client {
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/watchlist");
     }
     /**
-     * pages_autobots live WebSocket subscriptions.
+     * Covers trades and connected wallet balances. Bot configs, source catalogs, and copy wallets need new catalog/config events.
      *
      * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/autobots`.
      * The socket lifecycle remains owned by the caller.
@@ -637,9 +737,12 @@ export class PagesV2Client {
         };
         const topics = [
             `page:autobots`,
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
         ];
         const messages = [
             "USER_TRADES_UPDATE",
+            "USER_BALANCE",
         ];
         for (const topic of topics) {
             socket.sendSubscribe({
@@ -728,7 +831,7 @@ export class PagesV2Client {
 
 
     /**
-     * Subscribe to page_terminal for live updates to the data loaded by this terminal page.
+     * Page topic covers token market, swaps, holders, traders, migration, and candles. Calls require broad watchlist topics plus token filtering. ATH, dev tokens, and safety are not live.
      *
      * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/terminal/{chain}/{address}`.
      * The socket lifecycle remains owned by the caller.
@@ -749,6 +852,10 @@ export class PagesV2Client {
         };
         const topics = [
             `page:terminal:${resolveTopicParam("chain")}:${resolveTopicParam("address")}`,
+            `watchlist:builtin`,
+            `watchlist:wallets`,
+            `watchlist:tg`,
+            `watchlist:lists`,
         ];
         const messages = [
             "TOKEN_PRICE",
@@ -756,11 +863,14 @@ export class PagesV2Client {
             "TOKEN_SWAPS",
             "TOKEN_HOLDER_COUNT",
             "TOKEN_HOLDER_BALANCES",
-            "TOKEN_HOLDERS_TOP10",
             "TOKEN_HOLDERS_CHANGE",
             "TOKEN_TOP_TRADERS",
             "TOKEN_MIGRATION",
             "TOKEN_CANDLE",
+            "BUILTIN",
+            "TELEGRAM",
+            "COPY_TRADE",
+            "USER_LIST",
         ];
         for (const topic of topics) {
             socket.sendSubscribe({
@@ -773,7 +883,7 @@ export class PagesV2Client {
 
 
     /**
-     * pages_trading live WebSocket subscriptions.
+     * Covers trade list/detail flow and wallet balances. Trade configs and settings have no config events.
      *
      * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/trading`.
      * The socket lifecycle remains owned by the caller.
@@ -793,8 +903,53 @@ export class PagesV2Client {
         };
         const topics = [
             `page:trading`,
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
         ];
         const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+            "USER_BALANCE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Covers wallets, Telegram actions, QR login, and trade-derived profile invalidation. Profile, favourites, configs, settings, referral, and fee rates lack direct events.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/user`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public pagesUserLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for pages_user`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_BALANCE",
+            "USER_TG_ACTION",
+            "USER_TG_QR_LOGIN",
             "USER_TRADES_UPDATE",
         ];
         for (const topic of topics) {
@@ -808,7 +963,78 @@ export class PagesV2Client {
 
 
     /**
-     * pages_watchlist live WebSocket subscriptions.
+     * Covers connected wallet balances. Withdraw destinations and fee rates lack direct events.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/wallet`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public pagesWalletLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = {};
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for pages_wallet`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_BALANCE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * After login/connect, wallet balances are live on the user topic.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/pages/wallet`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public pagesWalletConnectLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.WalletConnectRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for pages_wallet_connect`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+        ];
+        const messages = [
+            "USER_BALANCE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * Covers call feeds and Telegram connection status. Source catalogs need separate catalog events.
      *
      * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/watchlist`.
      * The socket lifecycle remains owned by the caller.
@@ -828,12 +1054,15 @@ export class PagesV2Client {
         };
         const topics = [
             `page:watchlist`,
+            `user:${resolveTopicParam("userId")}`,
         ];
         const messages = [
             "BUILTIN",
             "TELEGRAM",
             "COPY_TRADE",
             "USER_LIST",
+            "USER_TG_ACTION",
+            "USER_TG_QR_LOGIN",
         ];
         for (const topic of topics) {
             socket.sendSubscribe({

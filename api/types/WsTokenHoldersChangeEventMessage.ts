@@ -2,18 +2,26 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `TOKEN_HOLDERS_CHANGE` events on the v2 WebSocket.
+ */
 export interface WsTokenHoldersChangeEventMessage {
-    data: DrakulaTradeApi.WsHoldingChange;
+    data: DrakulaTradeApi.WsHolderUpdate;
+    /** Wire event name for this broadcast frame. */
     event: WsTokenHoldersChangeEventMessage.Event;
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     eventType: WsTokenHoldersChangeEventMessage.EventType;
+    /** Token holders topic emitted as `token:{chain}:{address}:holders`. */
     topic: string;
 }
 
 export namespace WsTokenHoldersChangeEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Holders: "holders",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /** Event type discriminator for broadcast frames that share the same wire `event`. */
     export const EventType = {
         TokenHoldersChange: "TOKEN_HOLDERS_CHANGE",
     } as const;

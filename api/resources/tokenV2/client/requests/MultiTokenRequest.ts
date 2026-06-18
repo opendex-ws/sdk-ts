@@ -6,11 +6,12 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  * @example
  *     {
  *         tokens: [{
- *                 address: "address",
+ *                 address: "So11111111111111111111111111111111111111112",
  *                 chain: "ETH"
  *             }]
  *     }
  */
 export interface MultiTokenRequest {
+    /** List of token lookups (max 20). */
     tokens: DrakulaTradeApi.MultiTokenLookup[];
 }

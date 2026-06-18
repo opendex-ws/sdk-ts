@@ -2,24 +2,45 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * User profile with trading stats, social counts, and PnL data.
+ */
 export interface ProfileResponse {
+    /** Number of users referred via affiliate link. */
     affiliateCount: number;
+    /** Daily highest trade multiplier over the past year. */
     dailyMaxMultipliers: DrakulaTradeApi.DailyMaxMultiplier[];
+    /** Number of users following this user. */
     followerCount: number;
+    /** Number of users this user follows. */
     followingCount: number;
+    /** Whether the user has explicitly set a username. */
     hasUsername: boolean;
+    /** Unique user identifier. */
     id: string;
+    /** Whether this profile's user follows the requesting user. */
     isFollowedBy: boolean;
+    /** Whether the requesting user follows this profile. */
     isFollowing: boolean;
+    /** User level derived from total wagered amount. */
     level: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of losing trades. */
     losses: number;
     mostProfitableList?: (DrakulaTradeApi.MostProfitableList | null) | undefined;
+    /** S3 key of the user's profile picture. */
     photoId?: (string | null) | undefined;
+    /** Global rank by total revenue among all users. */
     rank: number;
+    /** Total profit and loss in USD. */
     totalPnlUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of closed trades. */
     totalTrades: number;
+    /** Cumulative USD amount wagered across all trades. */
     totalWagered: DrakulaTradeApi.StringEncodedDecimal;
+    /** Display username, falls back to the user ID string if unset. */
     username: string;
+    /** Win rate as a decimal (e.g. 0.65 = 65%). */
     winRate: DrakulaTradeApi.StringEncodedDecimal;
+    /** Number of winning trades. */
     wins: number;
 }

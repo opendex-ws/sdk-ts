@@ -2,21 +2,40 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Condensed token data returned from a search query.
+ */
 export interface ScannerSearchResult {
-    age: string;
+    /** Buy count over the selected time frame. */
     buys?: (number | null) | undefined;
+    /** Number of caller/signal channel mentions for this token. */
     callCount: number;
+    /** Blockchain network the token is on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** UTC timestamp when the pair was created on-chain. */
+    createdAt: string;
+    /** Current liquidity pool value in USD (2 dp). */
     liquidity: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current market cap in USD (2 dp). */
     marketCap: DrakulaTradeApi.StringEncodedDecimal;
-    pairAddress: string;
+    /** On-chain pair/pool address. */
+    pairAddress: DrakulaTradeApi.Address;
+    /** Current token price in base token units (12 dp). */
     price: DrakulaTradeApi.StringEncodedDecimal;
+    /** Price change percent over the selected time frame (2 dp). */
     priceChangePercent: DrakulaTradeApi.StringEncodedDecimal;
+    /** Sell count over the selected time frame. */
     sells?: (number | null) | undefined;
-    tokenAddress: string;
+    /** Token contract address. */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** URL to the token logo image. */
     tokenImage?: (string | null) | undefined;
+    /** Token display name. */
     tokenName: string;
+    /** Token ticker symbol. */
     tokenSymbol: string;
+    /** Transaction count over the selected time frame. */
     transactions?: (number | null) | undefined;
+    /** Traded volume in USD over the selected time frame (2 dp). */
     volume: DrakulaTradeApi.StringEncodedDecimal;
 }

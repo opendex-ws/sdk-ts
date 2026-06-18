@@ -2,8 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * OHLCV candle response with metadata and formatting hints.
+ */
 export interface CandlesResponse {
+    /** Ordered list of OHLCV candles (oldest first). */
     candles: DrakulaTradeApi.CandleItem[];
+    /** Whether older candles are available beyond this batch. */
     hasMore: boolean;
+    /** TradingView-compatible formatting hints based on the last candle's close value. */
     priceFormat: DrakulaTradeApi.PriceFormat;
+    /** Candle interval that was requested. */
+    timeframe: DrakulaTradeApi.CandleFrame;
+    /** Whether candle values represent price or market cap. */
+    type: DrakulaTradeApi.CandleType;
 }

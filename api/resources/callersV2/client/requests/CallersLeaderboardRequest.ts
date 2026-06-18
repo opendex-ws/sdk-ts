@@ -9,18 +9,31 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface CallersLeaderboardRequest {
+    /** Zero-based page index. Defaults to 0. */
     page?: number;
+    /** Number of results per page (max 100). Defaults to 20. */
     limit?: number;
+    /** Leaderboard category filter (TOP, NEW, or ACTIVE). */
     filter: DrakulaTradeApi.LeaderboardFilter;
+    /** Restrict results to specific caller source types. Omit to include all types. */
     sources?: DrakulaTradeApi.CallerSource | DrakulaTradeApi.CallerSource[];
+    /** Field to sort results by. Defaults to WIN_RATE. */
     sortBy?: DrakulaTradeApi.LeaderboardSortBy;
+    /** Sort in descending order. Defaults to true. */
     sortDesc?: boolean;
+    /** Limit stats to calls within this time window. */
     timeframe?: DrakulaTradeApi.LeaderboardTimeframe;
+    /** Minimum win rate filter (inclusive), as a percentage. */
     minWinrate?: number;
+    /** Maximum win rate filter (inclusive), as a percentage. */
     maxWinrate?: number;
+    /** Minimum total calls filter (inclusive). */
     minCalls?: number;
+    /** Maximum total calls filter (inclusive). */
     maxCalls?: number;
+    /** Minimum performance score filter (inclusive). */
     minPerformanceScore?: number;
+    /** Maximum performance score filter (inclusive). */
     maxPerformanceScore?: number;
     /**
      * When `true`, returns only built-in callers regardless of authentication (`builtinOnly` in the API).

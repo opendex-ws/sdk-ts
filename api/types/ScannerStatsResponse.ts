@@ -3,12 +3,20 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface ScannerStatsResponse {
+    /** Total cashback in USD. */
     cashbackUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total creator fees in USD. */
     creatorFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total gas fees in USD. */
     gasFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total fees in USD. */
     globalFees: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total MEV fees in USD. */
     mevFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total platform fees in USD. */
     platformFeeUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total transaction count for the scanner result set. */
     transactions: number;
+    /** Total traded USD volume for the scanner result set. */
     volume: DrakulaTradeApi.StringEncodedDecimal;
 }

@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A Telegram chat connected by the user, with its message filters.
+ */
 export interface TelegramChatCaller {
+    /** Telegram chat ID. */
     chatId: number;
+    /** Display name of the Telegram chat. */
     chatName: string;
+    /** Message filters configured on this chat. */
     filters: DrakulaTradeApi.TelegramChatFilter[];
+    /** Whether this chat connection is currently enabled for scanning. */
     isEnabled: boolean;
+    /** Telegram photo file ID for the chat's avatar, if available. */
     photoId?: (string | null) | undefined;
 }

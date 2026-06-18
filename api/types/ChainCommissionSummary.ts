@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Commission totals for a single blockchain network, broken down by fee type.
+ */
 export interface ChainCommissionSummary {
+    /** Total affiliate trade commission revenue in USD. */
     affiliateRevenueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** Total boost (node subscription) commission revenue in USD. */
     boostRevenueUsd: DrakulaTradeApi.StringEncodedDecimal;
+    /** The blockchain network. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Total pool (node trade) commission revenue in USD. */
     poolRevenueUsd: DrakulaTradeApi.StringEncodedDecimal;
 }

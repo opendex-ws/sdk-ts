@@ -12,5 +12,6 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 export interface TradeGetFeeEstimateRequest {
     /** Target blockchain */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** Gas price strategy to estimate fees for. */
     type: DrakulaTradeApi.GasPriceType;
 }

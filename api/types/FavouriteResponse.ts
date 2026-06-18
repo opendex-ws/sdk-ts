@@ -2,13 +2,24 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * A favourited token with enriched market data.
+ */
 export interface FavouriteResponse {
+    /** Blockchain the token is on. */
     chain: DrakulaTradeApi.SupportedChainName;
+    /** URL to the token's image. */
     imageUrl?: (string | null) | undefined;
+    /** Fully diluted market cap in USD (2 decimal places). */
     marketCap: DrakulaTradeApi.StringEncodedDecimal;
+    /** Current token price in USD (12 decimal places). */
     priceUsd: DrakulaTradeApi.StringEncodedDecimal;
-    tokenAddress: string;
+    /** Contract address of the token. */
+    tokenAddress: DrakulaTradeApi.Address;
+    /** Number of decimal places for the token. */
     tokenDecimals?: (number | null) | undefined;
+    /** Human-readable token name. */
     tokenName?: (string | null) | undefined;
+    /** Ticker symbol. */
     tokenSymbol?: (string | null) | undefined;
 }

@@ -2,16 +2,28 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Partial scanner row update broadcast via `SCANNER_UPDATE` for live pair metric changes.
+ */
 export interface WsScannerPartialUpdate {
-    activity: DrakulaTradeApi.WsScannerActivity;
+    /** Partial REST `ScannerActivityStats` update for live activity windows. */
+    activity: DrakulaTradeApi.ScannerActivityStats;
+    /** Age in seconds matching REST `ScannerPairResponse.ageSeconds`. */
     ageSeconds: number;
+    /** Chain for the changed scanner pair. */
     chain: DrakulaTradeApi.SupportedChainName;
-    fdv: string;
+    /** Fully diluted valuation. */
+    fdv: DrakulaTradeApi.StringEncodedDecimal;
+    /** Partial REST `ScannerHolderInfo` update for live holder buckets. */
     holders: DrakulaTradeApi.ScannerHolderInfo;
-    liquidity: string;
-    liquidityChangePct?: string | undefined;
-    marketCap: string;
-    mcapChangePct?: string | undefined;
-    pairAddress: string;
-    price: string;
+    /** Current liquidity. */
+    liquidity: DrakulaTradeApi.StringEncodedDecimal;
+    liquidityChangePercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Current market capitalization. */
+    marketCap: DrakulaTradeApi.StringEncodedDecimal;
+    marketCapChangePercent?: (DrakulaTradeApi.StringEncodedDecimal | null) | undefined;
+    /** Pair address for the changed scanner row. */
+    pairAddress: DrakulaTradeApi.Address;
+    /** Token price. */
+    price: DrakulaTradeApi.StringEncodedDecimal;
 }

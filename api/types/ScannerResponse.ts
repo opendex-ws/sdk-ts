@@ -3,11 +3,16 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface ScannerResponse {
+    /** REST scanner rows for the current page or live snapshot. */
     data: DrakulaTradeApi.ScannerPairResponse[];
+    /** Whether another REST page is available. */
     hasMore: boolean;
     /** Fixed page size. Always 100. */
     limit: number;
+    /** Zero-based REST page index. */
     page: number;
+    /** Aggregate activity and fee totals for the scanner filter. */
     stats: DrakulaTradeApi.ScannerStatsResponse;
+    /** Total rows matching the scanner filter. */
     totalRows: number;
 }

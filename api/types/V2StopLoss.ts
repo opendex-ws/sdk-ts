@@ -2,10 +2,23 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Stop-loss target definition discriminated by the `stopLossTargetType` tag.
+ *
+ * Specifies the condition and amount for a stop-loss sell.
+ */
 export type V2StopLoss =
+    /**
+     * Trigger stop-loss when price drops to a multiplier of the entry price. */
     | DrakulaTradeApi.V2StopLoss.Multiple
+    /**
+     * Trigger stop-loss and sell a fixed percentage of tokens. */
     | DrakulaTradeApi.V2StopLoss.Percentage
+    /**
+     * Trigger stop-loss at an absolute USD price. */
     | DrakulaTradeApi.V2StopLoss.Price
+    /**
+     * Trigger stop-loss at an absolute market cap in USD. */
     | DrakulaTradeApi.V2StopLoss.Marketcap;
 
 export namespace V2StopLoss {
@@ -31,6 +44,7 @@ export namespace V2StopLoss {
         stopLossTargetType: "PRICE";
         /** Percentage: `1.0` = 1%, `100.0` = 100%. */
         stopLossPercent: DrakulaTradeApi.HumanPercent;
+        /** Absolute USD price at which to trigger the stop-loss sell. */
         stopLossSellAtUsd: DrakulaTradeApi.StringEncodedDecimal;
     }
 
@@ -38,6 +52,7 @@ export namespace V2StopLoss {
         stopLossTargetType: "MARKETCAP";
         /** Percentage: `1.0` = 1%, `100.0` = 100%. */
         stopLossPercent: DrakulaTradeApi.HumanPercent;
+        /** Absolute market cap in USD at which to trigger the stop-loss sell. */
         stopLossSellAtMarketcap: DrakulaTradeApi.StringEncodedDecimal;
     }
 }

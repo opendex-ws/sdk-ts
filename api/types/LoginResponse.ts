@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response from a login or verify-login request.
+ */
 export interface LoginResponse {
+    /** Outcome of the login attempt. */
     message: DrakulaTradeApi.LoginStatus;
 }

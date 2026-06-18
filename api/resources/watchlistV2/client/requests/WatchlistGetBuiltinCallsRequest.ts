@@ -14,15 +14,26 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface WatchlistGetBuiltinCallsRequest {
+    /** Filter by a specific caller identifier. */
     callerId?: string;
+    /** Minimum current token price in USD. */
     minPrice?: DrakulaTradeApi.StringEncodedDecimal;
+    /** Maximum current token price in USD. */
     maxPrice?: DrakulaTradeApi.StringEncodedDecimal;
+    /** Minimum ATH market-cap multiplier relative to initial market cap. */
     minMultiplier?: DrakulaTradeApi.StringEncodedDecimal;
+    /** Maximum ATH market-cap multiplier relative to initial market cap. */
     maxMultiplier?: DrakulaTradeApi.StringEncodedDecimal;
+    /** Minimum market cap in USD. */
     minMarketcap?: DrakulaTradeApi.StringEncodedDecimal;
+    /** Maximum market cap in USD. */
     maxMarketcap?: DrakulaTradeApi.StringEncodedDecimal;
+    /** Filter by supported chain names. */
     chains?: DrakulaTradeApi.SupportedChainName | DrakulaTradeApi.SupportedChainName[];
+    /** Maximum number of results to return. */
     limit?: number;
+    /** Microsecond timestamp cursor for pagination. */
     cursorTimestamp?: number;
+    /** Filter by swap direction (buy or sell). */
     swapType?: DrakulaTradeApi.SwapType;
 }

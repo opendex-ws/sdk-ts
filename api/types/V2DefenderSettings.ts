@@ -2,10 +2,17 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Anti-rug / defender configuration for a position.
+ */
 export interface V2DefenderSettings {
+    /** Method IDs (4-byte hex selectors) allowed for buy transactions. */
     defenderBuyMethodIds?: (string[] | null) | undefined;
+    /** Gas price multiplier applied to defender transactions. */
     defenderGasMultiplier?: (number | null) | undefined;
     defenderMaxDevSellOfLiquidityPercent?: (DrakulaTradeApi.HumanPercent | null) | undefined;
+    /** Method IDs (4-byte hex selectors) allowed for sell transactions. */
     defenderSellMethodIds?: (string[] | null) | undefined;
+    /** Whether the defender is enabled for this position. */
     isDefender: boolean;
 }

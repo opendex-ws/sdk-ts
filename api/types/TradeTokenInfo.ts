@@ -2,10 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Metadata for the token being traded.
+ */
 export interface TradeTokenInfo {
+    /** Token contract address. */
     address: DrakulaTradeApi.Address;
+    /** Number of decimal places the token uses on-chain. */
     decimals: number;
+    /** URL to the token's logo image. Populated server-side. */
     imageUrl?: (string | null) | undefined;
+    /** Human-readable token name. */
     name: string;
+    /** Token ticker symbol. */
     symbol: string;
 }

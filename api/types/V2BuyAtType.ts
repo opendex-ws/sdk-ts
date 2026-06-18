@@ -2,7 +2,18 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
-export type V2BuyAtType = DrakulaTradeApi.V2BuyAtType.Dip | DrakulaTradeApi.V2BuyAtType.Usd;
+/**
+ * Conditional buy trigger discriminated by `buyAtType`.
+ *
+ * Defines when to execute the buy: on a price dip or at a specific USD price.
+ */
+export type V2BuyAtType =
+    /**
+     * Buy when the token dips by a given percentage from the current price. */
+    | DrakulaTradeApi.V2BuyAtType.Dip
+    /**
+     * Buy when the token reaches a specific USD price. */
+    | DrakulaTradeApi.V2BuyAtType.Usd;
 
 export namespace V2BuyAtType {
     export interface Dip {
@@ -13,6 +24,7 @@ export namespace V2BuyAtType {
 
     export interface Usd {
         buyAtType: "USD";
+        /** Target token price in USD at which to trigger the buy. */
         price: DrakulaTradeApi.StringEncodedDecimal;
     }
 }

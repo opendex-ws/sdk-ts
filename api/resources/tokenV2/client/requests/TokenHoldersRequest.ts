@@ -12,6 +12,8 @@ import type * as DrakulaTradeApi from "../../../../index.js";
 export interface TokenHoldersRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: string;
+    /** Zero-based page index. */
     page?: number;
+    /** Maximum number of items per page (clamped to 100). */
     limit?: number;
 }

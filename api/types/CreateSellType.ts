@@ -2,17 +2,29 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
-export type CreateSellType = DrakulaTradeApi.CreateSellType.FromTrade | DrakulaTradeApi.CreateSellType.FromWallet;
+/**
+ * Discriminated union specifying the source of tokens to sell.
+ */
+export type CreateSellType =
+    /**
+     * Sell a fraction of a specific trade's token balance. */
+    | DrakulaTradeApi.CreateSellType.FromTrade
+    /**
+     * Sell a fraction of the wallet's total on-chain token balance. */
+    | DrakulaTradeApi.CreateSellType.FromWallet;
 
 export namespace CreateSellType {
     export interface FromTrade {
         type: "FROM_TRADE";
+        /** Fraction of the trade's token balance to sell. `1.0` = 100%. */
         percentOfTrade: DrakulaTradeApi.StringEncodedDecimal;
+        /** ID of the active trade to sell from. */
         tradeId: number;
     }
 
     export interface FromWallet {
         type: "FROM_WALLET";
+        /** Fraction of the wallet's token holdings to sell. `1.0` = 100%. */
         percentOfHoldings: DrakulaTradeApi.StringEncodedDecimal;
     }
 }

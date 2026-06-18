@@ -2,9 +2,16 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Paginated list of caller entries that called/alerted on this token.
+ */
 export interface TokenCallsResponse {
+    /** Caller entries for this page. */
     data: DrakulaTradeApi.TokenCallEntry[];
+    /** Whether another page is available. */
     hasMore: boolean;
+    /** Page size that was applied. */
     limit: number;
+    /** Zero-based page index that was requested. */
     page: number;
 }

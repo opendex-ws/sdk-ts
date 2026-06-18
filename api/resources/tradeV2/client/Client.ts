@@ -140,7 +140,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -227,7 +230,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -241,6 +247,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.CreateBuyRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -296,7 +316,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -368,7 +391,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -387,6 +413,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.CreateSellRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -446,7 +486,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -460,6 +503,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeGetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -511,9 +568,15 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.NotFoundError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -527,6 +590,19 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeAbortRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -577,7 +653,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -591,6 +670,16 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeDismissRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -647,7 +736,10 @@ export class TradeV2Client {
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -661,6 +753,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeUpdatePositionRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -715,7 +821,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -734,6 +843,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeUpdateStopLossRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -788,7 +911,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -807,6 +933,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeAddTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -865,7 +1005,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -879,6 +1022,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeDeleteTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -930,7 +1087,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -949,6 +1109,20 @@ export class TradeV2Client {
     }
 
     /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_SOL_SWAP_QUICK_CONFIRM`
+     * - `USER_TRADES_UPDATE`
+     *
      * @param {DrakulaTradeApi.TradeUpdateTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1008,7 +1182,10 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                    throw new DrakulaTradeApi.UnauthorizedError(
+                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 default:
                     throw new errors.DrakulaTradeApiError({
                         statusCode: _response.error.statusCode,
@@ -1085,6 +1262,401 @@ export class TradeV2Client {
             `trades`,
         ];
         const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_create_buy live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{chain}/buy`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeCreateBuyLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.CreateBuyRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_create_buy`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_create_sell live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{chain}/sell`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeCreateSellLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.CreateSellRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_create_sell`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_get live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/trade/{tradeId}`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeGetLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeGetRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_get`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_abort live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{tradeId}/abort`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeAbortLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeAbortRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_abort`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_dismiss live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{tradeId}/dismiss`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeDismissLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeDismissRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_dismiss`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_update_position live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/trade/{tradeId}/position`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeUpdatePositionLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeUpdatePositionRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_update_position`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_update_stop_loss live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/trade/{tradeId}/stop-loss`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeUpdateStopLossLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeUpdateStopLossRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_update_stop_loss`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_add_target live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{tradeId}/target`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeAddTargetLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeAddTargetRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_add_target`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_delete_target live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `DELETE /v2/trade/{tradeId}/target/{targetId}`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeDeleteTargetLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeDeleteTargetRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_delete_target`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
+            "USER_TRADES_UPDATE",
+        ];
+        for (const topic of topics) {
+            socket.sendSubscribe({
+                type: "subscribe",
+                topic,
+            });
+        }
+        return { topics, messages };
+    }
+
+
+    /**
+     * trade_update_target live WebSocket subscriptions.
+     *
+     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/trade/{tradeId}/target/{targetId}`.
+     * The socket lifecycle remains owned by the caller.
+     */
+    public tradeUpdateTargetLive(
+        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        request: DrakulaTradeApi.TradeUpdateTargetRequest,
+        args: { topicParams?: Record<string, string | number | boolean> } = {},
+    ): { topics: string[]; messages: string[] } {
+        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
+        const topicParams = args.topicParams ?? {};
+        const resolveTopicParam = (name: string): string => {
+            const value = requestValues[name] ?? topicParams[name];
+            if (value == null) {
+                throw new Error(`Missing WebSocket topic param "${name}" for trade_update_target`);
+            }
+            return String(value);
+        };
+        const topics = [
+            `user:${resolveTopicParam("userId")}`,
+            `trades`,
+        ];
+        const messages = [
+            "USER_TRADE_UPDATE",
+            "USER_TRADE_UPDATE_ERROR",
+            "USER_SOL_SWAP_QUICK_CONFIRM",
             "USER_TRADES_UPDATE",
         ];
         for (const topic of topics) {

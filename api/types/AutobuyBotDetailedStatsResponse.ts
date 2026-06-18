@@ -2,7 +2,12 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Detailed performance statistics for a single autobuy bot.
+ */
 export interface AutobuyBotDetailedStatsResponse {
+    /** Historical balance change snapshots for the bot's trades. */
     balanceChanges: DrakulaTradeApi.BotBalanceChange[];
+    /** Aggregate performance metrics (PnL, win rate, etc.) for the bot. */
     stats: DrakulaTradeApi.BotDetailedStats;
 }

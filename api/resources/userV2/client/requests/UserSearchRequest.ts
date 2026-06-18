@@ -5,5 +5,6 @@
  *     {}
  */
 export interface UserSearchRequest {
+    /** Username substring to search for. If omitted, returns top users by wagered amount. */
     query?: string;
 }

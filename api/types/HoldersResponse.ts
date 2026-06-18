@@ -3,10 +3,18 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface HoldersResponse {
+    /** Holder distribution chart for the token. */
     chart: DrakulaTradeApi.HolderChart;
+    /** Holder items for this page. */
     data: DrakulaTradeApi.HolderItem[];
+    /** Whether another REST page is available. */
     hasMore: boolean;
+    /** Number of holders with a non-zero token balance. */
     holdersCount: number;
+    /** Requested REST page limit. */
     limit: number;
+    /** Zero-based REST page index. */
     page: number;
+    /** Total unique holders tracked by the holder count indexer. */
+    uniqueHolders: number;
 }

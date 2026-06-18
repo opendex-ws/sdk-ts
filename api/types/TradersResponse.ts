@@ -3,8 +3,12 @@
 import type * as DrakulaTradeApi from "../index.js";
 
 export interface TradersResponse {
+    /** Trader rows for this page or live snapshot. */
     data: DrakulaTradeApi.TraderItem[];
+    /** Whether another REST page is available. */
     hasMore: boolean;
+    /** Requested REST page limit or live snapshot size. */
     limit: number;
+    /** Zero-based REST page index. Live snapshots use `0`. */
     page: number;
 }

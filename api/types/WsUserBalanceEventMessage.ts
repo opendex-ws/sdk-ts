@@ -2,13 +2,19 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Broadcast frame for `USER_BALANCE` events on the v2 WebSocket.
+ */
 export interface WsUserBalanceEventMessage {
-    data: DrakulaTradeApi.V2BalanceUpdate;
+    data: DrakulaTradeApi.WsUserBalance;
+    /** Wire event name for this broadcast frame. */
     event: WsUserBalanceEventMessage.Event;
+    /** Authenticated user topic emitted as `user:{userId}`. */
     topic: string;
 }
 
 export namespace WsUserBalanceEventMessage {
+    /** Wire event name for this broadcast frame. */
     export const Event = {
         Balance: "balance",
     } as const;

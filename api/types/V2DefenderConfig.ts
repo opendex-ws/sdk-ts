@@ -2,9 +2,15 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Defender anti-rug protection settings.
+ */
 export interface V2DefenderConfig {
+    /** Allowed method IDs (4-byte selectors) for buy transactions. */
     defenderBuyMethodIds?: string[] | undefined;
+    /** Gas multiplier applied to Defender transactions. */
     defenderGasMultiplier?: (number | null) | undefined;
     defenderMaxDevSellOfLiquidityPercent?: (DrakulaTradeApi.HumanPercent | null) | undefined;
+    /** Allowed method IDs (4-byte selectors) for sell transactions. */
     defenderSellMethodIds?: string[] | undefined;
 }

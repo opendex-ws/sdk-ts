@@ -2,6 +2,10 @@
 
 import type * as DrakulaTradeApi from "../index.js";
 
+/**
+ * Response containing aggregated stats for all bots.
+ */
 export interface BotStatsResponse {
+    /** List of per-bot statistics. */
     data: DrakulaTradeApi.BotStatsItem[];
 }

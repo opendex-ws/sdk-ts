@@ -9,7 +9,10 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  *     }
  */
 export interface ScannerSearchRequest {
+    /** Search query string (token name, symbol, or address). */
     q: string;
+    /** Optional chain to restrict search results. */
     chain?: DrakulaTradeApi.SupportedChainName;
+    /** Time frame for activity metrics in search results. Defaults to `24H`. */
     timeFrame?: DrakulaTradeApi.TimeFrame;
 }

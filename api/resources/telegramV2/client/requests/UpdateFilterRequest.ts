@@ -10,12 +10,20 @@ import type * as DrakulaTradeApi from "../../../../index.js";
  */
 export interface UpdateFilterRequest {
     chatId: number;
+    /** Whether to include messages from administrators. */
     admin?: boolean | null;
+    /** Whether to include messages from bots. */
     bot?: boolean | null;
+    /** Whether to include forwarded messages. */
     forwarded?: boolean | null;
+    /** Whether to include pinned messages. */
     pinned?: boolean | null;
+    /** Whether to include reply messages. */
     reply?: boolean | null;
+    /** Replace the sender allowlist. `None` keeps existing senders; empty list clears them. */
     senders?: DrakulaTradeApi.SenderEntry[] | null;
+    /** Replace the topic allowlist. `None` keeps existing topics; empty list clears them. */
     topics?: DrakulaTradeApi.TopicEntry[] | null;
+    /** Whether to include messages from regular users. */
     users?: boolean | null;
 }

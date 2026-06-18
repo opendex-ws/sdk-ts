@@ -15,5 +15,6 @@ export interface WalletTokenPnlRequest {
     chain: DrakulaTradeApi.SupportedChainName;
     address: DrakulaTradeApi.Address;
     token: DrakulaTradeApi.Address;
+    /** Time window for the token PNL computation. */
     timeRange: DrakulaTradeApi.TokenTimeRange;
 }
