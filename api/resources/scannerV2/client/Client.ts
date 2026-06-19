@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as OpenDexApi from "../../../index.js";
+import type * as OpendexApi from "../../../index.js";
 
 export declare namespace ScannerV2Client {
     export type Options = BaseClientOptions;
@@ -65,23 +65,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.ScannerListRequest} request
+     * @param {OpendexApi.ScannerListRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerList()
      */
     public scannerList(
-        request: OpenDexApi.ScannerListRequest = {},
+        request: OpendexApi.ScannerListRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerList(request, requestOptions));
     }
 
     private async __scannerList(
-        request: OpenDexApi.ScannerListRequest = {},
+        request: OpendexApi.ScannerListRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -316,11 +316,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -344,23 +344,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.ScannerGainersRequest} request
+     * @param {OpendexApi.ScannerGainersRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerGainers()
      */
     public scannerGainers(
-        request: OpenDexApi.ScannerGainersRequest = {},
+        request: OpendexApi.ScannerGainersRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerGainers(request, requestOptions));
     }
 
     private async __scannerGainers(
-        request: OpenDexApi.ScannerGainersRequest = {},
+        request: OpendexApi.ScannerGainersRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -595,11 +595,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -623,23 +623,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.ScannerHotRequest} request
+     * @param {OpendexApi.ScannerHotRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerHot()
      */
     public scannerHot(
-        request: OpenDexApi.ScannerHotRequest = {},
+        request: OpendexApi.ScannerHotRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerHot(request, requestOptions));
     }
 
     private async __scannerHot(
-        request: OpenDexApi.ScannerHotRequest = {},
+        request: OpendexApi.ScannerHotRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -874,11 +874,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -904,7 +904,7 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.LookupRequest} request
+     * @param {OpendexApi.LookupRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -916,16 +916,16 @@ export class ScannerV2Client {
      *     })
      */
     public scannerLookup(
-        request: OpenDexApi.LookupRequest,
+        request: OpendexApi.LookupRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerLookup(request, requestOptions));
     }
 
     private async __scannerLookup(
-        request: OpenDexApi.LookupRequest,
+        request: OpendexApi.LookupRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -951,11 +951,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -979,23 +979,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.ScannerNewRequest} request
+     * @param {OpendexApi.ScannerNewRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerNew()
      */
     public scannerNew(
-        request: OpenDexApi.ScannerNewRequest = {},
+        request: OpendexApi.ScannerNewRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerNew(request, requestOptions));
     }
 
     private async __scannerNew(
-        request: OpenDexApi.ScannerNewRequest = {},
+        request: OpendexApi.ScannerNewRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -1230,11 +1230,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1245,7 +1245,7 @@ export class ScannerV2Client {
     }
 
     /**
-     * @param {OpenDexApi.ScannerSearchRequest} request
+     * @param {OpendexApi.ScannerSearchRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -1254,16 +1254,16 @@ export class ScannerV2Client {
      *     })
      */
     public scannerSearch(
-        request: OpenDexApi.ScannerSearchRequest,
+        request: OpendexApi.ScannerSearchRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.SearchResponse> {
+    ): core.HttpResponsePromise<OpendexApi.SearchResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerSearch(request, requestOptions));
     }
 
     private async __scannerSearch(
-        request: OpenDexApi.ScannerSearchRequest,
+        request: OpendexApi.ScannerSearchRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.SearchResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.SearchResponse>> {
         const { q, chain, timeFrame } = request;
         const _queryParams: Record<string, unknown> = {
             q,
@@ -1296,11 +1296,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.SearchResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.SearchResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1360,7 +1360,7 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.ScannerTrenchesRequest} request
+     * @param {OpendexApi.ScannerTrenchesRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -1369,16 +1369,16 @@ export class ScannerV2Client {
      *     })
      */
     public scannerTrenches(
-        request: OpenDexApi.ScannerTrenchesRequest,
+        request: OpendexApi.ScannerTrenchesRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerTrenches(request, requestOptions));
     }
 
     private async __scannerTrenches(
-        request: OpenDexApi.ScannerTrenchesRequest,
+        request: OpendexApi.ScannerTrenchesRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const {
             phase,
             page,
@@ -1615,11 +1615,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1643,23 +1643,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpenDexApi.ScannerVolumeRequest} request
+     * @param {OpendexApi.ScannerVolumeRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerVolume()
      */
     public scannerVolume(
-        request: OpenDexApi.ScannerVolumeRequest = {},
+        request: OpendexApi.ScannerVolumeRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerVolume(request, requestOptions));
     }
 
     private async __scannerVolume(
-        request: OpenDexApi.ScannerVolumeRequest = {},
+        request: OpendexApi.ScannerVolumeRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -1894,11 +1894,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1907,276 +1907,4 @@ export class ScannerV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/volume");
     }
-    /**
-     * scanner_list live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/scanner`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerListLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.ScannerListRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_list`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `scanner`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * scanner_gainers live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/scanner/gainers`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerGainersLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.ScannerGainersRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_gainers`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `scanner`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * scanner_hot live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/scanner/hot`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerHotLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.ScannerHotRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_hot`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `scanner`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * scanner_lookup live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/scanner/lookup`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerLookupLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.LookupRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_lookup`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `scanner:lookup`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * scanner_new live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/scanner/new`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerNewLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.ScannerNewRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_new`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `scanner`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * scanner_trenches live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/scanner/trenches`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerTrenchesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.ScannerTrenchesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_trenches`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trenches`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * scanner_volume live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/scanner/volume`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public scannerVolumeLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.ScannerVolumeRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for scanner_volume`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `scanner`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

@@ -2,7 +2,8 @@ export function mergeHeaders(...headersArray: (Record<string, unknown> | null | 
     const result: Record<string, unknown> = {};
 
     for (const [key, value] of headersArray
-        .flatMap((headers) => Object.entries(headers ?? {}))) {
+        .filter((headers) => headers != null)
+        .flatMap((headers) => Object.entries(headers))) {
         const insensitiveKey = key.toLowerCase();
         if (value != null) {
             result[insensitiveKey] = value;
@@ -20,7 +21,8 @@ export function mergeOnlyDefinedHeaders(
     const result: Record<string, unknown> = {};
 
     for (const [key, value] of headersArray
-        .flatMap((headers) => Object.entries(headers ?? {}))) {
+        .filter((headers) => headers != null)
+        .flatMap((headers) => Object.entries(headers))) {
         const insensitiveKey = key.toLowerCase();
         if (value != null) {
             result[insensitiveKey] = value;

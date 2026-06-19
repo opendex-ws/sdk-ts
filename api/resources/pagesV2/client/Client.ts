@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace PagesV2Client {
     export type Options = BaseClientOptions;
@@ -44,20 +44,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesAutobots()
      */
     public pagesAutobots(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.AutobotsPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.AutobotsPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesAutobots(requestOptions));
     }
 
     private async __pagesAutobots(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.AutobotsPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.AutobotsPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -80,18 +80,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.AutobotsPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.AutobotsPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -125,13 +125,13 @@ export class PagesV2Client {
      */
     public pagesMemepool(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.MemepoolPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.MemepoolPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesMemepool(requestOptions));
     }
 
     private async __pagesMemepool(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.MemepoolPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.MemepoolPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -154,11 +154,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.MemepoolPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.MemepoolPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -191,13 +191,13 @@ export class PagesV2Client {
      */
     public pagesScanner(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ScannerPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ScannerPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesScanner(requestOptions));
     }
 
     private async __pagesScanner(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ScannerPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -220,11 +220,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ScannerPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -265,7 +265,7 @@ export class PagesV2Client {
      * - `COPY_TRADE`
      * - `USER_LIST`
      *
-     * @param {OpenDexApi.PagesTerminalRequest} request
+     * @param {OpendexApi.PagesTerminalRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -275,16 +275,16 @@ export class PagesV2Client {
      *     })
      */
     public pagesTerminal(
-        request: OpenDexApi.PagesTerminalRequest,
+        request: OpendexApi.PagesTerminalRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TerminalPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TerminalPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesTerminal(request, requestOptions));
     }
 
     private async __pagesTerminal(
-        request: OpenDexApi.PagesTerminalRequest,
+        request: OpendexApi.PagesTerminalRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TerminalPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TerminalPageResponse>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -308,11 +308,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TerminalPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TerminalPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -350,20 +350,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesTrading()
      */
     public pagesTrading(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradingPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradingPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesTrading(requestOptions));
     }
 
     private async __pagesTrading(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradingPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradingPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -386,18 +386,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradingPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradingPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -429,20 +429,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesUser()
      */
     public pagesUser(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.UserPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.UserPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesUser(requestOptions));
     }
 
     private async __pagesUser(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.UserPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.UserPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -465,18 +465,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.UserPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.UserPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -504,20 +504,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesWallet()
      */
     public pagesWallet(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WalletPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWallet(requestOptions));
     }
 
     private async __pagesWallet(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WalletPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -540,18 +540,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.WalletPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WalletPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -579,10 +579,10 @@ export class PagesV2Client {
      * Related messages:
      * - `USER_BALANCE`
      *
-     * @param {OpenDexApi.WalletConnectRequest} request
+     * @param {OpendexApi.WalletConnectRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesWalletConnect({
@@ -591,16 +591,16 @@ export class PagesV2Client {
      *     })
      */
     public pagesWalletConnect(
-        request: OpenDexApi.WalletConnectRequest,
+        request: OpendexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WalletPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWalletConnect(request, requestOptions));
     }
 
     private async __pagesWalletConnect(
-        request: OpenDexApi.WalletConnectRequest,
+        request: OpendexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WalletPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletPageResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
             url: core.url.join(
@@ -621,18 +621,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.WalletPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WalletPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -671,13 +671,13 @@ export class PagesV2Client {
      */
     public pagesWatchlist(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WatchlistPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WatchlistPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWatchlist(requestOptions));
     }
 
     private async __pagesWatchlist(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -700,14 +700,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.WatchlistPageResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.WatchlistPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -716,361 +713,4 @@ export class PagesV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/watchlist");
     }
-    /**
-     * Covers trades and connected wallet balances. Bot configs, source catalogs, and copy wallets need new catalog/config events.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/autobots`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesAutobotsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_autobots`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `page:autobots`,
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-            "USER_BALANCE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * pages_memepool live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/memepool`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesMemepoolLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_memepool`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `page:memepool`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * pages_scanner live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/scanner`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesScannerLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_scanner`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `page:scanner`,
-        ];
-        const messages = [
-            "SCANNER_TOKENS",
-            "SCANNER_UPDATE",
-            "SCANNER_NEW_TOKEN",
-            "SCANNER_REMOVE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Page topic covers token market, swaps, holders, traders, migration, and candles. Calls require broad watchlist topics plus token filtering. ATH, dev tokens, and safety are not live.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/terminal/{chain}/{address}`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesTerminalLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.PagesTerminalRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_terminal`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `page:terminal:${resolveTopicParam("chain")}:${resolveTopicParam("address")}`,
-            `watchlist:builtin`,
-            `watchlist:wallets`,
-            `watchlist:tg`,
-            `watchlist:lists`,
-        ];
-        const messages = [
-            "TOKEN_PRICE",
-            "TOKEN_STATS",
-            "TOKEN_SWAPS",
-            "TOKEN_HOLDER_COUNT",
-            "TOKEN_HOLDER_BALANCES",
-            "TOKEN_HOLDERS_CHANGE",
-            "TOKEN_TOP_TRADERS",
-            "TOKEN_MIGRATION",
-            "TOKEN_CANDLE",
-            "BUILTIN",
-            "TELEGRAM",
-            "COPY_TRADE",
-            "USER_LIST",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Covers trade list/detail flow and wallet balances. Trade configs and settings have no config events.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/trading`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesTradingLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_trading`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `page:trading`,
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-            "USER_BALANCE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Covers wallets, Telegram actions, QR login, and trade-derived profile invalidation. Profile, favourites, configs, settings, referral, and fee rates lack direct events.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/user`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesUserLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_user`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_BALANCE",
-            "USER_TG_ACTION",
-            "USER_TG_QR_LOGIN",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Covers connected wallet balances. Withdraw destinations and fee rates lack direct events.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/wallet`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesWalletLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_wallet`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_BALANCE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * After login/connect, wallet balances are live on the user topic.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/pages/wallet`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesWalletConnectLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.WalletConnectRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_wallet_connect`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_BALANCE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Covers call feeds and Telegram connection status. Source catalogs need separate catalog events.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/pages/watchlist`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public pagesWatchlistLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for pages_watchlist`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `page:watchlist`,
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "BUILTIN",
-            "TELEGRAM",
-            "COPY_TRADE",
-            "USER_LIST",
-            "USER_TG_ACTION",
-            "USER_TG_QR_LOGIN",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace TelegramV2Client {
     export type Options = BaseClientOptions;
@@ -78,21 +78,21 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramListChats()
      */
     public telegramListChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TelegramChatsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TelegramChatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramListChats(requestOptions));
     }
 
     private async __telegramListChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TelegramChatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TelegramChatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -115,26 +115,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.TelegramChatsResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.TelegramChatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -160,21 +157,21 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramSyncChats()
      */
     public telegramSyncChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TelegramChatsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TelegramChatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramSyncChats(requestOptions));
     }
 
     private async __telegramSyncChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TelegramChatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TelegramChatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -197,26 +194,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.TelegramChatsResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.TelegramChatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -240,11 +234,11 @@ export class TelegramV2Client {
      * Related messages:
      * - `USER_TG_ACTION`
      *
-     * @param {OpenDexApi.SetEnabledRequest} request
+     * @param {OpendexApi.SetEnabledRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramSetChatEnabled({
@@ -253,16 +247,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramSetChatEnabled(
-        request: OpenDexApi.SetEnabledRequest,
+        request: OpendexApi.SetEnabledRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.SetEnabledResponse> {
+    ): core.HttpResponsePromise<OpendexApi.SetEnabledResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramSetChatEnabled(request, requestOptions));
     }
 
     private async __telegramSetChatEnabled(
-        request: OpenDexApi.SetEnabledRequest,
+        request: OpendexApi.SetEnabledRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.SetEnabledResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.SetEnabledResponse>> {
         const { chatId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -289,23 +283,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.SetEnabledResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.SetEnabledResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -322,11 +316,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TelegramGetFilterRequest} request
+     * @param {OpendexApi.TelegramGetFilterRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.telegramV2.telegramGetFilter({
@@ -334,16 +328,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramGetFilter(
-        request: OpenDexApi.TelegramGetFilterRequest,
+        request: OpendexApi.TelegramGetFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.FilterResponse> {
+    ): core.HttpResponsePromise<OpendexApi.FilterResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramGetFilter(request, requestOptions));
     }
 
     private async __telegramGetFilter(
-        request: OpenDexApi.TelegramGetFilterRequest,
+        request: OpendexApi.TelegramGetFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.FilterResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.FilterResponse>> {
         const { chatId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -367,23 +361,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.FilterResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.FilterResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -400,12 +394,12 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UpdateFilterRequest} request
+     * @param {OpendexApi.UpdateFilterRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.telegramV2.telegramUpdateFilter({
@@ -413,16 +407,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramUpdateFilter(
-        request: OpenDexApi.UpdateFilterRequest,
+        request: OpendexApi.UpdateFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.UpdateFilterResponse> {
+    ): core.HttpResponsePromise<OpendexApi.UpdateFilterResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramUpdateFilter(request, requestOptions));
     }
 
     private async __telegramUpdateFilter(
-        request: OpenDexApi.UpdateFilterRequest,
+        request: OpendexApi.UpdateFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.UpdateFilterResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.UpdateFilterResponse>> {
         const { chatId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -449,28 +443,28 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.UpdateFilterResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.UpdateFilterResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -487,11 +481,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TelegramChatParticipantsRequest} request
+     * @param {OpendexApi.TelegramChatParticipantsRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramChatParticipants({
@@ -499,16 +493,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramChatParticipants(
-        request: OpenDexApi.TelegramChatParticipantsRequest,
+        request: OpendexApi.TelegramChatParticipantsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ParticipantsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ParticipantsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramChatParticipants(request, requestOptions));
     }
 
     private async __telegramChatParticipants(
-        request: OpenDexApi.TelegramChatParticipantsRequest,
+        request: OpendexApi.TelegramChatParticipantsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ParticipantsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ParticipantsResponse>> {
         const { chatId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -532,23 +526,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ParticipantsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ParticipantsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -565,11 +559,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TelegramChatTopicsRequest} request
+     * @param {OpendexApi.TelegramChatTopicsRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramChatTopics({
@@ -577,16 +571,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramChatTopics(
-        request: OpenDexApi.TelegramChatTopicsRequest,
+        request: OpendexApi.TelegramChatTopicsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TopicsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TopicsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramChatTopics(request, requestOptions));
     }
 
     private async __telegramChatTopics(
-        request: OpenDexApi.TelegramChatTopicsRequest,
+        request: OpendexApi.TelegramChatTopicsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TopicsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TopicsResponse>> {
         const { chatId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -610,23 +604,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TopicsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TopicsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -643,11 +637,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {OpenDexApi.LoginRequest} request
+     * @param {OpendexApi.LoginRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramLogin({
@@ -655,16 +649,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramLogin(
-        request: OpenDexApi.LoginRequest,
+        request: OpendexApi.LoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.LoginResponse> {
+    ): core.HttpResponsePromise<OpendexApi.LoginResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramLogin(request, requestOptions));
     }
 
     private async __telegramLogin(
-        request: OpenDexApi.LoginRequest,
+        request: OpendexApi.LoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.LoginResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.LoginResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -690,23 +684,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.LoginResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.LoginResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -733,20 +727,20 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramLoginStatus()
      */
     public telegramLoginStatus(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.LoginStatusResponse> {
+    ): core.HttpResponsePromise<OpendexApi.LoginStatusResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramLoginStatus(requestOptions));
     }
 
     private async __telegramLoginStatus(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.LoginStatusResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.LoginStatusResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -769,18 +763,18 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.LoginStatusResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.LoginStatusResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -804,11 +798,11 @@ export class TelegramV2Client {
      * Related messages:
      * - `USER_TG_ACTION`
      *
-     * @param {OpenDexApi.VerifyLoginRequest} request
+     * @param {OpendexApi.VerifyLoginRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramVerifyLogin({
@@ -817,16 +811,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramVerifyLogin(
-        request: OpenDexApi.VerifyLoginRequest,
+        request: OpendexApi.VerifyLoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.LoginResponse> {
+    ): core.HttpResponsePromise<OpendexApi.LoginResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramVerifyLogin(request, requestOptions));
     }
 
     private async __telegramVerifyLogin(
-        request: OpenDexApi.VerifyLoginRequest,
+        request: OpendexApi.VerifyLoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.LoginResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.LoginResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -852,23 +846,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.LoginResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.LoginResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -894,21 +888,21 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramLogout()
      */
     public telegramLogout(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.LogoutResponse> {
+    ): core.HttpResponsePromise<OpendexApi.LogoutResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramLogout(requestOptions));
     }
 
     private async __telegramLogout(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.LogoutResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.LogoutResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -931,23 +925,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.LogoutResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.LogoutResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -957,216 +951,4 @@ export class TelegramV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/telegram/logout");
     }
-    /**
-     * Connection/chat actions can affect chat list. No paginated chat-list payload exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/telegram/chats`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public telegramListChatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for telegram_list_chats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Sync can result in chat actions. No full sync-complete list event exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/telegram/chats/sync`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public telegramSyncChatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for telegram_sync_chats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Enabled state affects Telegram monitoring. Existing event is action-level, not a filter/config payload.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/telegram/chats/{chatId}/enabled`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public telegramSetChatEnabledLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.SetEnabledRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for telegram_set_chat_enabled`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * QR login status is pushed on USER_TG_QR_LOGIN; phone login remains polling-oriented.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/telegram/login/status`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public telegramLoginStatusLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for telegram_login_status`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-            "USER_TG_QR_LOGIN",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Successful verification can change Telegram connection state.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/telegram/login/verify`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public telegramVerifyLoginLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.VerifyLoginRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for telegram_verify_login`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Logout changes Telegram connection state.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/telegram/logout`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public telegramLogoutLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for telegram_logout`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

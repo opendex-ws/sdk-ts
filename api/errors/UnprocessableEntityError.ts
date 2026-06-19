@@ -2,10 +2,10 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as OpenDexApi from "../index.js";
+import type * as OpendexApi from "../index.js";
 
-export class UnprocessableEntityError extends errors.OpenDexApiError {
-    constructor(body: OpenDexApi.ErrorResponse, rawResponse?: core.RawResponse) {
+export class UnprocessableEntityError extends errors.OpendexApiError {
+    constructor(body: OpendexApi.ErrorResponse, rawResponse?: core.RawResponse) {
         super({
             message: "UnprocessableEntityError",
             statusCode: 422,

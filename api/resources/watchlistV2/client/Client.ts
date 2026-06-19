@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace WatchlistV2Client {
     export type Options = BaseClientOptions;
@@ -56,10 +56,10 @@ export class WatchlistV2Client {
      * Related messages:
      * - `BUILTIN`
      *
-     * @param {OpenDexApi.WatchlistGetBuiltinCallsRequest} request
+     * @param {OpendexApi.WatchlistGetBuiltinCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetBuiltinCalls({
@@ -72,16 +72,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetBuiltinCalls(
-        request: OpenDexApi.WatchlistGetBuiltinCallsRequest = {},
+        request: OpendexApi.WatchlistGetBuiltinCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetBuiltinCalls(request, requestOptions));
     }
 
     private async __watchlistGetBuiltinCalls(
-        request: OpenDexApi.WatchlistGetBuiltinCallsRequest = {},
+        request: OpendexApi.WatchlistGetBuiltinCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -129,21 +129,18 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.WatchlistCallResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -168,11 +165,11 @@ export class WatchlistV2Client {
      * Related messages:
      * - `COPY_TRADE`
      *
-     * @param {OpenDexApi.WatchlistGetCopyTradeCallsRequest} request
+     * @param {OpendexApi.WatchlistGetCopyTradeCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetCopyTradeCalls({
@@ -185,16 +182,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetCopyTradeCalls(
-        request: OpenDexApi.WatchlistGetCopyTradeCallsRequest = {},
+        request: OpendexApi.WatchlistGetCopyTradeCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetCopyTradeCalls(request, requestOptions));
     }
 
     private async __watchlistGetCopyTradeCalls(
-        request: OpenDexApi.WatchlistGetCopyTradeCallsRequest = {},
+        request: OpendexApi.WatchlistGetCopyTradeCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -247,26 +244,23 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.WatchlistCallResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -291,11 +285,11 @@ export class WatchlistV2Client {
      * Related messages:
      * - `TELEGRAM`
      *
-     * @param {OpenDexApi.WatchlistGetTelegramCallsRequest} request
+     * @param {OpendexApi.WatchlistGetTelegramCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetTelegramCalls({
@@ -308,16 +302,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetTelegramCalls(
-        request: OpenDexApi.WatchlistGetTelegramCallsRequest = {},
+        request: OpendexApi.WatchlistGetTelegramCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetTelegramCalls(request, requestOptions));
     }
 
     private async __watchlistGetTelegramCalls(
-        request: OpenDexApi.WatchlistGetTelegramCallsRequest = {},
+        request: OpendexApi.WatchlistGetTelegramCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -370,26 +364,23 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.WatchlistCallResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -414,11 +405,11 @@ export class WatchlistV2Client {
      * Related messages:
      * - `USER_LIST`
      *
-     * @param {OpenDexApi.WatchlistGetUserListCallsRequest} request
+     * @param {OpendexApi.WatchlistGetUserListCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetUserListCalls({
@@ -431,16 +422,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetUserListCalls(
-        request: OpenDexApi.WatchlistGetUserListCallsRequest = {},
+        request: OpendexApi.WatchlistGetUserListCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetUserListCalls(request, requestOptions));
     }
 
     private async __watchlistGetUserListCalls(
-        request: OpenDexApi.WatchlistGetUserListCallsRequest = {},
+        request: OpendexApi.WatchlistGetUserListCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -493,26 +484,23 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.WatchlistCallResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -522,151 +510,4 @@ export class WatchlistV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/user_list");
     }
-    /**
-     * Current baseline covers built-in call events. Market fields embedded in rows need token subscriptions from the response.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/builtin`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public watchlistGetBuiltinCallsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.WatchlistGetBuiltinCallsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_builtin_calls`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `watchlist:builtin`,
-            `watchlist:builtin:${resolveTopicParam("id")}`,
-        ];
-        const messages = [
-            "BUILTIN",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Current baseline covers copytrade call events. Market fields embedded in rows need token subscriptions from the response.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/copy_trade`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public watchlistGetCopyTradeCallsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.WatchlistGetCopyTradeCallsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_copy_trade_calls`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `watchlist:wallets`,
-            `watchlist:wallets:${resolveTopicParam("id")}`,
-        ];
-        const messages = [
-            "COPY_TRADE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Current baseline covers Telegram call events. Market fields embedded in rows need token subscriptions from the response.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/telegram`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public watchlistGetTelegramCallsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.WatchlistGetTelegramCallsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_telegram_calls`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `watchlist:tg`,
-            `watchlist:tg:${resolveTopicParam("chatId")}`,
-        ];
-        const messages = [
-            "TELEGRAM",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Current baseline covers user-list call events. Market fields embedded in rows need token subscriptions from the response.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/watchlist/user_list`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public watchlistGetUserListCallsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.WatchlistGetUserListCallsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for watchlist_get_user_list_calls`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `watchlist:lists`,
-            `watchlist:lists:${resolveTopicParam("id")}`,
-        ];
-        const messages = [
-            "USER_LIST",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

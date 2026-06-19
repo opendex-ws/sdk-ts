@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace UserV2Client {
     export type Options = BaseClientOptions;
@@ -69,25 +69,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserGetFavouritesRequest} request
+     * @param {OpendexApi.UserGetFavouritesRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetFavourites()
      */
     public userGetFavourites(
-        request: OpenDexApi.UserGetFavouritesRequest = {},
+        request: OpendexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedFavouriteResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedFavouriteResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFavourites(request, requestOptions));
     }
 
     private async __userGetFavourites(
-        request: OpenDexApi.UserGetFavouritesRequest = {},
+        request: OpendexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedFavouriteResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedFavouriteResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -120,7 +120,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedFavouriteResponse,
+                data: _response.body as OpendexApi.PaginatedFavouriteResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -128,12 +128,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -145,10 +145,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.AddFavouriteRequest} request
+     * @param {OpendexApi.AddFavouriteRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userAddFavourite({
@@ -157,14 +157,14 @@ export class UserV2Client {
      *     })
      */
     public userAddFavourite(
-        request: OpenDexApi.AddFavouriteRequest,
+        request: OpendexApi.AddFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userAddFavourite(request, requestOptions));
     }
 
     private async __userAddFavourite(
-        request: OpenDexApi.AddFavouriteRequest,
+        request: OpendexApi.AddFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -198,12 +198,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -215,10 +215,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserRemoveFavouriteRequest} request
+     * @param {OpendexApi.UserRemoveFavouriteRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userRemoveFavourite({
@@ -227,14 +227,14 @@ export class UserV2Client {
      *     })
      */
     public userRemoveFavourite(
-        request: OpenDexApi.UserRemoveFavouriteRequest,
+        request: OpendexApi.UserRemoveFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userRemoveFavourite(request, requestOptions));
     }
 
     private async __userRemoveFavourite(
-        request: OpenDexApi.UserRemoveFavouriteRequest,
+        request: OpendexApi.UserRemoveFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { chain, tokenAddress } = request;
@@ -266,12 +266,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -288,25 +288,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserGetFollowersRequest} request
+     * @param {OpendexApi.UserGetFollowersRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetFollowers()
      */
     public userGetFollowers(
-        request: OpenDexApi.UserGetFollowersRequest = {},
+        request: OpendexApi.UserGetFollowersRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedProfileResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFollowers(request, requestOptions));
     }
 
     private async __userGetFollowers(
-        request: OpenDexApi.UserGetFollowersRequest = {},
+        request: OpendexApi.UserGetFollowersRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedProfileResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -338,21 +338,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedProfileResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedProfileResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -364,25 +361,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserGetFollowingRequest} request
+     * @param {OpendexApi.UserGetFollowingRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetFollowing()
      */
     public userGetFollowing(
-        request: OpenDexApi.UserGetFollowingRequest = {},
+        request: OpendexApi.UserGetFollowingRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedProfileResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFollowing(request, requestOptions));
     }
 
     private async __userGetFollowing(
-        request: OpenDexApi.UserGetFollowingRequest = {},
+        request: OpendexApi.UserGetFollowingRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedProfileResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -414,21 +411,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedProfileResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedProfileResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -454,20 +448,20 @@ export class UserV2Client {
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetProfile()
      */
     public userGetProfile(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ProfileResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetProfile(requestOptions));
     }
 
     private async __userGetProfile(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ProfileResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -490,18 +484,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ProfileResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ProfileResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -513,10 +507,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.ProfilePictureRequest} request
+     * @param {OpendexApi.ProfilePictureRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
      *     await client.userV2.userUploadProfilePicture({
@@ -524,16 +518,16 @@ export class UserV2Client {
      *     })
      */
     public userUploadProfilePicture(
-        request: OpenDexApi.ProfilePictureRequest,
+        request: OpendexApi.ProfilePictureRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ProfilePictureResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ProfilePictureResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUploadProfilePicture(request, requestOptions));
     }
 
     private async __userUploadProfilePicture(
-        request: OpenDexApi.ProfilePictureRequest,
+        request: OpendexApi.ProfilePictureRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ProfilePictureResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ProfilePictureResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -559,21 +553,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.ProfilePictureResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.ProfilePictureResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -585,25 +576,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserSearchRequest} request
+     * @param {OpendexApi.UserSearchRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userSearch()
      */
     public userSearch(
-        request: OpenDexApi.UserSearchRequest = {},
+        request: OpendexApi.UserSearchRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ProfileResponse[]> {
+    ): core.HttpResponsePromise<OpendexApi.ProfileResponse[]> {
         return core.HttpResponsePromise.fromPromise(this.__userSearch(request, requestOptions));
     }
 
     private async __userSearch(
-        request: OpenDexApi.UserSearchRequest = {},
+        request: OpendexApi.UserSearchRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ProfileResponse[]>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ProfileResponse[]>> {
         const { query } = request;
         const _queryParams: Record<string, unknown> = {
             query,
@@ -634,18 +625,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ProfileResponse[], rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ProfileResponse[], rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -659,20 +650,20 @@ export class UserV2Client {
     /**
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetSettings()
      */
     public userGetSettings(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.SettingsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.SettingsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetSettings(requestOptions));
     }
 
     private async __userGetSettings(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.SettingsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.SettingsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -695,18 +686,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.SettingsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.SettingsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -718,10 +709,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UpdateUserSettingsRequest} request
+     * @param {OpendexApi.UpdateUserSettingsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
      *     await client.userV2.userUpdateSettings({
@@ -734,16 +725,16 @@ export class UserV2Client {
      *     })
      */
     public userUpdateSettings(
-        request: OpenDexApi.UpdateUserSettingsRequest,
+        request: OpendexApi.UpdateUserSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.SettingsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.SettingsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUpdateSettings(request, requestOptions));
     }
 
     private async __userUpdateSettings(
-        request: OpenDexApi.UpdateUserSettingsRequest,
+        request: OpendexApi.UpdateUserSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.SettingsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.SettingsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -769,18 +760,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.SettingsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.SettingsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -806,20 +797,20 @@ export class UserV2Client {
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetStats()
      */
     public userGetStats(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeStatsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetStats(requestOptions));
     }
 
     private async __userGetStats(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeStatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -842,18 +833,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeStatsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeStatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -867,20 +858,20 @@ export class UserV2Client {
     /**
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetTradeConfigs()
      */
     public userGetTradeConfigs(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeConfigsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeConfigsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetTradeConfigs(requestOptions));
     }
 
     private async __userGetTradeConfigs(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeConfigsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeConfigsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -903,18 +894,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeConfigsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeConfigsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -928,11 +919,11 @@ export class UserV2Client {
     /**
      * Creates a new trade config preset. Max 10 configs per user. If `default` is `true`, any existing default config is automatically cleared first (only one default allowed). The default config is used as fallback when buying without explicit `configId` or `position`. Returns 409 if the name is already taken or the config limit is reached.
      *
-     * @param {OpenDexApi.V2CreateTradeConfigRequest} request
+     * @param {OpendexApi.V2CreateTradeConfigRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.ConflictError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.ConflictError}
      *
      * @example
      *     await client.userV2.userCreateTradeConfig({
@@ -941,16 +932,16 @@ export class UserV2Client {
      *     })
      */
     public userCreateTradeConfig(
-        request: OpenDexApi.V2CreateTradeConfigRequest,
+        request: OpendexApi.V2CreateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.V2TradeConfigResponse> {
+    ): core.HttpResponsePromise<OpendexApi.V2TradeConfigResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userCreateTradeConfig(request, requestOptions));
     }
 
     private async __userCreateTradeConfig(
-        request: OpenDexApi.V2CreateTradeConfigRequest,
+        request: OpendexApi.V2CreateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.V2TradeConfigResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.V2TradeConfigResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -976,26 +967,23 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.V2TradeConfigResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.V2TradeConfigResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new OpenDexApi.ConflictError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.ConflictError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1011,21 +999,21 @@ export class UserV2Client {
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userGetDefaultTradeConfig()
      */
     public userGetDefaultTradeConfig(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.V2TradeConfigResponse> {
+    ): core.HttpResponsePromise<OpendexApi.V2TradeConfigResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetDefaultTradeConfig(requestOptions));
     }
 
     private async __userGetDefaultTradeConfig(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.V2TradeConfigResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.V2TradeConfigResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1048,26 +1036,23 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.V2TradeConfigResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.V2TradeConfigResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1086,10 +1071,10 @@ export class UserV2Client {
     /**
      * Updates an existing trade config. All fields are optional — only provided fields are changed. If `default` is set to `true`, any existing default config is automatically cleared first (only one default allowed). Setting `default` to `false` removes the default designation from this config.
      *
-     * @param {OpenDexApi.V2UpdateTradeConfigRequest} request
+     * @param {OpendexApi.V2UpdateTradeConfigRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userUpdateTradeConfig({
@@ -1097,16 +1082,16 @@ export class UserV2Client {
      *     })
      */
     public userUpdateTradeConfig(
-        request: OpenDexApi.V2UpdateTradeConfigRequest,
+        request: OpendexApi.V2UpdateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.V2TradeConfigResponse> {
+    ): core.HttpResponsePromise<OpendexApi.V2TradeConfigResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUpdateTradeConfig(request, requestOptions));
     }
 
     private async __userUpdateTradeConfig(
-        request: OpenDexApi.V2UpdateTradeConfigRequest,
+        request: OpendexApi.V2UpdateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.V2TradeConfigResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.V2TradeConfigResponse>> {
         const { configId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1133,21 +1118,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.V2TradeConfigResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.V2TradeConfigResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1164,10 +1146,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserDeleteTradeConfigRequest} request
+     * @param {OpendexApi.UserDeleteTradeConfigRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userDeleteTradeConfig({
@@ -1175,14 +1157,14 @@ export class UserV2Client {
      *     })
      */
     public userDeleteTradeConfig(
-        request: OpenDexApi.UserDeleteTradeConfigRequest,
+        request: OpendexApi.UserDeleteTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userDeleteTradeConfig(request, requestOptions));
     }
 
     private async __userDeleteTradeConfig(
-        request: OpenDexApi.UserDeleteTradeConfigRequest,
+        request: OpendexApi.UserDeleteTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { configId } = request;
@@ -1214,12 +1196,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1246,25 +1228,25 @@ export class UserV2Client {
      * Related messages:
      * - `USER_TRADE_UPDATE_ERROR`
      *
-     * @param {OpenDexApi.UserGetTransactionErrorsRequest} request
+     * @param {OpendexApi.UserGetTransactionErrorsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetTransactionErrors()
      */
     public userGetTransactionErrors(
-        request: OpenDexApi.UserGetTransactionErrorsRequest = {},
+        request: OpendexApi.UserGetTransactionErrorsRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTransactionErrorResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTransactionErrorResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetTransactionErrors(request, requestOptions));
     }
 
     private async __userGetTransactionErrors(
-        request: OpenDexApi.UserGetTransactionErrorsRequest = {},
+        request: OpendexApi.UserGetTransactionErrorsRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTransactionErrorResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTransactionErrorResponse>> {
         const { page, limit, botId, botType } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1299,7 +1281,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedTransactionErrorResponse,
+                data: _response.body as OpendexApi.PaginatedTransactionErrorResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1307,12 +1289,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1324,12 +1306,12 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.SetUsernameRequest} request
+     * @param {OpendexApi.SetUsernameRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.ForbiddenError}
-     * @throws {@link OpenDexApi.ConflictError}
-     * @throws {@link OpenDexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.ForbiddenError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.userV2.userSetUsername({
@@ -1337,14 +1319,14 @@ export class UserV2Client {
      *     })
      */
     public userSetUsername(
-        request: OpenDexApi.SetUsernameRequest,
+        request: OpendexApi.SetUsernameRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userSetUsername(request, requestOptions));
     }
 
     private async __userSetUsername(
-        request: OpenDexApi.SetUsernameRequest,
+        request: OpendexApi.SetUsernameRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -1378,22 +1360,22 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 403:
-                    throw new OpenDexApi.ForbiddenError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.ForbiddenError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new OpenDexApi.ConflictError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.ConflictError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 422:
-                    throw new OpenDexApi.UnprocessableEntityError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1417,11 +1399,11 @@ export class UserV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.UserGetProfileByIdRequest} request
+     * @param {OpendexApi.UserGetProfileByIdRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userGetProfileById({
@@ -1429,16 +1411,16 @@ export class UserV2Client {
      *     })
      */
     public userGetProfileById(
-        request: OpenDexApi.UserGetProfileByIdRequest,
+        request: OpendexApi.UserGetProfileByIdRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ProfileResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetProfileById(request, requestOptions));
     }
 
     private async __userGetProfileById(
-        request: OpenDexApi.UserGetProfileByIdRequest,
+        request: OpendexApi.UserGetProfileByIdRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ProfileResponse>> {
         const { idOrUsername } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1462,23 +1444,23 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ProfileResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ProfileResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1490,11 +1472,11 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserFollowRequest} request
+     * @param {OpendexApi.UserFollowRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userFollow({
@@ -1502,14 +1484,14 @@ export class UserV2Client {
      *     })
      */
     public userFollow(
-        request: OpenDexApi.UserFollowRequest,
+        request: OpendexApi.UserFollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userFollow(request, requestOptions));
     }
 
     private async __userFollow(
-        request: OpenDexApi.UserFollowRequest,
+        request: OpendexApi.UserFollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { userId } = request;
@@ -1541,17 +1523,17 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1563,10 +1545,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserUnfollowRequest} request
+     * @param {OpendexApi.UserUnfollowRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userUnfollow({
@@ -1574,14 +1556,14 @@ export class UserV2Client {
      *     })
      */
     public userUnfollow(
-        request: OpenDexApi.UserUnfollowRequest,
+        request: OpendexApi.UserUnfollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userUnfollow(request, requestOptions));
     }
 
     private async __userUnfollow(
-        request: OpenDexApi.UserUnfollowRequest,
+        request: OpendexApi.UserUnfollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { userId } = request;
@@ -1613,12 +1595,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1628,145 +1610,4 @@ export class UserV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/v2/user/{userId}/follow");
     }
-    /**
-     * Trade-derived stats can change after trade updates, but no profile payload exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/profile`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public userGetProfileLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for user_get_profile`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Trade-derived stats can change after trade updates, but no stats payload exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/stats`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public userGetStatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for user_get_stats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * user_get_transaction_errors live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/transaction-errors`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public userGetTransactionErrorsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.UserGetTransactionErrorsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for user_get_transaction_errors`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE_ERROR",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Public profile trade stats can change, but no public profile stream exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/user/{idOrUsername}`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public userGetProfileByIdLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.UserGetProfileByIdRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for user_get_profile_by_id`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

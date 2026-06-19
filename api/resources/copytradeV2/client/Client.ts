@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace CopytradeV2Client {
     export type Options = BaseClientOptions;
@@ -49,20 +49,20 @@ export class CopytradeV2Client {
     /**
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeListBots()
      */
     public copytradeListBots(
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.CopytradeBotResponse[]> {
+    ): core.HttpResponsePromise<OpendexApi.CopytradeBotResponse[]> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeListBots(requestOptions));
     }
 
     private async __copytradeListBots(
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.CopytradeBotResponse[]>> {
+    ): Promise<core.WithRawResponse<OpendexApi.CopytradeBotResponse[]>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -85,21 +85,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.CopytradeBotResponse[],
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.CopytradeBotResponse[], rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -111,10 +108,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CreateCopytradeBotRequest} request
+     * @param {OpendexApi.CreateCopytradeBotRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeCreateBot({
@@ -142,16 +139,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeCreateBot(
-        request: OpenDexApi.CreateCopytradeBotRequest,
+        request: OpendexApi.CreateCopytradeBotRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeCreateBot(request, requestOptions));
     }
 
     private async __copytradeCreateBot(
-        request: OpenDexApi.CreateCopytradeBotRequest,
+        request: OpendexApi.CreateCopytradeBotRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -177,18 +174,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -200,11 +197,11 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeGetBotRequest} request
+     * @param {OpendexApi.CopytradeGetBotRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetBot({
@@ -212,16 +209,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeGetBot(
-        request: OpenDexApi.CopytradeGetBotRequest,
+        request: OpendexApi.CopytradeGetBotRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.CopytradeBotResponse> {
+    ): core.HttpResponsePromise<OpendexApi.CopytradeBotResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetBot(request, requestOptions));
     }
 
     private async __copytradeGetBot(
-        request: OpenDexApi.CopytradeGetBotRequest,
+        request: OpendexApi.CopytradeGetBotRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.CopytradeBotResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.CopytradeBotResponse>> {
         const { botId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -245,23 +242,23 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.CopytradeBotResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.CopytradeBotResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -273,10 +270,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeDeleteBotRequest} request
+     * @param {OpendexApi.CopytradeDeleteBotRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeDeleteBot({
@@ -284,16 +281,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeDeleteBot(
-        request: OpenDexApi.CopytradeDeleteBotRequest,
+        request: OpendexApi.CopytradeDeleteBotRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeDeleteBot(request, requestOptions));
     }
 
     private async __copytradeDeleteBot(
-        request: OpenDexApi.CopytradeDeleteBotRequest,
+        request: OpendexApi.CopytradeDeleteBotRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -317,18 +314,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -340,10 +337,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UpdateCopyAmountRequest} request
+     * @param {OpendexApi.UpdateCopyAmountRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeUpdateAmount({
@@ -359,16 +356,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeUpdateAmount(
-        request: OpenDexApi.UpdateCopyAmountRequest,
+        request: OpendexApi.UpdateCopyAmountRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeUpdateAmount(request, requestOptions));
     }
 
     private async __copytradeUpdateAmount(
-        request: OpenDexApi.UpdateCopyAmountRequest,
+        request: OpendexApi.UpdateCopyAmountRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -395,18 +392,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -423,10 +420,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeUpdatePositionRequest} request
+     * @param {OpendexApi.CopytradeUpdatePositionRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeUpdatePosition({
@@ -435,16 +432,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeUpdatePosition(
-        request: OpenDexApi.CopytradeUpdatePositionRequest,
+        request: OpendexApi.CopytradeUpdatePositionRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeUpdatePosition(request, requestOptions));
     }
 
     private async __copytradeUpdatePosition(
-        request: OpenDexApi.CopytradeUpdatePositionRequest,
+        request: OpendexApi.CopytradeUpdatePositionRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -471,18 +468,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -511,10 +508,10 @@ export class CopytradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CopytradeGetBotStatsRequest} request
+     * @param {OpendexApi.CopytradeGetBotStatsRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetBotStats({
@@ -522,16 +519,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeGetBotStats(
-        request: OpenDexApi.CopytradeGetBotStatsRequest,
+        request: OpendexApi.CopytradeGetBotStatsRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.CopytradeBotDetailedStatsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.CopytradeBotDetailedStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetBotStats(request, requestOptions));
     }
 
     private async __copytradeGetBotStats(
-        request: OpenDexApi.CopytradeGetBotStatsRequest,
+        request: OpendexApi.CopytradeGetBotStatsRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.CopytradeBotDetailedStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.CopytradeBotDetailedStatsResponse>> {
         const { botId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -556,7 +553,7 @@ export class CopytradeV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.CopytradeBotDetailedStatsResponse,
+                data: _response.body as OpendexApi.CopytradeBotDetailedStatsResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -564,12 +561,12 @@ export class CopytradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -586,10 +583,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UpdateCopytradeBotStatusRequest} request
+     * @param {OpendexApi.UpdateCopytradeBotStatusRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeUpdateBotStatus({
@@ -598,16 +595,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeUpdateBotStatus(
-        request: OpenDexApi.UpdateCopytradeBotStatusRequest,
+        request: OpendexApi.UpdateCopytradeBotStatusRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeUpdateBotStatus(request, requestOptions));
     }
 
     private async __copytradeUpdateBotStatus(
-        request: OpenDexApi.UpdateCopytradeBotStatusRequest,
+        request: OpendexApi.UpdateCopytradeBotStatusRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -634,18 +631,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -662,10 +659,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeUpdateStopLossRequest} request
+     * @param {OpendexApi.CopytradeUpdateStopLossRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeUpdateStopLoss({
@@ -674,16 +671,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeUpdateStopLoss(
-        request: OpenDexApi.CopytradeUpdateStopLossRequest,
+        request: OpendexApi.CopytradeUpdateStopLossRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeUpdateStopLoss(request, requestOptions));
     }
 
     private async __copytradeUpdateStopLoss(
-        request: OpenDexApi.CopytradeUpdateStopLossRequest,
+        request: OpendexApi.CopytradeUpdateStopLossRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -710,18 +707,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -738,10 +735,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeAddTargetRequest} request
+     * @param {OpendexApi.CopytradeAddTargetRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeAddTarget({
@@ -754,16 +751,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeAddTarget(
-        request: OpenDexApi.CopytradeAddTargetRequest,
+        request: OpendexApi.CopytradeAddTargetRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeAddTarget(request, requestOptions));
     }
 
     private async __copytradeAddTarget(
-        request: OpenDexApi.CopytradeAddTargetRequest,
+        request: OpendexApi.CopytradeAddTargetRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -790,18 +787,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -818,10 +815,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeDeleteTargetRequest} request
+     * @param {OpendexApi.CopytradeDeleteTargetRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeDeleteTarget({
@@ -830,16 +827,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeDeleteTarget(
-        request: OpenDexApi.CopytradeDeleteTargetRequest,
+        request: OpendexApi.CopytradeDeleteTargetRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeDeleteTarget(request, requestOptions));
     }
 
     private async __copytradeDeleteTarget(
-        request: OpenDexApi.CopytradeDeleteTargetRequest,
+        request: OpendexApi.CopytradeDeleteTargetRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, targetId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -863,18 +860,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -891,10 +888,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeUpdateTargetRequest} request
+     * @param {OpendexApi.CopytradeUpdateTargetRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeUpdateTarget({
@@ -908,16 +905,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeUpdateTarget(
-        request: OpenDexApi.CopytradeUpdateTargetRequest,
+        request: OpendexApi.CopytradeUpdateTargetRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeUpdateTarget(request, requestOptions));
     }
 
     private async __copytradeUpdateTarget(
-        request: OpenDexApi.CopytradeUpdateTargetRequest,
+        request: OpendexApi.CopytradeUpdateTargetRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { botId, targetId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -944,18 +941,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -982,10 +979,10 @@ export class CopytradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CopytradeGetBotActiveTradesRequest} request
+     * @param {OpendexApi.CopytradeGetBotActiveTradesRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetBotActiveTrades({
@@ -993,16 +990,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeGetBotActiveTrades(
-        request: OpenDexApi.CopytradeGetBotActiveTradesRequest,
+        request: OpendexApi.CopytradeGetBotActiveTradesRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetBotActiveTrades(request, requestOptions));
     }
 
     private async __copytradeGetBotActiveTrades(
-        request: OpenDexApi.CopytradeGetBotActiveTradesRequest,
+        request: OpendexApi.CopytradeGetBotActiveTradesRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTradeResponse>> {
         const { botId, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1034,21 +1031,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedTradeResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedTradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1075,10 +1069,10 @@ export class CopytradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CopytradeGetBotCompletedTradesRequest} request
+     * @param {OpendexApi.CopytradeGetBotCompletedTradesRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetBotCompletedTrades({
@@ -1086,16 +1080,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeGetBotCompletedTrades(
-        request: OpenDexApi.CopytradeGetBotCompletedTradesRequest,
+        request: OpendexApi.CopytradeGetBotCompletedTradesRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetBotCompletedTrades(request, requestOptions));
     }
 
     private async __copytradeGetBotCompletedTrades(
-        request: OpenDexApi.CopytradeGetBotCompletedTradesRequest,
+        request: OpendexApi.CopytradeGetBotCompletedTradesRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTradeResponse>> {
         const { botId, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1127,21 +1121,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedTradeResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedTradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1172,20 +1163,20 @@ export class CopytradeV2Client {
      *
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetStats()
      */
     public copytradeGetStats(
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.BotStatsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.BotStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetStats(requestOptions));
     }
 
     private async __copytradeGetStats(
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.BotStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.BotStatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1208,18 +1199,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.BotStatsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.BotStatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1241,25 +1232,25 @@ export class CopytradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CopytradeGetAllActiveTradesRequest} request
+     * @param {OpendexApi.CopytradeGetAllActiveTradesRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetAllActiveTrades()
      */
     public copytradeGetAllActiveTrades(
-        request: OpenDexApi.CopytradeGetAllActiveTradesRequest = {},
+        request: OpendexApi.CopytradeGetAllActiveTradesRequest = {},
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetAllActiveTrades(request, requestOptions));
     }
 
     private async __copytradeGetAllActiveTrades(
-        request: OpenDexApi.CopytradeGetAllActiveTradesRequest = {},
+        request: OpendexApi.CopytradeGetAllActiveTradesRequest = {},
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTradeResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1291,21 +1282,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedTradeResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedTradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1327,25 +1315,25 @@ export class CopytradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CopytradeGetAllCompletedTradesRequest} request
+     * @param {OpendexApi.CopytradeGetAllCompletedTradesRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeGetAllCompletedTrades()
      */
     public copytradeGetAllCompletedTrades(
-        request: OpenDexApi.CopytradeGetAllCompletedTradesRequest = {},
+        request: OpendexApi.CopytradeGetAllCompletedTradesRequest = {},
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeGetAllCompletedTrades(request, requestOptions));
     }
 
     private async __copytradeGetAllCompletedTrades(
-        request: OpenDexApi.CopytradeGetAllCompletedTradesRequest = {},
+        request: OpendexApi.CopytradeGetAllCompletedTradesRequest = {},
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTradeResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1377,21 +1365,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedTradeResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedTradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1410,20 +1395,20 @@ export class CopytradeV2Client {
     /**
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeListWallets()
      */
     public copytradeListWallets(
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.CopyWalletResponse[]> {
+    ): core.HttpResponsePromise<OpendexApi.CopyWalletResponse[]> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeListWallets(requestOptions));
     }
 
     private async __copytradeListWallets(
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.CopyWalletResponse[]>> {
+    ): Promise<core.WithRawResponse<OpendexApi.CopyWalletResponse[]>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1446,18 +1431,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.CopyWalletResponse[], rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.CopyWalletResponse[], rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1469,10 +1454,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.AddCopyWalletRequest} request
+     * @param {OpendexApi.AddCopyWalletRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeAddWallet({
@@ -1482,16 +1467,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeAddWallet(
-        request: OpenDexApi.AddCopyWalletRequest,
+        request: OpendexApi.AddCopyWalletRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeAddWallet(request, requestOptions));
     }
 
     private async __copytradeAddWallet(
-        request: OpenDexApi.AddCopyWalletRequest,
+        request: OpendexApi.AddCopyWalletRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1517,18 +1502,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1540,10 +1525,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.BulkAddCopyWalletsRequest} request
+     * @param {OpendexApi.BulkAddCopyWalletsRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeBulkAddWallets({
@@ -1555,16 +1540,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeBulkAddWallets(
-        request: OpenDexApi.BulkAddCopyWalletsRequest,
+        request: OpendexApi.BulkAddCopyWalletsRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.BulkAddResponse> {
+    ): core.HttpResponsePromise<OpendexApi.BulkAddResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeBulkAddWallets(request, requestOptions));
     }
 
     private async __copytradeBulkAddWallets(
-        request: OpenDexApi.BulkAddCopyWalletsRequest,
+        request: OpendexApi.BulkAddCopyWalletsRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.BulkAddResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.BulkAddResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1590,18 +1575,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.BulkAddResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.BulkAddResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1613,10 +1598,10 @@ export class CopytradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CopytradeRemoveWalletRequest} request
+     * @param {OpendexApi.CopytradeRemoveWalletRequest} request
      * @param {CopytradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.copytradeV2.copytradeRemoveWallet({
@@ -1624,16 +1609,16 @@ export class CopytradeV2Client {
      *     })
      */
     public copytradeRemoveWallet(
-        request: OpenDexApi.CopytradeRemoveWalletRequest,
+        request: OpendexApi.CopytradeRemoveWalletRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__copytradeRemoveWallet(request, requestOptions));
     }
 
     private async __copytradeRemoveWallet(
-        request: OpenDexApi.CopytradeRemoveWalletRequest,
+        request: OpendexApi.CopytradeRemoveWalletRequest,
         requestOptions?: CopytradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { walletId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1657,18 +1642,18 @@ export class CopytradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1683,218 +1668,4 @@ export class CopytradeV2Client {
             "/v2/copytrade/wallets/{walletId}",
         );
     }
-    /**
-     * Trade changes can invalidate stats, but no bot stats payload exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/copytrade/bots/{botId}/stats`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public copytradeGetBotStatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CopytradeGetBotStatsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for copytrade_get_bot_stats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * copytrade_get_bot_active_trades live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/copytrade/bots/{botId}/trades/active`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public copytradeGetBotActiveTradesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CopytradeGetBotActiveTradesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for copytrade_get_bot_active_trades`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * copytrade_get_bot_completed_trades live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/copytrade/bots/{botId}/trades/completed`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public copytradeGetBotCompletedTradesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CopytradeGetBotCompletedTradesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for copytrade_get_bot_completed_trades`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Trade changes can invalidate aggregate stats, but no stats payload exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/copytrade/stats`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public copytradeGetStatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for copytrade_get_stats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * copytrade_get_all_active_trades live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/copytrade/trades/active`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public copytradeGetAllActiveTradesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CopytradeGetAllActiveTradesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for copytrade_get_all_active_trades`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * copytrade_get_all_completed_trades live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/copytrade/trades/completed`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public copytradeGetAllCompletedTradesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CopytradeGetAllCompletedTradesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for copytrade_get_all_completed_trades`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

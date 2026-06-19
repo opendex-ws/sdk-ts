@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as OpenDexApi from "../../../index.js";
+import type * as OpendexApi from "../../../index.js";
 
 export declare namespace WalletV2Client {
     export type Options = BaseClientOptions;
@@ -36,7 +36,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WalletLeaderboardRequest} request
+     * @param {OpendexApi.WalletLeaderboardRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -47,16 +47,16 @@ export class WalletV2Client {
      *     })
      */
     public walletLeaderboard(
-        request: OpenDexApi.WalletLeaderboardRequest,
+        request: OpendexApi.WalletLeaderboardRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.LeaderboardResponse> {
+    ): core.HttpResponsePromise<OpendexApi.LeaderboardResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletLeaderboard(request, requestOptions));
     }
 
     private async __walletLeaderboard(
-        request: OpenDexApi.WalletLeaderboardRequest,
+        request: OpendexApi.WalletLeaderboardRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.LeaderboardResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.LeaderboardResponse>> {
         const {
             page,
             timeRange,
@@ -110,11 +110,11 @@ export class WalletV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.LeaderboardResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.LeaderboardResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -125,7 +125,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WalletOverviewRequest} request
+     * @param {OpendexApi.WalletOverviewRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -136,16 +136,16 @@ export class WalletV2Client {
      *     })
      */
     public walletOverview(
-        request: OpenDexApi.WalletOverviewRequest,
+        request: OpendexApi.WalletOverviewRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WalletOverviewResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletOverviewResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletOverview(request, requestOptions));
     }
 
     private async __walletOverview(
-        request: OpenDexApi.WalletOverviewRequest,
+        request: OpendexApi.WalletOverviewRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WalletOverviewResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletOverviewResponse>> {
         const { chain, address, timeRange } = request;
         const _queryParams: Record<string, unknown> = {
             timeRange,
@@ -171,14 +171,11 @@ export class WalletV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.WalletOverviewResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.WalletOverviewResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -189,7 +186,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WalletSwapsRequest} request
+     * @param {OpendexApi.WalletSwapsRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -199,16 +196,16 @@ export class WalletV2Client {
      *     })
      */
     public walletSwaps(
-        request: OpenDexApi.WalletSwapsRequest,
+        request: OpendexApi.WalletSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedWalletSwapResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedWalletSwapResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletSwaps(request, requestOptions));
     }
 
     private async __walletSwaps(
-        request: OpenDexApi.WalletSwapsRequest,
+        request: OpendexApi.WalletSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedWalletSwapResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedWalletSwapResponse>> {
         const { chain, address, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -236,13 +233,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedWalletSwapResponse,
+                data: _response.body as OpendexApi.PaginatedWalletSwapResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -258,7 +255,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {OpenDexApi.V2WalletTokensRequest} request
+     * @param {OpendexApi.V2WalletTokensRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -269,16 +266,16 @@ export class WalletV2Client {
      *     })
      */
     public v2WalletTokens(
-        request: OpenDexApi.V2WalletTokensRequest,
+        request: OpendexApi.V2WalletTokensRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WalletTokensResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletTokensResponse> {
         return core.HttpResponsePromise.fromPromise(this.__v2WalletTokens(request, requestOptions));
     }
 
     private async __v2WalletTokens(
-        request: OpenDexApi.V2WalletTokensRequest,
+        request: OpendexApi.V2WalletTokensRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WalletTokensResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletTokensResponse>> {
         const { chain, address, page, limit, timeRange, isActive } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -307,11 +304,11 @@ export class WalletV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.WalletTokensResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WalletTokensResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -327,7 +324,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WalletTokenPnlRequest} request
+     * @param {OpendexApi.WalletTokenPnlRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -339,16 +336,16 @@ export class WalletV2Client {
      *     })
      */
     public walletTokenPnl(
-        request: OpenDexApi.WalletTokenPnlRequest,
+        request: OpendexApi.WalletTokenPnlRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WalletTokenPnlDetailResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletTokenPnlDetailResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletTokenPnl(request, requestOptions));
     }
 
     private async __walletTokenPnl(
-        request: OpenDexApi.WalletTokenPnlRequest,
+        request: OpendexApi.WalletTokenPnlRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WalletTokenPnlDetailResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletTokenPnlDetailResponse>> {
         const { chain, address, token, timeRange } = request;
         const _queryParams: Record<string, unknown> = {
             timeRange,
@@ -375,13 +372,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.WalletTokenPnlDetailResponse,
+                data: _response.body as OpendexApi.WalletTokenPnlDetailResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -397,7 +394,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WalletTokenSwapsRequest} request
+     * @param {OpendexApi.WalletTokenSwapsRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -408,16 +405,16 @@ export class WalletV2Client {
      *     })
      */
     public walletTokenSwaps(
-        request: OpenDexApi.WalletTokenSwapsRequest,
+        request: OpendexApi.WalletTokenSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTokenSwapResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTokenSwapResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletTokenSwaps(request, requestOptions));
     }
 
     private async __walletTokenSwaps(
-        request: OpenDexApi.WalletTokenSwapsRequest,
+        request: OpendexApi.WalletTokenSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTokenSwapResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTokenSwapResponse>> {
         const { chain, address, token, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -445,13 +442,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedTokenSwapResponse,
+                data: _response.body as OpendexApi.PaginatedTokenSwapResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,

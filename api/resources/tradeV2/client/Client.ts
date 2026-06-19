@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace TradeV2Client {
     export type Options = BaseClientOptions;
@@ -77,10 +77,10 @@ export class TradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeListActiveRequest} request
+     * @param {OpendexApi.TradeListActiveRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeListActive({
@@ -88,16 +88,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeListActive(
-        request: OpenDexApi.TradeListActiveRequest = {},
+        request: OpendexApi.TradeListActiveRequest = {},
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeListActive(request, requestOptions));
     }
 
     private async __tradeListActive(
-        request: OpenDexApi.TradeListActiveRequest = {},
+        request: OpendexApi.TradeListActiveRequest = {},
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTradeResponse>> {
         const { page, limit, token, chain } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -131,21 +131,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedTradeResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedTradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -167,10 +164,10 @@ export class TradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeListCompletedRequest} request
+     * @param {OpendexApi.TradeListCompletedRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeListCompleted({
@@ -178,16 +175,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeListCompleted(
-        request: OpenDexApi.TradeListCompletedRequest = {},
+        request: OpendexApi.TradeListCompletedRequest = {},
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeListCompleted(request, requestOptions));
     }
 
     private async __tradeListCompleted(
-        request: OpenDexApi.TradeListCompletedRequest = {},
+        request: OpendexApi.TradeListCompletedRequest = {},
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTradeResponse>> {
         const { page, limit, token, chain } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -221,21 +218,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedTradeResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedTradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -261,10 +255,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CreateBuyRequest} request
+     * @param {OpendexApi.CreateBuyRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeCreateBuy({
@@ -274,16 +268,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeCreateBuy(
-        request: OpenDexApi.CreateBuyRequest,
+        request: OpendexApi.CreateBuyRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeIdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeIdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeCreateBuy(request, requestOptions));
     }
 
     private async __tradeCreateBuy(
-        request: OpenDexApi.CreateBuyRequest,
+        request: OpendexApi.CreateBuyRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeIdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeIdResponse>> {
         const { chain, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -310,18 +304,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeIdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeIdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -333,10 +327,10 @@ export class TradeV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TradeGetFeeEstimateRequest} request
+     * @param {OpendexApi.TradeGetFeeEstimateRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeGetFeeEstimate({
@@ -345,16 +339,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeGetFeeEstimate(
-        request: OpenDexApi.TradeGetFeeEstimateRequest,
+        request: OpendexApi.TradeGetFeeEstimateRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.FeeEstimateResponse> {
+    ): core.HttpResponsePromise<OpendexApi.FeeEstimateResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeGetFeeEstimate(request, requestOptions));
     }
 
     private async __tradeGetFeeEstimate(
-        request: OpenDexApi.TradeGetFeeEstimateRequest,
+        request: OpendexApi.TradeGetFeeEstimateRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.FeeEstimateResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.FeeEstimateResponse>> {
         const { chain, type: type_ } = request;
         const _queryParams: Record<string, unknown> = {
             type: type_,
@@ -385,18 +379,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.FeeEstimateResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.FeeEstimateResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -427,10 +421,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.CreateSellRequest} request
+     * @param {OpendexApi.CreateSellRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeCreateSell({
@@ -444,16 +438,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeCreateSell(
-        request: OpenDexApi.CreateSellRequest,
+        request: OpendexApi.CreateSellRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeIdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeIdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeCreateSell(request, requestOptions));
     }
 
     private async __tradeCreateSell(
-        request: OpenDexApi.CreateSellRequest,
+        request: OpendexApi.CreateSellRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeIdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeIdResponse>> {
         const { chain, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -480,18 +474,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeIdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeIdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -517,11 +511,11 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeGetRequest} request
+     * @param {OpendexApi.TradeGetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tradeV2.tradeGet({
@@ -529,16 +523,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeGet(
-        request: OpenDexApi.TradeGetRequest,
+        request: OpendexApi.TradeGetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeGet(request, requestOptions));
     }
 
     private async __tradeGet(
-        request: OpenDexApi.TradeGetRequest,
+        request: OpendexApi.TradeGetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeResponse>> {
         const { tradeId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -562,23 +556,23 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -603,10 +597,10 @@ export class TradeV2Client {
      * - `USER_TRADE_UPDATE_ERROR`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeAbortRequest} request
+     * @param {OpendexApi.TradeAbortRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeAbort({
@@ -614,16 +608,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeAbort(
-        request: OpenDexApi.TradeAbortRequest,
+        request: OpendexApi.TradeAbortRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeIdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeIdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeAbort(request, requestOptions));
     }
 
     private async __tradeAbort(
-        request: OpenDexApi.TradeAbortRequest,
+        request: OpendexApi.TradeAbortRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeIdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeIdResponse>> {
         const { tradeId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -647,18 +641,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeIdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeIdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -680,11 +674,11 @@ export class TradeV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeDismissRequest} request
+     * @param {OpendexApi.TradeDismissRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeDismiss({
@@ -692,16 +686,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeDismiss(
-        request: OpenDexApi.TradeDismissRequest,
+        request: OpendexApi.TradeDismissRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradeIdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradeIdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeDismiss(request, requestOptions));
     }
 
     private async __tradeDismiss(
-        request: OpenDexApi.TradeDismissRequest,
+        request: OpendexApi.TradeDismissRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradeIdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradeIdResponse>> {
         const { tradeId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -725,23 +719,23 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradeIdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradeIdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -767,10 +761,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeUpdatePositionRequest} request
+     * @param {OpendexApi.TradeUpdatePositionRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeUpdatePosition({
@@ -779,16 +773,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeUpdatePosition(
-        request: OpenDexApi.TradeUpdatePositionRequest,
+        request: OpendexApi.TradeUpdatePositionRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeUpdatePosition(request, requestOptions));
     }
 
     private async __tradeUpdatePosition(
-        request: OpenDexApi.TradeUpdatePositionRequest,
+        request: OpendexApi.TradeUpdatePositionRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { tradeId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -815,18 +809,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -857,10 +851,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeUpdateStopLossRequest} request
+     * @param {OpendexApi.TradeUpdateStopLossRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeUpdateStopLoss({
@@ -869,16 +863,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeUpdateStopLoss(
-        request: OpenDexApi.TradeUpdateStopLossRequest,
+        request: OpendexApi.TradeUpdateStopLossRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeUpdateStopLoss(request, requestOptions));
     }
 
     private async __tradeUpdateStopLoss(
-        request: OpenDexApi.TradeUpdateStopLossRequest,
+        request: OpendexApi.TradeUpdateStopLossRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { tradeId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -905,18 +899,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -947,10 +941,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeAddTargetRequest} request
+     * @param {OpendexApi.TradeAddTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeAddTarget({
@@ -963,16 +957,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeAddTarget(
-        request: OpenDexApi.TradeAddTargetRequest,
+        request: OpendexApi.TradeAddTargetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeAddTarget(request, requestOptions));
     }
 
     private async __tradeAddTarget(
-        request: OpenDexApi.TradeAddTargetRequest,
+        request: OpendexApi.TradeAddTargetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { tradeId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -999,18 +993,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1036,10 +1030,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeDeleteTargetRequest} request
+     * @param {OpendexApi.TradeDeleteTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeDeleteTarget({
@@ -1048,16 +1042,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeDeleteTarget(
-        request: OpenDexApi.TradeDeleteTargetRequest,
+        request: OpendexApi.TradeDeleteTargetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeDeleteTarget(request, requestOptions));
     }
 
     private async __tradeDeleteTarget(
-        request: OpenDexApi.TradeDeleteTargetRequest,
+        request: OpendexApi.TradeDeleteTargetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { tradeId, targetId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1081,18 +1075,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1123,10 +1117,10 @@ export class TradeV2Client {
      * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpenDexApi.TradeUpdateTargetRequest} request
+     * @param {OpendexApi.TradeUpdateTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.tradeV2.tradeUpdateTarget({
@@ -1140,16 +1134,16 @@ export class TradeV2Client {
      *     })
      */
     public tradeUpdateTarget(
-        request: OpenDexApi.TradeUpdateTargetRequest,
+        request: OpendexApi.TradeUpdateTargetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeUpdateTarget(request, requestOptions));
     }
 
     private async __tradeUpdateTarget(
-        request: OpenDexApi.TradeUpdateTargetRequest,
+        request: OpendexApi.TradeUpdateTargetRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { tradeId, targetId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1176,18 +1170,18 @@ export class TradeV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1202,470 +1196,4 @@ export class TradeV2Client {
             "/v2/trade/{tradeId}/target/{targetId}",
         );
     }
-    /**
-     * trade_list_active live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/trade/active`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeListActiveLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeListActiveRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_list_active`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_list_completed live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/trade/completed`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeListCompletedLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeListCompletedRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_list_completed`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_create_buy live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{chain}/buy`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeCreateBuyLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CreateBuyRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_create_buy`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_create_sell live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{chain}/sell`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeCreateSellLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CreateSellRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_create_sell`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_get live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/trade/{tradeId}`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeGetLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeGetRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_get`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_abort live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{tradeId}/abort`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeAbortLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeAbortRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_abort`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_dismiss live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{tradeId}/dismiss`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeDismissLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeDismissRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_dismiss`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_update_position live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/trade/{tradeId}/position`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeUpdatePositionLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeUpdatePositionRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_update_position`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_update_stop_loss live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/trade/{tradeId}/stop-loss`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeUpdateStopLossLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeUpdateStopLossRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_update_stop_loss`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_add_target live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/trade/{tradeId}/target`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeAddTargetLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeAddTargetRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_add_target`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_delete_target live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `DELETE /v2/trade/{tradeId}/target/{targetId}`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeDeleteTargetLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeDeleteTargetRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_delete_target`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * trade_update_target live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `PATCH /v2/trade/{tradeId}/target/{targetId}`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tradeUpdateTargetLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TradeUpdateTargetRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for trade_update_target`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-            `trades`,
-        ];
-        const messages = [
-            "USER_TRADE_UPDATE",
-            "USER_TRADE_UPDATE_ERROR",
-            "USER_SOL_SWAP_QUICK_CONFIRM",
-            "USER_TRADES_UPDATE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

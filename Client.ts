@@ -19,14 +19,14 @@ import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "./BaseClient.js";
 import * as core from "./core/index.js";
 
-export declare namespace OpenDexApiClient {
+export declare namespace OpendexApiClient {
     export type Options = BaseClientOptions;
 
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
-export class OpenDexApiClient {
-    protected readonly _options: NormalizedClientOptionsWithAuth<OpenDexApiClient.Options>;
+export class OpendexApiClient {
+    protected readonly _options: NormalizedClientOptionsWithAuth<OpendexApiClient.Options>;
     protected _accountV2: AccountV2Client | undefined;
     protected _autobuyV2: AutobuyV2Client | undefined;
     protected _callersV2: CallersV2Client | undefined;
@@ -43,7 +43,7 @@ export class OpenDexApiClient {
     protected _watchlistV2: WatchlistV2Client | undefined;
     protected _websocketV2: WebsocketV2Client | undefined;
 
-    constructor(options: OpenDexApiClient.Options) {
+    constructor(options: OpendexApiClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

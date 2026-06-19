@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace AccountV2Client {
     export type Options = BaseClientOptions;
@@ -47,20 +47,20 @@ export class AccountV2Client {
      *
      * @param {AccountV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.accountV2.accountGetWallets()
      */
     public accountGetWallets(
         requestOptions?: AccountV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.WalletsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__accountGetWallets(requestOptions));
     }
 
     private async __accountGetWallets(
         requestOptions?: AccountV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.WalletsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -83,18 +83,18 @@ export class AccountV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.WalletsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WalletsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -106,11 +106,11 @@ export class AccountV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UpdateWalletSelectedRequest} request
+     * @param {OpendexApi.UpdateWalletSelectedRequest} request
      * @param {AccountV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.ForbiddenError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.ForbiddenError}
      *
      * @example
      *     await client.accountV2.accountUpdateWalletSelected({
@@ -120,14 +120,14 @@ export class AccountV2Client {
      *     })
      */
     public accountUpdateWalletSelected(
-        request: OpenDexApi.UpdateWalletSelectedRequest,
+        request: OpendexApi.UpdateWalletSelectedRequest,
         requestOptions?: AccountV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__accountUpdateWalletSelected(request, requestOptions));
     }
 
     private async __accountUpdateWalletSelected(
-        request: OpenDexApi.UpdateWalletSelectedRequest,
+        request: OpendexApi.UpdateWalletSelectedRequest,
         requestOptions?: AccountV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { chain, address, ..._body } = request;
@@ -162,17 +162,17 @@ export class AccountV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new OpenDexApi.ForbiddenError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.ForbiddenError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -187,38 +187,4 @@ export class AccountV2Client {
             "/v2/account/wallets/{chain}/{address}/selected",
         );
     }
-    /**
-     * account_get_wallets live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/account/wallets`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public accountGetWalletsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = {};
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for account_get_wallets`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_BALANCE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

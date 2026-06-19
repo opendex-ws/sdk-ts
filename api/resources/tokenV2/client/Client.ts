@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace TokenV2Client {
     export type Options = BaseClientOptions;
@@ -56,17 +56,17 @@ export class TokenV2Client {
     /**
      * Proxied token image with CDN fallback chain. Responses are cached for 10 minutes.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      */
     public tokenImage(
-        request: OpenDexApi.TokenImageRequest,
+        request: OpendexApi.TokenImageRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): core.HttpResponsePromise<core.BinaryResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenImage(request, requestOptions));
     }
 
     private async __tokenImage(
-        request: OpenDexApi.TokenImageRequest,
+        request: OpendexApi.TokenImageRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<core.BinaryResponse>> {
         const { chain, address } = request;
@@ -94,12 +94,12 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -134,7 +134,7 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_MIGRATION`
      *
-     * @param {OpenDexApi.MultiTokenRequest} request
+     * @param {OpendexApi.MultiTokenRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -146,16 +146,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenMulti(
-        request: OpenDexApi.MultiTokenRequest,
+        request: OpendexApi.MultiTokenRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.MultiTokenResponse> {
+    ): core.HttpResponsePromise<OpendexApi.MultiTokenResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenMulti(request, requestOptions));
     }
 
     private async __tokenMulti(
-        request: OpenDexApi.MultiTokenRequest,
+        request: OpendexApi.MultiTokenRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.MultiTokenResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.MultiTokenResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
             url: core.url.join(
@@ -176,11 +176,11 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.MultiTokenResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.MultiTokenResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -209,10 +209,10 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_MIGRATION`
      *
-     * @param {OpenDexApi.TokenOverviewRequest} request
+     * @param {OpendexApi.TokenOverviewRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenOverview({
@@ -221,16 +221,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenOverview(
-        request: OpenDexApi.TokenOverviewRequest,
+        request: OpendexApi.TokenOverviewRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TokenInfoResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenInfoResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenOverview(request, requestOptions));
     }
 
     private async __tokenOverview(
-        request: OpenDexApi.TokenOverviewRequest,
+        request: OpendexApi.TokenOverviewRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TokenInfoResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TokenInfoResponse>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -254,18 +254,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TokenInfoResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenInfoResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -277,10 +277,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TokenAthRequest} request
+     * @param {OpendexApi.TokenAthRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenAth({
@@ -289,16 +289,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenAth(
-        request: OpenDexApi.TokenAthRequest,
+        request: OpendexApi.TokenAthRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.AthResponse> {
+    ): core.HttpResponsePromise<OpendexApi.AthResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenAth(request, requestOptions));
     }
 
     private async __tokenAth(
-        request: OpenDexApi.TokenAthRequest,
+        request: OpendexApi.TokenAthRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.AthResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.AthResponse>> {
         const { chain, address, since } = request;
         const _queryParams: Record<string, unknown> = {
             since,
@@ -324,18 +324,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.AthResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.AthResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -370,7 +370,7 @@ export class TokenV2Client {
      * - `COPY_TRADE`
      * - `USER_LIST`
      *
-     * @param {OpenDexApi.TokenCallsRequest} request
+     * @param {OpendexApi.TokenCallsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -380,16 +380,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenCalls(
-        request: OpenDexApi.TokenCallsRequest,
+        request: OpendexApi.TokenCallsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TokenCallsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenCallsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenCalls(request, requestOptions));
     }
 
     private async __tokenCalls(
-        request: OpenDexApi.TokenCallsRequest,
+        request: OpendexApi.TokenCallsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TokenCallsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TokenCallsResponse>> {
         const { chain, address, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -421,11 +421,11 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TokenCallsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenCallsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -452,10 +452,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_CANDLE`
      *
-     * @param {OpenDexApi.TokenCandlesRequest} request
+     * @param {OpendexApi.TokenCandlesRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenCandles({
@@ -465,16 +465,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenCandles(
-        request: OpenDexApi.TokenCandlesRequest,
+        request: OpendexApi.TokenCandlesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.CandlesResponse> {
+    ): core.HttpResponsePromise<OpendexApi.CandlesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenCandles(request, requestOptions));
     }
 
     private async __tokenCandles(
-        request: OpenDexApi.TokenCandlesRequest,
+        request: OpendexApi.TokenCandlesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.CandlesResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.CandlesResponse>> {
         const { chain, address, timeframe, to, count, type: type_ } = request;
         const _queryParams: Record<string, unknown> = {
             timeframe,
@@ -503,18 +503,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.CandlesResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.CandlesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -531,10 +531,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TokenDevTokensRequest} request
+     * @param {OpendexApi.TokenDevTokensRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenDevTokens({
@@ -543,16 +543,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenDevTokens(
-        request: OpenDexApi.TokenDevTokensRequest,
+        request: OpendexApi.TokenDevTokensRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.DevTokensResponse> {
+    ): core.HttpResponsePromise<OpendexApi.DevTokensResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenDevTokens(request, requestOptions));
     }
 
     private async __tokenDevTokens(
-        request: OpenDexApi.TokenDevTokensRequest,
+        request: OpendexApi.TokenDevTokensRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.DevTokensResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.DevTokensResponse>> {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -571,18 +571,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.DevTokensResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.DevTokensResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -611,10 +611,10 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_BALANCES`
      * - `TOKEN_HOLDERS_CHANGE`
      *
-     * @param {OpenDexApi.TokenHoldersRequest} request
+     * @param {OpendexApi.TokenHoldersRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenHolders({
@@ -623,16 +623,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenHolders(
-        request: OpenDexApi.TokenHoldersRequest,
+        request: OpendexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.HoldersResponse> {
+    ): core.HttpResponsePromise<OpendexApi.HoldersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenHolders(request, requestOptions));
     }
 
     private async __tokenHolders(
-        request: OpenDexApi.TokenHoldersRequest,
+        request: OpendexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.HoldersResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.HoldersResponse>> {
         const { chain, address, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -659,18 +659,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.HoldersResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.HoldersResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -687,10 +687,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TokenPairsRequest} request
+     * @param {OpendexApi.TokenPairsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenPairs({
@@ -699,16 +699,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenPairs(
-        request: OpenDexApi.TokenPairsRequest,
+        request: OpendexApi.TokenPairsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PairsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PairsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenPairs(request, requestOptions));
     }
 
     private async __tokenPairs(
-        request: OpenDexApi.TokenPairsRequest,
+        request: OpendexApi.TokenPairsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PairsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PairsResponse>> {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -727,18 +727,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.PairsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.PairsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -755,10 +755,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {OpenDexApi.TokenSafetyRequest} request
+     * @param {OpendexApi.TokenSafetyRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenSafety({
@@ -767,16 +767,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenSafety(
-        request: OpenDexApi.TokenSafetyRequest,
+        request: OpendexApi.TokenSafetyRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.SafetyResponse> {
+    ): core.HttpResponsePromise<OpendexApi.SafetyResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenSafety(request, requestOptions));
     }
 
     private async __tokenSafety(
-        request: OpenDexApi.TokenSafetyRequest,
+        request: OpendexApi.TokenSafetyRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.SafetyResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.SafetyResponse>> {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -795,18 +795,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.SafetyResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.SafetyResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -835,10 +835,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_STATS`
      *
-     * @param {OpenDexApi.TokenStatsRequest} request
+     * @param {OpendexApi.TokenStatsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenStats({
@@ -847,16 +847,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenStats(
-        request: OpenDexApi.TokenStatsRequest,
+        request: OpendexApi.TokenStatsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.StandaloneStatsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.StandaloneStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenStats(request, requestOptions));
     }
 
     private async __tokenStats(
-        request: OpenDexApi.TokenStatsRequest,
+        request: OpendexApi.TokenStatsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.StandaloneStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.StandaloneStatsResponse>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -880,21 +880,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.StandaloneStatsResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.StandaloneStatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -921,10 +918,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_TOP_TRADERS`
      *
-     * @param {OpenDexApi.TokenTradersRequest} request
+     * @param {OpendexApi.TokenTradersRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenTraders({
@@ -933,16 +930,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenTraders(
-        request: OpenDexApi.TokenTradersRequest,
+        request: OpendexApi.TokenTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradersResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenTraders(request, requestOptions));
     }
 
     private async __tokenTraders(
-        request: OpenDexApi.TokenTradersRequest,
+        request: OpendexApi.TokenTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradersResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradersResponse>> {
         const { chain, address, page, limit, timeRange } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -970,18 +967,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradersResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradersResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1008,10 +1005,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_SWAPS`
      *
-     * @param {OpenDexApi.TokenTradesRequest} request
+     * @param {OpendexApi.TokenTradesRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenTrades({
@@ -1021,16 +1018,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenTrades(
-        request: OpenDexApi.TokenTradesRequest,
+        request: OpendexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.TradesResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TradesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenTrades(request, requestOptions));
     }
 
     private async __tokenTrades(
-        request: OpenDexApi.TokenTradesRequest,
+        request: OpendexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.TradesResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TradesResponse>> {
         const { chain, address, page, limit, type: type_, minUsd, maxUsd, maker, includeOutlier } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1062,18 +1059,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.TradesResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TradesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1088,312 +1085,4 @@ export class TokenV2Client {
             "/v2/token/{chain}/{address}/trades",
         );
     }
-    /**
-     * Each requested token should use per-token live topics. Current generator cannot bind a body array to topic params.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `POST /v2/token/multi`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenMultiLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.MultiTokenRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_multi`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:price`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:stats`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:holders`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:migration`,
-        ];
-        const messages = [
-            "TOKEN_PRICE",
-            "TOKEN_STATS",
-            "TOKEN_HOLDER_COUNT",
-            "TOKEN_MIGRATION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Covers price, market cap, liquidity, stats, holder count, and migration. ATH, favourite status, socials, taxes, and safety-like fields are not live.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenOverviewLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenOverviewRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_overview`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:price`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:stats`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:holders`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:migration`,
-        ];
-        const messages = [
-            "TOKEN_PRICE",
-            "TOKEN_STATS",
-            "TOKEN_HOLDER_COUNT",
-            "TOKEN_MIGRATION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Broad call streams can be filtered by token. A token-scoped caller topic is missing.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}/calls`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenCallsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenCallsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_calls`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `watchlist:builtin`,
-            `watchlist:wallets`,
-            `watchlist:tg`,
-            `watchlist:lists`,
-        ];
-        const messages = [
-            "BUILTIN",
-            "TELEGRAM",
-            "COPY_TRADE",
-            "USER_LIST",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * token_candles live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}/candles`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenCandlesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenCandlesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_candles`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:candle:${resolveTopicParam("timeframe")}`,
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:candle:${resolveTopicParam("timeframe")}:${resolveTopicParam("type")}`,
-        ];
-        const messages = [
-            "TOKEN_CANDLE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * token_holders live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}/holders`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenHoldersLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenHoldersRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_holders`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:holders`,
-        ];
-        const messages = [
-            "TOKEN_HOLDER_COUNT",
-            "TOKEN_HOLDER_BALANCES",
-            "TOKEN_HOLDERS_CHANGE",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * Current baseline covers live stats, price, market cap, liquidity, slippage, and migration progress. ATH and favourite status remain REST-only.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}/stats`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenStatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenStatsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_stats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:stats`,
-        ];
-        const messages = [
-            "TOKEN_STATS",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * token_traders live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}/traders`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenTradersLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenTradersRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_traders`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:top_traders`,
-        ];
-        const messages = [
-            "TOKEN_TOP_TRADERS",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
-
-    /**
-     * token_trades live WebSocket subscriptions.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/token/{chain}/{address}/trades`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public tokenTradesLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.TokenTradesRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for token_trades`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `token:${resolveTopicParam("chain")}:${resolveTopicParam("address")}:swaps`,
-        ];
-        const messages = [
-            "TOKEN_SWAPS",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

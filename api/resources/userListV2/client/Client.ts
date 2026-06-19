@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace UserListV2Client {
     export type Options = BaseClientOptions;
@@ -52,25 +52,25 @@ export class UserListV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserListListRequest} request
+     * @param {OpendexApi.UserListListRequest} request
      * @param {UserListV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userListV2.userListList()
      */
     public userListList(
-        request: OpenDexApi.UserListListRequest = {},
+        request: OpendexApi.UserListListRequest = {},
         requestOptions?: UserListV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedUserListResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedUserListResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userListList(request, requestOptions));
     }
 
     private async __userListList(
-        request: OpenDexApi.UserListListRequest = {},
+        request: OpendexApi.UserListListRequest = {},
         requestOptions?: UserListV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedUserListResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedUserListResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -102,21 +102,18 @@ export class UserListV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.PaginatedUserListResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.PaginatedUserListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -128,10 +125,10 @@ export class UserListV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CreateUserListRequest} request
+     * @param {OpendexApi.CreateUserListRequest} request
      * @param {UserListV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.userListV2.userListCreate({
@@ -140,16 +137,16 @@ export class UserListV2Client {
      *     })
      */
     public userListCreate(
-        request: OpenDexApi.CreateUserListRequest,
+        request: OpendexApi.CreateUserListRequest,
         requestOptions?: UserListV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userListCreate(request, requestOptions));
     }
 
     private async __userListCreate(
-        request: OpenDexApi.CreateUserListRequest,
+        request: OpendexApi.CreateUserListRequest,
         requestOptions?: UserListV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -175,18 +172,18 @@ export class UserListV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -198,11 +195,11 @@ export class UserListV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserListUpdateRequest} request
+     * @param {OpendexApi.UserListUpdateRequest} request
      * @param {UserListV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userListV2.userListUpdate({
@@ -214,16 +211,16 @@ export class UserListV2Client {
      *     })
      */
     public userListUpdate(
-        request: OpenDexApi.UserListUpdateRequest,
+        request: OpendexApi.UserListUpdateRequest,
         requestOptions?: UserListV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userListUpdate(request, requestOptions));
     }
 
     private async __userListUpdate(
-        request: OpenDexApi.UserListUpdateRequest,
+        request: OpendexApi.UserListUpdateRequest,
         requestOptions?: UserListV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { id, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -250,23 +247,23 @@ export class UserListV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -278,11 +275,11 @@ export class UserListV2Client {
     }
 
     /**
-     * @param {OpenDexApi.UserListDeleteRequest} request
+     * @param {OpendexApi.UserListDeleteRequest} request
      * @param {UserListV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.userListV2.userListDelete({
@@ -290,16 +287,16 @@ export class UserListV2Client {
      *     })
      */
     public userListDelete(
-        request: OpenDexApi.UserListDeleteRequest,
+        request: OpendexApi.UserListDeleteRequest,
         requestOptions?: UserListV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
+    ): core.HttpResponsePromise<OpendexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userListDelete(request, requestOptions));
     }
 
     private async __userListDelete(
-        request: OpenDexApi.UserListDeleteRequest,
+        request: OpendexApi.UserListDeleteRequest,
         requestOptions?: UserListV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.IdResponse>> {
         const { id } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -323,23 +320,23 @@ export class UserListV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,

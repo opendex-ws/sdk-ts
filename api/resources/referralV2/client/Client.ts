@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace ReferralV2Client {
     export type Options = BaseClientOptions;
@@ -46,10 +46,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WithdrawRequest} request
+     * @param {OpendexApi.WithdrawRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
      *     await client.referralV2.referralCashback({
@@ -58,16 +58,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralCashback(
-        request: OpenDexApi.WithdrawRequest,
+        request: OpendexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.V2WithdrawResponse> {
+    ): core.HttpResponsePromise<OpendexApi.V2WithdrawResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralCashback(request, requestOptions));
     }
 
     private async __referralCashback(
-        request: OpenDexApi.WithdrawRequest,
+        request: OpendexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.V2WithdrawResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.V2WithdrawResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -93,18 +93,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -118,20 +118,20 @@ export class ReferralV2Client {
     /**
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetCode()
      */
     public referralGetCode(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ReferralCodeResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ReferralCodeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetCode(requestOptions));
     }
 
     private async __referralGetCode(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ReferralCodeResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ReferralCodeResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -154,18 +154,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ReferralCodeResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ReferralCodeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -177,25 +177,25 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {OpenDexApi.ReferralGetCommissionsRequest} request
+     * @param {OpendexApi.ReferralGetCommissionsRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetCommissions()
      */
     public referralGetCommissions(
-        request: OpenDexApi.ReferralGetCommissionsRequest = {},
+        request: OpendexApi.ReferralGetCommissionsRequest = {},
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedCommissionResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedCommissionResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetCommissions(request, requestOptions));
     }
 
     private async __referralGetCommissions(
-        request: OpenDexApi.ReferralGetCommissionsRequest = {},
+        request: OpendexApi.ReferralGetCommissionsRequest = {},
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedCommissionResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedCommissionResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -228,7 +228,7 @@ export class ReferralV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedCommissionResponse,
+                data: _response.body as OpendexApi.PaginatedCommissionResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -236,12 +236,12 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -255,20 +255,20 @@ export class ReferralV2Client {
     /**
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetCommissionsSummary()
      */
     public referralGetCommissionsSummary(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.CommissionSummaryResponse> {
+    ): core.HttpResponsePromise<OpendexApi.CommissionSummaryResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetCommissionsSummary(requestOptions));
     }
 
     private async __referralGetCommissionsSummary(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.CommissionSummaryResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.CommissionSummaryResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -291,21 +291,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.CommissionSummaryResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.CommissionSummaryResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -322,10 +319,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {OpenDexApi.ReferralGetFeeRateRequest} request
+     * @param {OpendexApi.ReferralGetFeeRateRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetFeeRate({
@@ -333,16 +330,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralGetFeeRate(
-        request: OpenDexApi.ReferralGetFeeRateRequest,
+        request: OpendexApi.ReferralGetFeeRateRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.FeeRateResponse> {
+    ): core.HttpResponsePromise<OpendexApi.FeeRateResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetFeeRate(request, requestOptions));
     }
 
     private async __referralGetFeeRate(
-        request: OpenDexApi.ReferralGetFeeRateRequest,
+        request: OpendexApi.ReferralGetFeeRateRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.FeeRateResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.FeeRateResponse>> {
         const { chain } = request;
         const _queryParams: Record<string, unknown> = {
             chain,
@@ -373,18 +370,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.FeeRateResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.FeeRateResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -398,20 +395,20 @@ export class ReferralV2Client {
     /**
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.referralV2.referralGetReferrer()
      */
     public referralGetReferrer(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ReferrerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ReferrerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetReferrer(requestOptions));
     }
 
     private async __referralGetReferrer(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ReferrerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ReferrerResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -434,18 +431,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.ReferrerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ReferrerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -457,11 +454,11 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {OpenDexApi.SetReferrerRequest} request
+     * @param {OpendexApi.SetReferrerRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.referralV2.referralSetReferrer({
@@ -469,14 +466,14 @@ export class ReferralV2Client {
      *     })
      */
     public referralSetReferrer(
-        request: OpenDexApi.SetReferrerRequest,
+        request: OpendexApi.SetReferrerRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__referralSetReferrer(request, requestOptions));
     }
 
     private async __referralSetReferrer(
-        request: OpenDexApi.SetReferrerRequest,
+        request: OpendexApi.SetReferrerRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -510,17 +507,17 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -532,10 +529,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {OpenDexApi.ReferralResolveCodeRequest} request
+     * @param {OpendexApi.ReferralResolveCodeRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.referralV2.referralResolveCode({
@@ -543,16 +540,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralResolveCode(
-        request: OpenDexApi.ReferralResolveCodeRequest,
+        request: OpendexApi.ReferralResolveCodeRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.ResolvedReferralResponse> {
+    ): core.HttpResponsePromise<OpendexApi.ResolvedReferralResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralResolveCode(request, requestOptions));
     }
 
     private async __referralResolveCode(
-        request: OpenDexApi.ReferralResolveCodeRequest,
+        request: OpendexApi.ReferralResolveCodeRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.ResolvedReferralResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.ResolvedReferralResponse>> {
         const { code } = request;
         const _queryParams: Record<string, unknown> = {
             code,
@@ -578,21 +575,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpenDexApi.ResolvedReferralResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.ResolvedReferralResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -604,10 +598,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {OpenDexApi.WithdrawRequest} request
+     * @param {OpendexApi.WithdrawRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
      *     await client.referralV2.referralWithdraw({
@@ -616,16 +610,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralWithdraw(
-        request: OpenDexApi.WithdrawRequest,
+        request: OpendexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.V2WithdrawResponse> {
+    ): core.HttpResponsePromise<OpendexApi.V2WithdrawResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralWithdraw(request, requestOptions));
     }
 
     private async __referralWithdraw(
-        request: OpenDexApi.WithdrawRequest,
+        request: OpendexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.V2WithdrawResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.V2WithdrawResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -651,18 +645,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpenDexApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpenDexApi.BadRequestError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,

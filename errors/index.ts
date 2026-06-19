@@ -1,2 +1,2 @@
-export { OpenDexApiError } from "./OpenDexApiError.js";
-export { OpenDexApiTimeoutError } from "./OpenDexApiTimeoutError.js";
+export { OpendexApiError } from "./OpendexApiError.js";
+export { OpendexApiTimeoutError } from "./OpendexApiTimeoutError.js";

@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as OpenDexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace CallersV2Client {
     export type Options = BaseClientOptions;
@@ -35,23 +35,23 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CallersListBuiltinRequest} request
+     * @param {OpendexApi.CallersListBuiltinRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.callersV2.callersListBuiltin()
      */
     public callersListBuiltin(
-        request: OpenDexApi.CallersListBuiltinRequest = {},
+        request: OpendexApi.CallersListBuiltinRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedBuiltinCallerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedBuiltinCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListBuiltin(request, requestOptions));
     }
 
     private async __callersListBuiltin(
-        request: OpenDexApi.CallersListBuiltinRequest = {},
+        request: OpendexApi.CallersListBuiltinRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedBuiltinCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedBuiltinCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -79,13 +79,13 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedBuiltinCallerResponse,
+                data: _response.body as OpendexApi.PaginatedBuiltinCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpenDexApiError({
+            throw new errors.OpendexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -111,11 +111,11 @@ export class CallersV2Client {
      * - `NEW` and `ACTIVE` filters require authentication to see user-specific callers.
      * - Authenticated users can pass `builtinOnly=true` to any filter to get built-in callers instead of their own.
      *
-     * @param {OpenDexApi.CallersLeaderboardRequest} request
+     * @param {OpendexApi.CallersLeaderboardRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
-     * @throws {@link OpenDexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.callersV2.callersLeaderboard({
@@ -123,16 +123,16 @@ export class CallersV2Client {
      *     })
      */
     public callersLeaderboard(
-        request: OpenDexApi.CallersLeaderboardRequest,
+        request: OpendexApi.CallersLeaderboardRequest,
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedLeaderboardResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedLeaderboardResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersLeaderboard(request, requestOptions));
     }
 
     private async __callersLeaderboard(
-        request: OpenDexApi.CallersLeaderboardRequest,
+        request: OpendexApi.CallersLeaderboardRequest,
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedLeaderboardResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedLeaderboardResponse>> {
         const {
             page,
             limit,
@@ -192,7 +192,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedLeaderboardResponse,
+                data: _response.body as OpendexApi.PaginatedLeaderboardResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -200,17 +200,17 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new OpenDexApi.NotFoundError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -222,25 +222,25 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CallersListSendersRequest} request
+     * @param {OpendexApi.CallersListSendersRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListSenders()
      */
     public callersListSenders(
-        request: OpenDexApi.CallersListSendersRequest = {},
+        request: OpendexApi.CallersListSendersRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedCallerSenderResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedCallerSenderResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListSenders(request, requestOptions));
     }
 
     private async __callersListSenders(
-        request: OpenDexApi.CallersListSendersRequest = {},
+        request: OpendexApi.CallersListSendersRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedCallerSenderResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedCallerSenderResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -273,7 +273,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedCallerSenderResponse,
+                data: _response.body as OpendexApi.PaginatedCallerSenderResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -281,12 +281,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -310,25 +310,25 @@ export class CallersV2Client {
      * Related messages:
      * - `USER_TG_ACTION`
      *
-     * @param {OpenDexApi.CallersListTelegramChatsRequest} request
+     * @param {OpendexApi.CallersListTelegramChatsRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListTelegramChats()
      */
     public callersListTelegramChats(
-        request: OpenDexApi.CallersListTelegramChatsRequest = {},
+        request: OpendexApi.CallersListTelegramChatsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedTelegramChatCallerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedTelegramChatCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListTelegramChats(request, requestOptions));
     }
 
     private async __callersListTelegramChats(
-        request: OpenDexApi.CallersListTelegramChatsRequest = {},
+        request: OpendexApi.CallersListTelegramChatsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTelegramChatCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedTelegramChatCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -361,7 +361,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedTelegramChatCallerResponse,
+                data: _response.body as OpendexApi.PaginatedTelegramChatCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -369,12 +369,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -386,25 +386,25 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CallersListUserListsRequest} request
+     * @param {OpendexApi.CallersListUserListsRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListUserLists()
      */
     public callersListUserLists(
-        request: OpenDexApi.CallersListUserListsRequest = {},
+        request: OpendexApi.CallersListUserListsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedUserListCallerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedUserListCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListUserLists(request, requestOptions));
     }
 
     private async __callersListUserLists(
-        request: OpenDexApi.CallersListUserListsRequest = {},
+        request: OpendexApi.CallersListUserListsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedUserListCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedUserListCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -437,7 +437,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedUserListCallerResponse,
+                data: _response.body as OpendexApi.PaginatedUserListCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -445,12 +445,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -462,25 +462,25 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {OpenDexApi.CallersListWalletsRequest} request
+     * @param {OpendexApi.CallersListWalletsRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListWallets()
      */
     public callersListWallets(
-        request: OpenDexApi.CallersListWalletsRequest = {},
+        request: OpendexApi.CallersListWalletsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpenDexApi.PaginatedWalletCallerResponse> {
+    ): core.HttpResponsePromise<OpendexApi.PaginatedWalletCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListWallets(request, requestOptions));
     }
 
     private async __callersListWallets(
-        request: OpenDexApi.CallersListWalletsRequest = {},
+        request: OpendexApi.CallersListWalletsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedWalletCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.PaginatedWalletCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -513,7 +513,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as OpenDexApi.PaginatedWalletCallerResponse,
+                data: _response.body as OpendexApi.PaginatedWalletCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -521,12 +521,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpenDexApi.UnauthorizedError(
-                        _response.error.body as OpenDexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.OpenDexApiError({
+                    throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -536,39 +536,4 @@ export class CallersV2Client {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/callers/wallets");
     }
-    /**
-     * Telegram chat connection/title actions can affect the catalog; no paginated catalog payload exists.
-     *
-     * Subscribes the provided WebSocket v2 socket to the topics related to `GET /v2/callers/telegram-chats`.
-     * The socket lifecycle remains owned by the caller.
-     */
-    public callersListTelegramChatsLive(
-        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
-        request: OpenDexApi.CallersListTelegramChatsRequest,
-        args: { topicParams?: Record<string, string | number | boolean> } = {},
-    ): { topics: string[]; messages: string[] } {
-        const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
-        const topicParams = args.topicParams ?? {};
-        const resolveTopicParam = (name: string): string => {
-            const value = requestValues[name] ?? topicParams[name];
-            if (value == null) {
-                throw new Error(`Missing WebSocket topic param "${name}" for callers_list_telegram_chats`);
-            }
-            return String(value);
-        };
-        const topics = [
-            `user:${resolveTopicParam("userId")}`,
-        ];
-        const messages = [
-            "USER_TG_ACTION",
-        ];
-        for (const topic of topics) {
-            socket.sendSubscribe({
-                type: "subscribe",
-                topic,
-            });
-        }
-        return { topics, messages };
-    }
-
 }

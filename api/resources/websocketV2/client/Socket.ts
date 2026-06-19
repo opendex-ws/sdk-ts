@@ -2,7 +2,7 @@
 
 import * as core from "../../../../core/index.js";
 import { fromJson, toJson } from "../../../../core/json.js";
-import type * as OpenDexApi from "../../../index.js";
+import type * as OpendexApi from "../../../index.js";
 
 export declare namespace WebsocketV2Socket {
     export interface Args {
@@ -10,55 +10,87 @@ export declare namespace WebsocketV2Socket {
     }
 
     export type Response =
-        | OpenDexApi.WsAuthSuccessControl
-        | OpenDexApi.WsAuthErrorControl
-        | OpenDexApi.WsSubscribedControl
-        | OpenDexApi.WsErrorControl
-        | OpenDexApi.WsUnsubscribedControl
-        | OpenDexApi.WsPongControl
-        | OpenDexApi.WsPegPricesEventMessage
-        | OpenDexApi.WsTokenCandleEventMessage
-        | OpenDexApi.WsTokenPriceEventMessage
-        | OpenDexApi.WsTokenStatsEventMessage
-        | OpenDexApi.WsTokenSwapsEventMessage
-        | OpenDexApi.WsTokenHolderCountEventMessage
-        | OpenDexApi.WsTokenHolderBalancesEventMessage
-        | OpenDexApi.WsTokenHoldersChangeEventMessage
-        | OpenDexApi.WsTokenTopTradersEventMessage
-        | OpenDexApi.WsTokenMigrationEventMessage
-        | OpenDexApi.WsUserTradeUpdateEventMessage
-        | OpenDexApi.WsUserTradeUpdateErrorEventMessage
-        | OpenDexApi.WsUserSolSwapQuickConfirmEventMessage
-        | OpenDexApi.WsUserBalanceEventMessage
-        | OpenDexApi.WsUserTradesUpdateEventMessage
-        | OpenDexApi.WsUserTgQrLoginEventMessage
-        | OpenDexApi.WsUserTgActionEventMessage
-        | OpenDexApi.WsBuiltinEventMessage
-        | OpenDexApi.WsTelegramEventMessage
-        | OpenDexApi.WsCopyTradeEventMessage
-        | OpenDexApi.WsUserListEventMessage
-        | OpenDexApi.WsScannerTokensEventMessage
-        | OpenDexApi.WsScannerUpdateEventMessage
-        | OpenDexApi.WsScannerNewTokenEventMessage
-        | OpenDexApi.WsScannerRemoveEventMessage;
+        | OpendexApi.WsAuthSuccessControl
+        | OpendexApi.WsAuthErrorControl
+        | OpendexApi.WsSubscribedControl
+        | OpendexApi.WsErrorControl
+        | OpendexApi.WsUnsubscribedControl
+        | OpendexApi.WsPongControl
+        | OpendexApi.WsPegPricesEventMessage
+        | OpendexApi.WsTokenCandleEventMessage
+        | OpendexApi.WsTokenPriceEventMessage
+        | OpendexApi.WsTokenStatsEventMessage
+        | OpendexApi.WsTokenSwapsEventMessage
+        | OpendexApi.WsTokenHolderCountEventMessage
+        | OpendexApi.WsTokenHolderBalancesEventMessage
+        | OpendexApi.WsTokenHoldersChangeEventMessage
+        | OpendexApi.WsTokenTopTradersEventMessage
+        | OpendexApi.WsTokenMigrationEventMessage
+        | OpendexApi.WsUserTradeUpdateEventMessage
+        | OpendexApi.WsUserTradeUpdateErrorEventMessage
+        | OpendexApi.WsUserSolSwapQuickConfirmEventMessage
+        | OpendexApi.WsUserBalanceEventMessage
+        | OpendexApi.WsUserTradesUpdateEventMessage
+        | OpendexApi.WsUserTgQrLoginEventMessage
+        | OpendexApi.WsUserTgActionEventMessage
+        | OpendexApi.WsBuiltinEventMessage
+        | OpendexApi.WsTelegramEventMessage
+        | OpendexApi.WsCopyTradeEventMessage
+        | OpendexApi.WsUserListEventMessage
+        | OpendexApi.WsScannerTokensEventMessage
+        | OpendexApi.WsScannerUpdateEventMessage
+        | OpendexApi.WsScannerNewTokenEventMessage
+        | OpendexApi.WsScannerRemoveEventMessage;
     type EventHandlers = {
         open?: () => void;
         message?: (message: Response) => void;
         close?: (event: core.CloseEvent) => void;
         error?: (error: Error) => void;
     };
+    export type SubscribeArgs = Omit<OpendexApi.WsSubscribeCommand, "type">;
+    export type UnsubscribeArgs = Omit<OpendexApi.WsUnsubscribeCommand, "type">;
+
+    export interface LifecycleRequestOptions {
+        timeoutMs?: number;
+    }
+
+    export interface Subscription {
+        requestId: string;
+        subId: string;
+        topic: string;
+        onMessage: (callback: (message: WebsocketV2Socket.Response) => void) => () => void;
+        unsubscribe: (
+            args?: Omit<WebsocketV2Socket.UnsubscribeArgs, "subId">,
+            options?: WebsocketV2Socket.LifecycleRequestOptions,
+        ) => Promise<void>;
+    }
 }
 
 export class WebsocketV2Socket {
     public readonly socket: core.ReconnectingWebSocket;
     protected readonly eventHandlers: WebsocketV2Socket.EventHandlers = {};
+    private lifecycleRequestCounter: number = 0;
+    private readonly pendingLifecycleRequests: Map<
+        string,
+        {
+            resolve: (message: WebsocketV2Socket.Response) => void;
+            reject: (error: Error) => void;
+            timeout: ReturnType<typeof setTimeout> | undefined;
+        }
+    > = new Map();
+    private readonly lifecycleSubscriptions: Map<
+        string,
+        { topic: string; onMessage: Set<(message: WebsocketV2Socket.Response) => void> }
+    > = new Map();
     private handleOpen: () => void = () => {
         this.eventHandlers.open?.();
     };
     private handleMessage: (event: { data: string }) => void = (event) => {
         const data = fromJson(event.data);
 
-        this.eventHandlers.message?.(data as WebsocketV2Socket.Response);
+        const message = data as WebsocketV2Socket.Response;
+        this.handleLifecycleMessage(message);
+        this.eventHandlers.message?.(message);
     };
     private handleClose: (event: core.CloseEvent) => void = (event) => {
         this.eventHandlers.close?.(event);
@@ -98,27 +130,27 @@ export class WebsocketV2Socket {
         this.eventHandlers[event] = callback;
     }
 
-    public sendAuth(message: OpenDexApi.WsAuthCommand): void {
+    public sendAuth(message: OpendexApi.WsAuthCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void {
+    public sendSubscribe(message: OpendexApi.WsSubscribeCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendUnsubscribe(message: OpenDexApi.WsUnsubscribeCommand): void {
+    public sendUnsubscribe(message: OpendexApi.WsUnsubscribeCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendTgQrLogin(message: OpenDexApi.WsTgQrLoginCommand): void {
+    public sendTgQrLogin(message: OpendexApi.WsTgQrLoginCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendPing(message: OpenDexApi.WsPingCommand): void {
+    public sendPing(message: OpendexApi.WsPingCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
@@ -175,6 +207,152 @@ export class WebsocketV2Socket {
         }
     }
 
+    /** Subscribe to a topic and wait for the lifecycle acknowledgement. The returned subscription exposes a routed onMessage hook and an unsubscribe handle. */
+    public async subscribe(
+        message: WebsocketV2Socket.SubscribeArgs,
+        options: WebsocketV2Socket.LifecycleRequestOptions = {},
+    ): Promise<WebsocketV2Socket.Subscription> {
+        this.assertSocketIsOpen();
+        const requestId = message.requestId ?? this.nextLifecycleRequestId();
+        const responsePromise = this.waitForLifecycleResponse(requestId, options.timeoutMs);
+        this.sendSubscribe({ ...message, type: "subscribe", requestId: requestId } as OpendexApi.WsSubscribeCommand);
+        const response = await responsePromise;
+        const subId = this.readLifecyclePath(response, "$.subId");
+        const topic = this.readLifecyclePath(response, "$.topic") ?? message.topic;
+        if (typeof subId !== "string") {
+            throw new Error("WebSocket subscribe response did not include a subId.");
+        }
+
+        if (typeof topic !== "string") {
+            throw new Error("WebSocket subscribe response did not include a topic.");
+        }
+
+        const state = {
+            topic,
+            onMessage: new Set<(message: WebsocketV2Socket.Response) => void>(),
+        };
+        this.lifecycleSubscriptions.set(subId, state);
+        return {
+            requestId,
+            subId,
+            topic,
+            onMessage: (callback) => {
+                state.onMessage.add(callback);
+                return () => {
+                    state.onMessage.delete(callback);
+                };
+            },
+            unsubscribe: (args = {}, unsubscribeOptions = {}) =>
+                this.unsubscribe({ ...args, subId }, unsubscribeOptions),
+        };
+    }
+
+    /** Unsubscribe by subId and wait for the lifecycle acknowledgement. */
+    public async unsubscribe(
+        message: WebsocketV2Socket.UnsubscribeArgs,
+        options: WebsocketV2Socket.LifecycleRequestOptions = {},
+    ): Promise<void> {
+        this.assertSocketIsOpen();
+        const requestId = message.requestId ?? this.nextLifecycleRequestId();
+        const responsePromise = this.waitForLifecycleResponse(requestId, options.timeoutMs);
+        this.sendUnsubscribe({
+            ...message,
+            type: "unsubscribe",
+            requestId: requestId,
+        } as OpendexApi.WsUnsubscribeCommand);
+        const response = await responsePromise;
+        const subId = this.readLifecyclePath(response, "$.subId") ?? message.subId;
+        if (typeof subId === "string") {
+            this.lifecycleSubscriptions.delete(subId);
+        }
+    }
+
+    private handleLifecycleMessage(message: WebsocketV2Socket.Response): void {
+        const messageType = this.readLifecyclePath(message, "$.type");
+        const requestId = this.readLifecyclePath(message, "$.requestId");
+        if (typeof requestId === "string") {
+            const pending = this.pendingLifecycleRequests.get(requestId);
+            if (pending != null) {
+                this.pendingLifecycleRequests.delete(requestId);
+                if (pending.timeout != null) {
+                    clearTimeout(pending.timeout);
+                }
+
+                if (messageType === "error") {
+                    const errorMessage = this.readLifecyclePath(message, "$.message");
+                    pending.reject(
+                        new Error(
+                            typeof errorMessage === "string" ? errorMessage : "WebSocket lifecycle request failed.",
+                        ),
+                    );
+                    return;
+                }
+
+                if (messageType === "subscribed" || messageType === "unsubscribed") {
+                    pending.resolve(message);
+                    return;
+                }
+            }
+        }
+
+        if (messageType === "subscribed" || messageType === "unsubscribed" || messageType === "error") {
+            return;
+        }
+
+        const topic = this.readLifecyclePath(message, "$.topic");
+        if (typeof topic !== "string") {
+            return;
+        }
+
+        for (const subscription of this.lifecycleSubscriptions.values()) {
+            if (subscription.topic !== topic) {
+                continue;
+            }
+
+            for (const callback of subscription.onMessage) {
+                callback(message);
+            }
+        }
+    }
+
+    private waitForLifecycleResponse(
+        requestId: string,
+        timeoutMs: number | undefined,
+    ): Promise<WebsocketV2Socket.Response> {
+        return new Promise((resolve, reject) => {
+            const timeout =
+                timeoutMs == null
+                    ? undefined
+                    : setTimeout(() => {
+                          this.pendingLifecycleRequests.delete(requestId);
+                          reject(new Error(`Timed out waiting for WebSocket lifecycle response ${requestId}.`));
+                      }, timeoutMs);
+            this.pendingLifecycleRequests.set(requestId, { resolve, reject, timeout });
+        });
+    }
+
+    private nextLifecycleRequestId(): string {
+        this.lifecycleRequestCounter += 1;
+        return `ws-${Date.now()}-${this.lifecycleRequestCounter}`;
+    }
+
+    private readLifecyclePath(message: unknown, path: string): unknown {
+        if (!path.startsWith("$.")) {
+            return undefined;
+        }
+
+        let value: unknown = message;
+        for (const segment of path.slice(2).split(".")) {
+            if (value == null || typeof value !== "object") {
+                return undefined;
+            }
+
+            value = (value as Record<string, unknown>)[segment];
+        }
+
+        return value;
+    }
+
     /** Send a binary payload to the websocket. */
     protected sendBinary(payload: ArrayBuffer | Blob | ArrayBufferView): void {
         this.socket.send(payload);
@@ -183,11 +361,11 @@ export class WebsocketV2Socket {
     /** Send a JSON payload to the websocket. */
     protected sendJson(
         payload:
-            | OpenDexApi.WsAuthCommand
-            | OpenDexApi.WsSubscribeCommand
-            | OpenDexApi.WsUnsubscribeCommand
-            | OpenDexApi.WsTgQrLoginCommand
-            | OpenDexApi.WsPingCommand,
+            | OpendexApi.WsAuthCommand
+            | OpendexApi.WsSubscribeCommand
+            | OpendexApi.WsUnsubscribeCommand
+            | OpendexApi.WsTgQrLoginCommand
+            | OpendexApi.WsPingCommand,
     ): void {
         const jsonPayload = toJson(payload);
         this.socket.send(jsonPayload);
