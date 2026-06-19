@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace WatchlistV2Client {
     export type Options = BaseClientOptions;
@@ -56,10 +56,10 @@ export class WatchlistV2Client {
      * Related messages:
      * - `BUILTIN`
      *
-     * @param {DrakulaTradeApi.WatchlistGetBuiltinCallsRequest} request
+     * @param {OpenDexApi.WatchlistGetBuiltinCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetBuiltinCalls({
@@ -72,16 +72,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetBuiltinCalls(
-        request: DrakulaTradeApi.WatchlistGetBuiltinCallsRequest = {},
+        request: OpenDexApi.WatchlistGetBuiltinCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetBuiltinCalls(request, requestOptions));
     }
 
     private async __watchlistGetBuiltinCalls(
-        request: DrakulaTradeApi.WatchlistGetBuiltinCallsRequest = {},
+        request: OpenDexApi.WatchlistGetBuiltinCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -130,7 +130,7 @@ export class WatchlistV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WatchlistCallResponse,
+                data: _response.body as OpenDexApi.WatchlistCallResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -138,12 +138,12 @@ export class WatchlistV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -168,11 +168,11 @@ export class WatchlistV2Client {
      * Related messages:
      * - `COPY_TRADE`
      *
-     * @param {DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest} request
+     * @param {OpenDexApi.WatchlistGetCopyTradeCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetCopyTradeCalls({
@@ -185,16 +185,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetCopyTradeCalls(
-        request: DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest = {},
+        request: OpenDexApi.WatchlistGetCopyTradeCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetCopyTradeCalls(request, requestOptions));
     }
 
     private async __watchlistGetCopyTradeCalls(
-        request: DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest = {},
+        request: OpenDexApi.WatchlistGetCopyTradeCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -248,7 +248,7 @@ export class WatchlistV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WatchlistCallResponse,
+                data: _response.body as OpenDexApi.WatchlistCallResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -256,17 +256,17 @@ export class WatchlistV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -291,11 +291,11 @@ export class WatchlistV2Client {
      * Related messages:
      * - `TELEGRAM`
      *
-     * @param {DrakulaTradeApi.WatchlistGetTelegramCallsRequest} request
+     * @param {OpenDexApi.WatchlistGetTelegramCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetTelegramCalls({
@@ -308,16 +308,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetTelegramCalls(
-        request: DrakulaTradeApi.WatchlistGetTelegramCallsRequest = {},
+        request: OpenDexApi.WatchlistGetTelegramCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetTelegramCalls(request, requestOptions));
     }
 
     private async __watchlistGetTelegramCalls(
-        request: DrakulaTradeApi.WatchlistGetTelegramCallsRequest = {},
+        request: OpenDexApi.WatchlistGetTelegramCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -371,7 +371,7 @@ export class WatchlistV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WatchlistCallResponse,
+                data: _response.body as OpenDexApi.WatchlistCallResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -379,17 +379,17 @@ export class WatchlistV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -414,11 +414,11 @@ export class WatchlistV2Client {
      * Related messages:
      * - `USER_LIST`
      *
-     * @param {DrakulaTradeApi.WatchlistGetUserListCallsRequest} request
+     * @param {OpenDexApi.WatchlistGetUserListCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.watchlistV2.watchlistGetUserListCalls({
@@ -431,16 +431,16 @@ export class WatchlistV2Client {
      *     })
      */
     public watchlistGetUserListCalls(
-        request: DrakulaTradeApi.WatchlistGetUserListCallsRequest = {},
+        request: OpenDexApi.WatchlistGetUserListCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistCallResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WatchlistCallResponse> {
         return core.HttpResponsePromise.fromPromise(this.__watchlistGetUserListCalls(request, requestOptions));
     }
 
     private async __watchlistGetUserListCalls(
-        request: DrakulaTradeApi.WatchlistGetUserListCallsRequest = {},
+        request: OpenDexApi.WatchlistGetUserListCallsRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistCallResponse>> {
         const {
             callerId,
             minPrice,
@@ -494,7 +494,7 @@ export class WatchlistV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WatchlistCallResponse,
+                data: _response.body as OpenDexApi.WatchlistCallResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -502,17 +502,17 @@ export class WatchlistV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -529,8 +529,8 @@ export class WatchlistV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public watchlistGetBuiltinCallsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.WatchlistGetBuiltinCallsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.WatchlistGetBuiltinCallsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -566,8 +566,8 @@ export class WatchlistV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public watchlistGetCopyTradeCallsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.WatchlistGetCopyTradeCallsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.WatchlistGetCopyTradeCallsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -603,8 +603,8 @@ export class WatchlistV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public watchlistGetTelegramCallsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.WatchlistGetTelegramCallsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.WatchlistGetTelegramCallsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -640,8 +640,8 @@ export class WatchlistV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public watchlistGetUserListCallsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.WatchlistGetUserListCallsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.WatchlistGetUserListCallsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;

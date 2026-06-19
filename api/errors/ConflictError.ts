@@ -2,10 +2,10 @@
 
 import type * as core from "../../core/index.js";
 import * as errors from "../../errors/index.js";
-import type * as DrakulaTradeApi from "../index.js";
+import type * as OpenDexApi from "../index.js";
 
-export class ConflictError extends errors.DrakulaTradeApiError {
-    constructor(body: DrakulaTradeApi.ErrorResponse, rawResponse?: core.RawResponse) {
+export class ConflictError extends errors.OpenDexApiError {
+    constructor(body: OpenDexApi.ErrorResponse, rawResponse?: core.RawResponse) {
         super({
             message: "ConflictError",
             statusCode: 409,

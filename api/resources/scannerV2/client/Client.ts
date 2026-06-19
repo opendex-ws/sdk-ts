@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as DrakulaTradeApi from "../../../index.js";
+import type * as OpenDexApi from "../../../index.js";
 
 export declare namespace ScannerV2Client {
     export type Options = BaseClientOptions;
@@ -65,23 +65,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.ScannerListRequest} request
+     * @param {OpenDexApi.ScannerListRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerList()
      */
     public scannerList(
-        request: DrakulaTradeApi.ScannerListRequest = {},
+        request: OpenDexApi.ScannerListRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerList(request, requestOptions));
     }
 
     private async __scannerList(
-        request: DrakulaTradeApi.ScannerListRequest = {},
+        request: OpenDexApi.ScannerListRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -316,11 +316,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -344,23 +344,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.ScannerGainersRequest} request
+     * @param {OpenDexApi.ScannerGainersRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerGainers()
      */
     public scannerGainers(
-        request: DrakulaTradeApi.ScannerGainersRequest = {},
+        request: OpenDexApi.ScannerGainersRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerGainers(request, requestOptions));
     }
 
     private async __scannerGainers(
-        request: DrakulaTradeApi.ScannerGainersRequest = {},
+        request: OpenDexApi.ScannerGainersRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -595,11 +595,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -623,23 +623,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.ScannerHotRequest} request
+     * @param {OpenDexApi.ScannerHotRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerHot()
      */
     public scannerHot(
-        request: DrakulaTradeApi.ScannerHotRequest = {},
+        request: OpenDexApi.ScannerHotRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerHot(request, requestOptions));
     }
 
     private async __scannerHot(
-        request: DrakulaTradeApi.ScannerHotRequest = {},
+        request: OpenDexApi.ScannerHotRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -874,11 +874,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -904,7 +904,7 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.LookupRequest} request
+     * @param {OpenDexApi.LookupRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -916,16 +916,16 @@ export class ScannerV2Client {
      *     })
      */
     public scannerLookup(
-        request: DrakulaTradeApi.LookupRequest,
+        request: OpenDexApi.LookupRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerLookup(request, requestOptions));
     }
 
     private async __scannerLookup(
-        request: DrakulaTradeApi.LookupRequest,
+        request: OpenDexApi.LookupRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -951,11 +951,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -979,23 +979,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.ScannerNewRequest} request
+     * @param {OpenDexApi.ScannerNewRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerNew()
      */
     public scannerNew(
-        request: DrakulaTradeApi.ScannerNewRequest = {},
+        request: OpenDexApi.ScannerNewRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerNew(request, requestOptions));
     }
 
     private async __scannerNew(
-        request: DrakulaTradeApi.ScannerNewRequest = {},
+        request: OpenDexApi.ScannerNewRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -1230,11 +1230,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1245,7 +1245,7 @@ export class ScannerV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.ScannerSearchRequest} request
+     * @param {OpenDexApi.ScannerSearchRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -1254,16 +1254,16 @@ export class ScannerV2Client {
      *     })
      */
     public scannerSearch(
-        request: DrakulaTradeApi.ScannerSearchRequest,
+        request: OpenDexApi.ScannerSearchRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.SearchResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.SearchResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerSearch(request, requestOptions));
     }
 
     private async __scannerSearch(
-        request: DrakulaTradeApi.ScannerSearchRequest,
+        request: OpenDexApi.ScannerSearchRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.SearchResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.SearchResponse>> {
         const { q, chain, timeFrame } = request;
         const _queryParams: Record<string, unknown> = {
             q,
@@ -1296,11 +1296,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.SearchResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.SearchResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1360,7 +1360,7 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.ScannerTrenchesRequest} request
+     * @param {OpenDexApi.ScannerTrenchesRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -1369,16 +1369,16 @@ export class ScannerV2Client {
      *     })
      */
     public scannerTrenches(
-        request: DrakulaTradeApi.ScannerTrenchesRequest,
+        request: OpenDexApi.ScannerTrenchesRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerTrenches(request, requestOptions));
     }
 
     private async __scannerTrenches(
-        request: DrakulaTradeApi.ScannerTrenchesRequest,
+        request: OpenDexApi.ScannerTrenchesRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const {
             phase,
             page,
@@ -1615,11 +1615,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1643,23 +1643,23 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {DrakulaTradeApi.ScannerVolumeRequest} request
+     * @param {OpenDexApi.ScannerVolumeRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.scannerV2.scannerVolume()
      */
     public scannerVolume(
-        request: DrakulaTradeApi.ScannerVolumeRequest = {},
+        request: OpenDexApi.ScannerVolumeRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__scannerVolume(request, requestOptions));
     }
 
     private async __scannerVolume(
-        request: DrakulaTradeApi.ScannerVolumeRequest = {},
+        request: OpenDexApi.ScannerVolumeRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerResponse>> {
         const {
             page,
             rankBy,
@@ -1894,11 +1894,11 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -1914,8 +1914,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerListLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.ScannerListRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.ScannerListRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1953,8 +1953,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerGainersLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.ScannerGainersRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.ScannerGainersRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1992,8 +1992,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerHotLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.ScannerHotRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.ScannerHotRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -2031,8 +2031,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerLookupLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.LookupRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.LookupRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -2070,8 +2070,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerNewLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.ScannerNewRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.ScannerNewRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -2109,8 +2109,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerTrenchesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.ScannerTrenchesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.ScannerTrenchesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -2148,8 +2148,8 @@ export class ScannerV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public scannerVolumeLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.ScannerVolumeRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.ScannerVolumeRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;

@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace AccountV2Client {
     export type Options = BaseClientOptions;
@@ -47,20 +47,20 @@ export class AccountV2Client {
      *
      * @param {AccountV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.accountV2.accountGetWallets()
      */
     public accountGetWallets(
         requestOptions?: AccountV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WalletsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WalletsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__accountGetWallets(requestOptions));
     }
 
     private async __accountGetWallets(
         requestOptions?: AccountV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WalletsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WalletsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -83,18 +83,18 @@ export class AccountV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.WalletsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.WalletsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -106,11 +106,11 @@ export class AccountV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UpdateWalletSelectedRequest} request
+     * @param {OpenDexApi.UpdateWalletSelectedRequest} request
      * @param {AccountV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.ForbiddenError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.ForbiddenError}
      *
      * @example
      *     await client.accountV2.accountUpdateWalletSelected({
@@ -120,14 +120,14 @@ export class AccountV2Client {
      *     })
      */
     public accountUpdateWalletSelected(
-        request: DrakulaTradeApi.UpdateWalletSelectedRequest,
+        request: OpenDexApi.UpdateWalletSelectedRequest,
         requestOptions?: AccountV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__accountUpdateWalletSelected(request, requestOptions));
     }
 
     private async __accountUpdateWalletSelected(
-        request: DrakulaTradeApi.UpdateWalletSelectedRequest,
+        request: OpenDexApi.UpdateWalletSelectedRequest,
         requestOptions?: AccountV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { chain, address, ..._body } = request;
@@ -162,17 +162,17 @@ export class AccountV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 403:
-                    throw new DrakulaTradeApi.ForbiddenError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.ForbiddenError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -194,7 +194,7 @@ export class AccountV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public accountGetWalletsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};

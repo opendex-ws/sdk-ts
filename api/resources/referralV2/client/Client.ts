@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace ReferralV2Client {
     export type Options = BaseClientOptions;
@@ -46,10 +46,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WithdrawRequest} request
+     * @param {OpenDexApi.WithdrawRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
+     * @throws {@link OpenDexApi.BadRequestError}
      *
      * @example
      *     await client.referralV2.referralCashback({
@@ -58,16 +58,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralCashback(
-        request: DrakulaTradeApi.WithdrawRequest,
+        request: OpenDexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.V2WithdrawResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.V2WithdrawResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralCashback(request, requestOptions));
     }
 
     private async __referralCashback(
-        request: DrakulaTradeApi.WithdrawRequest,
+        request: OpenDexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2WithdrawResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.V2WithdrawResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -93,18 +93,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -118,20 +118,20 @@ export class ReferralV2Client {
     /**
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetCode()
      */
     public referralGetCode(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ReferralCodeResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ReferralCodeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetCode(requestOptions));
     }
 
     private async __referralGetCode(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ReferralCodeResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ReferralCodeResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -154,18 +154,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ReferralCodeResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ReferralCodeResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -177,25 +177,25 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.ReferralGetCommissionsRequest} request
+     * @param {OpenDexApi.ReferralGetCommissionsRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetCommissions()
      */
     public referralGetCommissions(
-        request: DrakulaTradeApi.ReferralGetCommissionsRequest = {},
+        request: OpenDexApi.ReferralGetCommissionsRequest = {},
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedCommissionResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedCommissionResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetCommissions(request, requestOptions));
     }
 
     private async __referralGetCommissions(
-        request: DrakulaTradeApi.ReferralGetCommissionsRequest = {},
+        request: OpenDexApi.ReferralGetCommissionsRequest = {},
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedCommissionResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedCommissionResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -228,7 +228,7 @@ export class ReferralV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedCommissionResponse,
+                data: _response.body as OpenDexApi.PaginatedCommissionResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -236,12 +236,12 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -255,20 +255,20 @@ export class ReferralV2Client {
     /**
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetCommissionsSummary()
      */
     public referralGetCommissionsSummary(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.CommissionSummaryResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.CommissionSummaryResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetCommissionsSummary(requestOptions));
     }
 
     private async __referralGetCommissionsSummary(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.CommissionSummaryResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.CommissionSummaryResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -292,7 +292,7 @@ export class ReferralV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.CommissionSummaryResponse,
+                data: _response.body as OpenDexApi.CommissionSummaryResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -300,12 +300,12 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -322,10 +322,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.ReferralGetFeeRateRequest} request
+     * @param {OpenDexApi.ReferralGetFeeRateRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.referralV2.referralGetFeeRate({
@@ -333,16 +333,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralGetFeeRate(
-        request: DrakulaTradeApi.ReferralGetFeeRateRequest,
+        request: OpenDexApi.ReferralGetFeeRateRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.FeeRateResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.FeeRateResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetFeeRate(request, requestOptions));
     }
 
     private async __referralGetFeeRate(
-        request: DrakulaTradeApi.ReferralGetFeeRateRequest,
+        request: OpenDexApi.ReferralGetFeeRateRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.FeeRateResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.FeeRateResponse>> {
         const { chain } = request;
         const _queryParams: Record<string, unknown> = {
             chain,
@@ -373,18 +373,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.FeeRateResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.FeeRateResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -398,20 +398,20 @@ export class ReferralV2Client {
     /**
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.referralV2.referralGetReferrer()
      */
     public referralGetReferrer(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ReferrerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ReferrerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralGetReferrer(requestOptions));
     }
 
     private async __referralGetReferrer(
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ReferrerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ReferrerResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -434,18 +434,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ReferrerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ReferrerResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -457,11 +457,11 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.SetReferrerRequest} request
+     * @param {OpenDexApi.SetReferrerRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.referralV2.referralSetReferrer({
@@ -469,14 +469,14 @@ export class ReferralV2Client {
      *     })
      */
     public referralSetReferrer(
-        request: DrakulaTradeApi.SetReferrerRequest,
+        request: OpenDexApi.SetReferrerRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__referralSetReferrer(request, requestOptions));
     }
 
     private async __referralSetReferrer(
-        request: DrakulaTradeApi.SetReferrerRequest,
+        request: OpenDexApi.SetReferrerRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -510,17 +510,17 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -532,10 +532,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.ReferralResolveCodeRequest} request
+     * @param {OpenDexApi.ReferralResolveCodeRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.referralV2.referralResolveCode({
@@ -543,16 +543,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralResolveCode(
-        request: DrakulaTradeApi.ReferralResolveCodeRequest,
+        request: OpenDexApi.ReferralResolveCodeRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ResolvedReferralResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ResolvedReferralResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralResolveCode(request, requestOptions));
     }
 
     private async __referralResolveCode(
-        request: DrakulaTradeApi.ReferralResolveCodeRequest,
+        request: OpenDexApi.ReferralResolveCodeRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ResolvedReferralResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ResolvedReferralResponse>> {
         const { code } = request;
         const _queryParams: Record<string, unknown> = {
             code,
@@ -579,7 +579,7 @@ export class ReferralV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.ResolvedReferralResponse,
+                data: _response.body as OpenDexApi.ResolvedReferralResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -587,12 +587,12 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -604,10 +604,10 @@ export class ReferralV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WithdrawRequest} request
+     * @param {OpenDexApi.WithdrawRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
+     * @throws {@link OpenDexApi.BadRequestError}
      *
      * @example
      *     await client.referralV2.referralWithdraw({
@@ -616,16 +616,16 @@ export class ReferralV2Client {
      *     })
      */
     public referralWithdraw(
-        request: DrakulaTradeApi.WithdrawRequest,
+        request: OpenDexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.V2WithdrawResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.V2WithdrawResponse> {
         return core.HttpResponsePromise.fromPromise(this.__referralWithdraw(request, requestOptions));
     }
 
     private async __referralWithdraw(
-        request: DrakulaTradeApi.WithdrawRequest,
+        request: OpenDexApi.WithdrawRequest,
         requestOptions?: ReferralV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2WithdrawResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.V2WithdrawResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -651,18 +651,18 @@ export class ReferralV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.V2WithdrawResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,

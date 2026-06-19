@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace TokenV2Client {
     export type Options = BaseClientOptions;
@@ -56,17 +56,17 @@ export class TokenV2Client {
     /**
      * Proxied token image with CDN fallback chain. Responses are cached for 10 minutes.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      */
     public tokenImage(
-        request: DrakulaTradeApi.TokenImageRequest,
+        request: OpenDexApi.TokenImageRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): core.HttpResponsePromise<core.BinaryResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenImage(request, requestOptions));
     }
 
     private async __tokenImage(
-        request: DrakulaTradeApi.TokenImageRequest,
+        request: OpenDexApi.TokenImageRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<core.BinaryResponse>> {
         const { chain, address } = request;
@@ -94,12 +94,12 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -134,7 +134,7 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_MIGRATION`
      *
-     * @param {DrakulaTradeApi.MultiTokenRequest} request
+     * @param {OpenDexApi.MultiTokenRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -146,16 +146,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenMulti(
-        request: DrakulaTradeApi.MultiTokenRequest,
+        request: OpenDexApi.MultiTokenRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.MultiTokenResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.MultiTokenResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenMulti(request, requestOptions));
     }
 
     private async __tokenMulti(
-        request: DrakulaTradeApi.MultiTokenRequest,
+        request: OpenDexApi.MultiTokenRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.MultiTokenResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.MultiTokenResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
             url: core.url.join(
@@ -176,11 +176,11 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.MultiTokenResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.MultiTokenResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -209,10 +209,10 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_MIGRATION`
      *
-     * @param {DrakulaTradeApi.TokenOverviewRequest} request
+     * @param {OpenDexApi.TokenOverviewRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenOverview({
@@ -221,16 +221,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenOverview(
-        request: DrakulaTradeApi.TokenOverviewRequest,
+        request: OpenDexApi.TokenOverviewRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TokenInfoResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TokenInfoResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenOverview(request, requestOptions));
     }
 
     private async __tokenOverview(
-        request: DrakulaTradeApi.TokenOverviewRequest,
+        request: OpenDexApi.TokenOverviewRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TokenInfoResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TokenInfoResponse>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -254,18 +254,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TokenInfoResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TokenInfoResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -277,10 +277,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TokenAthRequest} request
+     * @param {OpenDexApi.TokenAthRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenAth({
@@ -289,16 +289,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenAth(
-        request: DrakulaTradeApi.TokenAthRequest,
+        request: OpenDexApi.TokenAthRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.AthResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.AthResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenAth(request, requestOptions));
     }
 
     private async __tokenAth(
-        request: DrakulaTradeApi.TokenAthRequest,
+        request: OpenDexApi.TokenAthRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.AthResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.AthResponse>> {
         const { chain, address, since } = request;
         const _queryParams: Record<string, unknown> = {
             since,
@@ -324,18 +324,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.AthResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.AthResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -370,7 +370,7 @@ export class TokenV2Client {
      * - `COPY_TRADE`
      * - `USER_LIST`
      *
-     * @param {DrakulaTradeApi.TokenCallsRequest} request
+     * @param {OpenDexApi.TokenCallsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -380,16 +380,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenCalls(
-        request: DrakulaTradeApi.TokenCallsRequest,
+        request: OpenDexApi.TokenCallsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TokenCallsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TokenCallsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenCalls(request, requestOptions));
     }
 
     private async __tokenCalls(
-        request: DrakulaTradeApi.TokenCallsRequest,
+        request: OpenDexApi.TokenCallsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TokenCallsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TokenCallsResponse>> {
         const { chain, address, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -421,11 +421,11 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TokenCallsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TokenCallsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -452,10 +452,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_CANDLE`
      *
-     * @param {DrakulaTradeApi.TokenCandlesRequest} request
+     * @param {OpenDexApi.TokenCandlesRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenCandles({
@@ -465,16 +465,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenCandles(
-        request: DrakulaTradeApi.TokenCandlesRequest,
+        request: OpenDexApi.TokenCandlesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.CandlesResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.CandlesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenCandles(request, requestOptions));
     }
 
     private async __tokenCandles(
-        request: DrakulaTradeApi.TokenCandlesRequest,
+        request: OpenDexApi.TokenCandlesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.CandlesResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.CandlesResponse>> {
         const { chain, address, timeframe, to, count, type: type_ } = request;
         const _queryParams: Record<string, unknown> = {
             timeframe,
@@ -503,18 +503,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.CandlesResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.CandlesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -531,10 +531,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TokenDevTokensRequest} request
+     * @param {OpenDexApi.TokenDevTokensRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenDevTokens({
@@ -543,16 +543,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenDevTokens(
-        request: DrakulaTradeApi.TokenDevTokensRequest,
+        request: OpenDexApi.TokenDevTokensRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.DevTokensResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.DevTokensResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenDevTokens(request, requestOptions));
     }
 
     private async __tokenDevTokens(
-        request: DrakulaTradeApi.TokenDevTokensRequest,
+        request: OpenDexApi.TokenDevTokensRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.DevTokensResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.DevTokensResponse>> {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -571,18 +571,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.DevTokensResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.DevTokensResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -611,10 +611,10 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_BALANCES`
      * - `TOKEN_HOLDERS_CHANGE`
      *
-     * @param {DrakulaTradeApi.TokenHoldersRequest} request
+     * @param {OpenDexApi.TokenHoldersRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenHolders({
@@ -623,16 +623,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenHolders(
-        request: DrakulaTradeApi.TokenHoldersRequest,
+        request: OpenDexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.HoldersResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.HoldersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenHolders(request, requestOptions));
     }
 
     private async __tokenHolders(
-        request: DrakulaTradeApi.TokenHoldersRequest,
+        request: OpenDexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.HoldersResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.HoldersResponse>> {
         const { chain, address, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -659,18 +659,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.HoldersResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.HoldersResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -687,10 +687,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TokenPairsRequest} request
+     * @param {OpenDexApi.TokenPairsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenPairs({
@@ -699,16 +699,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenPairs(
-        request: DrakulaTradeApi.TokenPairsRequest,
+        request: OpenDexApi.TokenPairsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PairsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PairsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenPairs(request, requestOptions));
     }
 
     private async __tokenPairs(
-        request: DrakulaTradeApi.TokenPairsRequest,
+        request: OpenDexApi.TokenPairsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PairsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PairsResponse>> {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -727,18 +727,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.PairsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.PairsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -755,10 +755,10 @@ export class TokenV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TokenSafetyRequest} request
+     * @param {OpenDexApi.TokenSafetyRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenSafety({
@@ -767,16 +767,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenSafety(
-        request: DrakulaTradeApi.TokenSafetyRequest,
+        request: OpenDexApi.TokenSafetyRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.SafetyResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.SafetyResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenSafety(request, requestOptions));
     }
 
     private async __tokenSafety(
-        request: DrakulaTradeApi.TokenSafetyRequest,
+        request: OpenDexApi.TokenSafetyRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.SafetyResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.SafetyResponse>> {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -795,18 +795,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.SafetyResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.SafetyResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -835,10 +835,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_STATS`
      *
-     * @param {DrakulaTradeApi.TokenStatsRequest} request
+     * @param {OpenDexApi.TokenStatsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenStats({
@@ -847,16 +847,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenStats(
-        request: DrakulaTradeApi.TokenStatsRequest,
+        request: OpenDexApi.TokenStatsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.StandaloneStatsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.StandaloneStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenStats(request, requestOptions));
     }
 
     private async __tokenStats(
-        request: DrakulaTradeApi.TokenStatsRequest,
+        request: OpenDexApi.TokenStatsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.StandaloneStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.StandaloneStatsResponse>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -881,7 +881,7 @@ export class TokenV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.StandaloneStatsResponse,
+                data: _response.body as OpenDexApi.StandaloneStatsResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -889,12 +889,12 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -921,10 +921,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_TOP_TRADERS`
      *
-     * @param {DrakulaTradeApi.TokenTradersRequest} request
+     * @param {OpenDexApi.TokenTradersRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenTraders({
@@ -933,16 +933,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenTraders(
-        request: DrakulaTradeApi.TokenTradersRequest,
+        request: OpenDexApi.TokenTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TradersResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TradersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenTraders(request, requestOptions));
     }
 
     private async __tokenTraders(
-        request: DrakulaTradeApi.TokenTradersRequest,
+        request: OpenDexApi.TokenTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TradersResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TradersResponse>> {
         const { chain, address, page, limit, timeRange } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -970,18 +970,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TradersResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TradersResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1008,10 +1008,10 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_SWAPS`
      *
-     * @param {DrakulaTradeApi.TokenTradesRequest} request
+     * @param {OpenDexApi.TokenTradesRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenTrades({
@@ -1021,16 +1021,16 @@ export class TokenV2Client {
      *     })
      */
     public tokenTrades(
-        request: DrakulaTradeApi.TokenTradesRequest,
+        request: OpenDexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TradesResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TradesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenTrades(request, requestOptions));
     }
 
     private async __tokenTrades(
-        request: DrakulaTradeApi.TokenTradesRequest,
+        request: OpenDexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TradesResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TradesResponse>> {
         const { chain, address, page, limit, type: type_, minUsd, maxUsd, maker, includeOutlier } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1062,18 +1062,18 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TradesResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TradesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1095,8 +1095,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenMultiLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.MultiTokenRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.MultiTokenRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1137,8 +1137,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenOverviewLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenOverviewRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenOverviewRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1179,8 +1179,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenCallsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenCallsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenCallsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1221,8 +1221,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenCandlesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenCandlesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenCandlesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1258,8 +1258,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenHoldersLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenHoldersRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenHoldersRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1296,8 +1296,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenStatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenStatsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenStatsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1332,8 +1332,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenTradersLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenTradersRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenTradersRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1368,8 +1368,8 @@ export class TokenV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public tokenTradesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.TokenTradesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.TokenTradesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;

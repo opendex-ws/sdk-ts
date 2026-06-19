@@ -11,28 +11,28 @@ export function handleNonStatusCodeError(
 ): never {
     switch (error.reason) {
         case "non-json":
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: error.statusCode,
                 body: error.rawBody,
                 rawResponse: rawResponse,
             });
         case "body-is-null":
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: error.statusCode,
                 rawResponse: rawResponse,
             });
         case "timeout":
-            throw new errors.DrakulaTradeApiTimeoutError(`Timeout exceeded when calling ${method} ${path}.`, {
+            throw new errors.OpenDexApiTimeoutError(`Timeout exceeded when calling ${method} ${path}.`, {
                 cause: error.cause,
             });
         case "unknown":
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 message: error.errorMessage,
                 rawResponse: rawResponse,
                 cause: error.cause,
             });
         default:
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 message: "Unknown error",
                 rawResponse: rawResponse,
             });

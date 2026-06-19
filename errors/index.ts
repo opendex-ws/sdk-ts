@@ -1,2 +1,2 @@
-export { DrakulaTradeApiError } from "./DrakulaTradeApiError.js";
-export { DrakulaTradeApiTimeoutError } from "./DrakulaTradeApiTimeoutError.js";
+export { OpenDexApiError } from "./OpenDexApiError.js";
+export { OpenDexApiTimeoutError } from "./OpenDexApiTimeoutError.js";

@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace AutobuyV2Client {
     export type Options = BaseClientOptions;
@@ -49,20 +49,20 @@ export class AutobuyV2Client {
     /**
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyListBots()
      */
     public autobuyListBots(
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.AutobuyBotResponse[]> {
+    ): core.HttpResponsePromise<OpenDexApi.AutobuyBotResponse[]> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyListBots(requestOptions));
     }
 
     private async __autobuyListBots(
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.AutobuyBotResponse[]>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.AutobuyBotResponse[]>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -85,18 +85,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.AutobuyBotResponse[], rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.AutobuyBotResponse[], rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -108,10 +108,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.CreateAutobuyBotRequest} request
+     * @param {OpenDexApi.CreateAutobuyBotRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyCreateBot({
@@ -144,16 +144,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyCreateBot(
-        request: DrakulaTradeApi.CreateAutobuyBotRequest,
+        request: OpenDexApi.CreateAutobuyBotRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyCreateBot(request, requestOptions));
     }
 
     private async __autobuyCreateBot(
-        request: DrakulaTradeApi.CreateAutobuyBotRequest,
+        request: OpenDexApi.CreateAutobuyBotRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -179,18 +179,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -202,11 +202,11 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyGetBotRequest} request
+     * @param {OpenDexApi.AutobuyGetBotRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetBot({
@@ -214,16 +214,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyGetBot(
-        request: DrakulaTradeApi.AutobuyGetBotRequest,
+        request: OpenDexApi.AutobuyGetBotRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.AutobuyBotResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.AutobuyBotResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetBot(request, requestOptions));
     }
 
     private async __autobuyGetBot(
-        request: DrakulaTradeApi.AutobuyGetBotRequest,
+        request: OpenDexApi.AutobuyGetBotRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.AutobuyBotResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.AutobuyBotResponse>> {
         const { botId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -247,23 +247,23 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.AutobuyBotResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.AutobuyBotResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -275,10 +275,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyDeleteBotRequest} request
+     * @param {OpenDexApi.AutobuyDeleteBotRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyDeleteBot({
@@ -286,16 +286,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyDeleteBot(
-        request: DrakulaTradeApi.AutobuyDeleteBotRequest,
+        request: OpenDexApi.AutobuyDeleteBotRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyDeleteBot(request, requestOptions));
     }
 
     private async __autobuyDeleteBot(
-        request: DrakulaTradeApi.AutobuyDeleteBotRequest,
+        request: OpenDexApi.AutobuyDeleteBotRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -319,18 +319,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -342,10 +342,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.PartialChainAutoBuyConfig} request
+     * @param {OpenDexApi.PartialChainAutoBuyConfig} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyUpdateChainConfig({
@@ -354,16 +354,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyUpdateChainConfig(
-        request: DrakulaTradeApi.PartialChainAutoBuyConfig,
+        request: OpenDexApi.PartialChainAutoBuyConfig,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyUpdateChainConfig(request, requestOptions));
     }
 
     private async __autobuyUpdateChainConfig(
-        request: DrakulaTradeApi.PartialChainAutoBuyConfig,
+        request: OpenDexApi.PartialChainAutoBuyConfig,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, chain, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -390,18 +390,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -418,10 +418,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyUpdatePositionRequest} request
+     * @param {OpenDexApi.AutobuyUpdatePositionRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyUpdatePosition({
@@ -430,16 +430,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyUpdatePosition(
-        request: DrakulaTradeApi.AutobuyUpdatePositionRequest,
+        request: OpenDexApi.AutobuyUpdatePositionRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyUpdatePosition(request, requestOptions));
     }
 
     private async __autobuyUpdatePosition(
-        request: DrakulaTradeApi.AutobuyUpdatePositionRequest,
+        request: OpenDexApi.AutobuyUpdatePositionRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -466,18 +466,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -506,10 +506,10 @@ export class AutobuyV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {DrakulaTradeApi.AutobuyGetBotStatsRequest} request
+     * @param {OpenDexApi.AutobuyGetBotStatsRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetBotStats({
@@ -517,16 +517,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyGetBotStats(
-        request: DrakulaTradeApi.AutobuyGetBotStatsRequest,
+        request: OpenDexApi.AutobuyGetBotStatsRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.AutobuyBotDetailedStatsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.AutobuyBotDetailedStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetBotStats(request, requestOptions));
     }
 
     private async __autobuyGetBotStats(
-        request: DrakulaTradeApi.AutobuyGetBotStatsRequest,
+        request: OpenDexApi.AutobuyGetBotStatsRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.AutobuyBotDetailedStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.AutobuyBotDetailedStatsResponse>> {
         const { botId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -551,7 +551,7 @@ export class AutobuyV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.AutobuyBotDetailedStatsResponse,
+                data: _response.body as OpenDexApi.AutobuyBotDetailedStatsResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -559,12 +559,12 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -581,10 +581,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UpdateAutobuyBotStatusRequest} request
+     * @param {OpenDexApi.UpdateAutobuyBotStatusRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyUpdateBotStatus({
@@ -593,16 +593,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyUpdateBotStatus(
-        request: DrakulaTradeApi.UpdateAutobuyBotStatusRequest,
+        request: OpenDexApi.UpdateAutobuyBotStatusRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyUpdateBotStatus(request, requestOptions));
     }
 
     private async __autobuyUpdateBotStatus(
-        request: DrakulaTradeApi.UpdateAutobuyBotStatusRequest,
+        request: OpenDexApi.UpdateAutobuyBotStatusRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -629,18 +629,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -657,10 +657,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyUpdateStopLossRequest} request
+     * @param {OpenDexApi.AutobuyUpdateStopLossRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyUpdateStopLoss({
@@ -669,16 +669,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyUpdateStopLoss(
-        request: DrakulaTradeApi.AutobuyUpdateStopLossRequest,
+        request: OpenDexApi.AutobuyUpdateStopLossRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyUpdateStopLoss(request, requestOptions));
     }
 
     private async __autobuyUpdateStopLoss(
-        request: DrakulaTradeApi.AutobuyUpdateStopLossRequest,
+        request: OpenDexApi.AutobuyUpdateStopLossRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -705,18 +705,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -733,10 +733,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyAddTargetRequest} request
+     * @param {OpenDexApi.AutobuyAddTargetRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyAddTarget({
@@ -749,16 +749,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyAddTarget(
-        request: DrakulaTradeApi.AutobuyAddTargetRequest,
+        request: OpenDexApi.AutobuyAddTargetRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyAddTarget(request, requestOptions));
     }
 
     private async __autobuyAddTarget(
-        request: DrakulaTradeApi.AutobuyAddTargetRequest,
+        request: OpenDexApi.AutobuyAddTargetRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -785,18 +785,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -813,10 +813,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyDeleteTargetRequest} request
+     * @param {OpenDexApi.AutobuyDeleteTargetRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyDeleteTarget({
@@ -825,16 +825,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyDeleteTarget(
-        request: DrakulaTradeApi.AutobuyDeleteTargetRequest,
+        request: OpenDexApi.AutobuyDeleteTargetRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyDeleteTarget(request, requestOptions));
     }
 
     private async __autobuyDeleteTarget(
-        request: DrakulaTradeApi.AutobuyDeleteTargetRequest,
+        request: OpenDexApi.AutobuyDeleteTargetRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, targetId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -858,18 +858,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -886,10 +886,10 @@ export class AutobuyV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AutobuyUpdateTargetRequest} request
+     * @param {OpenDexApi.AutobuyUpdateTargetRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyUpdateTarget({
@@ -903,16 +903,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyUpdateTarget(
-        request: DrakulaTradeApi.AutobuyUpdateTargetRequest,
+        request: OpenDexApi.AutobuyUpdateTargetRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.IdResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.IdResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyUpdateTarget(request, requestOptions));
     }
 
     private async __autobuyUpdateTarget(
-        request: DrakulaTradeApi.AutobuyUpdateTargetRequest,
+        request: OpenDexApi.AutobuyUpdateTargetRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.IdResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.IdResponse>> {
         const { botId, targetId, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -939,18 +939,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.IdResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.IdResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -977,10 +977,10 @@ export class AutobuyV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {DrakulaTradeApi.AutobuyGetBotActiveTradesRequest} request
+     * @param {OpenDexApi.AutobuyGetBotActiveTradesRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetBotActiveTrades({
@@ -988,16 +988,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyGetBotActiveTrades(
-        request: DrakulaTradeApi.AutobuyGetBotActiveTradesRequest,
+        request: OpenDexApi.AutobuyGetBotActiveTradesRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetBotActiveTrades(request, requestOptions));
     }
 
     private async __autobuyGetBotActiveTrades(
-        request: DrakulaTradeApi.AutobuyGetBotActiveTradesRequest,
+        request: OpenDexApi.AutobuyGetBotActiveTradesRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
         const { botId, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1030,7 +1030,7 @@ export class AutobuyV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTradeResponse,
+                data: _response.body as OpenDexApi.PaginatedTradeResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1038,12 +1038,12 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1070,10 +1070,10 @@ export class AutobuyV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {DrakulaTradeApi.AutobuyGetBotCompletedTradesRequest} request
+     * @param {OpenDexApi.AutobuyGetBotCompletedTradesRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetBotCompletedTrades({
@@ -1081,16 +1081,16 @@ export class AutobuyV2Client {
      *     })
      */
     public autobuyGetBotCompletedTrades(
-        request: DrakulaTradeApi.AutobuyGetBotCompletedTradesRequest,
+        request: OpenDexApi.AutobuyGetBotCompletedTradesRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetBotCompletedTrades(request, requestOptions));
     }
 
     private async __autobuyGetBotCompletedTrades(
-        request: DrakulaTradeApi.AutobuyGetBotCompletedTradesRequest,
+        request: OpenDexApi.AutobuyGetBotCompletedTradesRequest,
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
         const { botId, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1123,7 +1123,7 @@ export class AutobuyV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTradeResponse,
+                data: _response.body as OpenDexApi.PaginatedTradeResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1131,12 +1131,12 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1167,20 +1167,20 @@ export class AutobuyV2Client {
      *
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetStats()
      */
     public autobuyGetStats(
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.BotStatsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.BotStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetStats(requestOptions));
     }
 
     private async __autobuyGetStats(
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.BotStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.BotStatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1203,18 +1203,18 @@ export class AutobuyV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.BotStatsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.BotStatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1236,25 +1236,25 @@ export class AutobuyV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {DrakulaTradeApi.AutobuyGetAllActiveTradesRequest} request
+     * @param {OpenDexApi.AutobuyGetAllActiveTradesRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetAllActiveTrades()
      */
     public autobuyGetAllActiveTrades(
-        request: DrakulaTradeApi.AutobuyGetAllActiveTradesRequest = {},
+        request: OpenDexApi.AutobuyGetAllActiveTradesRequest = {},
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetAllActiveTrades(request, requestOptions));
     }
 
     private async __autobuyGetAllActiveTrades(
-        request: DrakulaTradeApi.AutobuyGetAllActiveTradesRequest = {},
+        request: OpenDexApi.AutobuyGetAllActiveTradesRequest = {},
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1287,7 +1287,7 @@ export class AutobuyV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTradeResponse,
+                data: _response.body as OpenDexApi.PaginatedTradeResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1295,12 +1295,12 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1322,25 +1322,25 @@ export class AutobuyV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {DrakulaTradeApi.AutobuyGetAllCompletedTradesRequest} request
+     * @param {OpenDexApi.AutobuyGetAllCompletedTradesRequest} request
      * @param {AutobuyV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.autobuyV2.autobuyGetAllCompletedTrades()
      */
     public autobuyGetAllCompletedTrades(
-        request: DrakulaTradeApi.AutobuyGetAllCompletedTradesRequest = {},
+        request: OpenDexApi.AutobuyGetAllCompletedTradesRequest = {},
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTradeResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__autobuyGetAllCompletedTrades(request, requestOptions));
     }
 
     private async __autobuyGetAllCompletedTrades(
-        request: DrakulaTradeApi.AutobuyGetAllCompletedTradesRequest = {},
+        request: OpenDexApi.AutobuyGetAllCompletedTradesRequest = {},
         requestOptions?: AutobuyV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTradeResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTradeResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1373,7 +1373,7 @@ export class AutobuyV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTradeResponse,
+                data: _response.body as OpenDexApi.PaginatedTradeResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1381,12 +1381,12 @@ export class AutobuyV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1403,8 +1403,8 @@ export class AutobuyV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public autobuyGetBotStatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.AutobuyGetBotStatsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.AutobuyGetBotStatsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1439,8 +1439,8 @@ export class AutobuyV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public autobuyGetBotActiveTradesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.AutobuyGetBotActiveTradesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.AutobuyGetBotActiveTradesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1475,8 +1475,8 @@ export class AutobuyV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public autobuyGetBotCompletedTradesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.AutobuyGetBotCompletedTradesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.AutobuyGetBotCompletedTradesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1511,7 +1511,7 @@ export class AutobuyV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public autobuyGetStatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -1546,8 +1546,8 @@ export class AutobuyV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public autobuyGetAllActiveTradesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.AutobuyGetAllActiveTradesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.AutobuyGetAllActiveTradesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1582,8 +1582,8 @@ export class AutobuyV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public autobuyGetAllCompletedTradesLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.AutobuyGetAllCompletedTradesRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.AutobuyGetAllCompletedTradesRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;

@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace UserV2Client {
     export type Options = BaseClientOptions;
@@ -69,25 +69,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserGetFavouritesRequest} request
+     * @param {OpenDexApi.UserGetFavouritesRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetFavourites()
      */
     public userGetFavourites(
-        request: DrakulaTradeApi.UserGetFavouritesRequest = {},
+        request: OpenDexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedFavouriteResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedFavouriteResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFavourites(request, requestOptions));
     }
 
     private async __userGetFavourites(
-        request: DrakulaTradeApi.UserGetFavouritesRequest = {},
+        request: OpenDexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedFavouriteResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedFavouriteResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -120,7 +120,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedFavouriteResponse,
+                data: _response.body as OpenDexApi.PaginatedFavouriteResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -128,12 +128,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -145,10 +145,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.AddFavouriteRequest} request
+     * @param {OpenDexApi.AddFavouriteRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userAddFavourite({
@@ -157,14 +157,14 @@ export class UserV2Client {
      *     })
      */
     public userAddFavourite(
-        request: DrakulaTradeApi.AddFavouriteRequest,
+        request: OpenDexApi.AddFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userAddFavourite(request, requestOptions));
     }
 
     private async __userAddFavourite(
-        request: DrakulaTradeApi.AddFavouriteRequest,
+        request: OpenDexApi.AddFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -198,12 +198,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -215,10 +215,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserRemoveFavouriteRequest} request
+     * @param {OpenDexApi.UserRemoveFavouriteRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userRemoveFavourite({
@@ -227,14 +227,14 @@ export class UserV2Client {
      *     })
      */
     public userRemoveFavourite(
-        request: DrakulaTradeApi.UserRemoveFavouriteRequest,
+        request: OpenDexApi.UserRemoveFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userRemoveFavourite(request, requestOptions));
     }
 
     private async __userRemoveFavourite(
-        request: DrakulaTradeApi.UserRemoveFavouriteRequest,
+        request: OpenDexApi.UserRemoveFavouriteRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { chain, tokenAddress } = request;
@@ -266,12 +266,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -288,25 +288,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserGetFollowersRequest} request
+     * @param {OpenDexApi.UserGetFollowersRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetFollowers()
      */
     public userGetFollowers(
-        request: DrakulaTradeApi.UserGetFollowersRequest = {},
+        request: OpenDexApi.UserGetFollowersRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedProfileResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFollowers(request, requestOptions));
     }
 
     private async __userGetFollowers(
-        request: DrakulaTradeApi.UserGetFollowersRequest = {},
+        request: OpenDexApi.UserGetFollowersRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedProfileResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -339,7 +339,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedProfileResponse,
+                data: _response.body as OpenDexApi.PaginatedProfileResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -347,12 +347,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -364,25 +364,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserGetFollowingRequest} request
+     * @param {OpenDexApi.UserGetFollowingRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetFollowing()
      */
     public userGetFollowing(
-        request: DrakulaTradeApi.UserGetFollowingRequest = {},
+        request: OpenDexApi.UserGetFollowingRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedProfileResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFollowing(request, requestOptions));
     }
 
     private async __userGetFollowing(
-        request: DrakulaTradeApi.UserGetFollowingRequest = {},
+        request: OpenDexApi.UserGetFollowingRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedProfileResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -415,7 +415,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedProfileResponse,
+                data: _response.body as OpenDexApi.PaginatedProfileResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -423,12 +423,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -454,20 +454,20 @@ export class UserV2Client {
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetProfile()
      */
     public userGetProfile(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ProfileResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetProfile(requestOptions));
     }
 
     private async __userGetProfile(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ProfileResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -490,18 +490,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ProfileResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ProfileResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -513,10 +513,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.ProfilePictureRequest} request
+     * @param {OpenDexApi.ProfilePictureRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
+     * @throws {@link OpenDexApi.BadRequestError}
      *
      * @example
      *     await client.userV2.userUploadProfilePicture({
@@ -524,16 +524,16 @@ export class UserV2Client {
      *     })
      */
     public userUploadProfilePicture(
-        request: DrakulaTradeApi.ProfilePictureRequest,
+        request: OpenDexApi.ProfilePictureRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ProfilePictureResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ProfilePictureResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUploadProfilePicture(request, requestOptions));
     }
 
     private async __userUploadProfilePicture(
-        request: DrakulaTradeApi.ProfilePictureRequest,
+        request: OpenDexApi.ProfilePictureRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ProfilePictureResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ProfilePictureResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -560,7 +560,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.ProfilePictureResponse,
+                data: _response.body as OpenDexApi.ProfilePictureResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -568,12 +568,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -585,25 +585,25 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserSearchRequest} request
+     * @param {OpenDexApi.UserSearchRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userSearch()
      */
     public userSearch(
-        request: DrakulaTradeApi.UserSearchRequest = {},
+        request: OpenDexApi.UserSearchRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ProfileResponse[]> {
+    ): core.HttpResponsePromise<OpenDexApi.ProfileResponse[]> {
         return core.HttpResponsePromise.fromPromise(this.__userSearch(request, requestOptions));
     }
 
     private async __userSearch(
-        request: DrakulaTradeApi.UserSearchRequest = {},
+        request: OpenDexApi.UserSearchRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ProfileResponse[]>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ProfileResponse[]>> {
         const { query } = request;
         const _queryParams: Record<string, unknown> = {
             query,
@@ -634,18 +634,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ProfileResponse[], rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ProfileResponse[], rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -659,20 +659,20 @@ export class UserV2Client {
     /**
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetSettings()
      */
     public userGetSettings(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.SettingsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.SettingsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetSettings(requestOptions));
     }
 
     private async __userGetSettings(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.SettingsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.SettingsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -695,18 +695,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.SettingsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.SettingsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -718,10 +718,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UpdateUserSettingsRequest} request
+     * @param {OpenDexApi.UpdateUserSettingsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
+     * @throws {@link OpenDexApi.BadRequestError}
      *
      * @example
      *     await client.userV2.userUpdateSettings({
@@ -734,16 +734,16 @@ export class UserV2Client {
      *     })
      */
     public userUpdateSettings(
-        request: DrakulaTradeApi.UpdateUserSettingsRequest,
+        request: OpenDexApi.UpdateUserSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.SettingsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.SettingsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUpdateSettings(request, requestOptions));
     }
 
     private async __userUpdateSettings(
-        request: DrakulaTradeApi.UpdateUserSettingsRequest,
+        request: OpenDexApi.UpdateUserSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.SettingsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.SettingsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -769,18 +769,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.SettingsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.SettingsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -806,20 +806,20 @@ export class UserV2Client {
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetStats()
      */
     public userGetStats(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TradeStatsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TradeStatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetStats(requestOptions));
     }
 
     private async __userGetStats(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TradeStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TradeStatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -842,18 +842,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TradeStatsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TradeStatsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -867,20 +867,20 @@ export class UserV2Client {
     /**
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetTradeConfigs()
      */
     public userGetTradeConfigs(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TradeConfigsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TradeConfigsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetTradeConfigs(requestOptions));
     }
 
     private async __userGetTradeConfigs(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TradeConfigsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TradeConfigsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -903,18 +903,18 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TradeConfigsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TradeConfigsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -928,11 +928,11 @@ export class UserV2Client {
     /**
      * Creates a new trade config preset. Max 10 configs per user. If `default` is `true`, any existing default config is automatically cleared first (only one default allowed). The default config is used as fallback when buying without explicit `configId` or `position`. Returns 409 if the name is already taken or the config limit is reached.
      *
-     * @param {DrakulaTradeApi.V2CreateTradeConfigRequest} request
+     * @param {OpenDexApi.V2CreateTradeConfigRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.ConflictError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.ConflictError}
      *
      * @example
      *     await client.userV2.userCreateTradeConfig({
@@ -941,16 +941,16 @@ export class UserV2Client {
      *     })
      */
     public userCreateTradeConfig(
-        request: DrakulaTradeApi.V2CreateTradeConfigRequest,
+        request: OpenDexApi.V2CreateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.V2TradeConfigResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.V2TradeConfigResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userCreateTradeConfig(request, requestOptions));
     }
 
     private async __userCreateTradeConfig(
-        request: DrakulaTradeApi.V2CreateTradeConfigRequest,
+        request: OpenDexApi.V2CreateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2TradeConfigResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.V2TradeConfigResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -977,7 +977,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.V2TradeConfigResponse,
+                data: _response.body as OpenDexApi.V2TradeConfigResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -985,17 +985,17 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new DrakulaTradeApi.ConflictError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.ConflictError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1011,21 +1011,21 @@ export class UserV2Client {
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userGetDefaultTradeConfig()
      */
     public userGetDefaultTradeConfig(
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.V2TradeConfigResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.V2TradeConfigResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetDefaultTradeConfig(requestOptions));
     }
 
     private async __userGetDefaultTradeConfig(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2TradeConfigResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.V2TradeConfigResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1049,7 +1049,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.V2TradeConfigResponse,
+                data: _response.body as OpenDexApi.V2TradeConfigResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1057,17 +1057,17 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1086,10 +1086,10 @@ export class UserV2Client {
     /**
      * Updates an existing trade config. All fields are optional — only provided fields are changed. If `default` is set to `true`, any existing default config is automatically cleared first (only one default allowed). Setting `default` to `false` removes the default designation from this config.
      *
-     * @param {DrakulaTradeApi.V2UpdateTradeConfigRequest} request
+     * @param {OpenDexApi.V2UpdateTradeConfigRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userUpdateTradeConfig({
@@ -1097,16 +1097,16 @@ export class UserV2Client {
      *     })
      */
     public userUpdateTradeConfig(
-        request: DrakulaTradeApi.V2UpdateTradeConfigRequest,
+        request: OpenDexApi.V2UpdateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.V2TradeConfigResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.V2TradeConfigResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUpdateTradeConfig(request, requestOptions));
     }
 
     private async __userUpdateTradeConfig(
-        request: DrakulaTradeApi.V2UpdateTradeConfigRequest,
+        request: OpenDexApi.V2UpdateTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.V2TradeConfigResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.V2TradeConfigResponse>> {
         const { configId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1134,7 +1134,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.V2TradeConfigResponse,
+                data: _response.body as OpenDexApi.V2TradeConfigResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1142,12 +1142,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1164,10 +1164,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserDeleteTradeConfigRequest} request
+     * @param {OpenDexApi.UserDeleteTradeConfigRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userDeleteTradeConfig({
@@ -1175,14 +1175,14 @@ export class UserV2Client {
      *     })
      */
     public userDeleteTradeConfig(
-        request: DrakulaTradeApi.UserDeleteTradeConfigRequest,
+        request: OpenDexApi.UserDeleteTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userDeleteTradeConfig(request, requestOptions));
     }
 
     private async __userDeleteTradeConfig(
-        request: DrakulaTradeApi.UserDeleteTradeConfigRequest,
+        request: OpenDexApi.UserDeleteTradeConfigRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { configId } = request;
@@ -1214,12 +1214,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1246,25 +1246,25 @@ export class UserV2Client {
      * Related messages:
      * - `USER_TRADE_UPDATE_ERROR`
      *
-     * @param {DrakulaTradeApi.UserGetTransactionErrorsRequest} request
+     * @param {OpenDexApi.UserGetTransactionErrorsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.userV2.userGetTransactionErrors()
      */
     public userGetTransactionErrors(
-        request: DrakulaTradeApi.UserGetTransactionErrorsRequest = {},
+        request: OpenDexApi.UserGetTransactionErrorsRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTransactionErrorResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTransactionErrorResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetTransactionErrors(request, requestOptions));
     }
 
     private async __userGetTransactionErrors(
-        request: DrakulaTradeApi.UserGetTransactionErrorsRequest = {},
+        request: OpenDexApi.UserGetTransactionErrorsRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTransactionErrorResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTransactionErrorResponse>> {
         const { page, limit, botId, botType } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -1299,7 +1299,7 @@ export class UserV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTransactionErrorResponse,
+                data: _response.body as OpenDexApi.PaginatedTransactionErrorResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -1307,12 +1307,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1324,12 +1324,12 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.SetUsernameRequest} request
+     * @param {OpenDexApi.SetUsernameRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.ForbiddenError}
-     * @throws {@link DrakulaTradeApi.ConflictError}
-     * @throws {@link DrakulaTradeApi.UnprocessableEntityError}
+     * @throws {@link OpenDexApi.ForbiddenError}
+     * @throws {@link OpenDexApi.ConflictError}
+     * @throws {@link OpenDexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.userV2.userSetUsername({
@@ -1337,14 +1337,14 @@ export class UserV2Client {
      *     })
      */
     public userSetUsername(
-        request: DrakulaTradeApi.SetUsernameRequest,
+        request: OpenDexApi.SetUsernameRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userSetUsername(request, requestOptions));
     }
 
     private async __userSetUsername(
-        request: DrakulaTradeApi.SetUsernameRequest,
+        request: OpenDexApi.SetUsernameRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -1378,22 +1378,22 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 403:
-                    throw new DrakulaTradeApi.ForbiddenError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.ForbiddenError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 409:
-                    throw new DrakulaTradeApi.ConflictError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.ConflictError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 422:
-                    throw new DrakulaTradeApi.UnprocessableEntityError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnprocessableEntityError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1417,11 +1417,11 @@ export class UserV2Client {
      * Related messages:
      * - `USER_TRADES_UPDATE`
      *
-     * @param {DrakulaTradeApi.UserGetProfileByIdRequest} request
+     * @param {OpenDexApi.UserGetProfileByIdRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userGetProfileById({
@@ -1429,16 +1429,16 @@ export class UserV2Client {
      *     })
      */
     public userGetProfileById(
-        request: DrakulaTradeApi.UserGetProfileByIdRequest,
+        request: OpenDexApi.UserGetProfileByIdRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ProfileResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetProfileById(request, requestOptions));
     }
 
     private async __userGetProfileById(
-        request: DrakulaTradeApi.UserGetProfileByIdRequest,
+        request: OpenDexApi.UserGetProfileByIdRequest,
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ProfileResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ProfileResponse>> {
         const { idOrUsername } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -1462,23 +1462,23 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ProfileResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ProfileResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1490,11 +1490,11 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserFollowRequest} request
+     * @param {OpenDexApi.UserFollowRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userFollow({
@@ -1502,14 +1502,14 @@ export class UserV2Client {
      *     })
      */
     public userFollow(
-        request: DrakulaTradeApi.UserFollowRequest,
+        request: OpenDexApi.UserFollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userFollow(request, requestOptions));
     }
 
     private async __userFollow(
-        request: DrakulaTradeApi.UserFollowRequest,
+        request: OpenDexApi.UserFollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { userId } = request;
@@ -1541,17 +1541,17 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1563,10 +1563,10 @@ export class UserV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UserUnfollowRequest} request
+     * @param {OpenDexApi.UserUnfollowRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.userV2.userUnfollow({
@@ -1574,14 +1574,14 @@ export class UserV2Client {
      *     })
      */
     public userUnfollow(
-        request: DrakulaTradeApi.UserUnfollowRequest,
+        request: OpenDexApi.UserUnfollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__userUnfollow(request, requestOptions));
     }
 
     private async __userUnfollow(
-        request: DrakulaTradeApi.UserUnfollowRequest,
+        request: OpenDexApi.UserUnfollowRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const { userId } = request;
@@ -1613,12 +1613,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -1635,7 +1635,7 @@ export class UserV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public userGetProfileLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -1670,7 +1670,7 @@ export class UserV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public userGetStatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -1705,8 +1705,8 @@ export class UserV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public userGetTransactionErrorsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.UserGetTransactionErrorsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.UserGetTransactionErrorsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1741,8 +1741,8 @@ export class UserV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public userGetProfileByIdLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.UserGetProfileByIdRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.UserGetProfileByIdRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;

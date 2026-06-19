@@ -2,7 +2,7 @@
 
 import * as core from "../../../../core/index.js";
 import { fromJson, toJson } from "../../../../core/json.js";
-import type * as DrakulaTradeApi from "../../../index.js";
+import type * as OpenDexApi from "../../../index.js";
 
 export declare namespace WebsocketV2Socket {
     export interface Args {
@@ -10,37 +10,37 @@ export declare namespace WebsocketV2Socket {
     }
 
     export type Response =
-        | DrakulaTradeApi.WsAuthSuccessControl
-        | DrakulaTradeApi.WsAuthErrorControl
-        | DrakulaTradeApi.WsSubscribedControl
-        | DrakulaTradeApi.WsErrorControl
-        | DrakulaTradeApi.WsUnsubscribedControl
-        | DrakulaTradeApi.WsPongControl
-        | DrakulaTradeApi.WsPegPricesEventMessage
-        | DrakulaTradeApi.WsTokenCandleEventMessage
-        | DrakulaTradeApi.WsTokenPriceEventMessage
-        | DrakulaTradeApi.WsTokenStatsEventMessage
-        | DrakulaTradeApi.WsTokenSwapsEventMessage
-        | DrakulaTradeApi.WsTokenHolderCountEventMessage
-        | DrakulaTradeApi.WsTokenHolderBalancesEventMessage
-        | DrakulaTradeApi.WsTokenHoldersChangeEventMessage
-        | DrakulaTradeApi.WsTokenTopTradersEventMessage
-        | DrakulaTradeApi.WsTokenMigrationEventMessage
-        | DrakulaTradeApi.WsUserTradeUpdateEventMessage
-        | DrakulaTradeApi.WsUserTradeUpdateErrorEventMessage
-        | DrakulaTradeApi.WsUserSolSwapQuickConfirmEventMessage
-        | DrakulaTradeApi.WsUserBalanceEventMessage
-        | DrakulaTradeApi.WsUserTradesUpdateEventMessage
-        | DrakulaTradeApi.WsUserTgQrLoginEventMessage
-        | DrakulaTradeApi.WsUserTgActionEventMessage
-        | DrakulaTradeApi.WsBuiltinEventMessage
-        | DrakulaTradeApi.WsTelegramEventMessage
-        | DrakulaTradeApi.WsCopyTradeEventMessage
-        | DrakulaTradeApi.WsUserListEventMessage
-        | DrakulaTradeApi.WsScannerTokensEventMessage
-        | DrakulaTradeApi.WsScannerUpdateEventMessage
-        | DrakulaTradeApi.WsScannerNewTokenEventMessage
-        | DrakulaTradeApi.WsScannerRemoveEventMessage;
+        | OpenDexApi.WsAuthSuccessControl
+        | OpenDexApi.WsAuthErrorControl
+        | OpenDexApi.WsSubscribedControl
+        | OpenDexApi.WsErrorControl
+        | OpenDexApi.WsUnsubscribedControl
+        | OpenDexApi.WsPongControl
+        | OpenDexApi.WsPegPricesEventMessage
+        | OpenDexApi.WsTokenCandleEventMessage
+        | OpenDexApi.WsTokenPriceEventMessage
+        | OpenDexApi.WsTokenStatsEventMessage
+        | OpenDexApi.WsTokenSwapsEventMessage
+        | OpenDexApi.WsTokenHolderCountEventMessage
+        | OpenDexApi.WsTokenHolderBalancesEventMessage
+        | OpenDexApi.WsTokenHoldersChangeEventMessage
+        | OpenDexApi.WsTokenTopTradersEventMessage
+        | OpenDexApi.WsTokenMigrationEventMessage
+        | OpenDexApi.WsUserTradeUpdateEventMessage
+        | OpenDexApi.WsUserTradeUpdateErrorEventMessage
+        | OpenDexApi.WsUserSolSwapQuickConfirmEventMessage
+        | OpenDexApi.WsUserBalanceEventMessage
+        | OpenDexApi.WsUserTradesUpdateEventMessage
+        | OpenDexApi.WsUserTgQrLoginEventMessage
+        | OpenDexApi.WsUserTgActionEventMessage
+        | OpenDexApi.WsBuiltinEventMessage
+        | OpenDexApi.WsTelegramEventMessage
+        | OpenDexApi.WsCopyTradeEventMessage
+        | OpenDexApi.WsUserListEventMessage
+        | OpenDexApi.WsScannerTokensEventMessage
+        | OpenDexApi.WsScannerUpdateEventMessage
+        | OpenDexApi.WsScannerNewTokenEventMessage
+        | OpenDexApi.WsScannerRemoveEventMessage;
     type EventHandlers = {
         open?: () => void;
         message?: (message: Response) => void;
@@ -98,27 +98,27 @@ export class WebsocketV2Socket {
         this.eventHandlers[event] = callback;
     }
 
-    public sendAuth(message: DrakulaTradeApi.WsAuthCommand): void {
+    public sendAuth(message: OpenDexApi.WsAuthCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void {
+    public sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendUnsubscribe(message: DrakulaTradeApi.WsUnsubscribeCommand): void {
+    public sendUnsubscribe(message: OpenDexApi.WsUnsubscribeCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendTgQrLogin(message: DrakulaTradeApi.WsTgQrLoginCommand): void {
+    public sendTgQrLogin(message: OpenDexApi.WsTgQrLoginCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
-    public sendPing(message: DrakulaTradeApi.WsPingCommand): void {
+    public sendPing(message: OpenDexApi.WsPingCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
@@ -183,11 +183,11 @@ export class WebsocketV2Socket {
     /** Send a JSON payload to the websocket. */
     protected sendJson(
         payload:
-            | DrakulaTradeApi.WsAuthCommand
-            | DrakulaTradeApi.WsSubscribeCommand
-            | DrakulaTradeApi.WsUnsubscribeCommand
-            | DrakulaTradeApi.WsTgQrLoginCommand
-            | DrakulaTradeApi.WsPingCommand,
+            | OpenDexApi.WsAuthCommand
+            | OpenDexApi.WsSubscribeCommand
+            | OpenDexApi.WsUnsubscribeCommand
+            | OpenDexApi.WsTgQrLoginCommand
+            | OpenDexApi.WsPingCommand,
     ): void {
         const jsonPayload = toJson(payload);
         this.socket.send(jsonPayload);

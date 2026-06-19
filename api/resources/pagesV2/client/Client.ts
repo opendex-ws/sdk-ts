@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace PagesV2Client {
     export type Options = BaseClientOptions;
@@ -44,20 +44,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesAutobots()
      */
     public pagesAutobots(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.AutobotsPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.AutobotsPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesAutobots(requestOptions));
     }
 
     private async __pagesAutobots(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.AutobotsPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.AutobotsPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -80,18 +80,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.AutobotsPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.AutobotsPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -125,13 +125,13 @@ export class PagesV2Client {
      */
     public pagesMemepool(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.MemepoolPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.MemepoolPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesMemepool(requestOptions));
     }
 
     private async __pagesMemepool(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.MemepoolPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.MemepoolPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -154,11 +154,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.MemepoolPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.MemepoolPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -191,13 +191,13 @@ export class PagesV2Client {
      */
     public pagesScanner(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ScannerPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ScannerPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesScanner(requestOptions));
     }
 
     private async __pagesScanner(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ScannerPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ScannerPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -220,11 +220,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ScannerPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ScannerPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -265,7 +265,7 @@ export class PagesV2Client {
      * - `COPY_TRADE`
      * - `USER_LIST`
      *
-     * @param {DrakulaTradeApi.PagesTerminalRequest} request
+     * @param {OpenDexApi.PagesTerminalRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -275,16 +275,16 @@ export class PagesV2Client {
      *     })
      */
     public pagesTerminal(
-        request: DrakulaTradeApi.PagesTerminalRequest,
+        request: OpenDexApi.PagesTerminalRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TerminalPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TerminalPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesTerminal(request, requestOptions));
     }
 
     private async __pagesTerminal(
-        request: DrakulaTradeApi.PagesTerminalRequest,
+        request: OpenDexApi.PagesTerminalRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TerminalPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TerminalPageResponse>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -308,11 +308,11 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TerminalPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TerminalPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -350,20 +350,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesTrading()
      */
     public pagesTrading(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TradingPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TradingPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesTrading(requestOptions));
     }
 
     private async __pagesTrading(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TradingPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TradingPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -386,18 +386,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TradingPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TradingPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -429,20 +429,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesUser()
      */
     public pagesUser(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.UserPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.UserPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesUser(requestOptions));
     }
 
     private async __pagesUser(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.UserPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.UserPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -465,18 +465,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.UserPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.UserPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -504,20 +504,20 @@ export class PagesV2Client {
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesWallet()
      */
     public pagesWallet(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WalletPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WalletPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWallet(requestOptions));
     }
 
     private async __pagesWallet(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WalletPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WalletPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -540,18 +540,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.WalletPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.WalletPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -579,10 +579,10 @@ export class PagesV2Client {
      * Related messages:
      * - `USER_BALANCE`
      *
-     * @param {DrakulaTradeApi.WalletConnectRequest} request
+     * @param {OpenDexApi.WalletConnectRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.pagesV2.pagesWalletConnect({
@@ -591,16 +591,16 @@ export class PagesV2Client {
      *     })
      */
     public pagesWalletConnect(
-        request: DrakulaTradeApi.WalletConnectRequest,
+        request: OpenDexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WalletPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WalletPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWalletConnect(request, requestOptions));
     }
 
     private async __pagesWalletConnect(
-        request: DrakulaTradeApi.WalletConnectRequest,
+        request: OpenDexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WalletPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WalletPageResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
             url: core.url.join(
@@ -621,18 +621,18 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.WalletPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.WalletPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -671,13 +671,13 @@ export class PagesV2Client {
      */
     public pagesWatchlist(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WatchlistPageResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WatchlistPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWatchlist(requestOptions));
     }
 
     private async __pagesWatchlist(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WatchlistPageResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WatchlistPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -701,13 +701,13 @@ export class PagesV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WatchlistPageResponse,
+                data: _response.body as OpenDexApi.WatchlistPageResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -723,7 +723,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesAutobotsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -761,7 +761,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesMemepoolLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -799,7 +799,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesScannerLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -837,8 +837,8 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesTerminalLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.PagesTerminalRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.PagesTerminalRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -889,7 +889,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesTradingLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -930,7 +930,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesUserLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -969,7 +969,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesWalletLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -1004,8 +1004,8 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesWalletConnectLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.WalletConnectRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.WalletConnectRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1040,7 +1040,7 @@ export class PagesV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public pagesWatchlistLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};

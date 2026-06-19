@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace CallersV2Client {
     export type Options = BaseClientOptions;
@@ -35,23 +35,23 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.CallersListBuiltinRequest} request
+     * @param {OpenDexApi.CallersListBuiltinRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.callersV2.callersListBuiltin()
      */
     public callersListBuiltin(
-        request: DrakulaTradeApi.CallersListBuiltinRequest = {},
+        request: OpenDexApi.CallersListBuiltinRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedBuiltinCallerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedBuiltinCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListBuiltin(request, requestOptions));
     }
 
     private async __callersListBuiltin(
-        request: DrakulaTradeApi.CallersListBuiltinRequest = {},
+        request: OpenDexApi.CallersListBuiltinRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedBuiltinCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedBuiltinCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -79,13 +79,13 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedBuiltinCallerResponse,
+                data: _response.body as OpenDexApi.PaginatedBuiltinCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -111,11 +111,11 @@ export class CallersV2Client {
      * - `NEW` and `ACTIVE` filters require authentication to see user-specific callers.
      * - Authenticated users can pass `builtinOnly=true` to any filter to get built-in callers instead of their own.
      *
-     * @param {DrakulaTradeApi.CallersLeaderboardRequest} request
+     * @param {OpenDexApi.CallersLeaderboardRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.callersV2.callersLeaderboard({
@@ -123,16 +123,16 @@ export class CallersV2Client {
      *     })
      */
     public callersLeaderboard(
-        request: DrakulaTradeApi.CallersLeaderboardRequest,
+        request: OpenDexApi.CallersLeaderboardRequest,
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedLeaderboardResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedLeaderboardResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersLeaderboard(request, requestOptions));
     }
 
     private async __callersLeaderboard(
-        request: DrakulaTradeApi.CallersLeaderboardRequest,
+        request: OpenDexApi.CallersLeaderboardRequest,
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedLeaderboardResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedLeaderboardResponse>> {
         const {
             page,
             limit,
@@ -192,7 +192,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedLeaderboardResponse,
+                data: _response.body as OpenDexApi.PaginatedLeaderboardResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -200,17 +200,17 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -222,25 +222,25 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.CallersListSendersRequest} request
+     * @param {OpenDexApi.CallersListSendersRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListSenders()
      */
     public callersListSenders(
-        request: DrakulaTradeApi.CallersListSendersRequest = {},
+        request: OpenDexApi.CallersListSendersRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedCallerSenderResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedCallerSenderResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListSenders(request, requestOptions));
     }
 
     private async __callersListSenders(
-        request: DrakulaTradeApi.CallersListSendersRequest = {},
+        request: OpenDexApi.CallersListSendersRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedCallerSenderResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedCallerSenderResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -273,7 +273,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedCallerSenderResponse,
+                data: _response.body as OpenDexApi.PaginatedCallerSenderResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -281,12 +281,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -310,25 +310,25 @@ export class CallersV2Client {
      * Related messages:
      * - `USER_TG_ACTION`
      *
-     * @param {DrakulaTradeApi.CallersListTelegramChatsRequest} request
+     * @param {OpenDexApi.CallersListTelegramChatsRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListTelegramChats()
      */
     public callersListTelegramChats(
-        request: DrakulaTradeApi.CallersListTelegramChatsRequest = {},
+        request: OpenDexApi.CallersListTelegramChatsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTelegramChatCallerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTelegramChatCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListTelegramChats(request, requestOptions));
     }
 
     private async __callersListTelegramChats(
-        request: DrakulaTradeApi.CallersListTelegramChatsRequest = {},
+        request: OpenDexApi.CallersListTelegramChatsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTelegramChatCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTelegramChatCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -361,7 +361,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTelegramChatCallerResponse,
+                data: _response.body as OpenDexApi.PaginatedTelegramChatCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -369,12 +369,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -386,25 +386,25 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.CallersListUserListsRequest} request
+     * @param {OpenDexApi.CallersListUserListsRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListUserLists()
      */
     public callersListUserLists(
-        request: DrakulaTradeApi.CallersListUserListsRequest = {},
+        request: OpenDexApi.CallersListUserListsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedUserListCallerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedUserListCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListUserLists(request, requestOptions));
     }
 
     private async __callersListUserLists(
-        request: DrakulaTradeApi.CallersListUserListsRequest = {},
+        request: OpenDexApi.CallersListUserListsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedUserListCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedUserListCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -437,7 +437,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedUserListCallerResponse,
+                data: _response.body as OpenDexApi.PaginatedUserListCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -445,12 +445,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -462,25 +462,25 @@ export class CallersV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.CallersListWalletsRequest} request
+     * @param {OpenDexApi.CallersListWalletsRequest} request
      * @param {CallersV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.callersV2.callersListWallets()
      */
     public callersListWallets(
-        request: DrakulaTradeApi.CallersListWalletsRequest = {},
+        request: OpenDexApi.CallersListWalletsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedWalletCallerResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedWalletCallerResponse> {
         return core.HttpResponsePromise.fromPromise(this.__callersListWallets(request, requestOptions));
     }
 
     private async __callersListWallets(
-        request: DrakulaTradeApi.CallersListWalletsRequest = {},
+        request: OpenDexApi.CallersListWalletsRequest = {},
         requestOptions?: CallersV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedWalletCallerResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedWalletCallerResponse>> {
         const { page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -513,7 +513,7 @@ export class CallersV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedWalletCallerResponse,
+                data: _response.body as OpenDexApi.PaginatedWalletCallerResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -521,12 +521,12 @@ export class CallersV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -543,8 +543,8 @@ export class CallersV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public callersListTelegramChatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.CallersListTelegramChatsRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.CallersListTelegramChatsRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;

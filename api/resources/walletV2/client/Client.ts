@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as DrakulaTradeApi from "../../../index.js";
+import type * as OpenDexApi from "../../../index.js";
 
 export declare namespace WalletV2Client {
     export type Options = BaseClientOptions;
@@ -36,7 +36,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WalletLeaderboardRequest} request
+     * @param {OpenDexApi.WalletLeaderboardRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -47,16 +47,16 @@ export class WalletV2Client {
      *     })
      */
     public walletLeaderboard(
-        request: DrakulaTradeApi.WalletLeaderboardRequest,
+        request: OpenDexApi.WalletLeaderboardRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.LeaderboardResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.LeaderboardResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletLeaderboard(request, requestOptions));
     }
 
     private async __walletLeaderboard(
-        request: DrakulaTradeApi.WalletLeaderboardRequest,
+        request: OpenDexApi.WalletLeaderboardRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.LeaderboardResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.LeaderboardResponse>> {
         const {
             page,
             timeRange,
@@ -110,11 +110,11 @@ export class WalletV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.LeaderboardResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.LeaderboardResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -125,7 +125,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WalletOverviewRequest} request
+     * @param {OpenDexApi.WalletOverviewRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -136,16 +136,16 @@ export class WalletV2Client {
      *     })
      */
     public walletOverview(
-        request: DrakulaTradeApi.WalletOverviewRequest,
+        request: OpenDexApi.WalletOverviewRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WalletOverviewResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WalletOverviewResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletOverview(request, requestOptions));
     }
 
     private async __walletOverview(
-        request: DrakulaTradeApi.WalletOverviewRequest,
+        request: OpenDexApi.WalletOverviewRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WalletOverviewResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WalletOverviewResponse>> {
         const { chain, address, timeRange } = request;
         const _queryParams: Record<string, unknown> = {
             timeRange,
@@ -172,13 +172,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WalletOverviewResponse,
+                data: _response.body as OpenDexApi.WalletOverviewResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -189,7 +189,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WalletSwapsRequest} request
+     * @param {OpenDexApi.WalletSwapsRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -199,16 +199,16 @@ export class WalletV2Client {
      *     })
      */
     public walletSwaps(
-        request: DrakulaTradeApi.WalletSwapsRequest,
+        request: OpenDexApi.WalletSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedWalletSwapResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedWalletSwapResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletSwaps(request, requestOptions));
     }
 
     private async __walletSwaps(
-        request: DrakulaTradeApi.WalletSwapsRequest,
+        request: OpenDexApi.WalletSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedWalletSwapResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedWalletSwapResponse>> {
         const { chain, address, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -236,13 +236,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedWalletSwapResponse,
+                data: _response.body as OpenDexApi.PaginatedWalletSwapResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -258,7 +258,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.V2WalletTokensRequest} request
+     * @param {OpenDexApi.V2WalletTokensRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -269,16 +269,16 @@ export class WalletV2Client {
      *     })
      */
     public v2WalletTokens(
-        request: DrakulaTradeApi.V2WalletTokensRequest,
+        request: OpenDexApi.V2WalletTokensRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WalletTokensResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WalletTokensResponse> {
         return core.HttpResponsePromise.fromPromise(this.__v2WalletTokens(request, requestOptions));
     }
 
     private async __v2WalletTokens(
-        request: DrakulaTradeApi.V2WalletTokensRequest,
+        request: OpenDexApi.V2WalletTokensRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WalletTokensResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WalletTokensResponse>> {
         const { chain, address, page, limit, timeRange, isActive } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -307,11 +307,11 @@ export class WalletV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.WalletTokensResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.WalletTokensResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -327,7 +327,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WalletTokenPnlRequest} request
+     * @param {OpenDexApi.WalletTokenPnlRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -339,16 +339,16 @@ export class WalletV2Client {
      *     })
      */
     public walletTokenPnl(
-        request: DrakulaTradeApi.WalletTokenPnlRequest,
+        request: OpenDexApi.WalletTokenPnlRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.WalletTokenPnlDetailResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.WalletTokenPnlDetailResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletTokenPnl(request, requestOptions));
     }
 
     private async __walletTokenPnl(
-        request: DrakulaTradeApi.WalletTokenPnlRequest,
+        request: OpenDexApi.WalletTokenPnlRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.WalletTokenPnlDetailResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.WalletTokenPnlDetailResponse>> {
         const { chain, address, token, timeRange } = request;
         const _queryParams: Record<string, unknown> = {
             timeRange,
@@ -375,13 +375,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.WalletTokenPnlDetailResponse,
+                data: _response.body as OpenDexApi.WalletTokenPnlDetailResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,
@@ -397,7 +397,7 @@ export class WalletV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.WalletTokenSwapsRequest} request
+     * @param {OpenDexApi.WalletTokenSwapsRequest} request
      * @param {WalletV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
@@ -408,16 +408,16 @@ export class WalletV2Client {
      *     })
      */
     public walletTokenSwaps(
-        request: DrakulaTradeApi.WalletTokenSwapsRequest,
+        request: OpenDexApi.WalletTokenSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.PaginatedTokenSwapResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.PaginatedTokenSwapResponse> {
         return core.HttpResponsePromise.fromPromise(this.__walletTokenSwaps(request, requestOptions));
     }
 
     private async __walletTokenSwaps(
-        request: DrakulaTradeApi.WalletTokenSwapsRequest,
+        request: OpenDexApi.WalletTokenSwapsRequest,
         requestOptions?: WalletV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.PaginatedTokenSwapResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.PaginatedTokenSwapResponse>> {
         const { chain, address, token, page, limit } = request;
         const _queryParams: Record<string, unknown> = {
             page,
@@ -445,13 +445,13 @@ export class WalletV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.PaginatedTokenSwapResponse,
+                data: _response.body as OpenDexApi.PaginatedTokenSwapResponse,
                 rawResponse: _response.rawResponse,
             };
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.DrakulaTradeApiError({
+            throw new errors.OpenDexApiError({
                 statusCode: _response.error.statusCode,
                 body: _response.error.body,
                 rawResponse: _response.rawResponse,

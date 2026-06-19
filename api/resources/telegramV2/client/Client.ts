@@ -6,7 +6,7 @@ import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import * as DrakulaTradeApi from "../../../index.js";
+import * as OpenDexApi from "../../../index.js";
 
 export declare namespace TelegramV2Client {
     export type Options = BaseClientOptions;
@@ -78,21 +78,21 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramListChats()
      */
     public telegramListChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TelegramChatsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TelegramChatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramListChats(requestOptions));
     }
 
     private async __telegramListChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TelegramChatsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TelegramChatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -116,7 +116,7 @@ export class TelegramV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.TelegramChatsResponse,
+                data: _response.body as OpenDexApi.TelegramChatsResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -124,17 +124,17 @@ export class TelegramV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -160,21 +160,21 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramSyncChats()
      */
     public telegramSyncChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TelegramChatsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TelegramChatsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramSyncChats(requestOptions));
     }
 
     private async __telegramSyncChats(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TelegramChatsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TelegramChatsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -198,7 +198,7 @@ export class TelegramV2Client {
         });
         if (_response.ok) {
             return {
-                data: _response.body as DrakulaTradeApi.TelegramChatsResponse,
+                data: _response.body as OpenDexApi.TelegramChatsResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -206,17 +206,17 @@ export class TelegramV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -240,11 +240,11 @@ export class TelegramV2Client {
      * Related messages:
      * - `USER_TG_ACTION`
      *
-     * @param {DrakulaTradeApi.SetEnabledRequest} request
+     * @param {OpenDexApi.SetEnabledRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramSetChatEnabled({
@@ -253,16 +253,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramSetChatEnabled(
-        request: DrakulaTradeApi.SetEnabledRequest,
+        request: OpenDexApi.SetEnabledRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.SetEnabledResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.SetEnabledResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramSetChatEnabled(request, requestOptions));
     }
 
     private async __telegramSetChatEnabled(
-        request: DrakulaTradeApi.SetEnabledRequest,
+        request: OpenDexApi.SetEnabledRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.SetEnabledResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.SetEnabledResponse>> {
         const { chatId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -289,23 +289,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.SetEnabledResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.SetEnabledResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -322,11 +322,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TelegramGetFilterRequest} request
+     * @param {OpenDexApi.TelegramGetFilterRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.telegramV2.telegramGetFilter({
@@ -334,16 +334,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramGetFilter(
-        request: DrakulaTradeApi.TelegramGetFilterRequest,
+        request: OpenDexApi.TelegramGetFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.FilterResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.FilterResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramGetFilter(request, requestOptions));
     }
 
     private async __telegramGetFilter(
-        request: DrakulaTradeApi.TelegramGetFilterRequest,
+        request: OpenDexApi.TelegramGetFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.FilterResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.FilterResponse>> {
         const { chatId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -367,23 +367,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.FilterResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.FilterResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -400,12 +400,12 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.UpdateFilterRequest} request
+     * @param {OpenDexApi.UpdateFilterRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
-     * @throws {@link DrakulaTradeApi.NotFoundError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.NotFoundError}
      *
      * @example
      *     await client.telegramV2.telegramUpdateFilter({
@@ -413,16 +413,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramUpdateFilter(
-        request: DrakulaTradeApi.UpdateFilterRequest,
+        request: OpenDexApi.UpdateFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.UpdateFilterResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.UpdateFilterResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramUpdateFilter(request, requestOptions));
     }
 
     private async __telegramUpdateFilter(
-        request: DrakulaTradeApi.UpdateFilterRequest,
+        request: OpenDexApi.UpdateFilterRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.UpdateFilterResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.UpdateFilterResponse>> {
         const { chatId, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -449,28 +449,28 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.UpdateFilterResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.UpdateFilterResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 404:
-                    throw new DrakulaTradeApi.NotFoundError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.NotFoundError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -487,11 +487,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TelegramChatParticipantsRequest} request
+     * @param {OpenDexApi.TelegramChatParticipantsRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramChatParticipants({
@@ -499,16 +499,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramChatParticipants(
-        request: DrakulaTradeApi.TelegramChatParticipantsRequest,
+        request: OpenDexApi.TelegramChatParticipantsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.ParticipantsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.ParticipantsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramChatParticipants(request, requestOptions));
     }
 
     private async __telegramChatParticipants(
-        request: DrakulaTradeApi.TelegramChatParticipantsRequest,
+        request: OpenDexApi.TelegramChatParticipantsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.ParticipantsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.ParticipantsResponse>> {
         const { chatId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -532,23 +532,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.ParticipantsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.ParticipantsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -565,11 +565,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.TelegramChatTopicsRequest} request
+     * @param {OpenDexApi.TelegramChatTopicsRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramChatTopics({
@@ -577,16 +577,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramChatTopics(
-        request: DrakulaTradeApi.TelegramChatTopicsRequest,
+        request: OpenDexApi.TelegramChatTopicsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.TopicsResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.TopicsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramChatTopics(request, requestOptions));
     }
 
     private async __telegramChatTopics(
-        request: DrakulaTradeApi.TelegramChatTopicsRequest,
+        request: OpenDexApi.TelegramChatTopicsRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.TopicsResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.TopicsResponse>> {
         const { chatId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -610,23 +610,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.TopicsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.TopicsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -643,11 +643,11 @@ export class TelegramV2Client {
     }
 
     /**
-     * @param {DrakulaTradeApi.LoginRequest} request
+     * @param {OpenDexApi.LoginRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramLogin({
@@ -655,16 +655,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramLogin(
-        request: DrakulaTradeApi.LoginRequest,
+        request: OpenDexApi.LoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.LoginResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.LoginResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramLogin(request, requestOptions));
     }
 
     private async __telegramLogin(
-        request: DrakulaTradeApi.LoginRequest,
+        request: OpenDexApi.LoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.LoginResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.LoginResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -690,23 +690,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.LoginResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.LoginResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -733,20 +733,20 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramLoginStatus()
      */
     public telegramLoginStatus(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.LoginStatusResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.LoginStatusResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramLoginStatus(requestOptions));
     }
 
     private async __telegramLoginStatus(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.LoginStatusResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.LoginStatusResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -769,18 +769,18 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.LoginStatusResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.LoginStatusResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -804,11 +804,11 @@ export class TelegramV2Client {
      * Related messages:
      * - `USER_TG_ACTION`
      *
-     * @param {DrakulaTradeApi.VerifyLoginRequest} request
+     * @param {OpenDexApi.VerifyLoginRequest} request
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramVerifyLogin({
@@ -817,16 +817,16 @@ export class TelegramV2Client {
      *     })
      */
     public telegramVerifyLogin(
-        request: DrakulaTradeApi.VerifyLoginRequest,
+        request: OpenDexApi.VerifyLoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.LoginResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.LoginResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramVerifyLogin(request, requestOptions));
     }
 
     private async __telegramVerifyLogin(
-        request: DrakulaTradeApi.VerifyLoginRequest,
+        request: OpenDexApi.VerifyLoginRequest,
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.LoginResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.LoginResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -852,23 +852,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.LoginResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.LoginResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -894,21 +894,21 @@ export class TelegramV2Client {
      *
      * @param {TelegramV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link DrakulaTradeApi.BadRequestError}
-     * @throws {@link DrakulaTradeApi.UnauthorizedError}
+     * @throws {@link OpenDexApi.BadRequestError}
+     * @throws {@link OpenDexApi.UnauthorizedError}
      *
      * @example
      *     await client.telegramV2.telegramLogout()
      */
     public telegramLogout(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): core.HttpResponsePromise<DrakulaTradeApi.LogoutResponse> {
+    ): core.HttpResponsePromise<OpenDexApi.LogoutResponse> {
         return core.HttpResponsePromise.fromPromise(this.__telegramLogout(requestOptions));
     }
 
     private async __telegramLogout(
         requestOptions?: TelegramV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<DrakulaTradeApi.LogoutResponse>> {
+    ): Promise<core.WithRawResponse<OpenDexApi.LogoutResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -931,23 +931,23 @@ export class TelegramV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as DrakulaTradeApi.LogoutResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpenDexApi.LogoutResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new DrakulaTradeApi.BadRequestError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.BadRequestError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 case 401:
-                    throw new DrakulaTradeApi.UnauthorizedError(
-                        _response.error.body as DrakulaTradeApi.ErrorResponse,
+                    throw new OpenDexApi.UnauthorizedError(
+                        _response.error.body as OpenDexApi.ErrorResponse,
                         _response.rawResponse,
                     );
                 default:
-                    throw new errors.DrakulaTradeApiError({
+                    throw new errors.OpenDexApiError({
                         statusCode: _response.error.statusCode,
                         body: _response.error.body,
                         rawResponse: _response.rawResponse,
@@ -964,7 +964,7 @@ export class TelegramV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public telegramListChatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -999,7 +999,7 @@ export class TelegramV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public telegramSyncChatsLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -1034,8 +1034,8 @@ export class TelegramV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public telegramSetChatEnabledLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.SetEnabledRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.SetEnabledRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1070,7 +1070,7 @@ export class TelegramV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public telegramLoginStatusLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
@@ -1106,8 +1106,8 @@ export class TelegramV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public telegramVerifyLoginLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
-        request: DrakulaTradeApi.VerifyLoginRequest,
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
+        request: OpenDexApi.VerifyLoginRequest,
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = request as unknown as Record<string, unknown>;
@@ -1142,7 +1142,7 @@ export class TelegramV2Client {
      * The socket lifecycle remains owned by the caller.
      */
     public telegramLogoutLive(
-        socket: { sendSubscribe(message: DrakulaTradeApi.WsSubscribeCommand): void },
+        socket: { sendSubscribe(message: OpenDexApi.WsSubscribeCommand): void },
         args: { topicParams?: Record<string, string | number | boolean> } = {},
     ): { topics: string[]; messages: string[] } {
         const requestValues: Record<string, unknown> = {};
