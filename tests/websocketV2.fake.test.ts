@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { OpendexApiClient } from "../Client.js";
 import { WebsocketV2Socket } from "../api/resources/websocketV2/client/Socket.js";
 import { WEBSOCKET_V2_PARSER_INVENTORY } from "../api/resources/websocketV2/client/parser.js";
 import { ReconnectingWebSocket } from "../core/websocket/ws.js";
@@ -61,6 +62,10 @@ function createHarness(): { fake: FakeReconnectingWebSocket; socket: WebsocketV2
     const fake = new FakeReconnectingWebSocket();
     const socket = new WebsocketV2Socket({ socket: fake as unknown as ReconnectingWebSocket });
     return { fake, socket };
+}
+
+function createClient(): OpendexApiClient {
+    return new OpendexApiClient({ environment: "http://localhost", auth: false });
 }
 
 function sentFrame(fake: FakeReconnectingWebSocket, index = fake.sent.length - 1): Record<string, unknown> {
@@ -245,10 +250,78 @@ test("sg-svhh sg-aovl: malformed and unknown frames emit diagnostics without kil
     assert.equal(delivered.length, 1);
 });
 
-test.skip("sg-plpa: client.websocketV2.session() returns a singleton session and opens the socket lazily", () => {
-    // Blocked on sg-lzjy/sg-mb33: the generated client currently exposes connect(), not session().
+test("sg-plpa: client.websocketV2.session() returns a singleton session and opens the socket lazily", async () => {
+    const fake = new FakeReconnectingWebSocket();
+    let factories = 0;
+    const client = createClient();
+
+    const session = client.websocketV2.session({
+        transportFactory: () => {
+            factories += 1;
+            return fake;
+        },
+        requestIdFactory: () => "req-lazy-1",
+    });
+
+    assert.equal(client.websocketV2.session(), session);
+    assert.notEqual(createClient().websocketV2.session(), session);
+    assert.equal(factories, 0);
+
+    const subscriptionPromise = session.subscribe({ topic: "peg-prices" }, { timeoutMs: 100 });
+    await flush();
+    assert.equal(factories, 1);
+    assert.deepEqual(sentFrame(fake), { type: "subscribe", topic: "peg-prices", requestId: "req-lazy-1" });
+
+    fake.emitJson({ type: "subscribed", topic: "peg-prices", subId: "sub-lazy-1", requestId: "req-lazy-1" });
+    const subscription = await subscriptionPromise;
+    assert.equal(subscription.subId, "sub-lazy-1");
 });
 
-test.skip("sg-vkcr: duplicate topic-plus-params subscriptions share one backend subscribe until the last handle unsubscribes", () => {
-    // Blocked on sg-f35b: the current generated socket creates one backend subscription per subscribe() call.
+test("sg-vkcr: duplicate topic-plus-params subscriptions share one backend subscribe until the last handle unsubscribes", async () => {
+    const fake = new FakeReconnectingWebSocket();
+    const requestIds = ["req-sub-refcount", "req-unsub-refcount"];
+    const session = createClient().websocketV2.session({
+        transportFactory: () => fake,
+        requestIdFactory: () => requestIds.shift() ?? "missing-request-id",
+    });
+
+    const firstPromise = session.subscribe({ topic: "scanner", params: { b: 2, a: 1 } }, { timeoutMs: 100 });
+    const secondPromise = session.subscribe({ topic: "scanner", params: { a: 1, b: 2 } }, { timeoutMs: 100 });
+    await flush();
+    assert.equal(fake.sent.length, 1);
+    assert.deepEqual(sentFrame(fake), {
+        type: "subscribe",
+        topic: "scanner",
+        params: { b: 2, a: 1 },
+        requestId: "req-sub-refcount",
+    });
+
+    fake.emitJson({ type: "subscribed", topic: "scanner:resolved", subId: "sub-refcount", requestId: "req-sub-refcount" });
+    const first = await firstPromise;
+    const second = await secondPromise;
+    assert.equal(first.subId, "sub-refcount");
+    assert.equal(second.subId, "sub-refcount");
+
+    const firstMessages: unknown[] = [];
+    const secondMessages: unknown[] = [];
+    first.onMessage((message) => firstMessages.push(message));
+    second.onMessage((message) => secondMessages.push(message));
+    fake.emitJson({ topic: "scanner:resolved", event: "tokens", data: { items: [] } });
+    assert.deepEqual(firstMessages, [{ topic: "scanner:resolved", event: "tokens", data: { items: [] } }]);
+    assert.deepEqual(secondMessages, [{ topic: "scanner:resolved", event: "tokens", data: { items: [] } }]);
+
+    await first.unsubscribe({ timeoutMs: 100 });
+    assert.equal(fake.sent.length, 1);
+
+    const unsubscribe = second.unsubscribe({ timeoutMs: 100 });
+    await flush();
+    assert.equal(fake.sent.length, 2);
+    assert.deepEqual(sentFrame(fake), {
+        type: "unsubscribe",
+        subId: "sub-refcount",
+        requestId: "req-unsub-refcount",
+    });
+
+    fake.emitJson({ type: "unsubscribed", subId: "sub-refcount", requestId: "req-unsub-refcount" });
+    await unsubscribe;
 });

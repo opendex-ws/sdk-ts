@@ -25,10 +25,18 @@ export declare namespace WebsocketV2Client {
         /** A signal to abort the WebSocket connection. */
         abortSignal?: AbortSignal;
     }
+
+    export interface SessionOptions extends Partial<WebsocketV2Client.ConnectArgs> {
+        transportFactory?: core.WebSocketSessionTransportFactory;
+        requestIdFactory?: core.WebSocketSessionRequestIdFactory;
+        topicMetadata?: core.WebSocketSession.Args["topicMetadata"];
+        commandTimeoutMs?: number;
+    }
 }
 
 export class WebsocketV2Client {
     protected readonly _options: NormalizedClientOptions<WebsocketV2Client.Options>;
+    private _webSocketSession: core.WebSocketSession | undefined;
 
     constructor(options: WebsocketV2Client.Options) {
         this._options = normalizeClientOptions(options);
@@ -55,5 +63,22 @@ export class WebsocketV2Client {
             abortSignal: abortSignal,
         });
         return new WebsocketV2Socket({ socket });
+    }
+
+    /** Return the singleton WebSocket session for this client instance. The underlying socket is opened lazily on the first auth, deauth, subscribe, or send operation. */
+    public session(options: WebsocketV2Client.SessionOptions = {}): core.WebSocketSession {
+        if (this._webSocketSession == null) {
+            const { transportFactory, requestIdFactory, topicMetadata, commandTimeoutMs, ...connectArgs } = options;
+            this._webSocketSession = new core.WebSocketSession({
+                transportFactory:
+                    transportFactory ??
+                    (async () => (await this.connect(connectArgs as WebsocketV2Client.ConnectArgs)).socket),
+                requestIdFactory,
+                topicMetadata,
+                commandTimeoutMs,
+            });
+        }
+
+        return this._webSocketSession;
     }
 }

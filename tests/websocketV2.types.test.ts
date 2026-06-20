@@ -7,7 +7,7 @@ import type {
     SubscriptionCloseReason,
     TopicMessage,
     TopicSubscription,
-} from "../api/resources/websocketV2/client/index.js";
+} from "../index.js";
 import type { WebsocketV2Socket } from "../api/resources/websocketV2/client/Socket.js";
 
 type Assert<T extends true> = T;
