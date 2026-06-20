@@ -58,6 +58,17 @@ export interface WebsocketV2ParserDiagnostic {
     eventType?: string;
 }
 
+export interface WebsocketV2ProtocolDiagnostic {
+    kind: "diagnostic";
+    code: "unmatched_control";
+    reason: string;
+    rawFrame: unknown;
+    controlType?: string;
+    requestId?: string;
+}
+
+export type WebsocketV2Diagnostic = WebsocketV2ParserDiagnostic | WebsocketV2ProtocolDiagnostic;
+
 export type ParsedTopicMessage<TEventType extends WebsocketV2EventType, TEvent extends string, TData, TRaw> = {
     kind: "topic";
     eventType: TEventType;

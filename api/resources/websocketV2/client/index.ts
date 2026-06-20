@@ -12,12 +12,14 @@ export type {
     ParserInventoryEntry,
     TopicMessage,
     WebsocketV2ControlMessage,
+    WebsocketV2Diagnostic,
     WebsocketV2EventType,
     WebsocketV2ParseResult,
+    WebsocketV2ProtocolDiagnostic,
     WebsocketV2ParserDiagnostic,
 } from "./parser.js";
 import type * as core from "../../../../core/index.js";
-import type { TopicMessage, WebsocketV2ParserDiagnostic } from "./parser.js";
+import type { TopicMessage, WebsocketV2Diagnostic } from "./parser.js";
 import type { WebsocketV2Socket } from "./Socket.js";
 
 export type TopicSubscription<TMessage = TopicMessage> = Omit<WebsocketV2Socket.Subscription, "onMessage"> & {
@@ -30,4 +32,4 @@ export type SubscriptionCloseReason =
     | { type: "socket_closed"; event?: core.CloseEvent }
     | { type: "error"; error: Error };
 
-export type ProtocolEvent = WebsocketV2ParserDiagnostic;
+export type ProtocolEvent = WebsocketV2Diagnostic;

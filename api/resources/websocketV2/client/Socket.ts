@@ -8,7 +8,7 @@ import {
     type MessageForTopic,
     type TopicMessage,
     type WebsocketV2ControlMessage,
-    type WebsocketV2ParserDiagnostic,
+    type WebsocketV2Diagnostic,
 } from "./parser.js";
 
 export declare namespace WebsocketV2Socket {
@@ -20,7 +20,7 @@ export declare namespace WebsocketV2Socket {
     type EventHandlers = {
         open?: () => void;
         message?: (message: Response) => void;
-        diagnostic?: (diagnostic: WebsocketV2ParserDiagnostic) => void;
+        diagnostic?: (diagnostic: WebsocketV2Diagnostic) => void;
         close?: (event: core.CloseEvent) => void;
         error?: (error: Error) => void;
     };
@@ -54,6 +54,7 @@ export class WebsocketV2Socket {
         {
             resolve: (message: WebsocketV2Socket.Response) => void;
             reject: (error: Error) => void;
+            expectedSuccessTypes: string[];
             timeout: ReturnType<typeof setTimeout> | undefined;
         }
     > = new Map();
@@ -201,7 +202,7 @@ export class WebsocketV2Socket {
     ): Promise<WebsocketV2Socket.Subscription<MessageForTopic<TTopic>>> {
         this.assertSocketIsOpen();
         const requestId = message.requestId ?? this.nextLifecycleRequestId();
-        const responsePromise = this.waitForLifecycleResponse(requestId, options.timeoutMs);
+        const responsePromise = this.waitForLifecycleResponse(requestId, ["subscribed"], options.timeoutMs);
         this.sendSubscribe({ ...message, type: "subscribe", requestId: requestId } as OpendexApi.WsSubscribeCommand);
         const response = await responsePromise;
         const subId = this.readLifecyclePath(response, "$.subId");
@@ -241,7 +242,7 @@ export class WebsocketV2Socket {
     ): Promise<void> {
         this.assertSocketIsOpen();
         const requestId = message.requestId ?? this.nextLifecycleRequestId();
-        const responsePromise = this.waitForLifecycleResponse(requestId, options.timeoutMs);
+        const responsePromise = this.waitForLifecycleResponse(requestId, ["unsubscribed"], options.timeoutMs);
         this.sendUnsubscribe({
             ...message,
             type: "unsubscribe",
@@ -260,12 +261,11 @@ export class WebsocketV2Socket {
         if (typeof requestId === "string") {
             const pending = this.pendingLifecycleRequests.get(requestId);
             if (pending != null) {
-                this.pendingLifecycleRequests.delete(requestId);
-                if (pending.timeout != null) {
-                    clearTimeout(pending.timeout);
-                }
-
                 if (messageType === "error") {
+                    this.pendingLifecycleRequests.delete(requestId);
+                    if (pending.timeout != null) {
+                        clearTimeout(pending.timeout);
+                    }
                     const errorMessage = this.readLifecyclePath(message, "$.message");
                     pending.reject(
                         new Error(
@@ -275,16 +275,40 @@ export class WebsocketV2Socket {
                     return;
                 }
 
-                if (messageType === "subscribed" || messageType === "unsubscribed") {
+                if (typeof messageType === "string" && pending.expectedSuccessTypes.includes(messageType)) {
+                    this.pendingLifecycleRequests.delete(requestId);
+                    if (pending.timeout != null) {
+                        clearTimeout(pending.timeout);
+                    }
                     pending.resolve(message);
                     return;
                 }
+
+                this.emitUnmatchedControl(message);
+                return;
             }
         }
 
         if (messageType === "subscribed" || messageType === "unsubscribed" || messageType === "error") {
+            this.emitUnmatchedControl(message);
             return;
         }
+    }
+
+    private emitUnmatchedControl(message: WebsocketV2Socket.Response): void {
+        const messageType = this.readLifecyclePath(message, "$.type");
+        const requestId = this.readLifecyclePath(message, "$.requestId");
+        this.eventHandlers.diagnostic?.({
+            kind: "diagnostic",
+            code: "unmatched_control",
+            reason:
+                typeof requestId === "string"
+                    ? `No pending WebSocket lifecycle request matched ${messageType ?? "control"} ${requestId}.`
+                    : `${messageType ?? "Control"} frame did not include a matching requestId.`,
+            rawFrame: message,
+            controlType: typeof messageType === "string" ? messageType : undefined,
+            requestId: typeof requestId === "string" ? requestId : undefined,
+        });
     }
 
     private handleTopicMessage(message: TopicMessage): void {
@@ -301,6 +325,7 @@ export class WebsocketV2Socket {
 
     private waitForLifecycleResponse(
         requestId: string,
+        expectedSuccessTypes: string[],
         timeoutMs: number | undefined,
     ): Promise<WebsocketV2Socket.Response> {
         return new Promise((resolve, reject) => {
@@ -311,7 +336,7 @@ export class WebsocketV2Socket {
                           this.pendingLifecycleRequests.delete(requestId);
                           reject(new Error(`Timed out waiting for WebSocket lifecycle response ${requestId}.`));
                       }, timeoutMs);
-            this.pendingLifecycleRequests.set(requestId, { resolve, reject, timeout });
+            this.pendingLifecycleRequests.set(requestId, { resolve, reject, expectedSuccessTypes, timeout });
         });
     }
 

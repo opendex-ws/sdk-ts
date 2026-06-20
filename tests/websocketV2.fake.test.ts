@@ -247,15 +247,29 @@ test("sg-svhh sg-aovl: malformed and unknown frames emit diagnostics without kil
     });
 
     fake.emitRaw("{");
+    fake.emitRaw("[]");
     fake.emitJson({ type: "mystery_control" });
+    fake.emitJson({ topic: "peg-prices", event: "mystery", data: {} });
+    fake.emitJson({ type: "subscribed", topic: "peg-prices", subId: "sub-without-pending", requestId: "not-pending" });
     fake.emitJson({ topic: "peg-prices", event: "peg_prices", data: null });
 
     assert.deepEqual(
         diagnostics.map((diagnostic) => diagnostic.code),
-        ["malformed_json", "unknown_control", "malformed_topic_payload"],
+        [
+            "malformed_json",
+            "non_object_frame",
+            "unknown_control",
+            "unknown_broadcast",
+            "unmatched_control",
+            "malformed_topic_payload",
+        ],
     );
 
     const subscriptionPromise = socket.subscribe({ topic: "peg-prices", requestId: "req-after-diagnostics" }, { timeoutMs: 100 });
+    fake.emitJson({ type: "unsubscribed", subId: "wrong-control", requestId: "req-after-diagnostics" });
+    await flush();
+    assert.equal(diagnostics[diagnostics.length - 1]?.code, "unmatched_control");
+
     fake.emitJson({
         type: "subscribed",
         topic: "peg-prices",

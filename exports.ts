@@ -14,7 +14,9 @@ export type {
     TopicMessage,
     TopicSubscription,
     WebsocketV2ControlMessage,
+    WebsocketV2Diagnostic,
     WebsocketV2EventType,
     WebsocketV2ParseResult,
+    WebsocketV2ProtocolDiagnostic,
     WebsocketV2ParserDiagnostic,
 } from "./api/resources/websocketV2/client/index.js";
