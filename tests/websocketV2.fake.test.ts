@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { OpendexApiClient } from "../Client.js";
 import { WebsocketV2Socket } from "../api/resources/websocketV2/client/Socket.js";
-import { WEBSOCKET_V2_PARSER_INVENTORY } from "../api/resources/websocketV2/client/parser.js";
+import { parseWebsocketV2Frame, WEBSOCKET_V2_PARSER_INVENTORY } from "../api/resources/websocketV2/client/parser.js";
 import { ReconnectingWebSocket } from "../core/websocket/ws.js";
 
 type Listener = (event: any) => void;
@@ -215,6 +215,28 @@ test("sg-aovl: parser inventory covers every MVP event family", () => {
         WEBSOCKET_V2_PARSER_INVENTORY.map((entry) => entry.eventType).sort(),
         expectedEventTypes,
     );
+});
+
+test("sg-aovl: representative token, user, watchlist, and scanner frames parse to topic messages", () => {
+    for (const entry of WEBSOCKET_V2_PARSER_INVENTORY) {
+        const data =
+            entry.payloadType === "string[]"
+                ? [`${entry.eventType.toLowerCase()}-item`]
+                : entry.payloadType.endsWith("[]")
+                  ? [{ id: `${entry.eventType.toLowerCase()}-item` }]
+                  : { id: `${entry.eventType.toLowerCase()}-payload` };
+        const frame = {
+            topic: `test:${entry.eventType.toLowerCase()}`,
+            event: entry.event,
+            ...(entry.discriminator === "eventType" ? { eventType: entry.eventType } : {}),
+            data,
+        };
+        const parsed = parseWebsocketV2Frame(JSON.stringify(frame));
+        assert.equal(parsed.kind, "topic");
+        assert.equal(parsed.message.eventType, entry.eventType);
+        assert.equal(parsed.message.topic, frame.topic);
+        assert.deepEqual(parsed.message.data, frame.data);
+    }
 });
 
 test("sg-svhh sg-aovl: malformed and unknown frames emit diagnostics without killing the receive loop", async () => {
