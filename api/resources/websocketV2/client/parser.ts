@@ -449,7 +449,9 @@ export const WEBSOCKET_V2_PARSER_REGISTRY = [
     entry("SCANNER_REMOVE", "remove", undefined, "array:string", "string[]", "WsBroadcastScannerRemoveEvent", ["scanner", "trenches", "scanner_lookup", "page_scanner", "page_memepool"], isStringArray),
 ] as const satisfies readonly ParserRegistryEntry[];
 
-export const WEBSOCKET_V2_PARSER_INVENTORY: readonly ParserInventoryEntry[] = WEBSOCKET_V2_PARSER_REGISTRY;
+export const WEBSOCKET_V2_PARSER_INVENTORY: readonly ParserInventoryEntry[] = WEBSOCKET_V2_PARSER_REGISTRY.map(
+    ({ parse: _parse, ...entry }) => entry
+);
 
 export function parseWebsocketV2Frame(rawFrame: unknown): WebsocketV2ParseResult {
     if (typeof rawFrame !== "string") {
@@ -576,7 +578,7 @@ function entry(
         event,
         discriminator,
         dataSchemaRef,
-        messageSchemaRef: messageType,
+        messageSchemaRef: `#/components/schemas/${messageType}`,
         payloadType,
         messageType,
         topicIds,

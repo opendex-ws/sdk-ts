@@ -209,24 +209,16 @@ export class WebSocketSession {
 
     public async close(code = 1000, reason?: string): Promise<void> {
         const closeReason: SubscriptionCloseReason = { type: "session-close", code, reason };
-        for (const pending of this.pendingCommands.values()) {
-            clearTimeout(pending.timeout);
-            pending.reject(new Error("WebSocket session closed before lifecycle command completed."));
-        }
-        this.pendingCommands.clear();
+        const transport = this.transport;
+        this.rejectPendingCommands(new Error("WebSocket session closed before lifecycle command completed."));
         this.pendingSubscribesByKey.clear();
-        if (this.authOperation != null) {
-            clearTimeout(this.authOperation.timeout);
-            this.authOperation.reject(new Error("WebSocket session closed before auth completed."));
-            this.authOperation = undefined;
-        }
-        for (const backend of this.subscriptionsByKey.values()) {
-            this.closeBackendSubscription(backend, closeReason);
-        }
-        this.subscriptionsByKey.clear();
-        this.subscriptionsBySubId.clear();
+        this.rejectAuthOperation(new Error("WebSocket session closed before auth completed."));
+        this.closeAllSubscriptions(closeReason);
         this.closeCallbacks.forEach((callback) => callback(closeReason));
-        this.transport?.close(code, reason);
+        if (transport != null) {
+            this.detachTransport(transport);
+            transport.close(code, reason);
+        }
         this.transport = undefined;
         this.authState = "anonymous";
     }
@@ -482,12 +474,16 @@ export class WebSocketSession {
 
     private handleClose = (event: CloseEvent): void => {
         const reason: SubscriptionCloseReason = { type: "transport-close", event };
-        for (const backend of this.subscriptionsByKey.values()) {
-            this.closeBackendSubscription(backend, reason);
-        }
-        this.subscriptionsByKey.clear();
-        this.subscriptionsBySubId.clear();
+        this.rejectPendingCommands(new Error("WebSocket transport closed before lifecycle command completed."));
+        this.pendingSubscribesByKey.clear();
+        this.rejectAuthOperation(new Error("WebSocket transport closed before auth completed."));
+        this.closeAllSubscriptions(reason);
         this.closeCallbacks.forEach((callback) => callback(reason));
+        if (this.transport != null) {
+            this.detachTransport(this.transport);
+        }
+        this.transport = undefined;
+        this.authState = "anonymous";
     };
 
     private handleError = (event: ErrorEvent | Error): void => {
@@ -497,6 +493,37 @@ export class WebSocketSession {
 
     private emitProtocol(event: WebSocketProtocolEvent): void {
         this.protocolCallbacks.forEach((callback) => callback(event));
+    }
+
+    private rejectPendingCommands(error: Error): void {
+        for (const pending of this.pendingCommands.values()) {
+            clearTimeout(pending.timeout);
+            pending.reject(error);
+        }
+        this.pendingCommands.clear();
+    }
+
+    private rejectAuthOperation(error: Error): void {
+        if (this.authOperation == null) {
+            return;
+        }
+        clearTimeout(this.authOperation.timeout);
+        this.authOperation.reject(error);
+        this.authOperation = undefined;
+    }
+
+    private closeAllSubscriptions(reason: SubscriptionCloseReason): void {
+        for (const backend of this.subscriptionsByKey.values()) {
+            this.closeBackendSubscription(backend, reason);
+        }
+        this.subscriptionsByKey.clear();
+        this.subscriptionsBySubId.clear();
+    }
+
+    private detachTransport(transport: WebSocketSessionTransport): void {
+        transport.removeEventListener("message", this.handleMessage);
+        transport.removeEventListener("close", this.handleClose);
+        transport.removeEventListener("error", this.handleError);
     }
 }
 
