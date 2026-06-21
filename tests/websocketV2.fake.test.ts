@@ -545,6 +545,27 @@ test("sg-plpa: client.websocketV2.session() returns a singleton session and open
     assert.equal(subscription.subId, "sub-lazy-1");
 });
 
+test("sg-jijq: auth is serialized without requestId while deauth remains requestId correlated", async () => {
+    const fake = new FakeReconnectingWebSocket();
+    const session = createClient().websocketV2.session({
+        transportFactory: () => fake,
+        requestIdFactory: () => "req-deauth-1",
+        commandTimeoutMs: 100,
+    });
+
+    const auth = session.auth("token");
+    await flush();
+    assert.deepEqual(sentFrame(fake), { type: "auth", token: "token" });
+    fake.emitJson({ type: "auth_success" });
+    await auth;
+
+    const deauth = session.deauth({ timeoutMs: 100 });
+    await flush();
+    assert.deepEqual(sentFrame(fake), { type: "unauth", requestId: "req-deauth-1" });
+    fake.emitJson({ type: "unauth_success", requestId: "req-deauth-1" });
+    await deauth;
+});
+
 test("sg-vkcr: duplicate topic-plus-params subscriptions share one backend subscribe until the last handle unsubscribes", async () => {
     const fake = new FakeReconnectingWebSocket();
     const requestIds = ["req-sub-refcount", "req-unsub-refcount"];
