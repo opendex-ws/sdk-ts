@@ -3,6 +3,7 @@ import test from "node:test";
 
 import type {
     MessageForTopic,
+    OpendexApi,
     ProtocolEvent,
     SubscriptionCloseReason,
     TopicMessage,
@@ -12,8 +13,34 @@ import type { WebsocketV2Socket } from "../api/resources/websocketV2/client/Sock
 
 type Assert<T extends true> = T;
 type IsAssignable<From, To> = From extends To ? true : false;
+type HasKey<T, K extends PropertyKey> = K extends keyof T ? true : false;
+type Not<T extends boolean> = T extends true ? false : true;
 
 type _TopicMessageMatchesGeneratedResponse = Assert<IsAssignable<TopicMessage, WebsocketV2Socket.Response>>;
+type _SubscribeCommandKeepsOptionalRequestId = Assert<
+    IsAssignable<OpendexApi.WsSubscribeCommand, { requestId?: string | undefined; topic: string }>
+>;
+type _UnsubscribeCommandKeepsOptionalRequestId = Assert<
+    IsAssignable<OpendexApi.WsUnsubscribeCommand, { requestId?: string | undefined; subId: string }>
+>;
+type _ErrorControlKeepsOptionalRequestId = Assert<
+    IsAssignable<OpendexApi.WsErrorControl, { requestId?: string | undefined; message: string }>
+>;
+type _QrLoginStartShape = Assert<
+    IsAssignable<Extract<OpendexApi.WsTgQrLoginCommand, { action: "start" }>, { type: "tg_qr_login"; sessionId: string }>
+>;
+type _QrLoginCompleteShape = Assert<
+    IsAssignable<
+        Extract<OpendexApi.WsTgQrLoginCommand, { action: "complete" }>,
+        { type: "tg_qr_login"; sessionId: string; password: string }
+    >
+>;
+type _QrLoginCancelShape = Assert<
+    IsAssignable<Extract<OpendexApi.WsTgQrLoginCommand, { action: "cancel" }>, { type: "tg_qr_login"; sessionId: string }>
+>;
+type _QrLoginCancelDoesNotRequirePassword = Assert<
+    Not<HasKey<Extract<OpendexApi.WsTgQrLoginCommand, { action: "cancel" }>, "password">>
+>;
 type _UnknownTopicFallsBackToBroadUnion = Assert<
     IsAssignable<MessageForTopic<`custom:${string}`>, TopicMessage> &
         IsAssignable<TopicMessage, MessageForTopic<`custom:${string}`>>
