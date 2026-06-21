@@ -371,7 +371,7 @@ export class WebSocketSession {
             return;
         }
         if (isLifecycleControl(messageType)) {
-            this.emitProtocol({ type: "unmatched-control", message });
+            this.handleUnmatchedLifecycleControl(messageType, message);
             return;
         }
         this.routeTopicMessage(message);
@@ -382,7 +382,7 @@ export class WebSocketSession {
             return false;
         }
         if (this.authOperation == null) {
-            this.emitProtocol({ type: "unmatched-control", message });
+            this.handleUnmatchedLifecycleControl(messageType, message);
             return true;
         }
         const operation = this.authOperation;
@@ -422,6 +422,40 @@ export class WebSocketSession {
             return true;
         }
         this.emitProtocol({ type: "unmatched-control", message });
+        return true;
+    }
+
+    private handleUnmatchedLifecycleControl(messageType: string, message: WebSocketSessionMessage): void {
+        if (messageType === "subscribed" && this.registerAuthOwnedSubscription(message)) {
+            return;
+        }
+        this.emitProtocol({ type: "unmatched-control", message });
+    }
+
+    private registerAuthOwnedSubscription(message: WebSocketSessionMessage): boolean {
+        const subId = message.subId;
+        const topic = message.topic;
+        if (typeof subId !== "string" || typeof topic !== "string") {
+            return false;
+        }
+        const metadata = this.resolveTopicMetadata(topic);
+        if (metadata?.autoSubscribedBy !== "auth" && metadata?.authRequired !== true) {
+            return false;
+        }
+        const key = getWebSocketSubscriptionKey(topic);
+        if (this.subscriptionsByKey.has(key) || this.subscriptionsBySubId.has(subId)) {
+            return true;
+        }
+        const backend: BackendSubscription = {
+            key,
+            topic,
+            subId,
+            refCount: 0,
+            handles: new Set(),
+            authOwned: true,
+        };
+        this.subscriptionsByKey.set(key, backend);
+        this.subscriptionsBySubId.set(subId, backend);
         return true;
     }
 
