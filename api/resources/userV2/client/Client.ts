@@ -59,70 +59,88 @@ export class UserV2Client {
      * @example
      *     await client.userV2.userGetFavourites()
      */
-    public userGetFavourites(
+    public async userGetFavourites(
         request: OpendexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.UserFavouritesResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__userGetFavourites(request, requestOptions));
-    }
-
-    private async __userGetFavourites(
-        request: OpendexApi.UserGetFavouritesRequest = {},
-        requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.UserFavouritesResponse>> {
-        const { cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            cursor,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/user/favourites",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.UserFavouritesResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
+    ): Promise<core.Page<OpendexApi.UserFavouritesResponse.Favourites.Item, OpendexApi.UserFavouritesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.UserGetFavouritesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.UserFavouritesResponse>> => {
+                const { cursor } = request;
+                const _queryParams: Record<string, unknown> = {
+                    cursor,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/user/favourites",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.UserFavouritesResponse,
                         rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/user/favourites");
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/user/favourites");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.UserFavouritesResponse.Favourites.Item, OpendexApi.UserFavouritesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.favourites ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
     }
 
     /**

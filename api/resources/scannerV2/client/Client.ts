@@ -71,57 +71,75 @@ export class ScannerV2Client {
      * @example
      *     await client.scannerV2.scannerTokens({})
      */
-    public scannerTokens(
+    public async scannerTokens(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTokens(request, requestOptions));
-    }
-
-    private async __scannerTokens(
-        request: OpendexApi.ScannerTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/scanner/tokens",
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: request,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/tokens");
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/tokens",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/tokens");
     }
 
     /**
@@ -144,57 +162,80 @@ export class ScannerV2Client {
      * @example
      *     await client.scannerV2.scannerNewTokens({})
      */
-    public scannerNewTokens(
+    public async scannerNewTokens(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerNewTokens(request, requestOptions));
-    }
-
-    private async __scannerNewTokens(
-        request: OpendexApi.ScannerTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/scanner/tokens/new",
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: request,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/tokens/new",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/tokens/new",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/tokens/new");
     }
 
     /**
@@ -206,66 +247,89 @@ export class ScannerV2Client {
      * @example
      *     await client.scannerV2.scannerTokensSearch()
      */
-    public scannerTokensSearch(
+    public async scannerTokensSearch(
         request: OpendexApi.ScannerTokensSearchRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTokensSearch(request, requestOptions));
-    }
-
-    private async __scannerTokensSearch(
-        request: OpendexApi.ScannerTokensSearchRequest = {},
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const { query, chain, timeFrame, cursor, lookup } = request;
-        const _queryParams: Record<string, unknown> = {
-            query,
-            chain: chain != null ? chain : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            cursor,
-            lookup,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensSearchRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const { query, chain, timeFrame, cursor, lookup } = request;
+                const _queryParams: Record<string, unknown> = {
+                    query,
+                    chain: chain != null ? chain : undefined,
+                    timeFrame: timeFrame != null ? timeFrame : undefined,
+                    cursor,
+                    lookup,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/scanner/tokens/search",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/scanner/tokens/search",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/tokens/search",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/tokens/search");
     }
 
     /**
@@ -291,63 +355,81 @@ export class ScannerV2Client {
      *         body: {}
      *     })
      */
-    public scannerTopGainersTokens(
+    public async scannerTopGainersTokens(
         request: OpendexApi.ScannerTopGainersTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTopGainersTokens(request, requestOptions));
-    }
-
-    private async __scannerTopGainersTokens(
-        request: OpendexApi.ScannerTopGainersTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const { timeframe, body: _body } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTopGainersTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const { timeframe, body: _body } = request;
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/scanner/tokens/top-gainers/${core.url.encodePathParam(timeframe)}`,
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: _body,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/tokens/top-gainers/{timeframe}",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                `v2/scanner/tokens/top-gainers/${core.url.encodePathParam(timeframe)}`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: _body,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v2/scanner/tokens/top-gainers/{timeframe}",
-        );
     }
 
     /**
@@ -373,63 +455,81 @@ export class ScannerV2Client {
      *         body: {}
      *     })
      */
-    public scannerTopVolumeTokens(
+    public async scannerTopVolumeTokens(
         request: OpendexApi.ScannerTopVolumeTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTopVolumeTokens(request, requestOptions));
-    }
-
-    private async __scannerTopVolumeTokens(
-        request: OpendexApi.ScannerTopVolumeTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const { timeframe, body: _body } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTopVolumeTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const { timeframe, body: _body } = request;
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/scanner/tokens/top-volume/${core.url.encodePathParam(timeframe)}`,
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: _body,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/tokens/top-volume/{timeframe}",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                `v2/scanner/tokens/top-volume/${core.url.encodePathParam(timeframe)}`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: _body,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v2/scanner/tokens/top-volume/{timeframe}",
-        );
     }
 
     /**
@@ -455,63 +555,81 @@ export class ScannerV2Client {
      *         body: {}
      *     })
      */
-    public scannerTrendingTokens(
+    public async scannerTrendingTokens(
         request: OpendexApi.ScannerTrendingTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTrendingTokens(request, requestOptions));
-    }
-
-    private async __scannerTrendingTokens(
-        request: OpendexApi.ScannerTrendingTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const { timeframe, body: _body } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTrendingTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const { timeframe, body: _body } = request;
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/scanner/tokens/trending/${core.url.encodePathParam(timeframe)}`,
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: _body,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/tokens/trending/{timeframe}",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                `v2/scanner/tokens/trending/${core.url.encodePathParam(timeframe)}`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: _body,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v2/scanner/tokens/trending/{timeframe}",
-        );
     }
 
     /**
@@ -570,62 +688,80 @@ export class ScannerV2Client {
      * @example
      *     await client.scannerV2.scannerTrenchesGraduated({})
      */
-    public scannerTrenchesGraduated(
+    public async scannerTrenchesGraduated(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTrenchesGraduated(request, requestOptions));
-    }
-
-    private async __scannerTrenchesGraduated(
-        request: OpendexApi.ScannerTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/scanner/trenches/graduated",
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: request,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/trenches/graduated",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/trenches/graduated",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v2/scanner/trenches/graduated",
-        );
     }
 
     /**
@@ -682,62 +818,80 @@ export class ScannerV2Client {
      * @example
      *     await client.scannerV2.scannerTrenchesGraduating({})
      */
-    public scannerTrenchesGraduating(
+    public async scannerTrenchesGraduating(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTrenchesGraduating(request, requestOptions));
-    }
-
-    private async __scannerTrenchesGraduating(
-        request: OpendexApi.ScannerTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/scanner/trenches/graduating",
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: request,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/trenches/graduating",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/trenches/graduating",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/v2/scanner/trenches/graduating",
-        );
     }
 
     /**
@@ -794,56 +948,79 @@ export class ScannerV2Client {
      * @example
      *     await client.scannerV2.scannerTrenchesNew({})
      */
-    public scannerTrenchesNew(
+    public async scannerTrenchesNew(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTrenchesNew(request, requestOptions));
-    }
-
-    private async __scannerTrenchesNew(
-        request: OpendexApi.ScannerTokensRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/scanner/trenches/new",
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: request,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/trenches/new",
+                );
+            },
         );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/trenches/new",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/trenches/new");
     }
 }
