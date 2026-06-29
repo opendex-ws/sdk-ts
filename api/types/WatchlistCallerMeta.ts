@@ -7,20 +7,20 @@ export type WatchlistCallerMeta =
     /**
      * Built-in platform caller source. */
     | {
-          sourceType: "builtin";
+          sourceType: "CALLER";
       }
     /**
      * Telegram channel/chat caller source. */
     | {
-          sourceType: "telegram";
+          sourceType: "TG";
       }
     /**
      * Copy-trade wallet caller source. */
     | {
-          sourceType: "copy_trade";
+          sourceType: "WALLET";
       }
     /**
      * User-list caller source. */
     | {
-          sourceType: "user_list";
+          sourceType: "LIST";
       };

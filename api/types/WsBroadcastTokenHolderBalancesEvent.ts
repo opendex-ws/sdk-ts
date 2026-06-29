@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_HOLDER_BALANCES` events on the v2 WebSocket.
  */
 export interface WsBroadcastTokenHolderBalancesEvent {
-    data: OpendexApi.WsHolderBalanceUpdate;
+    data: OpendexApi.TokenHolderBalanceUpdate;
     /** Wire event name for this broadcast frame. */
     event: WsBroadcastTokenHolderBalancesEvent.Event;
+    meta: OpendexApi.TokenTopicMeta;
     /** Token holders topic emitted as `token:{chain}:{address}:holders`. */
     topic: string;
 }

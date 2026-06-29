@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -22,24 +22,24 @@ export declare namespace UserListV2Client {
  *
  * ## Prerequisites
  * Before creating a user list, discover available source IDs via the `/v2/callers/*` endpoints:
- * - `/v2/callers/builtin` — built-in caller IDs for `sources.callerIds`
- * - `/v2/callers/telegram-chats` — Telegram connection IDs for `sources.telegramConnections`
- * - `/v2/callers/senders` — Telegram sender IDs for `sources.telegramSenders`
- * - `/v2/callers/wallets` — copytrade wallet IDs for `sources.walletIds`
+ * - `/v2/callers/builtin` — built-in caller IDs for `sources.callers`
+ * - `/v2/callers/telegram-chats` — Telegram connection IDs for `sources.tgConnections`
+ * - `/v2/callers/senders` — Telegram sender IDs for `sources.tgSenders`
+ * - `/v2/callers/wallets` — copytrade wallet IDs for `sources.wallets`
  *
  * ## Filter Structure
  * The `TokenFilter` object supports:
  * - **Security**: renounced, verified, LP locked, honeypot check, proxy check, freeze/mint authority
- * - **Tax**: max buy/sell/transfer tax percentages
- * - **Activity**: min/max buys, sells, transactions, volume, price change across 5m/1h/6h/24h windows
+ * - **Tax**: max `buyTaxPct`, `sellTaxPct`, and `transferTaxPct`
+ * - **Activity**: min/max buys, sells, transactions, `volumeUsd`, and `priceChangePct` across 5m/1h/6h/24h windows
  * - **Socials**: require website, Twitter, Telegram, Discord
- * - **Holders**: sniper/bundler/insider/trader/dev/top10 counts and holding ratios
+ * - **Holders**: sniper/bundler/insider/trader counts plus `holderCount`, `sniperPct`, `bundlerPct`, `insiderPct`, `traderPct`, `top10Pct`, and `devPct`
  * - **Sources**: caller IDs, Telegram connections, Telegram senders, wallet IDs (see Prerequisites above)
  *
  * ## Lifecycle
- * 1. Create a list with `POST /` — begins monitoring for matching token calls
- * 2. Update the filter with `PUT /{id}` — updates the monitoring criteria
- * 3. Delete with `DELETE /{id}` — soft-deletes and pauses any linked autobuy bots
+ * 1. Create a list with `POST /v2/watchlist/manage/lists/create` — begins monitoring for matching token calls
+ * 2. Update the filter with `PUT /v2/watchlist/manage/lists/{listId}/update` — updates the monitoring criteria
+ * 3. Delete with `DELETE /v2/watchlist/manage/lists/{listId}/delete` — soft-deletes and pauses any linked autobuy bots
  *
  * ## Errors
  * All endpoints return `ErrorResponse` (`{error, message}`) on 400/401.
@@ -80,6 +80,9 @@ export class UserListV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -151,6 +154,9 @@ export class UserListV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -226,6 +232,9 @@ export class UserListV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -302,6 +311,9 @@ export class UserListV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

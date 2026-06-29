@@ -1,8 +1,4 @@
-export type { LookupRequest } from "./LookupRequest.js";
-export type { ScannerGainersRequest } from "./ScannerGainersRequest.js";
-export type { ScannerHotRequest } from "./ScannerHotRequest.js";
-export type { ScannerListRequest } from "./ScannerListRequest.js";
-export type { ScannerNewRequest } from "./ScannerNewRequest.js";
-export type { ScannerSearchRequest } from "./ScannerSearchRequest.js";
-export type { ScannerTrenchesRequest } from "./ScannerTrenchesRequest.js";
-export type { ScannerVolumeRequest } from "./ScannerVolumeRequest.js";
+export type { ScannerTokensSearchRequest } from "./ScannerTokensSearchRequest.js";
+export type { ScannerTopGainersTokensRequest } from "./ScannerTopGainersTokensRequest.js";
+export type { ScannerTopVolumeTokensRequest } from "./ScannerTopVolumeTokensRequest.js";
+export type { ScannerTrendingTokensRequest } from "./ScannerTrendingTokensRequest.js";

@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -18,22 +18,22 @@ export declare namespace WatchlistV2Client {
  * Watchlist feed — view recent token calls from callers, connections, user lists, and tracked wallets.
  *
  * ## Endpoints
- * - **Built-in callers** (`GET /builtin`): Recent calls from all built-in callers, with enriched token data (current price, market cap, ATH, price change since call).
- * - **Telegram watchlist** (`GET /telegram`): Recent calls from connected Telegram chats. Requires auth.
- * - **User-list watchlist** (`GET /user_list`): Recent calls from matching user lists. Requires auth.
- * - **Copy-trade watchlist** (`GET /copy_trade`): Recent calls from tracked wallets. Requires auth.
+ * - **Caller feed** (`GET /feed/callers`): Recent calls from all public callers, with enriched token data.
+ * - **Telegram feed** (`GET /feed/tg`): Recent calls from connected Telegram filters. Requires auth.
+ * - **List feed** (`GET /feed/lists`): Recent calls from matching user lists. Requires auth.
+ * - **Wallet feed** (`GET /feed/wallets`): Recent calls from tracked wallets. Requires auth.
  *
  * ## Real-time Updates
  * For live call notifications, subscribe to the appropriate watchlist topic on the v2 WebSocket:
- * - `watchlist:builtin` — all built-in caller activity (no auth)
- * - `watchlist:builtin:{id}` — specific built-in caller (no auth)
- * - `watchlist:all` — hybrid feed: public built-in calls without auth, plus matching private user-source calls after auth
+ * - `watchlist:callers` — all public caller activity (no auth)
+ * - `watchlist:callers:{id}` — specific public caller (no auth)
+ * - `watchlist:all` — hybrid feed: public caller calls without auth, plus matching private user-source calls after auth
  * - `watchlist:lists` — all your lists (auth required)
  * - `watchlist:lists:{id}` — specific user list (auth required)
  * - `watchlist:wallets` — all your tracked wallets (auth required)
  * - `watchlist:wallets:{id}` — specific tracked wallet (auth required)
  * - `watchlist:tg` — all your Telegram connections (auth required)
- * - `watchlist:tg:{chatId}` — specific Telegram chat (auth required)
+ * - `watchlist:tg:{filterId}` — specific Telegram filter (auth required)
  */
 export class WatchlistV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<WatchlistV2Client.Options>;
@@ -43,200 +43,58 @@ export class WatchlistV2Client {
     }
 
     /**
+     * Optional auth: unauthenticated returns public caller rows only; authenticated
+     * adds the user's TG/list/wallet rows. (TG-triggered LIST rows are skipped for
+     * now — see `collect_list_merge_items`.) Pagination uses the
+     * shared opaque base64url cursor carrying per-source `{timestamp, lastId}`
+     * positions; merge ordering is `(timestamp DESC, sourceType, id)`, fixed page
+     * size 15.
+     *
      * ### Live updates
      *
-     * Current baseline covers built-in call events. Market fields embedded in rows need token subscriptions from the response.
+     * Combined feed rows update through concrete watchlist source streams.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `watchlist_builtin` (`watchlist:builtin`)
-     * - `watchlist_builtin_id` (`watchlist:builtin:{id}`)
-     *
-     * Related messages:
-     * - `BUILTIN`
-     *
-     * @param {OpendexApi.WatchlistGetBuiltinCallsRequest} request
-     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.NotFoundError}
-     *
-     * @example
-     *     await client.watchlistV2.watchlistGetBuiltinCalls({
-     *         minPrice: "1234567890.123456789",
-     *         maxPrice: "1234567890.123456789",
-     *         minMultiplier: "1234567890.123456789",
-     *         maxMultiplier: "1234567890.123456789",
-     *         minMarketcap: "1234567890.123456789",
-     *         maxMarketcap: "1234567890.123456789"
-     *     })
-     */
-    public watchlistGetBuiltinCalls(
-        request: OpendexApi.WatchlistGetBuiltinCallsRequest = {},
-        requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__watchlistGetBuiltinCalls(request, requestOptions));
-    }
-
-    private async __watchlistGetBuiltinCalls(
-        request: OpendexApi.WatchlistGetBuiltinCallsRequest = {},
-        requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
-        const {
-            callerId,
-            minPrice,
-            maxPrice,
-            minMultiplier,
-            maxMultiplier,
-            minMarketcap,
-            maxMarketcap,
-            chains,
-            limit,
-            cursorTimestamp,
-            swapType,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            callerId,
-            minPrice,
-            maxPrice,
-            minMultiplier,
-            maxMultiplier,
-            minMarketcap,
-            maxMarketcap,
-            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
-            limit,
-            cursorTimestamp,
-            swapType: swapType != null ? swapType : undefined,
-        };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/watchlist/builtin",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/builtin");
-    }
-
-    /**
-     * ### Live updates
-     *
-     * Current baseline covers copytrade call events. Market fields embedded in rows need token subscriptions from the response.
-     *
-     * WebSocket relation: `related`.
-     *
-     * Related topics:
+     * - `watchlist_callers` (`watchlist:callers`)
+     * - `watchlist_lists` (`watchlist:lists`)
      * - `watchlist_wallets` (`watchlist:wallets`)
-     * - `watchlist_wallets_id` (`watchlist:wallets:{id}`)
+     * - `watchlist_tg` (`watchlist:tg`)
      *
      * Related messages:
-     * - `COPY_TRADE`
+     * - `WATCHLIST_CALL`
      *
-     * @param {OpendexApi.WatchlistGetCopyTradeCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpendexApi.UnauthorizedError}
-     * @throws {@link OpendexApi.NotFoundError}
-     *
      * @example
-     *     await client.watchlistV2.watchlistGetCopyTradeCalls({
-     *         minPrice: "1234567890.123456789",
-     *         maxPrice: "1234567890.123456789",
-     *         minMultiplier: "1234567890.123456789",
-     *         maxMultiplier: "1234567890.123456789",
-     *         minMarketcap: "1234567890.123456789",
-     *         maxMarketcap: "1234567890.123456789"
-     *     })
+     *     await client.watchlistV2.getAllFeed()
      */
-    public watchlistGetCopyTradeCalls(
-        request: OpendexApi.WatchlistGetCopyTradeCallsRequest = {},
+    public getAllFeed(
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__watchlistGetCopyTradeCalls(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.WatchlistFeedResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getAllFeed(requestOptions));
     }
 
-    private async __watchlistGetCopyTradeCalls(
-        request: OpendexApi.WatchlistGetCopyTradeCallsRequest = {},
+    private async __getAllFeed(
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
-        const {
-            callerId,
-            minPrice,
-            maxPrice,
-            minMultiplier,
-            maxMultiplier,
-            minMarketcap,
-            maxMarketcap,
-            chains,
-            limit,
-            cursorTimestamp,
-            swapType,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            callerId,
-            minPrice,
-            maxPrice,
-            minMultiplier,
-            maxMultiplier,
-            minMarketcap,
-            maxMarketcap,
-            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
-            limit,
-            cursorTimestamp,
-            swapType: swapType != null ? swapType : undefined,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistFeedResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/watchlist/copy_trade",
+                "v2/watchlist/feed/all",
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -244,119 +102,69 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WatchlistFeedResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/copy_trade");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/feed/all");
     }
 
     /**
+     * Query strategy (unchanged from the legacy path): gRPC `search_calls` owns
+     * pagination and returns the call set; SQL hydrates the exact tuples in one
+     * batched query; the chain native price comes from the in-memory peg cache.
+     * The only difference is the typed mapping into the canonical DTO.
+     *
      * ### Live updates
      *
-     * Current baseline covers Telegram call events. Market fields embedded in rows need token subscriptions from the response.
+     * Caller feed rows update through the watchlist call stream.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `watchlist_tg` (`watchlist:tg`)
-     * - `watchlist_tg_chat` (`watchlist:tg:{chatId}`)
+     * - `watchlist_callers` (`watchlist:callers`)
+     * - `watchlist_callers_id` (`watchlist:callers:{id}`)
      *
      * Related messages:
-     * - `TELEGRAM`
+     * - `WATCHLIST_CALL`
      *
-     * @param {OpendexApi.WatchlistGetTelegramCallsRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpendexApi.UnauthorizedError}
-     * @throws {@link OpendexApi.NotFoundError}
-     *
      * @example
-     *     await client.watchlistV2.watchlistGetTelegramCalls({
-     *         minPrice: "1234567890.123456789",
-     *         maxPrice: "1234567890.123456789",
-     *         minMultiplier: "1234567890.123456789",
-     *         maxMultiplier: "1234567890.123456789",
-     *         minMarketcap: "1234567890.123456789",
-     *         maxMarketcap: "1234567890.123456789"
-     *     })
+     *     await client.watchlistV2.getCallersFeed()
      */
-    public watchlistGetTelegramCalls(
-        request: OpendexApi.WatchlistGetTelegramCallsRequest = {},
+    public getCallersFeed(
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__watchlistGetTelegramCalls(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.WatchlistFeedResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getCallersFeed(requestOptions));
     }
 
-    private async __watchlistGetTelegramCalls(
-        request: OpendexApi.WatchlistGetTelegramCallsRequest = {},
+    private async __getCallersFeed(
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
-        const {
-            callerId,
-            minPrice,
-            maxPrice,
-            minMultiplier,
-            maxMultiplier,
-            minMarketcap,
-            maxMarketcap,
-            chains,
-            limit,
-            cursorTimestamp,
-            swapType,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            callerId,
-            minPrice,
-            maxPrice,
-            minMultiplier,
-            maxMultiplier,
-            minMarketcap,
-            maxMarketcap,
-            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
-            limit,
-            cursorTimestamp,
-            swapType: swapType != null ? swapType : undefined,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistFeedResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/watchlist/telegram",
+                "v2/watchlist/feed/callers",
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -364,37 +172,24 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WatchlistFeedResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/telegram");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/feed/callers");
     }
 
     /**
      * ### Live updates
      *
-     * Current baseline covers user-list call events. Market fields embedded in rows need token subscriptions from the response.
+     * Source feed rows update through the watchlist call stream.
      *
      * WebSocket relation: `related`.
      *
@@ -403,16 +198,15 @@ export class WatchlistV2Client {
      * - `watchlist_lists_id` (`watchlist:lists:{id}`)
      *
      * Related messages:
-     * - `USER_LIST`
+     * - `WATCHLIST_CALL`
      *
-     * @param {OpendexApi.WatchlistGetUserListCallsRequest} request
+     * @param {OpendexApi.GetListsFeedRequest} request
      * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
-     * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
-     *     await client.watchlistV2.watchlistGetUserListCalls({
+     *     await client.watchlistV2.getListsFeed({
      *         minPrice: "1234567890.123456789",
      *         maxPrice: "1234567890.123456789",
      *         minMultiplier: "1234567890.123456789",
@@ -421,17 +215,17 @@ export class WatchlistV2Client {
      *         maxMarketcap: "1234567890.123456789"
      *     })
      */
-    public watchlistGetUserListCalls(
-        request: OpendexApi.WatchlistGetUserListCallsRequest = {},
+    public getListsFeed(
+        request: OpendexApi.GetListsFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.WatchlistCallResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__watchlistGetUserListCalls(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.WatchlistFeedResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getListsFeed(request, requestOptions));
     }
 
-    private async __watchlistGetUserListCalls(
-        request: OpendexApi.WatchlistGetUserListCallsRequest = {},
+    private async __getListsFeed(
+        request: OpendexApi.GetListsFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.WatchlistCallResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistFeedResponse>> {
         const {
             callerId,
             minPrice,
@@ -462,13 +256,16 @@ export class WatchlistV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/watchlist/user_list",
+                "v2/watchlist/feed/lists",
             ),
             method: "GET",
             headers: _headers,
@@ -484,7 +281,390 @@ export class WatchlistV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.WatchlistCallResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WatchlistFeedResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/feed/lists");
+    }
+
+    /**
+     * ### Live updates
+     *
+     * Source feed rows update through the watchlist call stream.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `watchlist_tg` (`watchlist:tg`)
+     * - `watchlist_tg_filter` (`watchlist:tg:{filterId}`)
+     *
+     * Related messages:
+     * - `WATCHLIST_CALL`
+     *
+     * @param {OpendexApi.GetTgFeedRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getTgFeed({
+     *         minPrice: "1234567890.123456789",
+     *         maxPrice: "1234567890.123456789",
+     *         minMultiplier: "1234567890.123456789",
+     *         maxMultiplier: "1234567890.123456789",
+     *         minMarketcap: "1234567890.123456789",
+     *         maxMarketcap: "1234567890.123456789"
+     *     })
+     */
+    public getTgFeed(
+        request: OpendexApi.GetTgFeedRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistFeedResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getTgFeed(request, requestOptions));
+    }
+
+    private async __getTgFeed(
+        request: OpendexApi.GetTgFeedRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistFeedResponse>> {
+        const {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains,
+            limit,
+            cursorTimestamp,
+            swapType,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
+            limit,
+            cursorTimestamp,
+            swapType: swapType != null ? swapType : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/feed/tg",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistFeedResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/feed/tg");
+    }
+
+    /**
+     * ### Live updates
+     *
+     * Source feed rows update through the watchlist call stream.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `watchlist_wallets` (`watchlist:wallets`)
+     * - `watchlist_wallets_id` (`watchlist:wallets:{id}`)
+     *
+     * Related messages:
+     * - `WATCHLIST_CALL`
+     *
+     * @param {OpendexApi.GetWalletsFeedRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getWalletsFeed({
+     *         minPrice: "1234567890.123456789",
+     *         maxPrice: "1234567890.123456789",
+     *         minMultiplier: "1234567890.123456789",
+     *         maxMultiplier: "1234567890.123456789",
+     *         minMarketcap: "1234567890.123456789",
+     *         maxMarketcap: "1234567890.123456789"
+     *     })
+     */
+    public getWalletsFeed(
+        request: OpendexApi.GetWalletsFeedRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistFeedResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getWalletsFeed(request, requestOptions));
+    }
+
+    private async __getWalletsFeed(
+        request: OpendexApi.GetWalletsFeedRequest = {},
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistFeedResponse>> {
+        const {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains,
+            limit,
+            cursorTimestamp,
+            swapType,
+        } = request;
+        const _queryParams: Record<string, unknown> = {
+            callerId,
+            minPrice,
+            maxPrice,
+            minMultiplier,
+            maxMultiplier,
+            minMarketcap,
+            maxMarketcap,
+            chains: Array.isArray(chains) ? chains.map((item) => item) : chains != null ? chains : undefined,
+            limit,
+            cursorTimestamp,
+            swapType: swapType != null ? swapType : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/feed/wallets",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistFeedResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/feed/wallets");
+    }
+
+    /**
+     * @param {OpendexApi.CreateListSourceRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.createList({
+     *         name: "name",
+     *         tokenFilter: {}
+     *     })
+     */
+    public createList(
+        request: OpendexApi.CreateListSourceRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourceItem> {
+        return core.HttpResponsePromise.fromPromise(this.__createList(request, requestOptions));
+    }
+
+    private async __createList(
+        request: OpendexApi.CreateListSourceRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourceItem>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/lists/create",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourceItem, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/lists/create",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.DeleteListRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.deleteList({
+     *         listId: "listId"
+     *     })
+     */
+    public deleteList(
+        request: OpendexApi.DeleteListRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.DeleteListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteList(request, requestOptions));
+    }
+
+    private async __deleteList(
+        request: OpendexApi.DeleteListRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.DeleteListResponse>> {
+        const { listId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/lists/${core.url.encodePathParam(listId)}/delete`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.DeleteListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -508,6 +688,2170 @@ export class WatchlistV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/user_list");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/v2/watchlist/manage/lists/{listId}/delete",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.UpdateListRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.updateList({
+     *         listId: "listId",
+     *         body: {
+     *             name: "name",
+     *             tokenFilter: {}
+     *         }
+     *     })
+     */
+    public updateList(
+        request: OpendexApi.UpdateListRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourceItem> {
+        return core.HttpResponsePromise.fromPromise(this.__updateList(request, requestOptions));
+    }
+
+    private async __updateList(
+        request: OpendexApi.UpdateListRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourceItem>> {
+        const { listId, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/lists/${core.url.encodePathParam(listId)}/update`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourceItem, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/v2/watchlist/manage/lists/{listId}/update",
+        );
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.listChats()
+     */
+    public listChats(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgManagedChat[]> {
+        return core.HttpResponsePromise.fromPromise(this.__listChats(requestOptions));
+    }
+
+    private async __listChats(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgManagedChat[]>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/chats",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgManagedChat[], rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/manage/tg/chats");
+    }
+
+    /**
+     * @param {OpendexApi.EnableChatsBulkRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.enableChatsBulk({
+     *         chatIds: [1000000]
+     *     })
+     */
+    public enableChatsBulk(
+        request: OpendexApi.EnableChatsBulkRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.EnableChatsBulkResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__enableChatsBulk(request, requestOptions));
+    }
+
+    private async __enableChatsBulk(
+        request: OpendexApi.EnableChatsBulkRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.EnableChatsBulkResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/chats/enable-bulk",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.EnableChatsBulkResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/chats/enable-bulk",
+        );
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.syncChats()
+     */
+    public syncChats(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.SyncChatsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__syncChats(requestOptions));
+    }
+
+    private async __syncChats(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.SyncChatsResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/chats/sync",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.SyncChatsResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/chats/sync",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.DisableChatRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.disableChat({
+     *         chatId: 1000000
+     *     })
+     */
+    public disableChat(
+        request: OpendexApi.DisableChatRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgManagedChat> {
+        return core.HttpResponsePromise.fromPromise(this.__disableChat(request, requestOptions));
+    }
+
+    private async __disableChat(
+        request: OpendexApi.DisableChatRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgManagedChat>> {
+        const { chatId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/tg/chats/${core.url.encodePathParam(chatId)}/disable`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgManagedChat, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/chats/{chatId}/disable",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.EnableChatRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.enableChat({
+     *         chatId: 1000000
+     *     })
+     */
+    public enableChat(
+        request: OpendexApi.EnableChatRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgManagedChat> {
+        return core.HttpResponsePromise.fromPromise(this.__enableChat(request, requestOptions));
+    }
+
+    private async __enableChat(
+        request: OpendexApi.EnableChatRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgManagedChat>> {
+        const { chatId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/tg/chats/${core.url.encodePathParam(chatId)}/enable`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgManagedChat, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/chats/{chatId}/enable",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.GetFilterRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.getFilter({
+     *         chatId: 1000000
+     *     })
+     */
+    public getFilter(
+        request: OpendexApi.GetFilterRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgChatFilterResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getFilter(request, requestOptions));
+    }
+
+    private async __getFilter(
+        request: OpendexApi.GetFilterRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgChatFilterResponse>> {
+        const { chatId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/tg/chats/${core.url.encodePathParam(chatId)}/filter`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgChatFilterResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/watchlist/manage/tg/chats/{chatId}/filter",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.UpdateTgChatFilterRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.updateFilter({
+     *         chatId: 1000000
+     *     })
+     */
+    public updateFilter(
+        request: OpendexApi.UpdateTgChatFilterRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgChatFilterResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateFilter(request, requestOptions));
+    }
+
+    private async __updateFilter(
+        request: OpendexApi.UpdateTgChatFilterRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgChatFilterResponse>> {
+        const { chatId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/tg/chats/${core.url.encodePathParam(chatId)}/filter/update`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgChatFilterResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/v2/watchlist/manage/tg/chats/{chatId}/filter/update",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.ListSendersRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.listSenders({
+     *         chatId: 1000000
+     *     })
+     */
+    public listSenders(
+        request: OpendexApi.ListSendersRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgSendersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listSenders(request, requestOptions));
+    }
+
+    private async __listSenders(
+        request: OpendexApi.ListSendersRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgSendersResponse>> {
+        const { chatId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/tg/chats/${core.url.encodePathParam(chatId)}/senders`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgSendersResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/watchlist/manage/tg/chats/{chatId}/senders",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.ListTopicsRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.listTopics({
+     *         chatId: 1000000
+     *     })
+     */
+    public listTopics(
+        request: OpendexApi.ListTopicsRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgTopicsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listTopics(request, requestOptions));
+    }
+
+    private async __listTopics(
+        request: OpendexApi.ListTopicsRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgTopicsResponse>> {
+        const { chatId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/tg/chats/${core.url.encodePathParam(chatId)}/topics`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgTopicsResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/watchlist/manage/tg/chats/{chatId}/topics",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.TgLoginCompleteRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.loginComplete({
+     *         code: "code",
+     *         phoneNumber: "phoneNumber"
+     *     })
+     */
+    public loginComplete(
+        request: OpendexApi.TgLoginCompleteRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgLoginCompleteResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__loginComplete(request, requestOptions));
+    }
+
+    private async __loginComplete(
+        request: OpendexApi.TgLoginCompleteRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgLoginCompleteResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/login/complete",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgLoginCompleteResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/login/complete",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.TgLoginStartRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.loginStart({
+     *         phoneNumber: "phoneNumber"
+     *     })
+     */
+    public loginStart(
+        request: OpendexApi.TgLoginStartRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgLoginStartResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__loginStart(request, requestOptions));
+    }
+
+    private async __loginStart(
+        request: OpendexApi.TgLoginStartRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgLoginStartResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/login/start",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgLoginStartResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/login/start",
+        );
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.loginStatus()
+     */
+    public loginStatus(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgLoginStatusResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__loginStatus(requestOptions));
+    }
+
+    private async __loginStatus(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgLoginStatusResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/login/status",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgLoginStatusResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/watchlist/manage/tg/login/status",
+        );
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.logout()
+     */
+    public logout(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TgLogoutResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__logout(requestOptions));
+    }
+
+    private async __logout(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TgLogoutResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/tg/logout",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TgLogoutResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/tg/logout",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.CreateWalletSourceRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.ConflictError}
+     *
+     * @example
+     *     await client.watchlistV2.createWallet({
+     *         chain: "ETH",
+     *         walletAddress: "walletAddress"
+     *     })
+     */
+    public createWallet(
+        request: OpendexApi.CreateWalletSourceRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.CreateWalletSourceResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createWallet(request, requestOptions));
+    }
+
+    private async __createWallet(
+        request: OpendexApi.CreateWalletSourceRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.CreateWalletSourceResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/wallets/create",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.CreateWalletSourceResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new OpendexApi.ConflictError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/wallets/create",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.CreateWalletSourceBulkRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.createWalletsBulk({
+     *         wallets: [{
+     *                 chain: "ETH",
+     *                 walletAddress: "walletAddress"
+     *             }]
+     *     })
+     */
+    public createWalletsBulk(
+        request: OpendexApi.CreateWalletSourceBulkRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.CreateWalletSourceBulkResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createWalletsBulk(request, requestOptions));
+    }
+
+    private async __createWalletsBulk(
+        request: OpendexApi.CreateWalletSourceBulkRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.CreateWalletSourceBulkResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/manage/wallets/create-bulk",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.CreateWalletSourceBulkResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/watchlist/manage/wallets/create-bulk",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.DeleteWalletRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.deleteWallet({
+     *         walletId: "walletId"
+     *     })
+     */
+    public deleteWallet(
+        request: OpendexApi.DeleteWalletRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.DeleteWalletResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteWallet(request, requestOptions));
+    }
+
+    private async __deleteWallet(
+        request: OpendexApi.DeleteWalletRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.DeleteWalletResponse>> {
+        const { walletId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/manage/wallets/${core.url.encodePathParam(walletId)}/delete`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.DeleteWalletResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/v2/watchlist/manage/wallets/{walletId}/delete",
+        );
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.watchlistV2.getRankingAll()
+     */
+    public getRankingAll(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistRankingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getRankingAll(requestOptions));
+    }
+
+    private async __getRankingAll(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistRankingResponse>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/ranking/all",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistRankingResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/ranking/all");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getCallerRanking()
+     */
+    public getCallerRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistRankingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getCallerRanking(requestOptions));
+    }
+
+    private async __getCallerRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistRankingResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/ranking/callers",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistRankingResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/ranking/callers");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getListRanking()
+     */
+    public getListRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistRankingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getListRanking(requestOptions));
+    }
+
+    private async __getListRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistRankingResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/ranking/lists",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistRankingResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/ranking/lists");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getTgRanking()
+     */
+    public getTgRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistRankingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getTgRanking(requestOptions));
+    }
+
+    private async __getTgRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistRankingResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/ranking/tg",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistRankingResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/ranking/tg");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getWalletRanking()
+     */
+    public getWalletRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistRankingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getWalletRanking(requestOptions));
+    }
+
+    private async __getWalletRanking(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistRankingResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/ranking/wallets",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistRankingResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/ranking/wallets");
+    }
+
+    /**
+     * @param {OpendexApi.GetRankingByIdRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.watchlistV2.getRankingById({
+     *         source: "source",
+     *         id: "id"
+     *     })
+     */
+    public getRankingById(
+        request: OpendexApi.GetRankingByIdRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistRankingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getRankingById(request, requestOptions));
+    }
+
+    private async __getRankingById(
+        request: OpendexApi.GetRankingByIdRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistRankingResponse>> {
+        const { source, id } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/ranking/${core.url.encodePathParam(source)}/${core.url.encodePathParam(id)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistRankingResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/watchlist/ranking/{source}/{id}",
+        );
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.watchlistV2.getSourcesAll()
+     */
+    public getSourcesAll(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourcesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getSourcesAll(requestOptions));
+    }
+
+    private async __getSourcesAll(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourcesResponse>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/sources/all",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourcesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/sources/all");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.watchlistV2.getCallerSources()
+     */
+    public getCallerSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourcesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getCallerSources(requestOptions));
+    }
+
+    private async __getCallerSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourcesResponse>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/sources/callers",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourcesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/sources/callers");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getListSources()
+     */
+    public getListSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourcesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getListSources(requestOptions));
+    }
+
+    private async __getListSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourcesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/sources/lists",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourcesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/sources/lists");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getTgSources()
+     */
+    public getTgSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourcesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getTgSources(requestOptions));
+    }
+
+    private async __getTgSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourcesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/sources/tg",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourcesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/sources/tg");
+    }
+
+    /**
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.watchlistV2.getWalletSources()
+     */
+    public getWalletSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistSourcesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getWalletSources(requestOptions));
+    }
+
+    private async __getWalletSources(
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistSourcesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/watchlist/sources/wallets",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistSourcesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/watchlist/sources/wallets");
+    }
+
+    /**
+     * `callers` is public. `tg`/`lists`/`wallets` require authentication AND
+     * ownership of the source id (non-owned ids return 404, not empty).
+     *
+     * ### Live updates
+     *
+     * One-source feed rows update through the matching watchlist source-family stream.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `watchlist_callers` (`watchlist:callers`)
+     * - `watchlist_tg` (`watchlist:tg`)
+     * - `watchlist_lists` (`watchlist:lists`)
+     * - `watchlist_wallets` (`watchlist:wallets`)
+     *
+     * Related messages:
+     * - `WATCHLIST_CALL`
+     *
+     * @param {OpendexApi.GetSourceIdFeedRequest} request
+     * @param {WatchlistV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.watchlistV2.getSourceIdFeed({
+     *         source: "source",
+     *         id: "id"
+     *     })
+     */
+    public getSourceIdFeed(
+        request: OpendexApi.GetSourceIdFeedRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WatchlistFeedResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getSourceIdFeed(request, requestOptions));
+    }
+
+    private async __getSourceIdFeed(
+        request: OpendexApi.GetSourceIdFeedRequest,
+        requestOptions?: WatchlistV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WatchlistFeedResponse>> {
+        const { source, id } = request;
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/watchlist/sources/${core.url.encodePathParam(source)}/${core.url.encodePathParam(id)}/feed`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WatchlistFeedResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/watchlist/sources/{source}/{id}/feed",
+        );
     }
 }

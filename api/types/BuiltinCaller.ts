@@ -6,7 +6,7 @@
 export interface BuiltinCaller {
     /**
      * The caller identifier. Use this value in `sources.callers` when creating a user list via `POST /v2/user-list`,
-     * or as `identifier` with `autoBuyType: builtin` when creating an autobuy bot via `POST /v2/autobuy`.
+     * or as a `/v2/bots` source ref with `type: CALLER`.
      */
     callerId: string;
     /** Number of losing calls. */

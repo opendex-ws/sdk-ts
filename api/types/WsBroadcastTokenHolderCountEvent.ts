@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_HOLDER_COUNT` events on the v2 WebSocket.
  */
 export interface WsBroadcastTokenHolderCountEvent {
-    data: OpendexApi.WsHolderCount;
+    data: OpendexApi.TokenHoldersSnapshot;
     /** Wire event name for this broadcast frame. */
     event: WsBroadcastTokenHolderCountEvent.Event;
+    meta: OpendexApi.TokenTopicMeta;
     /** Token holders topic emitted as `token:{chain}:{address}:holders`. */
     topic: string;
 }

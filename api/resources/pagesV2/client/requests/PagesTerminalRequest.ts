@@ -11,7 +11,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export interface PagesTerminalRequest {
     /** Blockchain network (e.g. solana) */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Token contract address */
     address: OpendexApi.Address;
 }

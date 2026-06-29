@@ -16,5 +16,5 @@ export interface TradeListCompletedRequest {
     /** Filter trades by token contract address. */
     token?: OpendexApi.Address;
     /** Filter trades by blockchain network. */
-    chain?: OpendexApi.SupportedChainName;
+    chain?: OpendexApi.Chain;
 }

@@ -2,12 +2,182 @@
 
 import type * as OpendexApi from "../index.js";
 
-/**
- * User balance event payload for `USER_BALANCE`, combining wallet metadata with a balance delta.
- */
 export interface WsUserBalance {
-    /** Balance update for a specific wallet and chain. */
-    balanceUpdate: OpendexApi.V2BalanceUpdate;
-    /** Current wallet metadata for the user. */
-    wallets: OpendexApi.WalletResponse[];
+    balanceUpdate: WsUserBalance.BalanceUpdate;
+    wallets: WsUserBalance.Wallets;
+}
+
+export namespace WsUserBalance {
+    export interface BalanceUpdate {
+        assets: BalanceUpdate.Assets.Item[];
+        chain: BalanceUpdate.Chain;
+        walletAddress: OpendexApi.Address;
+    }
+
+    export namespace BalanceUpdate {
+        export type Assets = Assets.Item[];
+
+        export namespace Assets {
+            export interface Item {
+                blockNumber: number;
+                isNative: boolean;
+                priceUsd: number;
+                /** Exact string representation of this decimal field. */
+                priceUsdStr: string;
+                token: Item.Token;
+                tokensBalance: number;
+                /** Exact string representation of this decimal field. */
+                tokensBalanceStr: string;
+                valueUsd: number;
+                /** Exact string representation of this decimal field. */
+                valueUsdStr: string;
+            }
+
+            export namespace Item {
+                export interface Token {
+                    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                    address: string;
+                    chain: Token.Chain;
+                    decimals: number;
+                    name: string;
+                    symbol: string;
+                }
+
+                export namespace Token {
+                    export const Chain = {
+                        Eth: "ETH",
+                        Sol: "SOL",
+                        Base: "BASE",
+                        Bsc: "BSC",
+                    } as const;
+                    export type Chain = (typeof Chain)[keyof typeof Chain];
+                }
+            }
+        }
+
+        export const Chain = {
+            Eth: "ETH",
+            Sol: "SOL",
+            Base: "BASE",
+            Bsc: "BSC",
+        } as const;
+        export type Chain = (typeof Chain)[keyof typeof Chain];
+    }
+
+    export interface Wallets {
+        appWallets: Record<string, Wallets.AppWallets.Value>;
+        connectedWallets: Wallets.ConnectedWallets.Item[];
+        totalAssetsUsd: number;
+    }
+
+    export namespace Wallets {
+        export namespace AppWallets {
+            export interface Value {
+                address: OpendexApi.Address;
+                assets: Value.Assets.Item[];
+                totalValueUsd: number;
+            }
+
+            export namespace Value {
+                export type Assets = Assets.Item[];
+
+                export namespace Assets {
+                    export interface Item {
+                        isNative: boolean;
+                        priceUsd: number;
+                        /** Exact string representation of this decimal field. */
+                        priceUsdStr: string;
+                        token: Item.Token;
+                        tokensBalance: number;
+                        /** Exact string representation of this decimal field. */
+                        tokensBalanceStr: string;
+                        valueUsd: number;
+                        /** Exact string representation of this decimal field. */
+                        valueUsdStr: string;
+                    }
+
+                    export namespace Item {
+                        export interface Token {
+                            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                            address: string;
+                            chain: Token.Chain;
+                            decimals: number;
+                            name: string;
+                            symbol: string;
+                        }
+
+                        export namespace Token {
+                            export const Chain = {
+                                Eth: "ETH",
+                                Sol: "SOL",
+                                Base: "BASE",
+                                Bsc: "BSC",
+                            } as const;
+                            export type Chain = (typeof Chain)[keyof typeof Chain];
+                        }
+                    }
+                }
+            }
+        }
+
+        export type ConnectedWallets = ConnectedWallets.Item[];
+
+        export namespace ConnectedWallets {
+            export interface Item {
+                address: OpendexApi.Address;
+                assets: Item.Assets.Item[];
+                chain: Item.Chain;
+                totalValueUsd: number;
+            }
+
+            export namespace Item {
+                export type Assets = Assets.Item[];
+
+                export namespace Assets {
+                    export interface Item {
+                        isNative: boolean;
+                        priceUsd: number;
+                        /** Exact string representation of this decimal field. */
+                        priceUsdStr: string;
+                        token: Item.Token;
+                        tokensBalance: number;
+                        /** Exact string representation of this decimal field. */
+                        tokensBalanceStr: string;
+                        valueUsd: number;
+                        /** Exact string representation of this decimal field. */
+                        valueUsdStr: string;
+                    }
+
+                    export namespace Item {
+                        export interface Token {
+                            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                            address: string;
+                            chain: Token.Chain;
+                            decimals: number;
+                            name: string;
+                            symbol: string;
+                        }
+
+                        export namespace Token {
+                            export const Chain = {
+                                Eth: "ETH",
+                                Sol: "SOL",
+                                Base: "BASE",
+                                Bsc: "BSC",
+                            } as const;
+                            export type Chain = (typeof Chain)[keyof typeof Chain];
+                        }
+                    }
+                }
+
+                export const Chain = {
+                    Eth: "ETH",
+                    Sol: "SOL",
+                    Base: "BASE",
+                    Bsc: "BSC",
+                } as const;
+                export type Chain = (typeof Chain)[keyof typeof Chain];
+            }
+        }
+    }
 }

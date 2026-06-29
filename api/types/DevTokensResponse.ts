@@ -2,14 +2,90 @@
 
 import type * as OpendexApi from "../index.js";
 
-/**
- * Response listing all tokens created by a developer wallet.
- */
 export interface DevTokensResponse {
-    /** Developer wallet address. */
     devAddress: OpendexApi.Address;
-    /** Aggregate stats across the developer's tokens. */
-    stats: OpendexApi.DevTokensStats;
-    /** Tokens created by this developer, sorted by market cap descending. */
-    tokens: OpendexApi.DevTokenItem[];
+    stats: DevTokensResponse.Stats;
+    tokens: DevTokensResponse.Tokens.Item[];
+}
+
+export namespace DevTokensResponse {
+    export interface Stats {
+        /** Native/quote-token value. */
+        highestMarketCapNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        highestMarketCapNativeStr: string;
+        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        highestMarketCapTokenAddress: string;
+        highestMarketCapTokenName: string;
+        highestMarketCapTokenSymbol: string;
+        /** USD value. */
+        highestMarketCapUsd: number;
+        /** Exact string representation of the USD value. */
+        highestMarketCapUsdStr: string;
+        migrated: number;
+        notMigrated: number;
+        total: number;
+    }
+
+    export type Tokens = Tokens.Item[];
+
+    export namespace Tokens {
+        export interface Item {
+            /** Native/quote-token value. */
+            athMarketCapNative: number;
+            /** Exact string representation of the native/quote-token value. */
+            athMarketCapNativeStr: string;
+            /** USD value. */
+            athMarketCapUsd: number;
+            /** Exact string representation of the USD value. */
+            athMarketCapUsdStr: string;
+            athMultiplier: number;
+            /** Native/quote-token value. */
+            athPriceNative: number;
+            /** Exact string representation of the native/quote-token value. */
+            athPriceNativeStr: string;
+            /** USD value. */
+            athPriceUsd: number;
+            /** Exact string representation of the USD value. */
+            athPriceUsdStr: string;
+            chain: Item.Chain;
+            /** Age in seconds at serialization time. */
+            createdAtAgeSeconds: number;
+            createdAtTimestamp: number;
+            /** ISO 8601 timestamp string. */
+            createdAtTimestampStr: string;
+            /** Native/quote-token value. */
+            marketCapNative: number;
+            /** Exact string representation of the native/quote-token value. */
+            marketCapNativeStr: string;
+            /** USD value. */
+            marketCapUsd: number;
+            /** Exact string representation of the USD value. */
+            marketCapUsdStr: string;
+            migrated: boolean;
+            migrationPct: number;
+            /** Native/quote-token value. */
+            priceNative: number;
+            /** Exact string representation of the native/quote-token value. */
+            priceNativeStr: string;
+            /** USD value. */
+            priceUsd: number;
+            /** Exact string representation of the USD value. */
+            priceUsdStr: string;
+            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            tokenAddress: string;
+            tokenName: string;
+            tokenSymbol: string;
+        }
+
+        export namespace Item {
+            export const Chain = {
+                Eth: "ETH",
+                Sol: "SOL",
+                Base: "BASE",
+                Bsc: "BSC",
+            } as const;
+            export type Chain = (typeof Chain)[keyof typeof Chain];
+        }
+    }
 }

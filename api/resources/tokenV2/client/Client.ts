@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -39,9 +39,9 @@ export declare namespace TokenV2Client {
  * - `token:{chain}:{address}:top_traders` — top 50 traders
  * - `token:{chain}:{address}:migration` — PumpFun migration events
  * - `token:{chain}:{address}:stats` — per-timeframe buys/sells/volume/diff (every 5s)
- * - `token:{chain}:{address}:candle:{timeframe}:{type}` — OHLCV candles (requires explicit subscription, not included in catch-all)
+ * - `token:{chain}:{address}:candle:{timeframe}:{mode}` — OHLCV candles (requires explicit subscription, not included in catch-all)
  *
- * Available candle timeframes: `1s`, `5s`, `15s`, `30s`, `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `6h`, `12h`, `24h`. Candle `type` is `price` or `mcap`. REST candles use `timeframe` and `type` query parameters with the same values.
+ * Available candle timeframes: `1s`, `5s`, `15s`, `30s`, `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `6h`, `12h`, `24h`. Candle `mode` is `price` or `marketCap`. REST candles use `timeframe` and `mode` query parameters with the same values.
  *
  * ## Address Format
  * The `{address}` path parameter accepts a token address or pair address. Format depends on chain: base58 for Solana, hex `0x...` for EVM chains (Ethereum, Base, BSC).
@@ -70,7 +70,13 @@ export class TokenV2Client {
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<core.BinaryResponse>> {
         const { chain, address } = request;
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher<core.BinaryResponse>({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -118,7 +124,7 @@ export class TokenV2Client {
     /**
      * ### Live updates
      *
-     * Each requested token should use per-token live topics. Current generator cannot bind a body array to topic params.
+     * Each resolved token should use per-token live topics; no batch websocket topic exists.
      *
      * WebSocket relation: `related`.
      *
@@ -134,41 +140,56 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_MIGRATION`
      *
-     * @param {OpendexApi.MultiTokenRequest} request
+     * @param {OpendexApi.TokenMultiRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
      *     await client.tokenV2.tokenMulti({
-     *         tokens: [{
+     *         lookup: [{
      *                 address: "So11111111111111111111111111111111111111112",
      *                 chain: "ETH"
      *             }]
      *     })
      */
     public tokenMulti(
-        request: OpendexApi.MultiTokenRequest,
+        request: OpendexApi.TokenMultiRequest = {},
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.MultiTokenResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenMultiResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenMulti(request, requestOptions));
     }
 
     private async __tokenMulti(
-        request: OpendexApi.MultiTokenRequest,
+        request: OpendexApi.TokenMultiRequest = {},
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.MultiTokenResponse>> {
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+    ): Promise<core.WithRawResponse<OpendexApi.TokenMultiResponse>> {
+        const { lookup } = request;
+        const _queryParams: Record<string, unknown> = {
+            lookup,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
                 "v2/token/multi",
             ),
-            method: "POST",
+            method: "GET",
             headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -176,7 +197,79 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.MultiTokenResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenMultiResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/token/multi");
+    }
+
+    /**
+     * ### Live updates
+     *
+     * REST and websocket native-price updates share NativePricesResponse.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `peg_prices` (`peg-prices`)
+     *
+     * Related messages:
+     * - `PEG_PRICES`
+     *
+     * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.tokenV2.tokenNativePrices()
+     */
+    public tokenNativePrices(
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.NativePricesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tokenNativePrices(requestOptions));
+    }
+
+    private async __tokenNativePrices(
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.NativePricesResponse>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/token/native-prices",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.NativePricesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -187,7 +280,7 @@ export class TokenV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/token/multi");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/token/native-prices");
     }
 
     /**
@@ -223,19 +316,22 @@ export class TokenV2Client {
     public tokenOverview(
         request: OpendexApi.TokenOverviewRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.TokenInfoResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenSnapshot> {
         return core.HttpResponsePromise.fromPromise(this.__tokenOverview(request, requestOptions));
     }
 
     private async __tokenOverview(
         request: OpendexApi.TokenOverviewRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.TokenInfoResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TokenSnapshot>> {
         const { chain, address } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -254,7 +350,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.TokenInfoResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenSnapshot, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -291,19 +387,25 @@ export class TokenV2Client {
     public tokenAth(
         request: OpendexApi.TokenAthRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.AthResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenAthResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenAth(request, requestOptions));
     }
 
     private async __tokenAth(
         request: OpendexApi.TokenAthRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.AthResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TokenAthResponse>> {
         const { chain, address, since } = request;
         const _queryParams: Record<string, unknown> = {
             since,
         };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -324,7 +426,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.AthResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenAthResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -354,21 +456,15 @@ export class TokenV2Client {
     /**
      * ### Live updates
      *
-     * Broad call streams can be filtered by token. A token-scoped caller topic is missing.
+     * Token-scoped call feed stream.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `watchlist_builtin` (`watchlist:builtin`)
-     * - `watchlist_wallets` (`watchlist:wallets`)
-     * - `watchlist_tg` (`watchlist:tg`)
-     * - `watchlist_lists` (`watchlist:lists`)
+     * - `token_feed` (`token:{chain}:{address}:feed`)
      *
      * Related messages:
-     * - `BUILTIN`
-     * - `TELEGRAM`
-     * - `COPY_TRADE`
-     * - `USER_LIST`
+     * - `TOKEN_FEED_CALL`
      *
      * @param {OpendexApi.TokenCallsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -390,15 +486,17 @@ export class TokenV2Client {
         request: OpendexApi.TokenCallsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.TokenCallsResponse>> {
-        const { chain, address, page, limit } = request;
+        const { chain, address, cursor } = request;
         const _queryParams: Record<string, unknown> = {
-            page,
-            limit,
+            cursor,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -447,7 +545,7 @@ export class TokenV2Client {
      *
      * Related topics:
      * - `token_candle_default` (`token:{chain}:{address}:candle:{timeframe}`)
-     * - `token_candle` (`token:{chain}:{address}:candle:{timeframe}:{type}`)
+     * - `token_candle` (`token:{chain}:{address}:candle:{timeframe}:{mode}`)
      *
      * Related messages:
      * - `TOKEN_CANDLE`
@@ -475,14 +573,21 @@ export class TokenV2Client {
         request: OpendexApi.TokenCandlesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.CandlesResponse>> {
-        const { chain, address, timeframe, to, count, type: type_ } = request;
+        const { chain, address, timeframe, mode, from: from_, to, count } = request;
         const _queryParams: Record<string, unknown> = {
             timeframe,
+            mode: mode != null ? mode : undefined,
+            from: from_,
             to,
             count,
-            type: type_ != null ? type_ : undefined,
         };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -554,7 +659,13 @@ export class TokenV2Client {
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.DevTokensResponse>> {
         const { chain, address } = request;
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -625,20 +736,25 @@ export class TokenV2Client {
     public tokenHolders(
         request: OpendexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.HoldersResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenHoldersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenHolders(request, requestOptions));
     }
 
     private async __tokenHolders(
         request: OpendexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.HoldersResponse>> {
-        const { chain, address, page, limit } = request;
+    ): Promise<core.WithRawResponse<OpendexApi.TokenHoldersResponse>> {
+        const { chain, address, cursor } = request;
         const _queryParams: Record<string, unknown> = {
-            page,
-            limit,
+            cursor,
         };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -659,7 +775,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.HoldersResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenHoldersResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -701,16 +817,22 @@ export class TokenV2Client {
     public tokenPairs(
         request: OpendexApi.TokenPairsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.PairsResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenPairsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenPairs(request, requestOptions));
     }
 
     private async __tokenPairs(
         request: OpendexApi.TokenPairsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.PairsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TokenPairsResponse>> {
         const { chain, address } = request;
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -727,7 +849,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.PairsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenPairsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -769,16 +891,22 @@ export class TokenV2Client {
     public tokenSafety(
         request: OpendexApi.TokenSafetyRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.SafetyResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenSafetyResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenSafety(request, requestOptions));
     }
 
     private async __tokenSafety(
         request: OpendexApi.TokenSafetyRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.SafetyResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.TokenSafetyResponse>> {
         const { chain, address } = request;
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -795,7 +923,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.SafetyResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenSafetyResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -825,91 +953,6 @@ export class TokenV2Client {
     /**
      * ### Live updates
      *
-     * Current baseline covers live stats, price, market cap, liquidity, slippage, and migration progress. ATH and favourite status remain REST-only.
-     *
-     * WebSocket relation: `related`.
-     *
-     * Related topics:
-     * - `token_stats` (`token:{chain}:{address}:stats`)
-     *
-     * Related messages:
-     * - `TOKEN_STATS`
-     *
-     * @param {OpendexApi.TokenStatsRequest} request
-     * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.NotFoundError}
-     *
-     * @example
-     *     await client.tokenV2.tokenStats({
-     *         chain: "ETH",
-     *         address: "address"
-     *     })
-     */
-    public tokenStats(
-        request: OpendexApi.TokenStatsRequest,
-        requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.StandaloneStatsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__tokenStats(request, requestOptions));
-    }
-
-    private async __tokenStats(
-        request: OpendexApi.TokenStatsRequest,
-        requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.StandaloneStatsResponse>> {
-        const { chain, address } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/stats`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.StandaloneStatsResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v2/token/{chain}/{address}/stats",
-        );
-    }
-
-    /**
-     * ### Live updates
-     *
      * WebSocket relation: `related`.
      *
      * Related topics:
@@ -918,40 +961,45 @@ export class TokenV2Client {
      * Related messages:
      * - `TOKEN_TOP_TRADERS`
      *
-     * @param {OpendexApi.TokenTradersRequest} request
+     * @param {OpendexApi.TokenTopTradersRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
-     *     await client.tokenV2.tokenTraders({
+     *     await client.tokenV2.tokenTopTraders({
      *         chain: "ETH",
      *         address: "address"
      *     })
      */
-    public tokenTraders(
-        request: OpendexApi.TokenTradersRequest,
+    public tokenTopTraders(
+        request: OpendexApi.TokenTopTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.TradersResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__tokenTraders(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.TokenTopTradersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tokenTopTraders(request, requestOptions));
     }
 
-    private async __tokenTraders(
-        request: OpendexApi.TokenTradersRequest,
+    private async __tokenTopTraders(
+        request: OpendexApi.TokenTopTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.TradersResponse>> {
-        const { chain, address, page, limit, timeRange } = request;
+    ): Promise<core.WithRawResponse<OpendexApi.TokenTopTradersResponse>> {
+        const { chain, address, range, cursor } = request;
         const _queryParams: Record<string, unknown> = {
-            page,
-            limit,
-            timeRange: timeRange != null ? timeRange : undefined,
+            range,
+            cursor,
         };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/traders`,
+                `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/top-traders`,
             ),
             method: "GET",
             headers: _headers,
@@ -967,7 +1015,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.TradersResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenTopTradersResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -990,7 +1038,100 @@ export class TokenV2Client {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/v2/token/{chain}/{address}/traders",
+            "/v2/token/{chain}/{address}/top-traders",
+        );
+    }
+
+    /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `token_top_traders` (`token:{chain}:{address}:top_traders`)
+     *
+     * Related messages:
+     * - `TOKEN_TOP_TRADERS`
+     *
+     * @param {OpendexApi.TokenTopTraderDetailRequest} request
+     * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.tokenV2.tokenTopTraderDetail({
+     *         chain: "ETH",
+     *         address: "address",
+     *         wallet: "So11111111111111111111111111111111111111112"
+     *     })
+     */
+    public tokenTopTraderDetail(
+        request: OpendexApi.TokenTopTraderDetailRequest,
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TokenTopTrader> {
+        return core.HttpResponsePromise.fromPromise(this.__tokenTopTraderDetail(request, requestOptions));
+    }
+
+    private async __tokenTopTraderDetail(
+        request: OpendexApi.TokenTopTraderDetailRequest,
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TokenTopTrader>> {
+        const { chain, address, wallet, range, cursor } = request;
+        const _queryParams: Record<string, unknown> = {
+            range,
+            cursor,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/top-traders/${core.url.encodePathParam(wallet)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TokenTopTrader, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/token/{chain}/{address}/top-traders/{wallet}",
         );
     }
 
@@ -1014,31 +1155,37 @@ export class TokenV2Client {
      *     await client.tokenV2.tokenTrades({
      *         chain: "ETH",
      *         address: "address",
-     *         maker: "So11111111111111111111111111111111111111112"
+     *         walletAddress: "So11111111111111111111111111111111111111112"
      *     })
      */
     public tokenTrades(
         request: OpendexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.TradesResponse> {
+    ): core.HttpResponsePromise<OpendexApi.TokenTradesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tokenTrades(request, requestOptions));
     }
 
     private async __tokenTrades(
         request: OpendexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.TradesResponse>> {
-        const { chain, address, page, limit, type: type_, minUsd, maxUsd, maker, includeOutlier } = request;
+    ): Promise<core.WithRawResponse<OpendexApi.TokenTradesResponse>> {
+        const { chain, address, limit, cursor, side, minUsd, maxUsd, walletAddress, includeOutlier } = request;
         const _queryParams: Record<string, unknown> = {
-            page,
             limit,
-            type: type_ != null ? type_ : undefined,
+            cursor,
+            side: side != null ? side : undefined,
             minUsd,
             maxUsd,
-            maker,
+            walletAddress,
             includeOutlier,
         };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -1059,7 +1206,7 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.TradesResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.TokenTradesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

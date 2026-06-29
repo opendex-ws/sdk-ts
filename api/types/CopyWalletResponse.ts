@@ -9,7 +9,7 @@ export interface CopyWalletResponse {
     /** On-chain address of the tracked wallet. */
     address: OpendexApi.Address;
     /** Blockchain network the wallet belongs to. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Tracked wallet ID. */
     id: string;
     /** User-defined label for the tracked wallet. */

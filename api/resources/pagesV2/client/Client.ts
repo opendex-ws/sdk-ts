@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -25,7 +25,7 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the user's autobuy and copytrade bots, aggregate stats per bot, source catalogs for bot creation (built-in callers, Telegram chats, user lists, tracked wallets), connected wallets, copy wallets, and the first page of active/completed positions across all bots of each type. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/autobuy` and `/v2/copytrade` endpoints for bot management and position pagination.
+     * Returns the user's autobuy and copytrade bots, aggregate stats per bot, source catalogs for bot creation (built-in callers, Telegram chats, user lists, tracked wallets), connected wallets, copy wallets, and the first page of active/completed positions across all bots of each type. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/bots` endpoints for bot management.
      *
      * ### Live updates
      *
@@ -62,6 +62,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -103,7 +106,7 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the first page of each bonding-curve phase (new, graduating, graduated) concurrently. Each field is nullable. Use `/v2/scanner/trenches?phase=...` for pagination within a specific phase.
+     * Returns the first page of each bonding-curve phase (new, graduating, graduated) concurrently. Each field is nullable. Use `/v2/scanner/trenches/new`, `/v2/scanner/trenches/graduating`, or `/v2/scanner/trenches/graduated` for pagination within a specific phase.
      *
      * ### Live updates
      *
@@ -136,6 +139,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -169,7 +175,7 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the first page of each scanner tab (new, hot, volume, gainers) using default filters. All four queries execute concurrently. Each field is nullable — if one tab fails, the others still return. Use `/v2/scanner` endpoints for custom filters or pagination.
+     * Returns the first page of each scanner tab (new, hot, volume, gainers) using default filters. All four queries execute concurrently. Each field is nullable — if one tab fails, the others still return. Use `/v2/scanner/tokens`, `/v2/scanner/tokens/new`, and the timeframe scanner token endpoints for custom filters or pagination.
      *
      * ### Live updates
      *
@@ -202,6 +208,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -245,10 +254,7 @@ export class PagesV2Client {
      *
      * Related topics:
      * - `page_terminal` (`page:terminal:{chain}:{address}`)
-     * - `watchlist_builtin` (`watchlist:builtin`)
-     * - `watchlist_wallets` (`watchlist:wallets`)
-     * - `watchlist_tg` (`watchlist:tg`)
-     * - `watchlist_lists` (`watchlist:lists`)
+     * - `token_feed` (`token:{chain}:{address}:feed`)
      *
      * Related messages:
      * - `TOKEN_PRICE`
@@ -260,10 +266,7 @@ export class PagesV2Client {
      * - `TOKEN_TOP_TRADERS`
      * - `TOKEN_MIGRATION`
      * - `TOKEN_CANDLE`
-     * - `BUILTIN`
-     * - `TELEGRAM`
-     * - `COPY_TRADE`
-     * - `USER_LIST`
+     * - `TOKEN_FEED_CALL`
      *
      * @param {OpendexApi.PagesTerminalRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -290,6 +293,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -328,7 +334,7 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the first page of active and completed trades, the user's trade config presets, the default trade config (if set), settings, and connected wallets. All queries run concurrently. Requires authentication. Each field is nullable. The `defaultTradeConfig` is the preset used as fallback when buying without explicit `configId` or `position`. Use `/v2/trade` endpoints for pagination or token-specific filtering.
+     * Returns the first page of active and completed trades, Trading preset slots, user settings, and connected wallets. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/trade` endpoints for pagination, token-specific filtering, and preset updates.
      *
      * ### Live updates
      *
@@ -344,7 +350,6 @@ export class PagesV2Client {
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_SOL_SWAP_QUICK_CONFIRM`
      * - `USER_TRADES_UPDATE`
      * - `USER_BALANCE`
      *
@@ -368,6 +373,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -409,11 +417,11 @@ export class PagesV2Client {
     }
 
     /**
-     * Aggregates profile (stats, PnL, rank), wallets, favourites, trade config presets, settings, referral code, commission summary, fee rates for all chains (ETH, SOL, BASE, BSC), Telegram login status, and Telegram chats into a single response. Requires authentication. Each field is nullable — individual sub-call failures do not fail the entire request. Use the dedicated endpoints for pagination, mutations, or per-resource actions.
+     * Aggregates profile (stats, PnL, rank), wallets, favourites, trading preset slots, settings, referral code, commission summary, fee rates for all chains (ETH, SOL, BASE, BSC), Telegram login status, and Telegram chats into a single response. Requires authentication. Each field is nullable — individual sub-call failures do not fail the entire request. Use the dedicated endpoints for pagination, mutations, or per-resource actions.
      *
      * ### Live updates
      *
-     * Covers wallets, Telegram actions, QR login, and trade-derived profile invalidation. Profile, favourites, configs, settings, referral, and fee rates lack direct events.
+     * Covers wallets, Telegram actions, QR login, and trade-derived profile invalidation. Profile, favourites, trading preset slots, settings, referral, and fee rates lack direct events.
      *
      * WebSocket relation: `related`.
      *
@@ -447,6 +455,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -522,6 +533,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -601,7 +615,13 @@ export class PagesV2Client {
         request: OpendexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.WalletPageResponse>> {
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -653,14 +673,14 @@ export class PagesV2Client {
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_watchlist` (`page:watchlist`)
+     * - `watchlist_callers` (`watchlist:callers`)
+     * - `watchlist_lists` (`watchlist:lists`)
+     * - `watchlist_wallets` (`watchlist:wallets`)
+     * - `watchlist_tg` (`watchlist:tg`)
      * - `user` (`user:{userId}`)
      *
      * Related messages:
-     * - `BUILTIN`
-     * - `TELEGRAM`
-     * - `COPY_TRADE`
-     * - `USER_LIST`
+     * - `WATCHLIST_CALL`
      * - `USER_TG_ACTION`
      * - `USER_TG_QR_LOGIN`
      *
@@ -682,6 +702,9 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

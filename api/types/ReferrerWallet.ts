@@ -9,5 +9,5 @@ export interface ReferrerWallet {
     /** The wallet address on the given chain. */
     address: OpendexApi.Address;
     /** The blockchain network this wallet belongs to. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
 }

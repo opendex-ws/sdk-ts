@@ -3,8 +3,108 @@
 import type * as OpendexApi from "../index.js";
 
 export interface WatchlistCallItem {
-    /** Token, pair, price, market-cap, and ATH data for the call. */
-    callDetails: OpendexApi.WatchlistCallDetails;
-    /** Metadata describing the caller/source that produced this call. */
-    callerMeta: OpendexApi.WatchlistCallerMeta;
+    callDetails: WatchlistCallItem.CallDetails;
+    caller: OpendexApi.WatchlistCallItemCaller;
+    id: string;
+}
+
+export namespace WatchlistCallItem {
+    export interface CallDetails {
+        /** Native/quote-token value. */
+        athMarketCapNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        athMarketCapNativeStr: string;
+        /** USD value. */
+        athMarketCapUsd: number;
+        /** Exact string representation of the USD value. */
+        athMarketCapUsdStr: string;
+        athMultiplier: number;
+        /** Native/quote-token value. */
+        athPriceNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        athPriceNativeStr: string;
+        /** USD value. */
+        athPriceUsd: number;
+        /** Exact string representation of the USD value. */
+        athPriceUsdStr: string;
+        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        baseTokenAddress: string;
+        baseTokenChain: CallDetails.BaseTokenChain;
+        baseTokenDecimals: number;
+        baseTokenName: string;
+        baseTokenSymbol: string;
+        /** Age in seconds at serialization time. */
+        calledAtAgeSeconds: number;
+        calledAtTimestamp: number;
+        /** ISO 8601 timestamp string. */
+        calledAtTimestampStr: string;
+        chain: CallDetails.Chain;
+        /** Native/quote-token value. */
+        marketCapAtCallNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        marketCapAtCallNativeStr: string;
+        /** USD value. */
+        marketCapAtCallUsd: number;
+        /** Exact string representation of the USD value. */
+        marketCapAtCallUsdStr: string;
+        /** Native/quote-token value. */
+        marketCapInitialNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        marketCapInitialNativeStr: string;
+        /** USD value. */
+        marketCapInitialUsd: number;
+        /** Exact string representation of the USD value. */
+        marketCapInitialUsdStr: string;
+        /** Native/quote-token value. */
+        marketCapNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        marketCapNativeStr: string;
+        /** USD value. */
+        marketCapUsd: number;
+        /** Exact string representation of the USD value. */
+        marketCapUsdStr: string;
+        migrated: boolean;
+        migrationPct: number;
+        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        pairAddress: string;
+        /** Native/quote-token value. */
+        priceNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        priceNativeStr: string;
+        /** USD value. */
+        priceUsd: number;
+        /** Exact string representation of the USD value. */
+        priceUsdStr: string;
+        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        quoteTokenAddress: string;
+        quoteTokenChain: CallDetails.QuoteTokenChain;
+        quoteTokenDecimals: number;
+        quoteTokenName: string;
+        quoteTokenSymbol: string;
+        rugged: boolean;
+    }
+
+    export namespace CallDetails {
+        export const BaseTokenChain = {
+            Eth: "ETH",
+            Sol: "SOL",
+            Base: "BASE",
+            Bsc: "BSC",
+        } as const;
+        export type BaseTokenChain = (typeof BaseTokenChain)[keyof typeof BaseTokenChain];
+        export const Chain = {
+            Eth: "ETH",
+            Sol: "SOL",
+            Base: "BASE",
+            Bsc: "BSC",
+        } as const;
+        export type Chain = (typeof Chain)[keyof typeof Chain];
+        export const QuoteTokenChain = {
+            Eth: "ETH",
+            Sol: "SOL",
+            Base: "BASE",
+            Bsc: "BSC",
+        } as const;
+        export type QuoteTokenChain = (typeof QuoteTokenChain)[keyof typeof QuoteTokenChain];
+    }
 }

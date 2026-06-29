@@ -10,7 +10,7 @@ export interface SwapResponse {
     /** Swap value in USD (4 dp). Zero for unconfirmed swaps. */
     amountUsd: OpendexApi.StringEncodedDecimal;
     /** Blockchain the swap was executed on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Timestamp when the swap was created. */
     createdAt: string;
     enterPrice?: (OpendexApi.StringEncodedDecimal | null) | undefined;

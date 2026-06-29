@@ -11,7 +11,7 @@ export interface ChainCommissionSummary {
     /** Total boost (node subscription) commission revenue in USD. */
     boostRevenueUsd: OpendexApi.StringEncodedDecimal;
     /** The blockchain network. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Total pool (node trade) commission revenue in USD. */
     poolRevenueUsd: OpendexApi.StringEncodedDecimal;
 }

@@ -9,7 +9,7 @@ export interface WalletPageResponse {
     token?: (string | null) | undefined;
     /** Sum of `totalValueUsd` across all wallet slots. */
     totalValueUsd: OpendexApi.StringEncodedDecimal;
-    wallets?: (OpendexApi.WalletsResponse | null) | undefined;
+    wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
     /**
      * Addresses eligible for commission withdrawal, with accrued balances.
      * Merges current `FeeBalance` entries with legacy `Fee` aggregates.

@@ -11,14 +11,11 @@ import type * as OpendexApi from "../../../../index.js";
  *     }
  */
 export interface TokenCandlesRequest {
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     address: string;
-    /** Candle interval (e.g. 1m, 5m, 15m, 1h, 4h, 1d). */
     timeframe: OpendexApi.CandleFrame;
-    /** Upper-bound Unix timestamp (seconds). Defaults to now. */
+    mode?: OpendexApi.CandleMode;
+    from?: number;
     to?: number;
-    /** Number of candles to return (default 300, max 5000). */
     count?: number;
-    /** Whether candle values are price or market cap. Defaults to price. */
-    type?: OpendexApi.CandleType;
 }

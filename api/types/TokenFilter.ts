@@ -9,7 +9,7 @@ import type * as OpendexApi from "../index.js";
 export interface TokenFilter {
     activity?: (OpendexApi.ActivityFilter | null) | undefined;
     ageHours?: (OpendexApi.RangeFilterF32 | null) | undefined;
-    chain?: (OpendexApi.SupportedChainName | null) | undefined;
+    chain?: (OpendexApi.Chain | null) | undefined;
     /** Only include tokens that have paid for DEX promotion/listing. */
     dexPaid?: (boolean | null) | undefined;
     holders?: (OpendexApi.HolderFilter | null) | undefined;

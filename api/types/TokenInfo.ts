@@ -5,16 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Core token metadata.
  */
-export interface TokenInfo {
-    /** On-chain token contract/mint address. */
-    address: OpendexApi.Address;
-    /** Number of decimal places the token uses on-chain. */
-    decimals: number;
+export interface TokenInfo extends OpendexApi.Token {
     devAddress?: (OpendexApi.Address | null) | undefined;
-    /** URL to the token image. Absent when no image is available. */
-    imageUrl?: (string | null) | undefined;
-    /** Human-readable token name. */
-    name: string;
-    /** Token ticker symbol. */
-    symbol: string;
 }

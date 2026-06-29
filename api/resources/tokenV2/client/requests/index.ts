@@ -1,13 +1,13 @@
-export type { MultiTokenRequest } from "./MultiTokenRequest.js";
 export type { TokenAthRequest } from "./TokenAthRequest.js";
 export type { TokenCallsRequest } from "./TokenCallsRequest.js";
 export type { TokenCandlesRequest } from "./TokenCandlesRequest.js";
 export type { TokenDevTokensRequest } from "./TokenDevTokensRequest.js";
 export type { TokenHoldersRequest } from "./TokenHoldersRequest.js";
 export type { TokenImageRequest } from "./TokenImageRequest.js";
+export type { TokenMultiRequest } from "./TokenMultiRequest.js";
 export type { TokenOverviewRequest } from "./TokenOverviewRequest.js";
 export type { TokenPairsRequest } from "./TokenPairsRequest.js";
 export type { TokenSafetyRequest } from "./TokenSafetyRequest.js";
-export type { TokenStatsRequest } from "./TokenStatsRequest.js";
-export type { TokenTradersRequest } from "./TokenTradersRequest.js";
+export type { TokenTopTraderDetailRequest } from "./TokenTopTraderDetailRequest.js";
+export type { TokenTopTradersRequest } from "./TokenTopTradersRequest.js";
 export type { TokenTradesRequest } from "./TokenTradesRequest.js";

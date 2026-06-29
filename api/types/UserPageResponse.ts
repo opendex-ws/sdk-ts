@@ -5,13 +5,13 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full user/account page payload.
  *
- * Aggregates the user's profile, wallets, favourited tokens, trade config presets,
+ * Aggregates the user's profile, wallets, favourited tokens, trading preset slots,
  * settings, referral code, commission summary, fee rates for all supported chains,
  * Telegram login status, and Telegram chat list. All sub-queries run concurrently.
  */
 export interface UserPageResponse {
     commissionsSummary?: (OpendexApi.CommissionSummaryResponse | null) | undefined;
-    favourites?: (OpendexApi.PaginatedFavouriteResponse | null) | undefined;
+    favourites?: (OpendexApi.UserFavouritesResponse | null) | undefined;
     /**
      * Fee rates for all supported chains (ETH, SOL, BASE, BSC). Each entry includes
      * system fee rate, affiliate rate, cashback rate, and available cashback balance.
@@ -22,6 +22,6 @@ export interface UserPageResponse {
     settings?: (OpendexApi.SettingsResponse | null) | undefined;
     telegramChats?: (OpendexApi.TelegramChatsResponse | null) | undefined;
     telegramStatus?: (OpendexApi.LoginStatusResponse | null) | undefined;
-    tradeConfigs?: (OpendexApi.TradeConfigsResponse | null) | undefined;
-    wallets?: (OpendexApi.WalletsResponse | null) | undefined;
+    tradePresets?: (OpendexApi.TradePresetsResponse | null) | undefined;
+    wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
 }

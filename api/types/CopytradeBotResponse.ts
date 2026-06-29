@@ -7,9 +7,9 @@ import type * as OpendexApi from "../index.js";
  */
 export interface CopytradeBotResponse {
     /** Copy amount configuration. */
-    amount: OpendexApi.V2CopyTradeAmountType;
+    amount: OpendexApi.CopyTradeAmount;
     /** Blockchain network the bot operates on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Tracked wallet this bot copies. */
     copyWallet: OpendexApi.CopyWalletInfo;
     /** Timestamp when the bot was created. */

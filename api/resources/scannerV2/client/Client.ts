@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -18,30 +18,30 @@ export declare namespace ScannerV2Client {
  * Token scanner — discover and filter tokens across all supported chains with real-time market data.
  *
  * ## Main Endpoint
- * `GET /` accepts comprehensive filter parameters (chain, market cap, liquidity, age, security flags, holder metrics, activity thresholds, etc.) and returns paginated results sorted by the chosen ranking criteria.
+ * `POST /v2/scanner/tokens` accepts a `ScannerTokensRequest` body with `tokenFilter` and cursor pagination. The same body shape is used by the accepted scanner category routes.
  *
- * ## Convenience Tabs
+ * ## Category Routes
  * Pre-configured filter presets for common use cases:
- * - **New** (`/new`): Recently launched tokens
- * - **Hot** (`/hot`): Tokens with high buy pressure
- * - **Volume** (`/volume`): Tokens ranked by trading volume
- * - **Gainers** (`/gainers`): Tokens with largest price increases
- * - **Trenches** (`/trenches`): Memepool/bonding-curve tokens by lifecycle phase (`new`, `graduating`, `graduated`)
+ * - **New** (`POST /v2/scanner/tokens/new`): Recently launched tokens
+ * - **Trending** (`POST /v2/scanner/tokens/trending/{timeframe}`): Tokens with high buy pressure
+ * - **Top volume** (`POST /v2/scanner/tokens/top-volume/{timeframe}`): Tokens ranked by trading volume
+ * - **Top gainers** (`POST /v2/scanner/tokens/top-gainers/{timeframe}`): Tokens with largest price increases
+ * - **Trenches** (`POST /v2/scanner/trenches/new`, `/v2/scanner/trenches/graduating`, `/v2/scanner/trenches/graduated`): Memepool/bonding-curve tokens by lifecycle phase
  *
  * ## Search
- * `GET /search` provides token search by name, symbol, or address.
+ * `GET /v2/scanner/tokens/search` provides text search by name, symbol, or address and bounded lookup by chain/address.
  *
  * ## Real-time Updates
  * For live scanner updates, subscribe to the `scanner` topic on the v2 WebSocket with your filter params. You'll receive `tokens` events (full filtered list updates) and `new_token` events (new matches).
  *
- * ## Filter Parameters
- * All filter fields are optional. Supports: chain, market cap range, liquidity range, age range, security flags (renounced, verified, LP locked, honeypot), tax limits, activity thresholds across timeframes (5m/1h/6h/24h), social presence, holder metrics (sniper/bundler/insider/trader/dev/top10 counts and ratios), caller filters, DEX filters, and more.
+ * ## Token Filter
+ * All `TokenFilter` fields are optional. Supports chain, market cap (`marketCapUsd`), liquidity (`liquidityUsd`), age (`ageHours`), security flags, tax limits (`buyTaxPct`, `sellTaxPct`, `transferTaxPct`), activity thresholds (`volumeUsd`, `priceChangePct`) across 5m/1h/6h/24h windows, social presence, holder metrics (`holderCount`, `sniperPct`, `bundlerPct`, `insiderPct`, `traderPct`, `top10Pct`, `devPct`), and source filters (`callers`, `tgConnections`, `tgSenders`, `wallets`).
  *
  * ## Pagination
- * Uses `page` (0-indexed) with a fixed page size of 100. Response includes `totalRows` (unlike other endpoints which use `hasMore`).
+ * Uses cursor pagination through the request body. Responses include the shared cursor pagination envelope.
  *
  * ## Types
- * - **Percentage**: Decimal where `1.0` = 1%, `100.0` = 100%. Used for holding ratios, slippage, fees.
+ * - **Percentage**: Plain JSON number where `1.0` = 1% and `100.0` = 100%. Scanner filter percent fields serialize with two decimal places and do not use nested value objects or `*Str` companion fields.
  * - **Address**: Blockchain address string. Format varies by chain (e.g. base58 for Solana, hex `0x...` for EVM chains).
  */
 export class ScannerV2Client {
@@ -57,7 +57,7 @@ export class ScannerV2Client {
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `scanner`
+     * - `scanner_tokens` (`scanner:tokens`)
      *
      * Related messages:
      * - `SCANNER_TOKENS`
@@ -65,878 +65,37 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpendexApi.ScannerListRequest} request
+     * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.scannerV2.scannerList()
+     *     await client.scannerV2.scannerTokens({})
      */
-    public scannerList(
-        request: OpendexApi.ScannerListRequest = {},
+    public scannerTokens(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerList(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTokens(request, requestOptions));
     }
 
-    private async __scannerList(
-        request: OpendexApi.ScannerListRequest = {},
+    private async __scannerTokens(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const {
-            page,
-            rankBy,
-            orderBy,
-            timeFrame,
-            chain,
-            platforms,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            page,
-            rankBy: rankBy != null ? rankBy : undefined,
-            orderBy: orderBy != null ? orderBy : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            chain: chain != null ? chain : undefined,
-            platforms: Array.isArray(platforms)
-                ? platforms.map((item) => item)
-                : platforms != null
-                  ? platforms
-                  : undefined,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        };
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/scanner",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner");
-    }
-
-    /**
-     * ### Live updates
-     *
-     * WebSocket relation: `related`.
-     *
-     * Related topics:
-     * - `scanner`
-     *
-     * Related messages:
-     * - `SCANNER_TOKENS`
-     * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
-     *
-     * @param {OpendexApi.ScannerGainersRequest} request
-     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @example
-     *     await client.scannerV2.scannerGainers()
-     */
-    public scannerGainers(
-        request: OpendexApi.ScannerGainersRequest = {},
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerGainers(request, requestOptions));
-    }
-
-    private async __scannerGainers(
-        request: OpendexApi.ScannerGainersRequest = {},
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const {
-            page,
-            rankBy,
-            orderBy,
-            timeFrame,
-            chain,
-            platforms,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            page,
-            rankBy: rankBy != null ? rankBy : undefined,
-            orderBy: orderBy != null ? orderBy : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            chain: chain != null ? chain : undefined,
-            platforms: Array.isArray(platforms)
-                ? platforms.map((item) => item)
-                : platforms != null
-                  ? platforms
-                  : undefined,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/gainers",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/gainers");
-    }
-
-    /**
-     * ### Live updates
-     *
-     * WebSocket relation: `related`.
-     *
-     * Related topics:
-     * - `scanner`
-     *
-     * Related messages:
-     * - `SCANNER_TOKENS`
-     * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
-     *
-     * @param {OpendexApi.ScannerHotRequest} request
-     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @example
-     *     await client.scannerV2.scannerHot()
-     */
-    public scannerHot(
-        request: OpendexApi.ScannerHotRequest = {},
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerHot(request, requestOptions));
-    }
-
-    private async __scannerHot(
-        request: OpendexApi.ScannerHotRequest = {},
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const {
-            page,
-            rankBy,
-            orderBy,
-            timeFrame,
-            chain,
-            platforms,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            page,
-            rankBy: rankBy != null ? rankBy : undefined,
-            orderBy: orderBy != null ? orderBy : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            chain: chain != null ? chain : undefined,
-            platforms: Array.isArray(platforms)
-                ? platforms.map((item) => item)
-                : platforms != null
-                  ? platforms
-                  : undefined,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/hot",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/hot");
-    }
-
-    /**
-     * Returns full scanner-style data (price, stats, security, holders, activity) for a specific list of token addresses. Unlike the filter endpoints, this does not apply any filter criteria — it returns data for exactly the tokens requested. Tokens not in the scanner's active set are loaded from the database. Maximum 50 tokens per request.
-     *
-     * ### Live updates
-     *
-     * WebSocket relation: `related`.
-     *
-     * Related topics:
-     * - `scanner_lookup` (`scanner:lookup`)
-     *
-     * Related messages:
-     * - `SCANNER_TOKENS`
-     * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
-     *
-     * @param {OpendexApi.LookupRequest} request
-     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @example
-     *     await client.scannerV2.scannerLookup({
-     *         tokens: [{
-     *                 address: "address",
-     *                 chain: "ETH"
-     *             }]
-     *     })
-     */
-    public scannerLookup(
-        request: OpendexApi.LookupRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerLookup(request, requestOptions));
-    }
-
-    private async __scannerLookup(
-        request: OpendexApi.LookupRequest,
-        requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/lookup",
+                "v2/scanner/tokens",
             ),
             method: "POST",
             headers: _headers,
@@ -951,7 +110,7 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -962,7 +121,7 @@ export class ScannerV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/lookup");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/tokens");
     }
 
     /**
@@ -971,7 +130,7 @@ export class ScannerV2Client {
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `scanner`
+     * - `scanner_tokens` (`scanner:tokens`)
      *
      * Related messages:
      * - `SCANNER_TOKENS`
@@ -979,242 +138,107 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpendexApi.ScannerNewRequest} request
+     * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.scannerV2.scannerNew()
+     *     await client.scannerV2.scannerNewTokens({})
      */
-    public scannerNew(
-        request: OpendexApi.ScannerNewRequest = {},
+    public scannerNewTokens(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerNew(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerNewTokens(request, requestOptions));
     }
 
-    private async __scannerNew(
-        request: OpendexApi.ScannerNewRequest = {},
+    private async __scannerNewTokens(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const {
-            page,
-            rankBy,
-            orderBy,
-            timeFrame,
-            chain,
-            platforms,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            page,
-            rankBy: rankBy != null ? rankBy : undefined,
-            orderBy: orderBy != null ? orderBy : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            chain: chain != null ? chain : undefined,
-            platforms: Array.isArray(platforms)
-                ? platforms.map((item) => item)
-                : platforms != null
-                  ? platforms
-                  : undefined,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        };
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/new",
+                "v2/scanner/tokens/new",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/tokens/new");
+    }
+
+    /**
+     * Searches scanner tokens by text/address query or performs exact lookup mode using repeatable `lookup=CHAIN:ADDRESS` keys. `query` and `lookup` are mutually exclusive. Lookup mode returns at most 50 requested keys and is not cursor-paginated; query mode uses the canonical cursor fields.
+     *
+     * @param {OpendexApi.ScannerTokensSearchRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.scannerV2.scannerTokensSearch()
+     */
+    public scannerTokensSearch(
+        request: OpendexApi.ScannerTokensSearchRequest = {},
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTokensSearch(request, requestOptions));
+    }
+
+    private async __scannerTokensSearch(
+        request: OpendexApi.ScannerTokensSearchRequest = {},
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
+        const { query, chain, timeFrame, cursor, lookup } = request;
+        const _queryParams: Record<string, unknown> = {
+            query,
+            chain: chain != null ? chain : undefined,
+            timeFrame: timeFrame != null ? timeFrame : undefined,
+            cursor,
+            lookup,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/scanner/tokens/search",
             ),
             method: "GET",
             headers: _headers,
@@ -1230,7 +254,7 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1241,54 +265,65 @@ export class ScannerV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/new");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/tokens/search");
     }
 
     /**
-     * @param {OpendexApi.ScannerSearchRequest} request
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `scanner_tokens` (`scanner:tokens`)
+     *
+     * Related messages:
+     * - `SCANNER_TOKENS`
+     * - `SCANNER_UPDATE`
+     * - `SCANNER_NEW_TOKEN`
+     * - `SCANNER_REMOVE`
+     *
+     * @param {OpendexApi.ScannerTopGainersTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.scannerV2.scannerSearch({
-     *         q: "q"
+     *     await client.scannerV2.scannerTopGainersTokens({
+     *         timeframe: "5M",
+     *         body: {}
      *     })
      */
-    public scannerSearch(
-        request: OpendexApi.ScannerSearchRequest,
+    public scannerTopGainersTokens(
+        request: OpendexApi.ScannerTopGainersTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.SearchResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerSearch(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTopGainersTokens(request, requestOptions));
     }
 
-    private async __scannerSearch(
-        request: OpendexApi.ScannerSearchRequest,
+    private async __scannerTopGainersTokens(
+        request: OpendexApi.ScannerTopGainersTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.SearchResponse>> {
-        const { q, chain, timeFrame } = request;
-        const _queryParams: Record<string, unknown> = {
-            q,
-            chain: chain != null ? chain : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-        };
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
+        const { timeframe, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/search",
+                `v2/scanner/tokens/top-gainers/${core.url.encodePathParam(timeframe)}`,
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1296,7 +331,7 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.SearchResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1307,52 +342,221 @@ export class ScannerV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/search");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/scanner/tokens/top-gainers/{timeframe}",
+        );
     }
 
     /**
-     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Any supplied filter parameter overrides the phase default for that field. Forced parameters cannot be overridden.
+     * ### Live updates
      *
-     * **Platform defaults (all phases, overridable):** `platforms=PUMPFUN&platforms=MOONSHOT&platforms=RAYDIUM_LAUNCH&platforms=METEORA_BONDING_CURVE&platforms=FOURMEME_V2&platforms=LETS_BONK&platforms=BELIEVE&platforms=BAGS`
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `scanner_tokens` (`scanner:tokens`)
+     *
+     * Related messages:
+     * - `SCANNER_TOKENS`
+     * - `SCANNER_UPDATE`
+     * - `SCANNER_NEW_TOKEN`
+     * - `SCANNER_REMOVE`
+     *
+     * @param {OpendexApi.ScannerTopVolumeTokensRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.scannerV2.scannerTopVolumeTokens({
+     *         timeframe: "5M",
+     *         body: {}
+     *     })
+     */
+    public scannerTopVolumeTokens(
+        request: OpendexApi.ScannerTopVolumeTokensRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTopVolumeTokens(request, requestOptions));
+    }
+
+    private async __scannerTopVolumeTokens(
+        request: OpendexApi.ScannerTopVolumeTokensRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
+        const { timeframe, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/scanner/tokens/top-volume/${core.url.encodePathParam(timeframe)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/scanner/tokens/top-volume/{timeframe}",
+        );
+    }
+
+    /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `scanner_tokens` (`scanner:tokens`)
+     *
+     * Related messages:
+     * - `SCANNER_TOKENS`
+     * - `SCANNER_UPDATE`
+     * - `SCANNER_NEW_TOKEN`
+     * - `SCANNER_REMOVE`
+     *
+     * @param {OpendexApi.ScannerTrendingTokensRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.scannerV2.scannerTrendingTokens({
+     *         timeframe: "5M",
+     *         body: {}
+     *     })
+     */
+    public scannerTrendingTokens(
+        request: OpendexApi.ScannerTrendingTokensRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTrendingTokens(request, requestOptions));
+    }
+
+    private async __scannerTrendingTokens(
+        request: OpendexApi.ScannerTrendingTokensRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
+        const { timeframe, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/scanner/tokens/trending/${core.url.encodePathParam(timeframe)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/scanner/tokens/trending/{timeframe}",
+        );
+    }
+
+    /**
+     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Accepts the same `ScannerTokensRequest` body transport as the scanner token feeds, including `tokenFilter` and `cursor`. Phase-owned fields override the request where required.
+     *
+     * **Platform defaults (all phases, overridable):** if `tokenFilter.scope.platforms` is omitted, the scanner uses `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `FOURMEME_V2`, `LETS_BONK`, `BELIEVE`, and `BAGS`.
      *
      * ***
      *
      * **`new`** — Newly created bonding-curve tokens.
-     * | Param | Value | Forced? |
+     * | Field | Value | Forced? |
      * |---|---|---|
      * | `rankBy` | `age` | yes |
      * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | ignored | yes |
      *
      * ***
      *
      * **`graduating`** — Tokens approaching graduation.
-     * | Param | Value | Forced? |
+     * | Field | Value | Forced? |
      * |---|---|---|
      * | `rankBy` | `migration` | yes |
      * | `orderBy` | `desc` | yes |
-     * | `hideBondingCurveGraduated` | `true` | yes |
-     * | `maxAgeHours` | `24` | no |
-     * | `minTxns1h` | `1` | no |
-     * | `minBuys1h` | `1` | no |
-     * | `minVolume1h` | `10` | no |
+     * | `tokenFilter.scope.graduation` | `ignoreGraduated` | yes |
+     * | `tokenFilter.market.ageHours.max` | `24` | no |
+     * | `tokenFilter.activity.1h.transactions.min` | `1` | no |
+     * | `tokenFilter.activity.1h.buys.min` | `1` | no |
+     * | `tokenFilter.activity.oneHour.volumeUsd.min` | `10` | no |
      *
      * ***
      *
      * **`graduated`** — Recently graduated tokens (must have migrated from a bonding curve).
-     * | Param | Value | Forced? |
+     * | Field | Value | Forced? |
      * |---|---|---|
      * | `rankBy` | `age` | yes |
      * | `orderBy` | `desc` | yes |
-     * | `hideBondingCurve` | `true` | yes |
-     * | `requireGraduated` | `true` | yes |
-     * | `maxAgeHours` | `24` | no |
+     * | `tokenFilter.scope.graduation` | `onlyGraduated` | yes |
+     * | `tokenFilter.market.ageHours.max` | `24` | no |
      *
      * ### Live updates
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trenches`
+     * - `scanner_trenches` (`scanner:trenches`)
      *
      * Related messages:
      * - `SCANNER_TOKENS`
@@ -1360,254 +564,44 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpendexApi.ScannerTrenchesRequest} request
+     * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.scannerV2.scannerTrenches({
-     *         phase: "new"
-     *     })
+     *     await client.scannerV2.scannerTrenchesGraduated({})
      */
-    public scannerTrenches(
-        request: OpendexApi.ScannerTrenchesRequest,
+    public scannerTrenchesGraduated(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerTrenches(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTrenchesGraduated(request, requestOptions));
     }
 
-    private async __scannerTrenches(
-        request: OpendexApi.ScannerTrenchesRequest,
+    private async __scannerTrenchesGraduated(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const {
-            phase,
-            page,
-            rankBy,
-            orderBy,
-            timeFrame,
-            chain,
-            platforms,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            phase,
-            page,
-            rankBy: rankBy != null ? rankBy : undefined,
-            orderBy: orderBy != null ? orderBy : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            chain: chain != null ? chain : undefined,
-            platforms: Array.isArray(platforms)
-                ? platforms.map((item) => item)
-                : platforms != null
-                  ? platforms
-                  : undefined,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        };
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/trenches",
+                "v2/scanner/trenches/graduated",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1615,7 +609,7 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1626,16 +620,55 @@ export class ScannerV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/trenches");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/scanner/trenches/graduated",
+        );
     }
 
     /**
+     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Accepts the same `ScannerTokensRequest` body transport as the scanner token feeds, including `tokenFilter` and `cursor`. Phase-owned fields override the request where required.
+     *
+     * **Platform defaults (all phases, overridable):** if `tokenFilter.scope.platforms` is omitted, the scanner uses `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `FOURMEME_V2`, `LETS_BONK`, `BELIEVE`, and `BAGS`.
+     *
+     * ***
+     *
+     * **`new`** — Newly created bonding-curve tokens.
+     * | Field | Value | Forced? |
+     * |---|---|---|
+     * | `rankBy` | `age` | yes |
+     * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | ignored | yes |
+     *
+     * **`graduating`** — Bonding-curve tokens approaching graduation.
+     * | Field | Value | Forced? |
+     * |---|---|---|
+     * | `rankBy` | `migration` | yes |
+     * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | `ignoreGraduated` | yes |
+     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
+     * | `tokenFilter.activity.oneHour.transactions.min` | `1` | default if absent |
+     * | `tokenFilter.activity.oneHour.buys.min` | `1` | default if absent |
+     * | `tokenFilter.activity.oneHour.volumeUsd.min` | `10` | default if absent |
+     *
+     * **`graduated`** — Recently graduated (migrated) bonding-curve tokens.
+     * | Field | Value | Forced? |
+     * |---|---|---|
+     * | `rankBy` | `age` | yes |
+     * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | `onlyGraduated` | yes |
+     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
+     *
+     * Cursor pagination is scoped to the resolved scanner filter. Reuse the returned `cursor` with the same route and body shape to fetch the next page.
+     *
      * ### Live updates
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `scanner`
+     * - `scanner_trenches` (`scanner:trenches`)
      *
      * Related messages:
      * - `SCANNER_TOKENS`
@@ -1643,250 +676,44 @@ export class ScannerV2Client {
      * - `SCANNER_NEW_TOKEN`
      * - `SCANNER_REMOVE`
      *
-     * @param {OpendexApi.ScannerVolumeRequest} request
+     * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.scannerV2.scannerVolume()
+     *     await client.scannerV2.scannerTrenchesGraduating({})
      */
-    public scannerVolume(
-        request: OpendexApi.ScannerVolumeRequest = {},
+    public scannerTrenchesGraduating(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.ScannerResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__scannerVolume(request, requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTrenchesGraduating(request, requestOptions));
     }
 
-    private async __scannerVolume(
-        request: OpendexApi.ScannerVolumeRequest = {},
+    private async __scannerTrenchesGraduating(
+        request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.ScannerResponse>> {
-        const {
-            page,
-            rankBy,
-            orderBy,
-            timeFrame,
-            chain,
-            platforms,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        } = request;
-        const _queryParams: Record<string, unknown> = {
-            page,
-            rankBy: rankBy != null ? rankBy : undefined,
-            orderBy: orderBy != null ? orderBy : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            chain: chain != null ? chain : undefined,
-            platforms: Array.isArray(platforms)
-                ? platforms.map((item) => item)
-                : platforms != null
-                  ? platforms
-                  : undefined,
-            dexPaid,
-            freezeAuthorityDisabled,
-            mintAuthorityDisabled,
-            isRenounced,
-            isVerified,
-            lpLocked,
-            notHoneypot,
-            notProxy,
-            hideBondingCurve,
-            hideBondingCurveGraduated,
-            maxDevWalletPercent,
-            maxWalletPercent,
-            maxTxPercent,
-            minMarketCap,
-            maxMarketCap,
-            minLiquidity,
-            maxLiquidity,
-            minAgeHours,
-            maxAgeHours,
-            maxBuyTax,
-            maxSellTax,
-            maxTransferTax,
-            minBuys5m: minBuys5M,
-            maxBuys5m: maxBuys5M,
-            minBuys1h: minBuys1H,
-            maxBuys1h: maxBuys1H,
-            minBuys6h: minBuys6H,
-            maxBuys6h: maxBuys6H,
-            minBuys24h: minBuys24H,
-            maxBuys24h: maxBuys24H,
-            minSells5m: minSells5M,
-            maxSells5m: maxSells5M,
-            minSells1h: minSells1H,
-            maxSells1h: maxSells1H,
-            minSells6h: minSells6H,
-            maxSells6h: maxSells6H,
-            minSells24h: minSells24H,
-            maxSells24h: maxSells24H,
-            minTxns5m: minTxns5M,
-            maxTxns5m: maxTxns5M,
-            minTxns1h: minTxns1H,
-            maxTxns1h: maxTxns1H,
-            minTxns6h: minTxns6H,
-            maxTxns6h: maxTxns6H,
-            minTxns24h: minTxns24H,
-            maxTxns24h: maxTxns24H,
-            minVolume5m: minVolume5M,
-            maxVolume5m: maxVolume5M,
-            minVolume1h: minVolume1H,
-            maxVolume1h: maxVolume1H,
-            minVolume6h: minVolume6H,
-            maxVolume6h: maxVolume6H,
-            minVolume24h: minVolume24H,
-            maxVolume24h: maxVolume24H,
-            minPriceChange5m: minPriceChange5M,
-            maxPriceChange5m: maxPriceChange5M,
-            minPriceChange1h: minPriceChange1H,
-            maxPriceChange1h: maxPriceChange1H,
-            minPriceChange6h: minPriceChange6H,
-            maxPriceChange6h: maxPriceChange6H,
-            minPriceChange24h: minPriceChange24H,
-            maxPriceChange24h: maxPriceChange24H,
-            hasWebsite,
-            hasTwitter,
-            hasTelegram,
-            hasDiscord,
-            hasAnySocial,
-            minSnipers,
-            maxSnipers,
-            minBundlers,
-            maxBundlers,
-            minInsiders,
-            maxInsiders,
-            minTraders,
-            maxTraders,
-            minSniperHoldingPercent,
-            maxSniperHoldingPercent,
-            minBundlerHoldingPercent,
-            maxBundlerHoldingPercent,
-            minInsiderHoldingPercent,
-            maxInsiderHoldingPercent,
-            minTraderHoldingPercent,
-            maxTraderHoldingPercent,
-            minDevHoldingPercent,
-            maxDevHoldingPercent,
-            minTop10HoldingPercent,
-            maxTop10HoldingPercent,
-            callers,
-            algos,
-            telegramConnections,
-            telegramSenders,
-            wallets,
-            minCallCount,
-            maxCallCount,
-        };
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/scanner/volume",
+                "v2/scanner/trenches/graduating",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1894,7 +721,7 @@ export class ScannerV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.ScannerResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1905,6 +732,118 @@ export class ScannerV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/volume");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/scanner/trenches/graduating",
+        );
+    }
+
+    /**
+     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Accepts the same `ScannerTokensRequest` body transport as the scanner token feeds, including `tokenFilter` and `cursor`. Phase-owned fields override the request where required.
+     *
+     * **Platform defaults (all phases, overridable):** if `tokenFilter.scope.platforms` is omitted, the scanner uses `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `FOURMEME_V2`, `LETS_BONK`, `BELIEVE`, and `BAGS`.
+     *
+     * ***
+     *
+     * **`new`** — Newly created bonding-curve tokens.
+     * | Field | Value | Forced? |
+     * |---|---|---|
+     * | `rankBy` | `age` | yes |
+     * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | ignored | yes |
+     *
+     * **`graduating`** — Bonding-curve tokens approaching graduation.
+     * | Field | Value | Forced? |
+     * |---|---|---|
+     * | `rankBy` | `migration` | yes |
+     * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | `ignoreGraduated` | yes |
+     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
+     * | `tokenFilter.activity.oneHour.transactions.min` | `1` | default if absent |
+     * | `tokenFilter.activity.oneHour.buys.min` | `1` | default if absent |
+     * | `tokenFilter.activity.oneHour.volumeUsd.min` | `10` | default if absent |
+     *
+     * **`graduated`** — Recently graduated (migrated) bonding-curve tokens.
+     * | Field | Value | Forced? |
+     * |---|---|---|
+     * | `rankBy` | `age` | yes |
+     * | `orderBy` | `desc` | yes |
+     * | `tokenFilter.scope.graduation` | `onlyGraduated` | yes |
+     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
+     *
+     * Cursor pagination is scoped to the resolved scanner filter. Reuse the returned `cursor` with the same route and body shape to fetch the next page.
+     *
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `scanner_trenches` (`scanner:trenches`)
+     *
+     * Related messages:
+     * - `SCANNER_TOKENS`
+     * - `SCANNER_UPDATE`
+     * - `SCANNER_NEW_TOKEN`
+     * - `SCANNER_REMOVE`
+     *
+     * @param {OpendexApi.ScannerTokensRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.scannerV2.scannerTrenchesNew({})
+     */
+    public scannerTrenchesNew(
+        request: OpendexApi.ScannerTokensRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ScannerListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__scannerTrenchesNew(request, requestOptions));
+    }
+
+    private async __scannerTrenchesNew(
+        request: OpendexApi.ScannerTokensRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/scanner/trenches/new",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.ScannerListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/trenches/new");
     }
 }

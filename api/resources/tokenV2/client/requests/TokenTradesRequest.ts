@@ -7,24 +7,17 @@ import type * as OpendexApi from "../../../../index.js";
  *     {
  *         chain: "ETH",
  *         address: "address",
- *         maker: "So11111111111111111111111111111111111111112"
+ *         walletAddress: "So11111111111111111111111111111111111111112"
  *     }
  */
 export interface TokenTradesRequest {
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     address: string;
-    /** Zero-based page index. */
-    page?: number;
-    /** Maximum number of trades per page (clamped to 100). */
     limit?: number;
-    /** Filter by trade side (BUY or SELL). Omit for both. */
-    type?: OpendexApi.SwapType;
-    /** Minimum trade notional in USD. Omit for no lower bound. */
+    cursor?: string;
+    side?: OpendexApi.SwapType;
     minUsd?: number;
-    /** Maximum trade notional in USD. Omit for no upper bound. */
     maxUsd?: number;
-    /** Filter trades by maker wallet address. Omit for all makers. */
-    maker?: OpendexApi.Address;
-    /** Include outlier trades (e.g. abnormally large swaps). Defaults to false. */
+    walletAddress?: OpendexApi.WalletAddress;
     includeOutlier?: boolean;
 }

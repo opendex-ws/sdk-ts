@@ -15,7 +15,7 @@ export interface ScannerPairResponse {
     /** Number of caller/signal channel mentions for this token. */
     callCount: number;
     /** Blockchain network the pair lives on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** UTC timestamp when the pair was created on-chain. */
     createdAt: string;
     /** DEX platform and router information. */

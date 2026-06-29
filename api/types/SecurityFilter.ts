@@ -14,6 +14,8 @@ export interface SecurityFilter {
     isRenounced?: (boolean | null) | undefined;
     /** Only include tokens with verified source code. */
     isVerified?: (boolean | null) | undefined;
+    /** Only include tokens with burned liquidity. */
+    lpBurned?: (boolean | null) | undefined;
     /** Only include tokens with locked liquidity. */
     lpLocked?: (boolean | null) | undefined;
     /** Maximum percentage of supply the dev wallet can hold (0-100). */

@@ -6,8 +6,9 @@ import type * as OpendexApi from "../index.js";
  * Client-to-server WebSocket control message discriminated by `type`.
  */
 export type WsClientMessage =
-    | OpendexApi.WsClientAuthMessage
-    | OpendexApi.WsClientSubscribeMessage
-    | OpendexApi.WsClientUnsubscribeMessage
-    | OpendexApi.WsClientTgQrLoginMessage
-    | OpendexApi.WsClientPingMessage;
+    | OpendexApi.WsAuthCommand
+    | OpendexApi.WsUnauthCommand
+    | OpendexApi.WsSubscribeCommand
+    | OpendexApi.WsUnsubscribeCommand
+    | OpendexApi.WsTgQrLoginCommand
+    | OpendexApi.WsPingCommand;

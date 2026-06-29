@@ -11,7 +11,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export interface UserRemoveFavouriteRequest {
     /** Chain */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Token address */
     tokenAddress: string;
 }

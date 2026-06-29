@@ -6,7 +6,7 @@ import type * as OpendexApi from "../index.js";
  * A user-created custom list that aggregates calls from multiple sources with trigger rules.
  */
 export interface UserListCaller {
-    /** The user list identifier. Use this value as `identifier` with `autoBuyType: user_list` when creating an autobuy bot via `POST /v2/autobuy`. */
+    /** The user list identifier. Use this value as a `/v2/bots` source ref with `type: LIST`. */
     id: string;
     /** Whether the user list is currently active. */
     isActive: boolean;

@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -15,7 +15,7 @@ export declare namespace UserV2Client {
 }
 
 /**
- * User profile, social, settings, favourites, and trade configuration management.
+ * User profile, social, settings, and favourites.
  *
  * ## Profile
  * - `GET /profile` — your own profile with stats, PnL, rank, and level
@@ -32,31 +32,13 @@ export declare namespace UserV2Client {
  * - `DELETE /{userId}/follow` — unfollow a user
  *
  * ## Settings
- * - `GET /settings` — your settings (fee display, DCA, fiat toggle, buy/sell presets)
+ * - `GET /settings` — your public user settings (fee display, fiat toggle, anonymous profile flag)
  * - `PUT /settings` — update your settings
  *
  * ## Favourites
  * - `GET /favourites` — your favourited tokens
  * - `POST /favourites` — add a favourite
  * - `DELETE /favourites/{chain}/{tokenAddress}` — remove a favourite
- *
- * ## Trade Configs
- * Saved position presets (gas, slippage, stop-loss, sell targets, buy-at). Max 10 per user. All fields are optional — you can save partial configs with only the settings you care about. Configs can be referenced by `configId` when creating a buy order (see Trade v2 docs).
- *
- * Exactly one config can be marked as the **default** (`default: true`). The default config is used as fallback when creating a buy order without explicit `configId` or `position` — see `POST /v2/trade/{chain}/buy`. Setting a new default automatically clears the previous one.
- *
- * - `GET /trade-configs` — list all configs (includes `limitRemaining`)
- * - `GET /trade-configs/default` — get the default config (404 if none set)
- * - `POST /trade-configs` — create a config (set `default: true` to make it the default)
- * - `PUT /trade-configs/{configId}` — update a config (set `default: true/false` to change default)
- * - `DELETE /trade-configs/{configId}` — delete a config
- *
- * ### Numeric types in trade config `data`
- * - **PercentMille** — integer 0–100000 where 100000 = 100%. Used for `slippageBuy`, `slippageSell`, `maxBuyFee`, `maxSellFee`, and `percentage` on sell targets / stop loss.
- * - **Permille (string-encoded)** — `multiple`, `sellAtPercent`, and `stopLossTrigger` inside `sellTargets` and `stopLoss` are **JSON strings** encoding a permille value where 1000 = 1x. E.g. `"2000"` = 2x, `"1500"` = 1.5x.
- * - **Sell targets** (`sellTargets`) — array of tagged unions via `sellTargetType`: `MULTIPLE`, `PERCENTAGE`, `MARKETCAP`, `USD`.
- * - **Stop loss** (`stopLoss`) — tagged union via `stopLossType`: `NORMAL` or `TRAILING`, containing a `StopLoss` object tagged via `stopLossTargetType`.
- * - **Buy at** (`buyAt`) — tagged union via `buyAtType`: `DIP` (string-encoded percentage, e.g. `"10"` = 10% dip) or `USD` (decimal price).
  *
  * ## Transaction Errors
  * - `GET /transaction-errors` — paginated failed swap/trade errors
@@ -80,23 +62,25 @@ export class UserV2Client {
     public userGetFavourites(
         request: OpendexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.PaginatedFavouriteResponse> {
+    ): core.HttpResponsePromise<OpendexApi.UserFavouritesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userGetFavourites(request, requestOptions));
     }
 
     private async __userGetFavourites(
         request: OpendexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.PaginatedFavouriteResponse>> {
-        const { page, limit } = request;
+    ): Promise<core.WithRawResponse<OpendexApi.UserFavouritesResponse>> {
+        const { cursor } = request;
         const _queryParams: Record<string, unknown> = {
-            page,
-            limit,
+            cursor,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -119,10 +103,7 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as OpendexApi.PaginatedFavouriteResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as OpendexApi.UserFavouritesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -171,6 +152,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -242,6 +226,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -316,6 +303,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -389,6 +379,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -466,6 +459,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -532,6 +528,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -603,6 +602,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -668,6 +670,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -709,36 +714,39 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpendexApi.UpdateUserSettingsRequest} request
+     * @param {OpendexApi.UpdateSettingsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.userV2.userUpdateSettings({
      *         settings: {
      *             anonymous: true,
      *             showFees: true,
-     *             showInFiat: true,
-     *             useDca: true
+     *             showInFiat: true
      *         }
      *     })
      */
     public userUpdateSettings(
-        request: OpendexApi.UpdateUserSettingsRequest,
+        request: OpendexApi.UpdateSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.SettingsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUpdateSettings(request, requestOptions));
     }
 
     private async __userUpdateSettings(
-        request: OpendexApi.UpdateUserSettingsRequest,
+        request: OpendexApi.UpdateSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.SettingsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -767,6 +775,11 @@ export class UserV2Client {
             switch (_response.error.statusCode) {
                 case 400:
                     throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
                         _response.error.body as OpendexApi.ErrorResponse,
                         _response.rawResponse,
                     );
@@ -802,19 +815,20 @@ export class UserV2Client {
      * @example
      *     await client.userV2.userGetStats()
      */
-    public userGetStats(
-        requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.TradeStatsResponse> {
+    public userGetStats(requestOptions?: UserV2Client.RequestOptions): core.HttpResponsePromise<OpendexApi.UserStats> {
         return core.HttpResponsePromise.fromPromise(this.__userGetStats(requestOptions));
     }
 
     private async __userGetStats(
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.TradeStatsResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.UserStats>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -833,7 +847,7 @@ export class UserV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.TradeStatsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.UserStats, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -853,368 +867,6 @@ export class UserV2Client {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/user/stats");
-    }
-
-    /**
-     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.UnauthorizedError}
-     *
-     * @example
-     *     await client.userV2.userGetTradeConfigs()
-     */
-    public userGetTradeConfigs(
-        requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.TradeConfigsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__userGetTradeConfigs(requestOptions));
-    }
-
-    private async __userGetTradeConfigs(
-        requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.TradeConfigsResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/user/trade-configs",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.TradeConfigsResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/user/trade-configs");
-    }
-
-    /**
-     * Creates a new trade config preset. Max 10 configs per user. If `default` is `true`, any existing default config is automatically cleared first (only one default allowed). The default config is used as fallback when buying without explicit `configId` or `position`. Returns 409 if the name is already taken or the config limit is reached.
-     *
-     * @param {OpendexApi.V2CreateTradeConfigRequest} request
-     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.BadRequestError}
-     * @throws {@link OpendexApi.ConflictError}
-     *
-     * @example
-     *     await client.userV2.userCreateTradeConfig({
-     *         data: {},
-     *         name: "name"
-     *     })
-     */
-    public userCreateTradeConfig(
-        request: OpendexApi.V2CreateTradeConfigRequest,
-        requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.V2TradeConfigResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__userCreateTradeConfig(request, requestOptions));
-    }
-
-    private async __userCreateTradeConfig(
-        request: OpendexApi.V2CreateTradeConfigRequest,
-        requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.V2TradeConfigResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/user/trade-configs",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.V2TradeConfigResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                case 409:
-                    throw new OpendexApi.ConflictError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/user/trade-configs");
-    }
-
-    /**
-     * Returns the trade config marked as `default: true`, if one exists. The default config is used as a fallback when creating a buy order via `POST /v2/trade/{chain}/buy` without an explicit `configId` or `position`. Only one config can be the default at a time — setting a new default automatically clears the previous one. Returns 404 if no default is set.
-     *
-     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.UnauthorizedError}
-     * @throws {@link OpendexApi.NotFoundError}
-     *
-     * @example
-     *     await client.userV2.userGetDefaultTradeConfig()
-     */
-    public userGetDefaultTradeConfig(
-        requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.V2TradeConfigResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__userGetDefaultTradeConfig(requestOptions));
-    }
-
-    private async __userGetDefaultTradeConfig(
-        requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.V2TradeConfigResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                "v2/user/trade-configs/default",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.V2TradeConfigResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v2/user/trade-configs/default",
-        );
-    }
-
-    /**
-     * Updates an existing trade config. All fields are optional — only provided fields are changed. If `default` is set to `true`, any existing default config is automatically cleared first (only one default allowed). Setting `default` to `false` removes the default designation from this config.
-     *
-     * @param {OpendexApi.V2UpdateTradeConfigRequest} request
-     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.NotFoundError}
-     *
-     * @example
-     *     await client.userV2.userUpdateTradeConfig({
-     *         configId: "configId"
-     *     })
-     */
-    public userUpdateTradeConfig(
-        request: OpendexApi.V2UpdateTradeConfigRequest,
-        requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.V2TradeConfigResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__userUpdateTradeConfig(request, requestOptions));
-    }
-
-    private async __userUpdateTradeConfig(
-        request: OpendexApi.V2UpdateTradeConfigRequest,
-        requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.V2TradeConfigResponse>> {
-        const { configId, ..._body } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                `v2/user/trade-configs/${core.url.encodePathParam(configId)}`,
-            ),
-            method: "PUT",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            requestType: "json",
-            body: _body,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as OpendexApi.V2TradeConfigResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "PUT",
-            "/v2/user/trade-configs/{configId}",
-        );
-    }
-
-    /**
-     * @param {OpendexApi.UserDeleteTradeConfigRequest} request
-     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.NotFoundError}
-     *
-     * @example
-     *     await client.userV2.userDeleteTradeConfig({
-     *         configId: "configId"
-     *     })
-     */
-    public userDeleteTradeConfig(
-        request: OpendexApi.UserDeleteTradeConfigRequest,
-        requestOptions?: UserV2Client.RequestOptions,
-    ): core.HttpResponsePromise<void> {
-        return core.HttpResponsePromise.fromPromise(this.__userDeleteTradeConfig(request, requestOptions));
-    }
-
-    private async __userDeleteTradeConfig(
-        request: OpendexApi.UserDeleteTradeConfigRequest,
-        requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
-        const { configId } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)),
-                `v2/user/trade-configs/${core.url.encodePathParam(configId)}`,
-            ),
-            method: "DELETE",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "DELETE",
-            "/v2/user/trade-configs/{configId}",
-        );
     }
 
     /**
@@ -1247,17 +899,19 @@ export class UserV2Client {
         request: OpendexApi.UserGetTransactionErrorsRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.PaginatedTransactionErrorResponse>> {
-        const { page, limit, botId, botType } = request;
+        const { page, limit, botId } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             limit,
             botId,
-            botType: botType != null ? botType : undefined,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1333,6 +987,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1389,6 +1046,189 @@ export class UserV2Client {
     /**
      * ### Live updates
      *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `USER_BALANCE`
+     *
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     *
+     * @example
+     *     await client.userV2.userGetWallets()
+     */
+    public userGetWallets(
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.UserWalletsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__userGetWallets(requestOptions));
+    }
+
+    private async __userGetWallets(
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.UserWalletsResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/user/wallets",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.UserWalletsResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/user/wallets");
+    }
+
+    /**
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `trades`
+     *
+     * Related messages:
+     * - `USER_TRADE_UPDATE`
+     * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_TRADES_UPDATE`
+     *
+     * @param {OpendexApi.UserWalletSellRequest} request
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.GatewayTimeoutError}
+     *
+     * @example
+     *     await client.userV2.userWalletSell({
+     *         chain: "ETH",
+     *         token: "So11111111111111111111111111111111111111112",
+     *         body: {
+     *             pct: {
+     *                 pct: 1.1
+     *             }
+     *         }
+     *     })
+     */
+    public userWalletSell(
+        request: OpendexApi.UserWalletSellRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.UserWalletSellResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__userWalletSell(request, requestOptions));
+    }
+
+    private async __userWalletSell(
+        request: OpendexApi.UserWalletSellRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.UserWalletSellResponse>> {
+        const { chain, token, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/user/wallets/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(token)}/sell`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.UserWalletSellResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new OpendexApi.GatewayTimeoutError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/user/wallets/{chain}/{token}/sell",
+        );
+    }
+
+    /**
+     * ### Live updates
+     *
      * Public profile trade stats can change, but no public profile stream exists.
      *
      * WebSocket relation: `related`.
@@ -1426,6 +1266,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1499,6 +1342,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1571,6 +1417,9 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

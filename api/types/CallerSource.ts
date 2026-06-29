@@ -2,9 +2,9 @@
 
 /** Public v2 source-family enum for token calls. */
 export const CallerSource = {
-    Builtin: "builtin",
-    Telegram: "telegram",
-    UserList: "user_list",
-    CopyTrade: "copy_trade",
+    Caller: "CALLER",
+    Tg: "TG",
+    List: "LIST",
+    Wallet: "WALLET",
 } as const;
 export type CallerSource = (typeof CallerSource)[keyof typeof CallerSource];

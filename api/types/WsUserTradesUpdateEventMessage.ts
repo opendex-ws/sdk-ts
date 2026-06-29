@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
  */
 export interface WsUserTradesUpdateEventMessage {
-    data: OpendexApi.TradeResponse[];
+    data: OpendexApi.UserTradesUpdateData;
     /** Wire event name for this broadcast frame. */
     event: WsUserTradesUpdateEventMessage.Event;
+    meta: WsUserTradesUpdateEventMessage.Meta;
     /** Authenticated user trades topic emitted as `trades:{userId}`. */
     topic: string;
 }
@@ -19,4 +20,30 @@ export namespace WsUserTradesUpdateEventMessage {
         TradesUpdate: "trades_update",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+
+    export interface Meta {
+        /** Trade IDs refreshed by this frame. */
+        affectedTradeIds: OpendexApi.TradeId[];
+        emittedAt: OpendexApi.ReadableTimestamp;
+        /** Trading websocket meta event type. */
+        eventType: Meta.EventType;
+        /** Trade IDs removed from the represented list scope. */
+        removedTradeIds: OpendexApi.TradeId[];
+        tradeScope: OpendexApi.TradeWsScope;
+        /** Concrete Trading lifecycle represented by this broadcast frame. */
+        tradeUpdateType: Meta.TradeUpdateType;
+    }
+
+    export namespace Meta {
+        /** Trading websocket meta event type. */
+        export const EventType = {
+            UserTradesUpdate: "USER_TRADES_UPDATE",
+        } as const;
+        export type EventType = (typeof EventType)[keyof typeof EventType];
+        /** Concrete Trading lifecycle represented by this broadcast frame. */
+        export const TradeUpdateType = {
+            TradeCancelConfirmed: "TRADE_CANCEL_CONFIRMED",
+        } as const;
+        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+    }
 }

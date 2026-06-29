@@ -6,6 +6,7 @@
 export interface WsTgQrLoginCancelCommand {
     action: WsTgQrLoginCancelCommand.Action;
     sessionId: string;
+    type: WsTgQrLoginCancelCommand.Type;
 }
 
 export namespace WsTgQrLoginCancelCommand {
@@ -13,4 +14,8 @@ export namespace WsTgQrLoginCancelCommand {
         Cancel: "cancel",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
+    export const Type = {
+        TgQrLogin: "tg_qr_login",
+    } as const;
+    export type Type = (typeof Type)[keyof typeof Type];
 }

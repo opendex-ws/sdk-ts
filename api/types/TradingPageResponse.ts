@@ -5,15 +5,13 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full trading page payload.
  *
- * Contains active and completed positions, all saved trade config presets, the user's
- * default trade config (if one is set), user settings, and connected wallets. All
- * sub-queries run concurrently.
+ * Contains active and completed positions, trading preset slots, user settings,
+ * and connected wallets. All sub-queries run concurrently.
  */
 export interface TradingPageResponse {
-    activeTrades?: (OpendexApi.PaginatedTradeResponse | null) | undefined;
-    completedTrades?: (OpendexApi.PaginatedTradeResponse | null) | undefined;
-    defaultTradeConfig?: (OpendexApi.V2TradeConfigResponse | null) | undefined;
+    activeTrades?: (OpendexApi.ActiveTradesResponse | null) | undefined;
+    completedTrades?: (OpendexApi.CompletedTradesResponse | null) | undefined;
     settings?: (OpendexApi.SettingsResponse | null) | undefined;
-    tradeConfigs?: (OpendexApi.TradeConfigsResponse | null) | undefined;
-    wallets?: (OpendexApi.WalletsResponse | null) | undefined;
+    tradePresets?: (OpendexApi.TradePresetsResponse | null) | undefined;
+    wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
 }

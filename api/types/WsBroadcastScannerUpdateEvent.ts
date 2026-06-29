@@ -6,10 +6,11 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `SCANNER_UPDATE` events on the v2 WebSocket.
  */
 export interface WsBroadcastScannerUpdateEvent {
-    data: OpendexApi.WsScannerPartialUpdate[];
+    data: OpendexApi.ScannerItemsUpdate;
     /** Wire event name for this broadcast frame. */
     event: WsBroadcastScannerUpdateEvent.Event;
-    /** Scanner result topic emitted as `scanner:{shortHash}`. */
+    meta: OpendexApi.ScannerWsMeta;
+    /** Canonical scanner websocket topic. */
     topic: string;
 }
 

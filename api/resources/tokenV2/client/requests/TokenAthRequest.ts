@@ -11,9 +11,8 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export interface TokenAthRequest {
     /** Blockchain */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Token address */
     address: string;
-    /** Optional Unix timestamp (seconds) to restrict the ATH window. Defaults to token creation time. */
-    since?: number | null;
+    since?: number;
 }

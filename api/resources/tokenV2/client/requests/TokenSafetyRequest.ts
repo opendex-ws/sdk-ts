@@ -10,6 +10,6 @@ import type * as OpendexApi from "../../../../index.js";
  *     }
  */
 export interface TokenSafetyRequest {
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     address: string;
 }

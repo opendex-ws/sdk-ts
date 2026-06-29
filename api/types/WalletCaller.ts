@@ -9,10 +9,10 @@ export interface WalletCaller {
     /** On-chain wallet address being tracked. */
     address: OpendexApi.Address;
     /** Blockchain network this wallet belongs to. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /**
      * The wallet list identifier. Use this value in `sources.wallets` when creating a user list via `POST /v2/user-list`,
-     * or as the `copyWalletId` when creating a copytrade bot via `POST /v2/copytrade`.
+     * or as a `/v2/bots` source ref with `type: WALLET`.
      */
     id: string;
     /** User-assigned name for this wallet. */

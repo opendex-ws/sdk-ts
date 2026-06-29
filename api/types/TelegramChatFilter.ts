@@ -12,7 +12,7 @@ export interface TelegramChatFilter {
     bot: boolean;
     /**
      * The filter identifier. Use this value in `sources.telegramConnections` when creating a user list via `POST /v2/user-list`,
-     * or as `identifier` with `autoBuyType: telegram` when creating an autobuy bot via `POST /v2/autobuy`.
+     * or as a `/v2/bots` source ref with `type: TG`.
      */
     filterId: string;
     /** Whether forwarded messages are included. */

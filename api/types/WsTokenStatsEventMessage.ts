@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_STATS` events on the v2 WebSocket.
  */
 export interface WsTokenStatsEventMessage {
-    data: OpendexApi.WsTokenStats;
+    data: OpendexApi.TokenSnapshot;
     /** Wire event name for this broadcast frame. */
     event: WsTokenStatsEventMessage.Event;
+    meta: OpendexApi.TokenTopicMeta;
     /** Token stats topic emitted as `token:{chain}:{address}:stats`. */
     topic: string;
 }

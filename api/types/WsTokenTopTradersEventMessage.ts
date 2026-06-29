@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_TOP_TRADERS` events on the v2 WebSocket.
  */
 export interface WsTokenTopTradersEventMessage {
-    data: OpendexApi.WsTopTraders;
+    data: OpendexApi.TokenTopTradersSnapshot;
     /** Wire event name for this broadcast frame. */
     event: WsTokenTopTradersEventMessage.Event;
+    meta: OpendexApi.TokenTopicMeta;
     /** Token top-traders topic emitted as `token:{chain}:{address}:top_traders`. */
     topic: string;
 }

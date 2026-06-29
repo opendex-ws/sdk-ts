@@ -1,8 +1,7 @@
 export type { AddFavouriteRequest } from "./AddFavouriteRequest.js";
 export type { ProfilePictureRequest } from "./ProfilePictureRequest.js";
 export type { SetUsernameRequest } from "./SetUsernameRequest.js";
-export type { UpdateUserSettingsRequest } from "./UpdateUserSettingsRequest.js";
-export type { UserDeleteTradeConfigRequest } from "./UserDeleteTradeConfigRequest.js";
+export type { UpdateSettingsRequest } from "./UpdateSettingsRequest.js";
 export type { UserFollowRequest } from "./UserFollowRequest.js";
 export type { UserGetFavouritesRequest } from "./UserGetFavouritesRequest.js";
 export type { UserGetFollowersRequest } from "./UserGetFollowersRequest.js";
@@ -12,5 +11,4 @@ export type { UserGetTransactionErrorsRequest } from "./UserGetTransactionErrors
 export type { UserRemoveFavouriteRequest } from "./UserRemoveFavouriteRequest.js";
 export type { UserSearchRequest } from "./UserSearchRequest.js";
 export type { UserUnfollowRequest } from "./UserUnfollowRequest.js";
-export type { V2CreateTradeConfigRequest } from "./V2CreateTradeConfigRequest.js";
-export type { V2UpdateTradeConfigRequest } from "./V2UpdateTradeConfigRequest.js";
+export type { UserWalletSellRequest } from "./UserWalletSellRequest.js";

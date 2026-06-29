@@ -8,6 +8,7 @@ import type * as OpendexApi from "../index.js";
 export interface SellTargetResponse {
     /** Unique sell-target identifier. */
     id: string;
+    isStoploss: boolean;
     multiple?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     /** Percentage: `50.0` = 50%, `100.0` = 100%. */
     percentToSell: OpendexApi.StringEncodedDecimal;

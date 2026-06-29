@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_PRICE` events on the v2 WebSocket.
  */
 export interface WsTokenPriceEventMessage {
-    data: OpendexApi.WsTokenPriceSummary;
+    data: OpendexApi.TokenMarketLiveSnapshot;
     /** Wire event name for this broadcast frame. */
     event: WsTokenPriceEventMessage.Event;
+    meta: OpendexApi.TokenTopicMeta;
     /** Token price topic emitted as `token:{chain}:{address}:price`. */
     topic: string;
 }

@@ -8,6 +8,7 @@ import type * as OpendexApi from "../index.js";
 export interface MetTargetResponse {
     /** Unique identifier of the sell target. */
     id: string;
+    isStoploss: boolean;
     /** USD price at time target was met (4 dp). */
     metPegPriceUsd: OpendexApi.StringEncodedDecimal;
     /** Price in chain peg token at time target was met. */

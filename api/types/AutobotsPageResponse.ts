@@ -27,5 +27,5 @@ export interface AutobotsPageResponse {
     copytradeStats?: (OpendexApi.BotStatsResponse | null) | undefined;
     telegramChats?: (OpendexApi.PaginatedTelegramChatCallerResponse | null) | undefined;
     userLists?: (OpendexApi.PaginatedUserListCallerResponse | null) | undefined;
-    wallets?: (OpendexApi.WalletsResponse | null) | undefined;
+    wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
 }

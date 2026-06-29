@@ -11,7 +11,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export interface AddFavouriteRequest {
     /** Blockchain the token is on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Contract address of the token to favourite. */
     tokenAddress: OpendexApi.Address;
 }

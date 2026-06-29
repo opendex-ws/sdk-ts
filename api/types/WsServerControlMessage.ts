@@ -10,31 +10,36 @@ export type WsServerControlMessage =
     | OpendexApi.WsServerControlMessage.Unsubscribed
     | OpendexApi.WsServerControlMessage.AuthSuccess
     | OpendexApi.WsServerControlMessage.AuthError
+    | OpendexApi.WsServerControlMessage.UnauthSuccess
     | OpendexApi.WsServerControlMessage.Error
     | OpendexApi.WsServerControlMessage.Pong;
 
 export namespace WsServerControlMessage {
-    export interface Subscribed extends OpendexApi.WsServerSubscribedMessage {
+    export interface Subscribed extends OpendexApi.WsSubscribedControl {
         type: "subscribed";
     }
 
-    export interface Unsubscribed extends OpendexApi.WsServerUnsubscribedMessage {
+    export interface Unsubscribed extends OpendexApi.WsUnsubscribedControl {
         type: "unsubscribed";
     }
 
-    export interface AuthSuccess extends OpendexApi.WsServerAuthSuccessMessage {
+    export interface AuthSuccess extends OpendexApi.WsAuthSuccessControl {
         type: "auth_success";
     }
 
-    export interface AuthError extends OpendexApi.WsServerAuthErrorMessage {
+    export interface AuthError extends OpendexApi.WsAuthErrorControl {
         type: "auth_error";
     }
 
-    export interface Error extends OpendexApi.WsServerErrorMessage {
+    export interface UnauthSuccess extends OpendexApi.WsUnauthSuccessControl {
+        type: "unauth_success";
+    }
+
+    export interface Error extends OpendexApi.WsErrorControl {
         type: "error";
     }
 
-    export interface Pong extends OpendexApi.WsServerPongMessage {
+    export interface Pong extends OpendexApi.WsPongControl {
         type: "pong";
     }
 }

@@ -9,5 +9,5 @@ export interface WithdrawRequest {
     /** The wallet address to withdraw to. Must belong to the authenticated user. */
     address: OpendexApi.Address;
     /** The blockchain network to withdraw on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
 }

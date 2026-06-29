@@ -10,7 +10,7 @@ export interface PositionResponse {
     autoSlippage?: (boolean | null) | undefined;
     /** Number of blocks to wait before submitting the buy transaction. */
     blockDelay?: (number | null) | undefined;
-    buyAt?: (OpendexApi.V2BuyAtType | null) | undefined;
+    buyAt?: (OpendexApi.BuyAtConfig | null) | undefined;
     buyGasLimit?: (OpendexApi.U256 | null) | undefined;
     buyGasPrice?: (OpendexApi.U256 | null) | undefined;
     /** Gas price strategy used for the buy transaction. */

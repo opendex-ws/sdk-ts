@@ -9,7 +9,7 @@ export interface LeaderboardTopCall {
     /** Unix timestamp (seconds) when the call was made. */
     callTimestamp: number;
     /** Blockchain network where the token was called. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Return percentage achieved on this call (e.g. 150.0 means +150%). */
     returnPercent: number;
     /** Contract address of the called token. */

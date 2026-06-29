@@ -6,9 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_SWAPS` events on the v2 WebSocket.
  */
 export interface WsTokenSwapsEventMessage {
-    data: OpendexApi.WsSwapTradeItem;
+    data: OpendexApi.TokenTrade;
     /** Wire event name for this broadcast frame. */
     event: WsTokenSwapsEventMessage.Event;
+    meta: OpendexApi.TokenTopicMeta;
     /** Token swaps topic emitted as `token:{chain}:{address}:swaps`. */
     topic: string;
 }

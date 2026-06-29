@@ -10,5 +10,5 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export interface ReferralGetFeeRateRequest {
     /** The blockchain network to query. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
 }

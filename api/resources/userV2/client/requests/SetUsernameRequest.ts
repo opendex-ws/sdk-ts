@@ -7,5 +7,6 @@
  *     }
  */
 export interface SetUsernameRequest {
+    /** Desired username. Must be 4-32 ASCII characters with no whitespace. */
     username: string;
 }

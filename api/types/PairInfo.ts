@@ -9,7 +9,7 @@ export interface PairInfo {
     /** On-chain pair/pool contract address. */
     address: OpendexApi.Address;
     /** Blockchain where the pair is deployed. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Pair creation timestamp in seconds since Unix epoch. */
     createdAt: number;
     /** DEX platform identifier (e.g. Raydium, Uniswap, PumpFun). */

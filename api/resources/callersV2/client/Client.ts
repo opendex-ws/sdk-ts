@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -15,17 +15,17 @@ export declare namespace CallersV2Client {
 }
 
 /**
- * Caller discovery — browse all available signal sources that can trigger autobuy/copytrade bots.
+ * Caller discovery — browse all available signal sources that can trigger Bots.
  *
  * ## Caller Types
  * - **Built-in callers** (`/builtin`): Pre-configured signal channels tracked by the platform. No auth required.
  * - **Telegram chats** (`/telegram-chats`): User's own connected Telegram chats with per-chat filter and sender configuration. Requires auth.
  * - **User lists** (`/user-lists`): Custom watchlists the user has created with trigger rules. Requires auth.
  * - **Wallets** (`/wallets`): Copytrade wallet lists the user is tracking. Requires auth.
- * - **Senders** (`/senders`): All unique senders who have called tokens across the user's connections. Use these sender IDs in `sources.telegramSenders` when creating a user list.
+ * - **Senders** (`/senders`): All unique senders who have called tokens across the user's connections. Use these sender IDs in `sources.tgSenders` when creating a user list.
  *
  * ## Usage
- * Use the IDs returned by these endpoints when configuring autobuy bots (`identifier` field) or copytrade bots (`copyWalletId` field).
+ * Use the IDs returned by these endpoints as `source` refs when configuring `/v2/bots`.
  */
 export class CallersV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<CallersV2Client.Options>;
@@ -57,7 +57,13 @@ export class CallersV2Client {
             page,
             limit,
         };
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
@@ -169,6 +175,9 @@ export class CallersV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -250,6 +259,9 @@ export class CallersV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -338,6 +350,9 @@ export class CallersV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -414,6 +429,9 @@ export class CallersV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -490,6 +508,9 @@ export class CallersV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

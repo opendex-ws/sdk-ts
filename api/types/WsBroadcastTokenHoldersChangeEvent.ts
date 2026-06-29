@@ -6,11 +6,10 @@ import type * as OpendexApi from "../index.js";
  * Broadcast frame for `TOKEN_HOLDERS_CHANGE` events on the v2 WebSocket.
  */
 export interface WsBroadcastTokenHoldersChangeEvent {
-    data: OpendexApi.WsHolderUpdate;
+    data: OpendexApi.TokenHolderDistributionUpdate;
     /** Wire event name for this broadcast frame. */
     event: WsBroadcastTokenHoldersChangeEvent.Event;
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
-    eventType: WsBroadcastTokenHoldersChangeEvent.EventType;
+    meta: OpendexApi.TokenEventMeta;
     /** Token holders topic emitted as `token:{chain}:{address}:holders`. */
     topic: string;
 }
@@ -21,9 +20,4 @@ export namespace WsBroadcastTokenHoldersChangeEvent {
         Holders: "holders",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
-    export const EventType = {
-        TokenHoldersChange: "TOKEN_HOLDERS_CHANGE",
-    } as const;
-    export type EventType = (typeof EventType)[keyof typeof EventType];
 }

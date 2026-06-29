@@ -9,5 +9,5 @@ import type * as OpendexApi from "../index.js";
  */
 export interface ChainFeeRateResponse extends OpendexApi.FeeRateResponse {
     /** The blockchain network this fee rate applies to. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
 }

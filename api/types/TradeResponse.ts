@@ -12,7 +12,7 @@ export interface TradeResponse {
     /** Aggregated buy-side information. */
     bought: OpendexApi.TradeBoughtInfo;
     /** Blockchain the trade was executed on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Timestamp when the trade was created. */
     createdAt: string;
     currentMcapUsd?: (OpendexApi.StringEncodedDecimal | null) | undefined;
@@ -39,7 +39,7 @@ export interface TradeResponse {
     /** Individual swap transactions (buys and sells) for this trade. */
     swaps: OpendexApi.SwapResponse[];
     /** Token metadata for the traded token. */
-    token: OpendexApi.TradeTokenInfo;
+    token: OpendexApi.Token;
     tokenPrice?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     totalSupplyFormatted?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     /** Type of buy order used to enter the trade. */

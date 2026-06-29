@@ -9,7 +9,7 @@ export interface TransactionErrorResponse {
     /** Name of the copy-trade caller that triggered the trade, if applicable. */
     callerName?: (string | null) | undefined;
     /** Blockchain the transaction was on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Name of the copy-trade wallet used, if applicable. */
     copyWalletName?: (string | null) | undefined;
     /** When the error occurred. */

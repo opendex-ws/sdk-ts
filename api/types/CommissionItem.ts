@@ -7,7 +7,7 @@ import type * as OpendexApi from "../index.js";
  */
 export interface CommissionItem {
     /** The blockchain network where the fee was generated. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** The type of fee (e.g. `AffiliateTrade`, `AffiliateNodeSubscribe`, `NodeTrade`). */
     feeType: string;
     /** Username or user ID of the referred user who generated the fee. */

@@ -16,17 +16,38 @@ export type WsBroadcastEvent =
     | OpendexApi.WsBroadcastTokenHoldersChangeEvent
     | OpendexApi.WsBroadcastTokenTopTradersEvent
     | OpendexApi.WsBroadcastTokenMigrationEvent
-    | OpendexApi.WsBroadcastUserTradeUpdateEvent
-    | OpendexApi.WsBroadcastUserTradeUpdateErrorEvent
-    | OpendexApi.WsBroadcastUserSolSwapQuickConfirmEvent
+    | OpendexApi.WsBroadcastTradeBuyCreatedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeBuyCreatedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeSellCreatedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeSellCreatedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeBuySubmittedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeBuySubmittedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeSellSubmittedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeSellSubmittedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeSwapConfirmedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradePriceUpdatedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetMetUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetMetUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeSettingsUpdatedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetAddedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetAddedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetUpdatedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetRemovedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeTargetRemovedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeAbortConfirmedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeCancelConfirmedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent
     | OpendexApi.WsBroadcastUserBalanceEvent
-    | OpendexApi.WsBroadcastUserTradesUpdateEvent
     | OpendexApi.WsBroadcastUserTgQrLoginEvent
     | OpendexApi.WsBroadcastUserTgActionEvent
-    | OpendexApi.WsBroadcastBuiltinCallEvent
-    | OpendexApi.WsBroadcastTelegramCallEvent
-    | OpendexApi.WsBroadcastCopyTradeCallEvent
-    | OpendexApi.WsBroadcastUserListCallEvent
+    | OpendexApi.WsBroadcastWatchlistCallEvent
+    | OpendexApi.WsBroadcastTokenFeedCallEvent
     | OpendexApi.WsBroadcastScannerTokensEvent
     | OpendexApi.WsBroadcastScannerUpdateEvent
     | OpendexApi.WsBroadcastScannerNewTokenEvent

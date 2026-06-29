@@ -5,15 +5,26 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         tradeId: 1000000,
+ *         chain: "ETH",
+ *         token: "So11111111111111111111111111111111111111112",
  *         body: {
- *             sellTargetType: "MULTIPLE",
- *             multiple: 2,
- *             percentage: 10
+ *             kind: "TAKE_PROFIT",
+ *             sellPct: {
+ *                 pct: 1.1
+ *             },
+ *             trigger: {
+ *                 type: "MULTIPLIER",
+ *                 multiplier: {
+ *                     multiplier: 1.1
+ *                 }
+ *             }
  *         }
  *     }
  */
 export interface TradeAddTargetRequest {
-    tradeId: number;
-    body: OpendexApi.V2SellTargetType;
+    /** Target blockchain */
+    chain: OpendexApi.Chain;
+    /** Token contract address */
+    token: OpendexApi.Address;
+    body: OpendexApi.TradeTargetConfig;
 }

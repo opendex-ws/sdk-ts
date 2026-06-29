@@ -15,6 +15,8 @@ export interface TokenInfoResponse {
     athPriceUsd?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     /** Estimated auto-slippage percentage derived from recent volatility and liquidity. */
     autoSlippage: number;
+    /** Whether the token listing has been paid/promoted on a DEX aggregator. */
+    dexPaid: boolean;
     /** Price change percentage over the last 1 hour (2 dp). */
     diff1h: OpendexApi.StringEncodedDecimal;
     /** Price change percentage over the last 24 hours (2 dp). */

@@ -22,7 +22,7 @@ export interface LeaderboardEntry {
     performanceScore: number;
     /** Photo ID for the caller's avatar, if available. */
     photoId?: (string | null) | undefined;
-    /** Source type of the caller (builtin, telegram, user_list, or copy_trade). */
+    /** Source type of the caller (`CALLER`, `TG`, `LIST`, or `WALLET`). */
     source: OpendexApi.CallerSource;
     topCall?: (OpendexApi.LeaderboardTopCall | null) | undefined;
     /** Up to five of the caller's best-performing calls. */

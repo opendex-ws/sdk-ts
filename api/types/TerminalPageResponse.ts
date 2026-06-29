@@ -14,10 +14,10 @@ export interface TerminalPageResponse {
     calls?: (OpendexApi.TokenCallsResponse | null) | undefined;
     candles?: (OpendexApi.CandlesResponse | null) | undefined;
     devTokens?: (OpendexApi.DevTokensResponse | null) | undefined;
-    holders?: (OpendexApi.HoldersResponse | null) | undefined;
-    safety?: (OpendexApi.SafetyResponse | null) | undefined;
+    holders?: (OpendexApi.TokenHoldersResponse | null) | undefined;
+    safety?: (OpendexApi.TokenSafetyResponse | null) | undefined;
     stats?: (OpendexApi.StandaloneStatsResponse | null) | undefined;
-    token?: (OpendexApi.TokenInfoResponse | null) | undefined;
-    traders?: (OpendexApi.TradersResponse | null) | undefined;
-    trades?: (OpendexApi.TradesResponse | null) | undefined;
+    token?: (OpendexApi.TokenSnapshot | null) | undefined;
+    traders?: (OpendexApi.TokenTopTradersResponse | null) | undefined;
+    trades?: (OpendexApi.TokenTradesResponse | null) | undefined;
 }

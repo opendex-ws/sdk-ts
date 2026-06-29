@@ -6,7 +6,7 @@ export interface WatchlistTokenInfo {
     /** Token address. */
     address: OpendexApi.Address;
     /** Chain where the token exists. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Token decimal precision. */
     decimals: number;
     /** Token display name. */

@@ -11,5 +11,5 @@ export interface WithdrawDestination {
     /** Accrued commission balance in the chain's native peg token (e.g. WSOL, WETH). */
     balance: OpendexApi.StringEncodedDecimal;
     /** The blockchain network the commission was earned on. */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
 }

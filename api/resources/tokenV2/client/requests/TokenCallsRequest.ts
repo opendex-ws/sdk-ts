@@ -11,11 +11,8 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export interface TokenCallsRequest {
     /** Blockchain */
-    chain: OpendexApi.SupportedChainName;
+    chain: OpendexApi.Chain;
     /** Token or pair address */
     address: string;
-    /** Zero-based page index. */
-    page?: number;
-    /** Maximum number of items per page (clamped to 100). */
-    limit?: number;
+    cursor?: string;
 }
