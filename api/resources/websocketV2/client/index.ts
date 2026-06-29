@@ -17,6 +17,7 @@ export type {
     WebsocketV2ParseResult,
     WebsocketV2ProtocolDiagnostic,
     WebsocketV2ParserDiagnostic,
+    WebsocketV2TradeUpdateType,
 } from "./parser.js";
 import type * as core from "../../../../core/index.js";
 import type { TopicMessage, WebsocketV2Diagnostic } from "./parser.js";

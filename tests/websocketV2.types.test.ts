@@ -47,7 +47,10 @@ type _UnknownTopicFallsBackToBroadUnion = Assert<
 >;
 type _PegPricesNarrowsByTopic = Assert<IsAssignable<MessageForTopic<"peg-prices">["eventType"], "PEG_PRICES">>;
 type _WatchlistWalletsNarrowsByTopic = Assert<
-    IsAssignable<MessageForTopic<"watchlist:wallets">["eventType"], "COPY_TRADE">
+    IsAssignable<MessageForTopic<"watchlist:wallets">["eventType"], "WATCHLIST_CALL">
+>;
+type _UserTradeMessagesExposeTradeUpdateType = Assert<
+    IsAssignable<"BUY_CREATED" | undefined, MessageForTopic<`user:${string}`>["tradeUpdateType"]>
 >;
 type _SubscriptionCallbackUsesTopicMessage = Assert<
     IsAssignable<

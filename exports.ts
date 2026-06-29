@@ -19,4 +19,5 @@ export type {
     WebsocketV2ParseResult,
     WebsocketV2ProtocolDiagnostic,
     WebsocketV2ParserDiagnostic,
+    WebsocketV2TradeUpdateType,
 } from "./api/resources/websocketV2/client/index.js";

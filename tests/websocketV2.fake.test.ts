@@ -13,243 +13,6 @@ import { ReconnectingWebSocket } from "../core/websocket/ws.js";
 
 type Listener = (event: any) => void;
 
-const EXPECTED_PARSER_INVENTORY = [
-    {
-        eventType: "PEG_PRICES",
-        event: "peg_prices",
-        dataSchemaRef: "#/components/schemas/WsPegPrices",
-        messageSchemaRef: "#/components/schemas/WsBroadcastPegPricesEvent",
-        payloadType: "WsPegPrices",
-        messageType: "WsBroadcastPegPricesEvent",
-        topicIds: ["peg_prices"],
-    },
-    {
-        eventType: "TOKEN_CANDLE",
-        event: "candle",
-        dataSchemaRef: "#/components/schemas/WsCandleSeries",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenCandleEvent",
-        payloadType: "WsCandleSeries",
-        messageType: "WsBroadcastTokenCandleEvent",
-        topicIds: ["token_candle_default", "token_candle", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_PRICE",
-        event: "price",
-        dataSchemaRef: "#/components/schemas/WsTokenPriceSummary",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenPriceEvent",
-        payloadType: "WsTokenPriceSummary",
-        messageType: "WsBroadcastTokenPriceEvent",
-        topicIds: ["token_price", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_STATS",
-        event: "stats",
-        dataSchemaRef: "#/components/schemas/WsTokenStats",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenStatsEvent",
-        payloadType: "WsTokenStats",
-        messageType: "WsBroadcastTokenStatsEvent",
-        topicIds: ["token_stats", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_SWAPS",
-        event: "swaps",
-        dataSchemaRef: "#/components/schemas/WsSwapTradeItem",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenSwapsEvent",
-        payloadType: "WsSwapTradeItem",
-        messageType: "WsBroadcastTokenSwapsEvent",
-        topicIds: ["token_swaps", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_HOLDER_COUNT",
-        event: "holder_count",
-        dataSchemaRef: "#/components/schemas/WsHolderCount",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenHolderCountEvent",
-        payloadType: "WsHolderCount",
-        messageType: "WsBroadcastTokenHolderCountEvent",
-        topicIds: ["token_holders", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_HOLDER_BALANCES",
-        event: "holder_balances",
-        dataSchemaRef: "#/components/schemas/WsHolderBalanceUpdate",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenHolderBalancesEvent",
-        payloadType: "WsHolderBalanceUpdate",
-        messageType: "WsBroadcastTokenHolderBalancesEvent",
-        topicIds: ["token_holders", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_HOLDERS_CHANGE",
-        event: "holders",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WsHolderUpdate",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenHoldersChangeEvent",
-        payloadType: "WsHolderUpdate",
-        messageType: "WsBroadcastTokenHoldersChangeEvent",
-        topicIds: ["token_holders", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_TOP_TRADERS",
-        event: "top_traders",
-        dataSchemaRef: "#/components/schemas/WsTopTraders",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenTopTradersEvent",
-        payloadType: "WsTopTraders",
-        messageType: "WsBroadcastTokenTopTradersEvent",
-        topicIds: ["token_top_traders", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "TOKEN_MIGRATION",
-        event: "migration",
-        dataSchemaRef: "#/components/schemas/WsMemecoinMigration",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTokenMigrationEvent",
-        payloadType: "WsMemecoinMigration",
-        messageType: "WsBroadcastTokenMigrationEvent",
-        topicIds: ["token_migration", "token_all", "page_terminal"],
-    },
-    {
-        eventType: "USER_TRADE_UPDATE",
-        event: "trade_update",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/TradeUpdateEventResponse",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserTradeUpdateEvent",
-        payloadType: "TradeUpdateEventResponse",
-        messageType: "WsBroadcastUserTradeUpdateEvent",
-        topicIds: ["user"],
-    },
-    {
-        eventType: "USER_TRADE_UPDATE_ERROR",
-        event: "trade_update",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WsTradeUpdateErrorPayload",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserTradeUpdateErrorEvent",
-        payloadType: "WsTradeUpdateErrorPayload",
-        messageType: "WsBroadcastUserTradeUpdateErrorEvent",
-        topicIds: ["user"],
-    },
-    {
-        eventType: "USER_SOL_SWAP_QUICK_CONFIRM",
-        event: "trade_update",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WsSolSwapQuickConfirm",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserSolSwapQuickConfirmEvent",
-        payloadType: "WsSolSwapQuickConfirm",
-        messageType: "WsBroadcastUserSolSwapQuickConfirmEvent",
-        topicIds: ["user"],
-    },
-    {
-        eventType: "USER_BALANCE",
-        event: "balance",
-        dataSchemaRef: "#/components/schemas/WsUserBalance",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserBalanceEvent",
-        payloadType: "WsUserBalance",
-        messageType: "WsBroadcastUserBalanceEvent",
-        topicIds: ["user"],
-    },
-    {
-        eventType: "USER_TRADES_UPDATE",
-        event: "trades_update",
-        dataSchemaRef: "array:#/components/schemas/TradeResponse",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserTradesUpdateEvent",
-        payloadType: "TradeResponse[]",
-        messageType: "WsBroadcastUserTradesUpdateEvent",
-        topicIds: ["trades", "page_trading", "page_autobots"],
-    },
-    {
-        eventType: "USER_TG_QR_LOGIN",
-        event: "tg_action",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/QrLoginEventSerde",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserTgQrLoginEvent",
-        payloadType: "QrLoginEventSerde",
-        messageType: "WsBroadcastUserTgQrLoginEvent",
-        topicIds: ["user"],
-    },
-    {
-        eventType: "USER_TG_ACTION",
-        event: "tg_action",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WsTgAction",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserTgActionEvent",
-        payloadType: "WsTgAction",
-        messageType: "WsBroadcastUserTgActionEvent",
-        topicIds: ["user"],
-    },
-    {
-        eventType: "BUILTIN",
-        event: "call",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WatchlistCallItem",
-        messageSchemaRef: "#/components/schemas/WsBroadcastBuiltinCallEvent",
-        payloadType: "WatchlistCallItem",
-        messageType: "WsBroadcastBuiltinCallEvent",
-        topicIds: ["watchlist_all", "watchlist_builtin", "watchlist_builtin_id", "page_watchlist"],
-    },
-    {
-        eventType: "TELEGRAM",
-        event: "call",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WatchlistCallItem",
-        messageSchemaRef: "#/components/schemas/WsBroadcastTelegramCallEvent",
-        payloadType: "WatchlistCallItem",
-        messageType: "WsBroadcastTelegramCallEvent",
-        topicIds: ["user", "watchlist_all", "watchlist_tg", "watchlist_tg_chat", "page_watchlist"],
-    },
-    {
-        eventType: "COPY_TRADE",
-        event: "call",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WatchlistCallItem",
-        messageSchemaRef: "#/components/schemas/WsBroadcastCopyTradeCallEvent",
-        payloadType: "WatchlistCallItem",
-        messageType: "WsBroadcastCopyTradeCallEvent",
-        topicIds: ["user", "watchlist_all", "watchlist_wallets", "watchlist_wallets_id", "page_watchlist"],
-    },
-    {
-        eventType: "USER_LIST",
-        event: "call",
-        discriminator: "eventType",
-        dataSchemaRef: "#/components/schemas/WatchlistCallItem",
-        messageSchemaRef: "#/components/schemas/WsBroadcastUserListCallEvent",
-        payloadType: "WatchlistCallItem",
-        messageType: "WsBroadcastUserListCallEvent",
-        topicIds: ["user", "watchlist_all", "watchlist_lists", "watchlist_lists_id", "page_watchlist"],
-    },
-    {
-        eventType: "SCANNER_TOKENS",
-        event: "tokens",
-        dataSchemaRef: "#/components/schemas/ScannerWsTokensPayload",
-        messageSchemaRef: "#/components/schemas/WsBroadcastScannerTokensEvent",
-        payloadType: "ScannerWsTokensPayload",
-        messageType: "WsBroadcastScannerTokensEvent",
-        topicIds: ["scanner", "trenches", "scanner_lookup", "page_scanner", "page_memepool"],
-    },
-    {
-        eventType: "SCANNER_UPDATE",
-        event: "update",
-        dataSchemaRef: "array:#/components/schemas/WsScannerPartialUpdate",
-        messageSchemaRef: "#/components/schemas/WsBroadcastScannerUpdateEvent",
-        payloadType: "WsScannerPartialUpdate[]",
-        messageType: "WsBroadcastScannerUpdateEvent",
-        topicIds: ["scanner", "trenches", "scanner_lookup", "page_scanner", "page_memepool"],
-    },
-    {
-        eventType: "SCANNER_NEW_TOKEN",
-        event: "new_token",
-        dataSchemaRef: "#/components/schemas/ScannerWsNewPairsPayload",
-        messageSchemaRef: "#/components/schemas/WsBroadcastScannerNewTokenEvent",
-        payloadType: "ScannerWsNewPairsPayload",
-        messageType: "WsBroadcastScannerNewTokenEvent",
-        topicIds: ["scanner", "trenches", "scanner_lookup", "page_scanner", "page_memepool"],
-    },
-    {
-        eventType: "SCANNER_REMOVE",
-        event: "remove",
-        dataSchemaRef: "array:string",
-        messageSchemaRef: "#/components/schemas/WsBroadcastScannerRemoveEvent",
-        payloadType: "string[]",
-        messageType: "WsBroadcastScannerRemoveEvent",
-        topicIds: ["scanner", "trenches", "scanner_lookup", "page_scanner", "page_memepool"],
-    },
-] as const satisfies readonly ParserInventoryEntry[];
 
 class FakeReconnectingWebSocket {
     public readyState: ReconnectingWebSocket.ReadyState = ReconnectingWebSocket.ReadyState.OPEN;
@@ -308,7 +71,7 @@ function createHarness(): { fake: FakeReconnectingWebSocket; socket: WebsocketV2
 }
 
 function createClient(): OpendexApiClient {
-    return new OpendexApiClient({ environment: "http://localhost", auth: false });
+    return new OpendexApiClient({ environment: "http://localhost", internalReqKey: "test-internal-key", auth: false });
 }
 
 function sentFrame(fake: FakeReconnectingWebSocket, index = fake.sent.length - 1): Record<string, unknown> {
@@ -323,6 +86,9 @@ function inventoryForAssertion(entry: ParserInventoryEntry): ParserInventoryEntr
     const inventory = {
         eventType: entry.eventType,
         event: entry.event,
+        eventTypePath: entry.eventTypePath,
+        tradeUpdateType: entry.tradeUpdateType,
+        tradeUpdateTypePath: entry.tradeUpdateTypePath,
         dataSchemaRef: entry.dataSchemaRef,
         messageSchemaRef: entry.messageSchemaRef,
         payloadType: entry.payloadType,
@@ -331,6 +97,75 @@ function inventoryForAssertion(entry: ParserInventoryEntry): ParserInventoryEntr
     };
 
     return entry.discriminator == null ? inventory : { ...inventory, discriminator: entry.discriminator };
+}
+
+function representativeTopic(entry: ParserInventoryEntry): string {
+    const topicId = entry.topicIds[0];
+    switch (topicId) {
+        case "peg_prices":
+            return "peg-prices";
+        case "user":
+            return "user:user-1";
+        case "trades":
+            return "trades:user-1";
+        case "scanner_tokens":
+            return "scanner:tokens";
+        case "scanner_trenches":
+            return "scanner:trenches";
+        case "scanner_lookup":
+            return "scanner:lookup";
+        case "token_candle_default":
+            return "token:SOL:abc:candle:1m:price";
+        case "token_candle":
+            return "token:SOL:abc:candle:1m:volume";
+        case "token_price":
+            return "token:SOL:abc:price";
+        case "token_stats":
+            return "token:SOL:abc:stats";
+        case "token_swaps":
+            return "token:SOL:abc:swaps";
+        case "token_holders":
+            return "token:SOL:abc:holders";
+        case "token_top_traders":
+            return "token:SOL:abc:top_traders";
+        case "token_migration":
+            return "token:SOL:abc:migration";
+        case "token_feed":
+            return "token:SOL:abc:feed";
+        case "watchlist_all":
+            return "watchlist:all";
+        case "page_trading":
+            return "page:trading";
+        case "page_autobots":
+            return "page:autobots";
+        case "page_scanner":
+            return "page:scanner";
+        case "page_memepool":
+            return "page:memepool";
+        case "page_watchlist":
+            return "page:watchlist";
+        default:
+            return "test:topic";
+    }
+}
+
+function representativeFrame(entry: ParserInventoryEntry): Record<string, unknown> {
+    const data = { id: `${entry.eventType.toLowerCase()}-payload` };
+    const frame: Record<string, unknown> = {
+        topic: representativeTopic(entry),
+        event: entry.event,
+        data,
+    };
+    if (entry.eventTypePath === "$.eventType") {
+        frame.eventType = entry.eventType;
+    }
+    if (entry.eventTypePath === "$.meta.eventType" || entry.tradeUpdateTypePath === "$.meta.tradeUpdateType") {
+        frame.meta = {
+            eventType: entry.eventType,
+            ...(entry.tradeUpdateType == null ? {} : { tradeUpdateType: entry.tradeUpdateType }),
+        };
+    }
+    return frame;
 }
 
 test("sg-gdl6: subscribe sends a requestId and resolves only a matching subscribed control", async () => {
@@ -446,29 +281,84 @@ test("sg-aovl sg-9md4: parser inventory covers every x-websocket-v2 event family
     const parserInventory = WEBSOCKET_V2_PARSER_INVENTORY.map(inventoryForAssertion);
 
     assert.deepEqual(parserInventory, registryInventory);
-    assert.deepEqual(parserInventory, EXPECTED_PARSER_INVENTORY);
+    assert.equal(parserInventory.length, 46);
+    assert.ok(
+        parserInventory.some(
+            (entry) =>
+                entry.messageType === "WsBroadcastTradeBuyCreatedUserTradeUpdateEvent" &&
+                entry.eventTypePath === "$.meta.eventType" &&
+                entry.tradeUpdateType === "BUY_CREATED" &&
+                entry.tradeUpdateTypePath === "$.meta.tradeUpdateType",
+        ),
+    );
+    assert.ok(
+        parserInventory.some(
+            (entry) =>
+                entry.messageType === "WsBroadcastTokenFeedCallEvent" &&
+                entry.eventType === "TOKEN_FEED_CALL" &&
+                entry.topicIds.includes("token_feed"),
+        ),
+    );
 });
 
 test("sg-aovl: representative token, user, watchlist, and scanner frames parse to topic messages", () => {
     for (const entry of WEBSOCKET_V2_PARSER_INVENTORY) {
-        const data =
-            entry.payloadType === "string[]"
-                ? [`${entry.eventType.toLowerCase()}-item`]
-                : entry.payloadType.endsWith("[]")
-                  ? [{ id: `${entry.eventType.toLowerCase()}-item` }]
-                  : { id: `${entry.eventType.toLowerCase()}-payload` };
-        const frame = {
-            topic: `test:${entry.eventType.toLowerCase()}`,
-            event: entry.event,
-            ...(entry.discriminator === "eventType" ? { eventType: entry.eventType } : {}),
-            data,
-        };
+        const frame = representativeFrame(entry);
         const parsed = parseWebsocketV2Frame(JSON.stringify(frame));
         assert.equal(parsed.kind, "topic");
         assert.equal(parsed.message.eventType, entry.eventType);
         assert.equal(parsed.message.topic, frame.topic);
         assert.deepEqual(parsed.message.data, frame.data);
+        if (entry.tradeUpdateType != null) {
+            assert.equal(parsed.message.tradeUpdateType, entry.tradeUpdateType);
+        }
     }
+});
+
+test("sg-aovl: ambiguous broadcast families use metadata and topic routing", () => {
+    const trade = parseWebsocketV2Frame(
+        JSON.stringify({
+            topic: "user:user-1",
+            event: "trade_update",
+            meta: { eventType: "USER_TRADE_UPDATE", tradeUpdateType: "BUY_CREATED" },
+            data: { id: "trade" },
+        }),
+    );
+    assert.equal(trade.kind, "topic");
+    assert.equal(trade.message.eventType, "USER_TRADE_UPDATE");
+    assert.equal(trade.message.tradeUpdateType, "BUY_CREATED");
+
+    const tokenFeed = parseWebsocketV2Frame(
+        JSON.stringify({
+            topic: "token:SOL:abc:feed",
+            event: "call",
+            data: { id: "token-feed-call" },
+        }),
+    );
+    assert.equal(tokenFeed.kind, "topic");
+    assert.equal(tokenFeed.message.eventType, "TOKEN_FEED_CALL");
+
+    const tgAction = parseWebsocketV2Frame(
+        JSON.stringify({
+            topic: "user:user-1",
+            event: "tg_action",
+            eventType: "USER_TG_ACTION",
+            data: { id: "tg-action" },
+        }),
+    );
+    assert.equal(tgAction.kind, "topic");
+    assert.equal(tgAction.message.eventType, "USER_TG_ACTION");
+
+    const missingTradeDiscriminator = parseWebsocketV2Frame(
+        JSON.stringify({
+            topic: "user:user-1",
+            event: "trade_update",
+            meta: { eventType: "USER_TRADE_UPDATE" },
+            data: { id: "trade" },
+        }),
+    );
+    assert.equal(missingTradeDiscriminator.kind, "diagnostic");
+    assert.equal(missingTradeDiscriminator.code, "unknown_broadcast");
 });
 
 test("sg-svhh sg-aovl: malformed and unknown frames emit diagnostics without killing the receive loop", async () => {

@@ -2,4 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type WsTgQrLoginCommand = OpendexApi.WsClientMessage;
+/**
+ * Telegram QR login command discriminated by `action`.
+ */
+export type WsTgQrLoginCommand =
+    | OpendexApi.WsTgQrLoginCommand.Start
+    | OpendexApi.WsTgQrLoginCommand.Complete
+    | OpendexApi.WsTgQrLoginCommand.Cancel;
+
+export namespace WsTgQrLoginCommand {
+    export interface Start extends OpendexApi.WsTgQrLoginStartCommand {
+        action: "start";
+    }
+
+    export interface Complete extends OpendexApi.WsTgQrLoginCompleteCommand {
+        action: "complete";
+    }
+
+    export interface Cancel extends OpendexApi.WsTgQrLoginCancelCommand {
+        action: "cancel";
+    }
+}
