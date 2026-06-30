@@ -19,7 +19,7 @@ export interface CopytradeBotResponse {
     /** Whether the bot is currently enabled. */
     isActive: boolean;
     /** Position settings (slippage, gas, sell targets, stop loss, etc.). */
-    position: OpendexApi.PositionResponse;
+    position: OpendexApi.PositionConfigResponse;
     /** Number of open positions created by this bot. */
     positionCount: number;
     /** Total USD value of open positions (4 dp). */

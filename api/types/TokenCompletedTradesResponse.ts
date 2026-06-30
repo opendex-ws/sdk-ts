@@ -117,7 +117,7 @@ export namespace TokenCompletedTradesResponse {
                     sellPct: Item.SellPct;
                     status: Item.Status;
                     swapIds: number[];
-                    trigger: OpendexApi.TokenCompletedTradesResponseTradesItemMetTargetsItemTrigger;
+                    trigger: OpendexApi.TradeTargetTrigger;
                 }
 
                 export namespace Item {

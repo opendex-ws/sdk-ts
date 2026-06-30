@@ -10,7 +10,7 @@ export namespace InlineBuyTradeRequestSettingsTargetsItem {
     export interface TakeProfit {
         kind: "TAKE_PROFIT";
         sellPct: InlineBuyTradeRequestSettingsTargetsItemTakeProfit.SellPct;
-        trigger: OpendexApi.InlineBuyTradeRequestSettingsTargetsItemTakeProfitTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace InlineBuyTradeRequestSettingsTargetsItemTakeProfit {
@@ -23,7 +23,7 @@ export namespace InlineBuyTradeRequestSettingsTargetsItem {
         kind: "STOP_LOSS";
         mode?: InlineBuyTradeRequestSettingsTargetsItemStopLoss.Mode | undefined;
         sellPct: InlineBuyTradeRequestSettingsTargetsItemStopLoss.SellPct;
-        trigger: OpendexApi.InlineBuyTradeRequestSettingsTargetsItemStopLossTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace InlineBuyTradeRequestSettingsTargetsItemStopLoss {

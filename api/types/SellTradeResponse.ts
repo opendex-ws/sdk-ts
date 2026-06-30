@@ -3,24 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 export interface SellTradeResponse {
-    execution: SellTradeResponse.Execution;
+    execution: OpendexApi.SellExecution;
     trade: SellTradeResponse.Trade;
 }
 
 export namespace SellTradeResponse {
-    export interface Execution {
-        action: Execution.Action;
-        detail: OpendexApi.SellExecutionDetail;
-        swap_ids: OpendexApi.SwapId[];
-    }
-
-    export namespace Execution {
-        export const Action = {
-            Sell: "SELL",
-        } as const;
-        export type Action = (typeof Action)[keyof typeof Action];
-    }
-
     export interface Trade {
         activeTargets: Trade.ActiveTargets.Item[];
         automation: Trade.Automation;
@@ -71,7 +58,7 @@ export namespace SellTradeResponse {
                 mode?: Item.Mode | undefined;
                 sellPct: Item.SellPct;
                 status: Item.Status;
-                trigger: OpendexApi.SellTradeResponseTradeActiveTargetsItemTrigger;
+                trigger: OpendexApi.TradeTargetTrigger;
             }
 
             export namespace Item {
@@ -177,7 +164,7 @@ export namespace SellTradeResponse {
                 sellPct: Item.SellPct;
                 status: Item.Status;
                 swapIds: number[];
-                trigger: OpendexApi.SellTradeResponseTradeMetTargetsItemTrigger;
+                trigger: OpendexApi.TradeTargetTrigger;
             }
 
             export namespace Item {

@@ -14,8 +14,8 @@ export interface TradeListTokenCompletedRequest {
     chain: OpendexApi.Chain;
     /** Token contract address */
     token: OpendexApi.Address;
-    /** Zero-based page index. Defaults to `0`. */
-    page?: number;
     /** Maximum number of items per page. Defaults to `20`, clamped to `100`. */
     limit?: number;
+    /** Opaque cursor returned by a previous response. */
+    cursor?: string;
 }

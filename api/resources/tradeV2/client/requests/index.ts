@@ -1,9 +1,7 @@
-export type { TradeAbortRequest } from "./TradeAbortRequest.js";
 export type { TradeAddTargetRequest } from "./TradeAddTargetRequest.js";
 export type { TradeCancelRequest } from "./TradeCancelRequest.js";
 export type { TradeCreateBuyRequest } from "./TradeCreateBuyRequest.js";
 export type { TradeCreateSellRequest } from "./TradeCreateSellRequest.js";
-export type { TradeDismissRequest } from "./TradeDismissRequest.js";
 export type { TradeGetFeeEstimateRequest } from "./TradeGetFeeEstimateRequest.js";
 export type { TradeGetTokenActiveRequest } from "./TradeGetTokenActiveRequest.js";
 export type { TradeListActiveRequest } from "./TradeListActiveRequest.js";

@@ -42,7 +42,7 @@ export namespace PendingTradeSwapRow {
         mode?: Target.Mode | undefined;
         sellPct: Target.SellPct;
         targetId: string;
-        trigger: OpendexApi.PendingTradeSwapRowTargetTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace Target {

@@ -11,5 +11,4 @@ export interface BotsListRequest {
     cursor?: string;
     sourceType?: OpendexApi.CallerSource;
     chain?: OpendexApi.Chain;
-    sourceId?: string;
 }

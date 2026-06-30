@@ -19,7 +19,7 @@ export interface AutobuyBotResponse {
     /** Whether the bot is currently active and processing calls. */
     isActive: boolean;
     /** Shared position settings (gas, slippage, sell targets, stop loss) for all trades. */
-    position: OpendexApi.PositionResponse;
+    position: OpendexApi.PositionConfigResponse;
     /** Total number of open trades created by this bot. */
     positionCount: number;
     /** Aggregate USD value of all open positions held by this bot. */

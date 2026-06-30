@@ -7,7 +7,7 @@ export interface Bot {
     createdAt: Bot.CreatedAt;
     id: string;
     source: OpendexApi.BotSource;
-    stats: Bot.Stats;
+    stats: OpendexApi.BotStats;
     status: Bot.Status;
 }
 
@@ -55,16 +55,6 @@ export namespace Bot {
         timestamp: number;
         /** ISO 8601 timestamp string. */
         timestampStr: string;
-    }
-
-    export interface Stats {
-        boughtUsd: number;
-        feesUsd: number;
-        losses: number;
-        profitUsd: number;
-        soldUsd: number;
-        trades: number;
-        wins: number;
     }
 
     export const Status = {

@@ -3,7 +3,7 @@
 import type * as OpendexApi from "../index.js";
 
 export interface UserTradesUpdateMeta {
-    trade_scope?: OpendexApi.TradeWsScope | undefined;
+    tradeScope?: OpendexApi.TradeWsScope | undefined;
     tradeUpdateType?: UserTradesUpdateMeta.TradeUpdateType | undefined;
     eventType: UserTradesUpdateMeta.EventType;
 }

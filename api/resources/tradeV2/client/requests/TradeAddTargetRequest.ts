@@ -14,9 +14,7 @@ import type * as OpendexApi from "../../../../index.js";
  *             },
  *             trigger: {
  *                 type: "MULTIPLIER",
- *                 multiplier: {
- *                     multiplier: 1.1
- *                 }
+ *                 multiplier: 1.1
  *             }
  *         }
  *     }

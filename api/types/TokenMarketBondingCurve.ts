@@ -10,17 +10,17 @@ export namespace TokenMarketBondingCurve {
     export interface Migrated {
         state: "Migrated";
         /** Age in seconds at serialization time. */
-        migrated_atAgeSeconds: number;
-        migrated_atTimestamp: number;
+        migratedAtAgeSeconds: number;
+        migratedAtTimestamp: number;
         /** ISO 8601 timestamp string. */
-        migrated_atTimestampStr: string;
+        migratedAtTimestampStr: string;
         /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
-        migrated_from_pair_address: string;
+        migratedFromPairAddress: string;
         /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
-        migrated_from_platform_address: string;
-        migrated_from_platform_name: string;
-        migrated_from_platform_type: TokenMarketBondingCurveMigrated.MigratedFromPlatformType;
-        progress_pct: number;
+        migratedFromPlatformAddress: string;
+        migratedFromPlatformName: string;
+        migratedFromPlatformType: TokenMarketBondingCurveMigrated.MigratedFromPlatformType;
+        progressPct: number;
     }
 
     export namespace TokenMarketBondingCurveMigrated {
@@ -51,6 +51,6 @@ export namespace TokenMarketBondingCurve {
 
     export interface Migrating {
         state: "Migrating";
-        progress_pct: number;
+        progressPct: number;
     }
 }

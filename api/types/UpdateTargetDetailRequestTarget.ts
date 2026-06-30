@@ -10,7 +10,7 @@ export namespace UpdateTargetDetailRequestTarget {
     export interface TakeProfit {
         kind: "TAKE_PROFIT";
         sellPct: UpdateTargetDetailRequestTargetTakeProfit.SellPct;
-        trigger: OpendexApi.UpdateTargetDetailRequestTargetTakeProfitTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace UpdateTargetDetailRequestTargetTakeProfit {
@@ -23,7 +23,7 @@ export namespace UpdateTargetDetailRequestTarget {
         kind: "STOP_LOSS";
         mode?: UpdateTargetDetailRequestTargetStopLoss.Mode | undefined;
         sellPct: UpdateTargetDetailRequestTargetStopLoss.SellPct;
-        trigger: OpendexApi.UpdateTargetDetailRequestTargetStopLossTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace UpdateTargetDetailRequestTargetStopLoss {

@@ -57,7 +57,7 @@ export namespace ExecutedTradeSwapRow {
         mode?: Target.Mode | undefined;
         sellPct: Target.SellPct;
         targetId: string;
-        trigger: OpendexApi.ExecutedTradeSwapRowTargetTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace Target {

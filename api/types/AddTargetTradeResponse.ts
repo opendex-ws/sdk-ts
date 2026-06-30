@@ -70,7 +70,7 @@ export namespace AddTargetTradeResponse {
                 mode?: Item.Mode | undefined;
                 sellPct: Item.SellPct;
                 status: Item.Status;
-                trigger: OpendexApi.AddTargetTradeResponseTradeActiveTargetsItemTrigger;
+                trigger: OpendexApi.TradeTargetTrigger;
             }
 
             export namespace Item {
@@ -176,7 +176,7 @@ export namespace AddTargetTradeResponse {
                 sellPct: Item.SellPct;
                 status: Item.Status;
                 swapIds: number[];
-                trigger: OpendexApi.AddTargetTradeResponseTradeMetTargetsItemTrigger;
+                trigger: OpendexApi.TradeTargetTrigger;
             }
 
             export namespace Item {

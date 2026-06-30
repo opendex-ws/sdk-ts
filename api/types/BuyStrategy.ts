@@ -11,11 +11,11 @@ export namespace BuyStrategy {
 
     export interface Dip {
         type: "DIP";
-        dip_pct: OpendexApi.ChangePercent;
+        dipPct: OpendexApi.ChangePercent;
     }
 
     export interface Limit {
         type: "LIMIT";
-        price_usd: OpendexApi.PositiveDecimalNumber;
+        priceUsd: OpendexApi.PositiveDecimalNumber;
     }
 }

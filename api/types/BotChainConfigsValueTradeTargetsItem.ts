@@ -10,7 +10,7 @@ export namespace BotChainConfigsValueTradeTargetsItem {
     export interface TakeProfit {
         kind: "TAKE_PROFIT";
         sellPct: BotChainConfigsValueTradeTargetsItemTakeProfit.SellPct;
-        trigger: OpendexApi.BotChainConfigsValueTradeTargetsItemTakeProfitTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace BotChainConfigsValueTradeTargetsItemTakeProfit {
@@ -23,7 +23,7 @@ export namespace BotChainConfigsValueTradeTargetsItem {
         kind: "STOP_LOSS";
         mode?: BotChainConfigsValueTradeTargetsItemStopLoss.Mode | undefined;
         sellPct: BotChainConfigsValueTradeTargetsItemStopLoss.SellPct;
-        trigger: OpendexApi.BotChainConfigsValueTradeTargetsItemStopLossTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace BotChainConfigsValueTradeTargetsItemStopLoss {

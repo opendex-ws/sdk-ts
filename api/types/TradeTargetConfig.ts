@@ -8,7 +8,7 @@ export namespace TradeTargetConfig {
     export interface TakeProfit {
         kind: "TAKE_PROFIT";
         sellPct: TradeTargetConfigTakeProfit.SellPct;
-        trigger: OpendexApi.TradeTargetConfigTakeProfitTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace TradeTargetConfigTakeProfit {
@@ -21,7 +21,7 @@ export namespace TradeTargetConfig {
         kind: "STOP_LOSS";
         mode?: TradeTargetConfigStopLoss.Mode | undefined;
         sellPct: TradeTargetConfigStopLoss.SellPct;
-        trigger: OpendexApi.TradeTargetConfigStopLossTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace TradeTargetConfigStopLoss {

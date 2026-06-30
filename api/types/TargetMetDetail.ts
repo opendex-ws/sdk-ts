@@ -16,7 +16,7 @@ export namespace TargetMetDetail {
         sellPct: Target.SellPct;
         status: Target.Status;
         swapIds: number[];
-        trigger: OpendexApi.TargetMetDetailTargetTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace Target {

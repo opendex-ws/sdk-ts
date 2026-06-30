@@ -2,15 +2,4 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CancelTrackingTradeResponse {
-    action: CancelTrackingTradeResponse.Action;
-    detail: OpendexApi.CancelExecutionDetail;
-    swap_ids: OpendexApi.SwapId[];
-}
-
-export namespace CancelTrackingTradeResponse {
-    export const Action = {
-        Cancel: "CANCEL",
-    } as const;
-    export type Action = (typeof Action)[keyof typeof Action];
-}
+export type CancelTrackingTradeResponse = OpendexApi.CancelExecution;

@@ -2,15 +2,4 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface AbortAllTradeResponse {
-    action: AbortAllTradeResponse.Action;
-    detail: OpendexApi.AbortAllExecutionDetail;
-    swap_ids: OpendexApi.SwapId[];
-}
-
-export namespace AbortAllTradeResponse {
-    export const Action = {
-        AbortAll: "ABORT_ALL",
-    } as const;
-    export type Action = (typeof Action)[keyof typeof Action];
-}
+export type AbortAllTradeResponse = OpendexApi.AbortAllExecution;

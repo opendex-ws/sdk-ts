@@ -4,58 +4,58 @@ import type * as OpendexApi from "../index.js";
 
 export type TradeWsTradesUpdateMeta =
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "BUY_CREATED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "SELL_CREATED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "BUY_SUBMITTED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "SELL_SUBMITTED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "SWAP_CONFIRMED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "PRICE_UPDATED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "TARGET_MET";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "SETTINGS_UPDATED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "TARGET_ADDED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "TARGET_UPDATED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "TARGET_REMOVED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "SWAP_QUICK_CONFIRM";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "TRADE_ABORT_CONFIRMED";
       }
     | {
-          trade_scope: OpendexApi.TradeWsScope;
+          tradeScope: OpendexApi.TradeWsScope;
           tradeUpdateType: "TRADE_CANCEL_CONFIRMED";
       };

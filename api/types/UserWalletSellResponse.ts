@@ -2,15 +2,4 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserWalletSellResponse {
-    action: UserWalletSellResponse.Action;
-    detail: OpendexApi.SellExecutionDetail;
-    swap_ids: OpendexApi.SwapId[];
-}
-
-export namespace UserWalletSellResponse {
-    export const Action = {
-        Sell: "SELL",
-    } as const;
-    export type Action = (typeof Action)[keyof typeof Action];
-}
+export type UserWalletSellResponse = OpendexApi.SellExecution;

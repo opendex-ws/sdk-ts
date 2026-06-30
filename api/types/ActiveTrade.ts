@@ -52,7 +52,7 @@ export namespace ActiveTrade {
             mode?: Item.Mode | undefined;
             sellPct: Item.SellPct;
             status: Item.Status;
-            trigger: OpendexApi.ActiveTradeActiveTargetsItemTrigger;
+            trigger: OpendexApi.TradeTargetTrigger;
         }
 
         export namespace Item {
@@ -158,7 +158,7 @@ export namespace ActiveTrade {
             sellPct: Item.SellPct;
             status: Item.Status;
             swapIds: number[];
-            trigger: OpendexApi.ActiveTradeMetTargetsItemTrigger;
+            trigger: OpendexApi.TradeTargetTrigger;
         }
 
         export namespace Item {

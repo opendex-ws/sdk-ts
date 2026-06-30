@@ -21,7 +21,7 @@ export namespace SwapConfirmedDetail {
         mode?: Target.Mode | undefined;
         sellPct: Target.SellPct;
         targetId: string;
-        trigger: OpendexApi.SwapConfirmedDetailTargetTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace Target {

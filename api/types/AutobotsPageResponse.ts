@@ -11,19 +11,19 @@ import type * as OpendexApi from "../index.js";
  * positions across all bots of each type.
  */
 export interface AutobotsPageResponse {
-    autobuyActiveTrades?: (OpendexApi.PaginatedTradeResponse | null) | undefined;
+    autobuyActiveTrades?: (OpendexApi.PaginatedActiveTradeResponse | null) | undefined;
     /** All autobuy bots (scanner-filter-driven automatic buyers). */
     autobuyBots?: (OpendexApi.AutobuyBotResponse[] | null) | undefined;
-    autobuyCompletedTrades?: (OpendexApi.PaginatedTradeResponse | null) | undefined;
+    autobuyCompletedTrades?: (OpendexApi.PaginatedCompletedTradeResponse | null) | undefined;
     autobuyStats?: (OpendexApi.BotStatsResponse | null) | undefined;
     builtinCallers?: (OpendexApi.PaginatedBuiltinCallerResponse | null) | undefined;
     callerWallets?: (OpendexApi.PaginatedWalletCallerResponse | null) | undefined;
     /** Copy wallets — saved external wallets available as copytrade targets. */
     copyWallets?: (OpendexApi.CopyWalletResponse[] | null) | undefined;
-    copytradeActiveTrades?: (OpendexApi.PaginatedTradeResponse | null) | undefined;
+    copytradeActiveTrades?: (OpendexApi.PaginatedActiveTradeResponse | null) | undefined;
     /** All copytrade bots (wallet-mirroring bots). */
     copytradeBots?: (OpendexApi.CopytradeBotResponse[] | null) | undefined;
-    copytradeCompletedTrades?: (OpendexApi.PaginatedTradeResponse | null) | undefined;
+    copytradeCompletedTrades?: (OpendexApi.PaginatedCompletedTradeResponse | null) | undefined;
     copytradeStats?: (OpendexApi.BotStatsResponse | null) | undefined;
     telegramChats?: (OpendexApi.PaginatedTelegramChatCallerResponse | null) | undefined;
     userLists?: (OpendexApi.PaginatedUserListCallerResponse | null) | undefined;

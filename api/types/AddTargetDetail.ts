@@ -28,7 +28,7 @@ export namespace AddTargetDetail {
         mode?: Target.Mode | undefined;
         sellPct: Target.SellPct;
         status: Target.Status;
-        trigger: OpendexApi.AddTargetDetailTargetTrigger;
+        trigger: OpendexApi.TradeTargetTrigger;
     }
 
     export namespace Target {

@@ -1,5 +1,14 @@
 export type { BotsDeleteRequest } from "./BotsDeleteRequest.js";
+export type { BotsGetActiveTradesRequest } from "./BotsGetActiveTradesRequest.js";
+export type { BotsGetBalanceChangesRequest } from "./BotsGetBalanceChangesRequest.js";
+export type { BotsGetCompletedTradesRequest } from "./BotsGetCompletedTradesRequest.js";
+export type { BotsGetGlobalActiveTradesRequest } from "./BotsGetGlobalActiveTradesRequest.js";
+export type { BotsGetGlobalBalanceChangesRequest } from "./BotsGetGlobalBalanceChangesRequest.js";
+export type { BotsGetGlobalCompletedTradesRequest } from "./BotsGetGlobalCompletedTradesRequest.js";
+export type { BotsGetGlobalLogsRequest } from "./BotsGetGlobalLogsRequest.js";
+export type { BotsGetLogsRequest } from "./BotsGetLogsRequest.js";
 export type { BotsGetRequest } from "./BotsGetRequest.js";
+export type { BotsGetStatsRequest } from "./BotsGetStatsRequest.js";
 export type { BotsListRequest } from "./BotsListRequest.js";
 export type { BotsStatusRequest } from "./BotsStatusRequest.js";
 export type { BotsUpdateRequest } from "./BotsUpdateRequest.js";

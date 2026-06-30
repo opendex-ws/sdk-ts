@@ -26,6 +26,7 @@ export class BotsV2Client {
      * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.botsV2.botsList()
@@ -36,13 +37,12 @@ export class BotsV2Client {
     ): Promise<core.Page<OpendexApi.BotsResponse.Bots.Item, OpendexApi.BotsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (request: OpendexApi.BotsListRequest): Promise<core.WithRawResponse<OpendexApi.BotsResponse>> => {
-                const { limit, cursor, sourceType, chain, sourceId } = request;
+                const { limit, cursor, sourceType, chain } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
                     sourceType: sourceType != null ? sourceType : undefined,
                     chain: chain != null ? chain : undefined,
-                    sourceId,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -82,6 +82,11 @@ export class BotsV2Client {
                                 _response.error.body as OpendexApi.ErrorResponse,
                                 _response.rawResponse,
                             );
+                        case 422:
+                            throw new OpendexApi.UnprocessableEntityError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
                         default:
                             throw new errors.OpendexApiError({
                                 statusCode: _response.error.statusCode,
@@ -101,6 +106,118 @@ export class BotsV2Client {
                 response?.nextCursor != null &&
                 !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
             getItems: (response) => response?.bots ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetGlobalBalanceChangesRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.botsV2.botsGetGlobalBalanceChanges()
+     */
+    public async botsGetGlobalBalanceChanges(
+        request: OpendexApi.BotsGetGlobalBalanceChangesRequest = {},
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<
+        core.Page<OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item, OpendexApi.BotBalanceChangesResponse>
+    > {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetGlobalBalanceChangesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.BotBalanceChangesResponse>> => {
+                const { limit, cursor, sourceType, chain } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    sourceType: sourceType != null ? sourceType : undefined,
+                    chain: chain != null ? chain : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/bots/balance-changes",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.BotBalanceChangesResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new OpendexApi.UnprocessableEntityError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/bots/balance-changes",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<
+            OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item,
+            OpendexApi.BotBalanceChangesResponse
+        >({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.balanceChanges ?? [],
             loadPage: (response) => {
                 return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
             },
@@ -141,9 +258,7 @@ export class BotsV2Client {
      *                             },
      *                             trigger: {
      *                                 type: "MULTIPLIER",
-     *                                 multiplier: {
-     *                                     multiplier: 1.1
-     *                                 }
+     *                                 multiplier: 1.1
      *                             }
      *                         }]
      *                 },
@@ -215,6 +330,403 @@ export class BotsV2Client {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/bots/create");
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetGlobalLogsRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.botsV2.botsGetGlobalLogs()
+     */
+    public async botsGetGlobalLogs(
+        request: OpendexApi.BotsGetGlobalLogsRequest = {},
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetGlobalLogsRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.BotLogsResponse>> => {
+                const { limit, cursor, sourceType, chain, category, status } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    sourceType: sourceType != null ? sourceType : undefined,
+                    chain: chain != null ? chain : undefined,
+                    category: category != null ? category : undefined,
+                    status: status != null ? status : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/bots/logs",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return { data: _response.body as OpendexApi.BotLogsResponse, rawResponse: _response.rawResponse };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new OpendexApi.UnprocessableEntityError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/bots/logs");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.logs ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetStatsRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.botsV2.botsGetStats()
+     */
+    public botsGetStats(
+        request: OpendexApi.BotsGetStatsRequest = {},
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.BotStats> {
+        return core.HttpResponsePromise.fromPromise(this.__botsGetStats(request, requestOptions));
+    }
+
+    private async __botsGetStats(
+        request: OpendexApi.BotsGetStatsRequest = {},
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.BotStats>> {
+        const { sourceType, chain } = request;
+        const _queryParams: Record<string, unknown> = {
+            sourceType: sourceType != null ? sourceType : undefined,
+            chain: chain != null ? chain : undefined,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/bots/stats",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.BotStats, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/bots/stats");
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetGlobalActiveTradesRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.botsV2.botsGetGlobalActiveTrades()
+     */
+    public async botsGetGlobalActiveTrades(
+        request: OpendexApi.BotsGetGlobalActiveTradesRequest = {},
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetGlobalActiveTradesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ActiveTradesResponse>> => {
+                const { limit, cursor, sourceType, chain } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    sourceType: sourceType != null ? sourceType : undefined,
+                    chain: chain != null ? chain : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/bots/trades/active",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ActiveTradesResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new OpendexApi.UnprocessableEntityError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/bots/trades/active",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.trades ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetGlobalCompletedTradesRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.botsV2.botsGetGlobalCompletedTrades()
+     */
+    public async botsGetGlobalCompletedTrades(
+        request: OpendexApi.BotsGetGlobalCompletedTradesRequest = {},
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetGlobalCompletedTradesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.CompletedTradesResponse>> => {
+                const { limit, cursor, sourceType, chain } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    sourceType: sourceType != null ? sourceType : undefined,
+                    chain: chain != null ? chain : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/bots/trades/completed",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.CompletedTradesResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 422:
+                            throw new OpendexApi.UnprocessableEntityError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/bots/trades/completed",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.trades ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
     }
 
     /**
@@ -370,6 +882,217 @@ export class BotsV2Client {
     }
 
     /**
+     * @param {OpendexApi.BotsGetBalanceChangesRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.botsV2.botsGetBalanceChanges({
+     *         id: "id"
+     *     })
+     */
+    public async botsGetBalanceChanges(
+        request: OpendexApi.BotsGetBalanceChangesRequest,
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<
+        core.Page<OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item, OpendexApi.BotBalanceChangesResponse>
+    > {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetBalanceChangesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.BotBalanceChangesResponse>> => {
+                const { id, limit, cursor } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/bots/${core.url.encodePathParam(id)}/balance-changes`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.BotBalanceChangesResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 404:
+                            throw new OpendexApi.NotFoundError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/bots/{id}/balance-changes",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<
+            OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item,
+            OpendexApi.BotBalanceChangesResponse
+        >({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.balanceChanges ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetLogsRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.botsV2.botsGetLogs({
+     *         id: "id"
+     *     })
+     */
+    public async botsGetLogs(
+        request: OpendexApi.BotsGetLogsRequest,
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetLogsRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.BotLogsResponse>> => {
+                const { id, limit, cursor } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/bots/${core.url.encodePathParam(id)}/logs`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return { data: _response.body as OpendexApi.BotLogsResponse, rawResponse: _response.rawResponse };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 404:
+                            throw new OpendexApi.NotFoundError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/bots/{id}/logs");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.logs ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
      * @param {OpendexApi.BotsStatusRequest} request
      * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -447,6 +1170,226 @@ export class BotsV2Client {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/bots/{id}/status");
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetActiveTradesRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.botsV2.botsGetActiveTrades({
+     *         id: "id",
+     *         token: "So11111111111111111111111111111111111111112"
+     *     })
+     */
+    public async botsGetActiveTrades(
+        request: OpendexApi.BotsGetActiveTradesRequest,
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetActiveTradesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ActiveTradesResponse>> => {
+                const { id, limit, cursor, token, chain } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    token,
+                    chain: chain != null ? chain : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/bots/${core.url.encodePathParam(id)}/trades/active`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ActiveTradesResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 404:
+                            throw new OpendexApi.NotFoundError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/bots/{id}/trades/active",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.trades ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * @param {OpendexApi.BotsGetCompletedTradesRequest} request
+     * @param {BotsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.botsV2.botsGetCompletedTrades({
+     *         id: "id",
+     *         token: "So11111111111111111111111111111111111111112"
+     *     })
+     */
+    public async botsGetCompletedTrades(
+        request: OpendexApi.BotsGetCompletedTradesRequest,
+        requestOptions?: BotsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.BotsGetCompletedTradesRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.CompletedTradesResponse>> => {
+                const { id, limit, cursor, token, chain } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    token,
+                    chain: chain != null ? chain : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/bots/${core.url.encodePathParam(id)}/trades/completed`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.CompletedTradesResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 401:
+                            throw new OpendexApi.UnauthorizedError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 404:
+                            throw new OpendexApi.NotFoundError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/bots/{id}/trades/completed",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.trades ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
     }
 
     /**
