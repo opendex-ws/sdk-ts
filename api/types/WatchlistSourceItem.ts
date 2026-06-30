@@ -3,66 +3,28 @@
 import type * as OpendexApi from "../index.js";
 
 export type WatchlistSourceItem =
-    | OpendexApi.WatchlistSourceItem.Caller
-    | OpendexApi.WatchlistSourceItem.Tg
-    | OpendexApi.WatchlistSourceItem.List
-    | OpendexApi.WatchlistSourceItem.Wallet;
-
-export namespace WatchlistSourceItem {
-    export interface Caller {
-        type: "CALLER";
-        id: string;
-        name: string;
-        photoId?: string | undefined;
-    }
-
-    export interface Tg {
-        type: "TG";
-        chatId: number;
-        filterId: string;
-        id: string;
-        name: string;
-        photoId?: string | undefined;
-        sourceDetails: WatchlistSourceItemTg.SourceDetails;
-    }
-
-    export namespace WatchlistSourceItemTg {
-        export type SourceDetails = {
-            chatType: OpendexApi.TgChatType;
-            filter: OpendexApi.TgChatFilter;
-        };
-    }
-
-    export interface List {
-        type: "LIST";
-        id: string;
-        name: string;
-        photoId?: string | undefined;
-        sourceDetails: WatchlistSourceItemList.SourceDetails;
-    }
-
-    export namespace WatchlistSourceItemList {
-        export type SourceDetails = {
-            tokenFilter: OpendexApi.TokenFilter;
-        };
-    }
-
-    export interface Wallet {
-        type: "WALLET";
-        chain: WatchlistSourceItemWallet.Chain;
-        id: string;
-        name: string;
-        photoId?: string | undefined;
-        walletAddress: OpendexApi.Address;
-    }
-
-    export namespace WatchlistSourceItemWallet {
-        export const Chain = {
-            Eth: "ETH",
-            Sol: "SOL",
-            Base: "BASE",
-            Bsc: "BSC",
-        } as const;
-        export type Chain = (typeof Chain)[keyof typeof Chain];
-    }
-}
+    | {
+          id: string;
+          name: string;
+          photoId?: string | undefined;
+          type: "CALLER";
+      }
+    | {
+          type: "TG";
+          sourceDetails: {
+              chatType: OpendexApi.TgChatType;
+              filter: OpendexApi.TgChatFilter;
+          };
+      }
+    | {
+          id: string;
+          name: string;
+          photoId?: string | undefined;
+          sourceDetails: {
+              tokenFilter: OpendexApi.TokenFilter;
+          };
+          type: "LIST";
+      }
+    | {
+          type: "WALLET";
+      };

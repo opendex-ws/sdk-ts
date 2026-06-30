@@ -9,52 +9,13 @@ export type PendingTradeSwapLifecycle =
 export namespace PendingTradeSwapLifecycle {
     export interface Pending {
         status: "PENDING";
-        createdAt: PendingTradeSwapLifecyclePending.CreatedAt;
-    }
-
-    export namespace PendingTradeSwapLifecyclePending {
-        export type CreatedAt = {
-            /**
-             * Age in seconds at serialization time.
-             */
-            ageSeconds: number;
-            timestamp: number;
-            /**
-             * ISO 8601 timestamp string.
-             */
-            timestampStr: string;
-        };
+        createdAt: OpendexApi.ReadableTimestamp;
     }
 
     export interface Submitted {
         status: "SUBMITTED";
-        createdAt: PendingTradeSwapLifecycleSubmitted.CreatedAt;
-        submittedAt: PendingTradeSwapLifecycleSubmitted.SubmittedAt;
-        txHash?: (string | null) | undefined;
-    }
-
-    export namespace PendingTradeSwapLifecycleSubmitted {
-        export type CreatedAt = {
-            /**
-             * Age in seconds at serialization time.
-             */
-            ageSeconds: number;
-            timestamp: number;
-            /**
-             * ISO 8601 timestamp string.
-             */
-            timestampStr: string;
-        };
-        export type SubmittedAt = {
-            /**
-             * Age in seconds at serialization time.
-             */
-            ageSeconds: number;
-            timestamp: number;
-            /**
-             * ISO 8601 timestamp string.
-             */
-            timestampStr: string;
-        };
+        createdAt: OpendexApi.ReadableTimestamp;
+        submittedAt: OpendexApi.ReadableTimestamp;
+        txHash?: string | undefined;
     }
 }

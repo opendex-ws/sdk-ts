@@ -3,20 +3,6 @@
 import type * as OpendexApi from "../index.js";
 
 export type TradeMetTarget = OpendexApi.TradeTarget & {
-    metAt: TradeMetTarget.MetAt;
+    metAt: OpendexApi.ReadableTimestamp;
     swapIds: number[];
 };
-
-export namespace TradeMetTarget {
-    export type MetAt = {
-        /**
-         * Age in seconds at serialization time.
-         */
-        ageSeconds: number;
-        timestamp: number;
-        /**
-         * ISO 8601 timestamp string.
-         */
-        timestampStr: string;
-    };
-}

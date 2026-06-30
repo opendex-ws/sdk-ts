@@ -6,7 +6,7 @@ export type BotLog = {
     botId: string;
     category: OpendexApi.BotLogCategory;
     chain?: BotLog.Chain | undefined;
-    createdAt: BotLog.CreatedAt;
+    createdAt: OpendexApi.ReadableTimestamp;
     id: string;
     message: string;
     status: OpendexApi.BotLogStatus;
@@ -21,15 +21,4 @@ export namespace BotLog {
         Bsc: "BSC",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
-    export type CreatedAt = {
-        /**
-         * Age in seconds at serialization time.
-         */
-        ageSeconds: number;
-        timestamp: number;
-        /**
-         * ISO 8601 timestamp string.
-         */
-        timestampStr: string;
-    };
 }

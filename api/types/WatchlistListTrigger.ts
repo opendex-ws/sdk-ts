@@ -15,6 +15,6 @@ export namespace WatchlistListTrigger {
 
     export interface PairUpdate {
         type: "PAIR_UPDATE";
-        triggerId?: (string | null) | undefined;
+        triggerId?: string | undefined;
     }
 }

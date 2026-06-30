@@ -359,12 +359,12 @@ export class TradeV2Client {
      *                 sellGas: "AUTO",
      *                 sellSlippagePct: "AUTO",
      *                 targets: [{
-     *                         kind: "TAKE_PROFIT",
      *                         sellPct: 1.1,
      *                         trigger: {
      *                             type: "MULTIPLIER",
      *                             multiplier: 1.1
-     *                         }
+     *                         },
+     *                         kind: "TAKE_PROFIT"
      *                     }]
      *             }
      *         }
@@ -1055,12 +1055,12 @@ export class TradeV2Client {
      *             sellGas: "AUTO",
      *             sellSlippagePct: "AUTO",
      *             targets: [{
-     *                     kind: "TAKE_PROFIT",
      *                     sellPct: 1.1,
      *                     trigger: {
      *                         type: "MULTIPLIER",
      *                         multiplier: 1.1
-     *                     }
+     *                     },
+     *                     kind: "TAKE_PROFIT"
      *                 }]
      *         }
      *     })
@@ -1165,12 +1165,12 @@ export class TradeV2Client {
      *         chain: "ETH",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
-     *             kind: "TAKE_PROFIT",
      *             sellPct: 1.1,
      *             trigger: {
      *                 type: "MULTIPLIER",
      *                 multiplier: 1.1
-     *             }
+     *             },
+     *             kind: "TAKE_PROFIT"
      *         }
      *     })
      */
@@ -1368,12 +1368,12 @@ export class TradeV2Client {
      *         token: "So11111111111111111111111111111111111111112",
      *         id: "id",
      *         body: {
-     *             kind: "TAKE_PROFIT",
      *             sellPct: 1.1,
      *             trigger: {
      *                 type: "MULTIPLIER",
      *                 multiplier: 1.1
-     *             }
+     *             },
+     *             kind: "TAKE_PROFIT"
      *         }
      *     })
      */

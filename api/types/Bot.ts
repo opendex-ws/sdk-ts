@@ -4,7 +4,7 @@ import type * as OpendexApi from "../index.js";
 
 export type Bot = {
     chainConfigs: Record<string, OpendexApi.BotChainConfig>;
-    createdAt: Bot.CreatedAt;
+    createdAt: OpendexApi.ReadableTimestamp;
     id: string;
     source: OpendexApi.WatchlistSourceIdentity;
     stats: OpendexApi.BotStats;
@@ -12,17 +12,6 @@ export type Bot = {
 };
 
 export namespace Bot {
-    export type CreatedAt = {
-        /**
-         * Age in seconds at serialization time.
-         */
-        ageSeconds: number;
-        timestamp: number;
-        /**
-         * ISO 8601 timestamp string.
-         */
-        timestampStr: string;
-    };
     export const Status = {
         Active: "ACTIVE",
         Paused: "PAUSED",

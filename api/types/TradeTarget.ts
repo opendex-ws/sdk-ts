@@ -3,16 +3,17 @@
 import type * as OpendexApi from "../index.js";
 
 export type TradeTarget = {
-    kind?: TradeTarget.Kind | undefined;
-    sellPct?: number | undefined;
-    trigger?: OpendexApi.TradeTargetTrigger | undefined;
-    mode?: TradeTarget.Mode | undefined;
     id: string;
+    kind: TradeTarget.Kind;
+    mode?: TradeTarget.Mode | undefined;
+    sellPct: number;
     status: TradeTarget.Status;
+    trigger: OpendexApi.TradeTargetTrigger;
 };
 
 export namespace TradeTarget {
     export const Kind = {
+        TakeProfit: "TAKE_PROFIT",
         StopLoss: "STOP_LOSS",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];

@@ -3,37 +3,16 @@
 import type * as OpendexApi from "../index.js";
 
 export type PendingTradeSwapRow = OpendexApi.TradeSwapBase & {
-    createdAt?: PendingTradeSwapRow.CreatedAt | undefined;
-    status?: PendingTradeSwapRow.Status | undefined;
-    submittedAt?: PendingTradeSwapRow.SubmittedAt | undefined;
+    createdAt: OpendexApi.ReadableTimestamp;
+    status: PendingTradeSwapRow.Status;
+    submittedAt?: OpendexApi.ReadableTimestamp | undefined;
     txHash?: (string | null) | undefined;
 };
 
 export namespace PendingTradeSwapRow {
-    export type CreatedAt = {
-        /**
-         * Age in seconds at serialization time.
-         */
-        ageSeconds: number;
-        timestamp: number;
-        /**
-         * ISO 8601 timestamp string.
-         */
-        timestampStr: string;
-    };
     export const Status = {
+        Pending: "PENDING",
         Submitted: "SUBMITTED",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
-    export type SubmittedAt = {
-        /**
-         * Age in seconds at serialization time.
-         */
-        ageSeconds: number;
-        timestamp: number;
-        /**
-         * ISO 8601 timestamp string.
-         */
-        timestampStr: string;
-    };
 }

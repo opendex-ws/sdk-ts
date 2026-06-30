@@ -3,93 +3,34 @@
 import type * as OpendexApi from "../index.js";
 
 export type WatchlistListTriggerSource =
-    | OpendexApi.WatchlistListTriggerSource.Caller
-    | OpendexApi.WatchlistListTriggerSource.Tg
-    | OpendexApi.WatchlistListTriggerSource.Wallet;
-
-export namespace WatchlistListTriggerSource {
-    export interface Caller {
-        type: "CALLER";
-        id: string;
-        name: string;
-        photoId?: string | undefined;
-    }
-
-    export interface Tg {
-        type: "TG";
-        chatId: number;
-        filterId: string;
-        id: string;
-        messageId: number;
-        name: string;
-        photoId?: string | undefined;
-        senderId: number;
-        senderName: string;
-        topic?: WatchlistListTriggerSourceTg.Topic | undefined;
-    }
-
-    export namespace WatchlistListTriggerSourceTg {
-        export type Topic = {
-            topicId: number;
-            topicName: string;
-        };
-    }
-
-    export interface Wallet {
-        type: "WALLET";
-        /** Age in seconds at serialization time. */
-        ageSeconds: number;
-        /** Native/quote-token value. */
-        amountNative: number;
-        /** Exact string representation of the native/quote-token value. */
-        amountNativeStr: string;
-        amountToken: number;
-        /** Exact string representation of this decimal field. */
-        amountTokenStr: string;
-        /** USD value. */
-        amountUsd: number;
-        /** Exact string representation of the USD value. */
-        amountUsdStr: string;
-        chain: WatchlistListTriggerSourceWallet.Chain;
-        id: string;
-        /** Native/quote-token value. */
-        marketCapNative: number;
-        /** Exact string representation of the native/quote-token value. */
-        marketCapNativeStr: string;
-        /** USD value. */
-        marketCapUsd: number;
-        /** Exact string representation of the USD value. */
-        marketCapUsdStr: string;
-        name: string;
-        photoId?: string | undefined;
-        /** Native/quote-token value. */
-        priceNative: number;
-        /** Exact string representation of the native/quote-token value. */
-        priceNativeStr: string;
-        /** USD value. */
-        priceUsd: number;
-        /** Exact string representation of the USD value. */
-        priceUsdStr: string;
-        side: WatchlistListTriggerSourceWallet.Side;
-        timestamp: number;
-        /** ISO 8601 timestamp string. */
-        timestampStr: string;
-        token: OpendexApi.TokenSwapTokenDetail;
-        walletAddress: OpendexApi.Address;
-    }
-
-    export namespace WatchlistListTriggerSourceWallet {
-        export const Chain = {
-            Eth: "ETH",
-            Sol: "SOL",
-            Base: "BASE",
-            Bsc: "BSC",
-        } as const;
-        export type Chain = (typeof Chain)[keyof typeof Chain];
-        export const Side = {
-            Buy: "BUY",
-            Sell: "SELL",
-        } as const;
-        export type Side = (typeof Side)[keyof typeof Side];
-    }
-}
+    | {
+          id: string;
+          name: string;
+          photoId?: string | undefined;
+          type: "CALLER";
+      }
+    | {
+          type: "TG";
+      }
+    | {
+          type: "WALLET";
+          ageSeconds: number;
+          amountNative: number;
+          amountNativeStr: string;
+          amountToken: number;
+          amountTokenStr: string;
+          amountUsd: number;
+          amountUsdStr: string;
+          marketCapNative: number;
+          marketCapNativeStr: string;
+          marketCapUsd: number;
+          marketCapUsdStr: string;
+          priceNative: number;
+          priceNativeStr: string;
+          priceUsd: number;
+          priceUsdStr: string;
+          side: "BUY" | "SELL";
+          timestamp: number;
+          timestampStr: string;
+          token: OpendexApi.TokenSwapTokenDetail;
+      };

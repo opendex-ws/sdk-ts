@@ -9,12 +9,12 @@ import type * as OpendexApi from "../../../../index.js";
  *         token: "So11111111111111111111111111111111111111112",
  *         id: "id",
  *         body: {
- *             kind: "TAKE_PROFIT",
  *             sellPct: 1.1,
  *             trigger: {
  *                 type: "MULTIPLIER",
  *                 multiplier: 1.1
- *             }
+ *             },
+ *             kind: "TAKE_PROFIT"
  *         }
  *     }
  */
