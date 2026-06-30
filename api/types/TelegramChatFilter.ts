@@ -3,28 +3,25 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * A message filter on a Telegram chat, controlling which message types are scanned for token calls.
+ * Message filter configuration controlling which Telegram messages are processed.
  */
 export interface TelegramChatFilter {
-    /** Whether messages from chat admins are included. */
+    /** Include messages sent by chat administrators. */
     admin: boolean;
-    /** Whether messages from bots are included. */
+    /** Include messages sent by bots. */
     bot: boolean;
-    /**
-     * The filter identifier. Use this value in `sources.telegramConnections` when creating a user list via `POST /v2/user-list`,
-     * or as a `/v2/bots` source ref with `type: TG`.
-     */
-    filterId: string;
-    /** Whether forwarded messages are included. */
+    /** Include forwarded messages. */
     forwarded: boolean;
-    /** Whether this filter is currently active. */
-    isActive: boolean;
-    /** Whether pinned messages are included. */
+    /** Unique identifier of this filter. */
+    id: string;
+    /** Include messages that are pinned in the chat. */
     pinned: boolean;
-    /** Whether reply messages are included. */
+    /** Include reply messages. */
     reply: boolean;
-    /** Telegram senders whose messages pass this filter. */
-    senders: OpendexApi.TelegramSender[];
-    /** Whether messages from regular users are included. */
+    /** Restrict to messages from specific senders. `None` means no sender restriction. */
+    senders?: (OpendexApi.SenderEntry[] | null) | undefined;
+    /** Restrict to messages in specific forum topics. `None` means no topic restriction. */
+    topics?: (OpendexApi.TopicEntry[] | null) | undefined;
+    /** Include messages sent by regular users. */
     users: boolean;
 }

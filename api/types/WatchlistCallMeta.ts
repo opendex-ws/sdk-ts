@@ -2,6 +2,7 @@
 
 export interface WatchlistCallMeta {
     eventType: WatchlistCallMeta.EventType;
+    scope: WatchlistCallMeta.Scope;
     sourceId?: string | undefined;
     /** Public v2 source-family enum for token calls. */
     sourceType: WatchlistCallMeta.SourceType;
@@ -13,6 +14,12 @@ export namespace WatchlistCallMeta {
         Update: "UPDATE",
     } as const;
     export type EventType = (typeof EventType)[keyof typeof EventType];
+    export const Scope = {
+        All: "all",
+        Family: "family",
+        Source: "source",
+    } as const;
+    export type Scope = (typeof Scope)[keyof typeof Scope];
     /** Public v2 source-family enum for token calls. */
     export const SourceType = {
         Caller: "CALLER",

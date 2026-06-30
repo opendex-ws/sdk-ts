@@ -18,7 +18,7 @@ export namespace TokenMarketStatsTimeframes {
         netVolume: number;
         /** Exact string representation of this decimal field. */
         netVolumeStr: string;
-        priceChangePercent: number;
+        priceChangePct: number;
         sellVolume: number;
         sellVolumePct: number;
         /** Exact string representation of this decimal field. */
@@ -102,7 +102,7 @@ export namespace TokenMarketStatsTimeframes {
         netVolume: number;
         /** Exact string representation of this decimal field. */
         netVolumeStr: string;
-        priceChangePercent: number;
+        priceChangePct: number;
         sellVolume: number;
         sellVolumePct: number;
         /** Exact string representation of this decimal field. */
@@ -186,7 +186,7 @@ export namespace TokenMarketStatsTimeframes {
         netVolume: number;
         /** Exact string representation of this decimal field. */
         netVolumeStr: string;
-        priceChangePercent: number;
+        priceChangePct: number;
         sellVolume: number;
         sellVolumePct: number;
         /** Exact string representation of this decimal field. */
@@ -270,7 +270,7 @@ export namespace TokenMarketStatsTimeframes {
         netVolume: number;
         /** Exact string representation of this decimal field. */
         netVolumeStr: string;
-        priceChangePercent: number;
+        priceChangePct: number;
         sellVolume: number;
         sellVolumePct: number;
         /** Exact string representation of this decimal field. */

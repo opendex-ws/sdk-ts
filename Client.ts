@@ -2,15 +2,12 @@
 
 import { B2BClient } from "./api/resources/b2B/client/Client.js";
 import { BotsV2Client } from "./api/resources/botsV2/client/Client.js";
-import { CallersV2Client } from "./api/resources/callersV2/client/Client.js";
 import { PagesV2Client } from "./api/resources/pagesV2/client/Client.js";
 import { ReferralV2Client } from "./api/resources/referralV2/client/Client.js";
 import { ScannerV2Client } from "./api/resources/scannerV2/client/Client.js";
-import { TelegramV2Client } from "./api/resources/telegramV2/client/Client.js";
 import { TokenV2Client } from "./api/resources/tokenV2/client/Client.js";
 import { TraderAnalyticsV2Client } from "./api/resources/traderAnalyticsV2/client/Client.js";
 import { TradeV2Client } from "./api/resources/tradeV2/client/Client.js";
-import { UserListV2Client } from "./api/resources/userListV2/client/Client.js";
 import { UserV2Client } from "./api/resources/userV2/client/Client.js";
 import { WatchlistV2Client } from "./api/resources/watchlistV2/client/Client.js";
 import { WebsocketV2Client } from "./api/resources/websocketV2/client/Client.js";
@@ -28,15 +25,12 @@ export class OpendexApiClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<OpendexApiClient.Options>;
     protected _b2B: B2BClient | undefined;
     protected _botsV2: BotsV2Client | undefined;
-    protected _callersV2: CallersV2Client | undefined;
     protected _pagesV2: PagesV2Client | undefined;
     protected _referralV2: ReferralV2Client | undefined;
     protected _scannerV2: ScannerV2Client | undefined;
-    protected _telegramV2: TelegramV2Client | undefined;
     protected _tokenV2: TokenV2Client | undefined;
     protected _tradeV2: TradeV2Client | undefined;
     protected _traderAnalyticsV2: TraderAnalyticsV2Client | undefined;
-    protected _userListV2: UserListV2Client | undefined;
     protected _userV2: UserV2Client | undefined;
     protected _watchlistV2: WatchlistV2Client | undefined;
     protected _websocketV2: WebsocketV2Client | undefined;
@@ -53,10 +47,6 @@ export class OpendexApiClient {
         return (this._botsV2 ??= new BotsV2Client(this._options));
     }
 
-    public get callersV2(): CallersV2Client {
-        return (this._callersV2 ??= new CallersV2Client(this._options));
-    }
-
     public get pagesV2(): PagesV2Client {
         return (this._pagesV2 ??= new PagesV2Client(this._options));
     }
@@ -69,10 +59,6 @@ export class OpendexApiClient {
         return (this._scannerV2 ??= new ScannerV2Client(this._options));
     }
 
-    public get telegramV2(): TelegramV2Client {
-        return (this._telegramV2 ??= new TelegramV2Client(this._options));
-    }
-
     public get tokenV2(): TokenV2Client {
         return (this._tokenV2 ??= new TokenV2Client(this._options));
     }
@@ -83,10 +69,6 @@ export class OpendexApiClient {
 
     public get traderAnalyticsV2(): TraderAnalyticsV2Client {
         return (this._traderAnalyticsV2 ??= new TraderAnalyticsV2Client(this._options));
-    }
-
-    public get userListV2(): UserListV2Client {
-        return (this._userListV2 ??= new UserListV2Client(this._options));
     }
 
     public get userV2(): UserV2Client {

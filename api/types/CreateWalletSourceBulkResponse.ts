@@ -12,19 +12,15 @@ export namespace CreateWalletSourceBulkResponse {
 
     export namespace Results {
         export interface Item {
-            chain: Item.Chain;
+            inputIndex: number;
+            normalizedWalletAddress?: string | undefined;
+            reason?: string | undefined;
             status: Item.Status;
+            wallet?: Item.Wallet | undefined;
             walletAddress: string;
         }
 
         export namespace Item {
-            export const Chain = {
-                Eth: "ETH",
-                Sol: "SOL",
-                Base: "BASE",
-                Bsc: "BSC",
-            } as const;
-            export type Chain = (typeof Chain)[keyof typeof Chain];
             export const Status = {
                 Created: "CREATED",
                 AlreadyExists: "ALREADY_EXISTS",
@@ -33,6 +29,24 @@ export namespace CreateWalletSourceBulkResponse {
                 Failed: "FAILED",
             } as const;
             export type Status = (typeof Status)[keyof typeof Status];
+
+            export interface Wallet {
+                chain: Wallet.Chain;
+                id: string;
+                name: string;
+                photoId?: string | undefined;
+                walletAddress: OpendexApi.Address;
+            }
+
+            export namespace Wallet {
+                export const Chain = {
+                    Eth: "ETH",
+                    Sol: "SOL",
+                    Base: "BASE",
+                    Bsc: "BSC",
+                } as const;
+                export type Chain = (typeof Chain)[keyof typeof Chain];
+            }
         }
     }
 

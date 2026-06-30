@@ -7,10 +7,11 @@ import type * as OpendexApi from "../../../../index.js";
  *     {
  *         wallets: [{
  *                 chain: "ETH",
+ *                 name: "name",
  *                 walletAddress: "walletAddress"
  *             }]
  *     }
  */
 export interface CreateWalletSourceBulkRequest {
-    wallets: OpendexApi.CreateWalletSourceRequest[];
+    wallets: OpendexApi.CreateWalletSourceBulkItem[];
 }

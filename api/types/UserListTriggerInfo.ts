@@ -9,9 +9,9 @@ export interface UserListTriggerInfo {
     callType?: (OpendexApi.CallerSource | null) | undefined;
     /**
      * The caller ID that triggers this list. Format depends on `callType`:
-     * - `CALLER`: a builtin caller ID from `GET /v2/callers/builtin`
-     * - `TG`: a filter ID from `GET /v2/callers/telegram-chats`
-     * - `WALLET`: a wallet ID from `GET /v2/callers/wallets`
+     * - `CALLER`: a builtin caller ID from `GET /v2/watchlist/sources/callers`
+     * - `TG`: a filter ID from `GET /v2/watchlist/sources/tg`
+     * - `WALLET`: a wallet ID from `GET /v2/watchlist/sources/wallets`
      */
     callerId?: (string | null) | undefined;
     /** How this trigger fires: `TOKEN_CALL` for token call events, `PAIR_UPDATE` for new pair detection. */

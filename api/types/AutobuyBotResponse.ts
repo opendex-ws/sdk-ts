@@ -14,7 +14,10 @@ export interface AutobuyBotResponse {
     createdAt: string;
     /** Unique bot identifier. */
     id: string;
-    /** Caller ID — see `/v2/callers/*` endpoints for ID discovery */
+    /**
+     * Source ID — see `/v2/watchlist/sources/callers`, `/v2/watchlist/sources/tg`,
+     * `/v2/watchlist/sources/lists`, and `/v2/watchlist/sources/wallets` for ID discovery.
+     */
     identifier: string;
     /** Whether the bot is currently active and processing calls. */
     isActive: boolean;

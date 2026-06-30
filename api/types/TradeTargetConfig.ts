@@ -7,20 +7,14 @@ export type TradeTargetConfig = OpendexApi.TradeTargetConfig.TakeProfit | Opende
 export namespace TradeTargetConfig {
     export interface TakeProfit {
         kind: "TAKE_PROFIT";
-        sellPct: TradeTargetConfigTakeProfit.SellPct;
+        sellPct: number;
         trigger: OpendexApi.TradeTargetTrigger;
-    }
-
-    export namespace TradeTargetConfigTakeProfit {
-        export interface SellPct {
-            pct: number;
-        }
     }
 
     export interface StopLoss {
         kind: "STOP_LOSS";
         mode?: TradeTargetConfigStopLoss.Mode | undefined;
-        sellPct: TradeTargetConfigStopLoss.SellPct;
+        sellPct: number;
         trigger: OpendexApi.TradeTargetTrigger;
     }
 
@@ -30,9 +24,5 @@ export namespace TradeTargetConfig {
             Trailing: "TRAILING",
         } as const;
         export type Mode = (typeof Mode)[keyof typeof Mode];
-
-        export interface SellPct {
-            pct: number;
-        }
     }
 }

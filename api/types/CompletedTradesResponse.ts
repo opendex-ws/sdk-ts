@@ -114,7 +114,7 @@ export namespace CompletedTradesResponse {
                     kind: Item.Kind;
                     metAt: Item.MetAt;
                     mode?: Item.Mode | undefined;
-                    sellPct: Item.SellPct;
+                    sellPct: number;
                     status: Item.Status;
                     swapIds: number[];
                     trigger: OpendexApi.TradeTargetTrigger;
@@ -140,11 +140,6 @@ export namespace CompletedTradesResponse {
                         Trailing: "TRAILING",
                     } as const;
                     export type Mode = (typeof Mode)[keyof typeof Mode];
-
-                    export interface SellPct {
-                        pct: number;
-                    }
-
                     export const Status = {
                         Live: "LIVE",
                         Met: "MET",

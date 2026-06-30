@@ -5,8 +5,9 @@
  */
 export interface BuiltinCaller {
     /**
-     * The caller identifier. Use this value in `sources.callers` when creating a user list via `POST /v2/user-list`,
-     * or as a `/v2/bots` source ref with `type: CALLER`.
+     * The caller identifier. Use this value in `tokenFilter.sources.callers` when creating
+     * a Watchlist list via `POST /v2/watchlist/manage/lists/create`, or as a `/v2/bots`
+     * source ref with `type: CALLER`.
      */
     callerId: string;
     /** Number of losing calls. */

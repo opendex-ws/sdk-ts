@@ -11,8 +11,9 @@ export interface WalletCaller {
     /** Blockchain network this wallet belongs to. */
     chain: OpendexApi.Chain;
     /**
-     * The wallet list identifier. Use this value in `sources.wallets` when creating a user list via `POST /v2/user-list`,
-     * or as a `/v2/bots` source ref with `type: WALLET`.
+     * The wallet list identifier. Use this value in `tokenFilter.sources.wallets` when
+     * creating a Watchlist list via `POST /v2/watchlist/manage/lists/create`, or as a
+     * `/v2/bots` source ref with `type: WALLET`.
      */
     id: string;
     /** User-assigned name for this wallet. */

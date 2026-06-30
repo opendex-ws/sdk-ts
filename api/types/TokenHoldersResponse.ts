@@ -35,7 +35,7 @@ export namespace TokenHoldersResponse {
             /** Exact string representation of this decimal field. */
             balanceUsdStr: string;
             label?: string | undefined;
-            percent: number;
+            pct: number;
             walletAddress: OpendexApi.Address;
         }
     }

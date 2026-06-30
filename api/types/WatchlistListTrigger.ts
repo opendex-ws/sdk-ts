@@ -2,15 +2,19 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface WatchlistListTrigger {
-    source: OpendexApi.WatchlistListTriggerSource;
-    triggerId: string;
-    triggerType: WatchlistListTrigger.TriggerType;
-}
+export type WatchlistListTrigger =
+    | OpendexApi.WatchlistListTrigger.TokenCall
+    | OpendexApi.WatchlistListTrigger.PairUpdate;
 
 export namespace WatchlistListTrigger {
-    export const TriggerType = {
-        Tokencall: "TOKENCALL",
-    } as const;
-    export type TriggerType = (typeof TriggerType)[keyof typeof TriggerType];
+    export interface TokenCall {
+        type: "TOKEN_CALL";
+        source: OpendexApi.WatchlistListTriggerTokenCallSource;
+        triggerId: string;
+    }
+
+    export interface PairUpdate {
+        type: "PAIR_UPDATE";
+        triggerId?: (string | null) | undefined;
+    }
 }

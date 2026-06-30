@@ -664,7 +664,7 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the watchlist feed for each tab (callers, copy-trade, telegram, user-list), the source catalogs for picker UIs (built-in callers, Telegram chats, user lists, tracked wallets), and the user's Telegram login status. All queries run concurrently. Each field is nullable. Unauthenticated requests receive only `callers` and `builtinCallers`. Use `/v2/watchlist` and `/v2/callers` endpoints for pagination or filtering.
+     * Returns the watchlist feed for each tab (callers, wallets, TG, lists), the source catalogs for picker UIs, and the user's Telegram login status. All queries run concurrently. Each field is nullable. Unauthenticated requests receive only public caller data. Use `/v2/watchlist/feed/*`, `/v2/watchlist/sources/*`, and `/v2/watchlist/ranking/*` endpoints for pagination or filtering.
      *
      * ### Live updates
      *

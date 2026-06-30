@@ -9,20 +9,14 @@ export type InlineBuyTradeRequestSettingsTargetsItem =
 export namespace InlineBuyTradeRequestSettingsTargetsItem {
     export interface TakeProfit {
         kind: "TAKE_PROFIT";
-        sellPct: InlineBuyTradeRequestSettingsTargetsItemTakeProfit.SellPct;
+        sellPct: number;
         trigger: OpendexApi.TradeTargetTrigger;
-    }
-
-    export namespace InlineBuyTradeRequestSettingsTargetsItemTakeProfit {
-        export interface SellPct {
-            pct: number;
-        }
     }
 
     export interface StopLoss {
         kind: "STOP_LOSS";
         mode?: InlineBuyTradeRequestSettingsTargetsItemStopLoss.Mode | undefined;
-        sellPct: InlineBuyTradeRequestSettingsTargetsItemStopLoss.SellPct;
+        sellPct: number;
         trigger: OpendexApi.TradeTargetTrigger;
     }
 
@@ -32,9 +26,5 @@ export namespace InlineBuyTradeRequestSettingsTargetsItem {
             Trailing: "TRAILING",
         } as const;
         export type Mode = (typeof Mode)[keyof typeof Mode];
-
-        export interface SellPct {
-            pct: number;
-        }
     }
 }

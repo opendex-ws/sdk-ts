@@ -1161,9 +1161,7 @@ export class UserV2Client {
      *         chain: "ETH",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
-     *             pct: {
-     *                 pct: 1.1
-     *             }
+     *             pct: 1.1
      *         }
      *     })
      */

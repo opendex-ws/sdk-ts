@@ -47,7 +47,9 @@ export type WsBroadcastEvent =
     | OpendexApi.WsBroadcastUserTgQrLoginEvent
     | OpendexApi.WsBroadcastUserTgActionEvent
     | OpendexApi.WsBroadcastWatchlistCallEvent
+    | OpendexApi.WsBroadcastWatchlistUpdateEvent
     | OpendexApi.WsBroadcastTokenFeedCallEvent
+    | OpendexApi.WsBroadcastTokenFeedUpdateEvent
     | OpendexApi.WsBroadcastScannerTokensEvent
     | OpendexApi.WsBroadcastScannerUpdateEvent
     | OpendexApi.WsBroadcastScannerNewTokenEvent

@@ -9,14 +9,8 @@ export interface TokenMarketLaunchPad {
 
 export namespace TokenMarketLaunchPad {
     export interface Pumpfun {
-        cashbackPct: Pumpfun.CashbackPct;
+        cashbackPct: number;
         isAgent: boolean;
         isMayhem: boolean;
-    }
-
-    export namespace Pumpfun {
-        export interface CashbackPct {
-            pct: number;
-        }
     }
 }

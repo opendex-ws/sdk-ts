@@ -19,7 +19,7 @@ export namespace TokenHolderBalanceUpdate {
             balanceUsdStr: string;
             blockNumber: number;
             label?: string | undefined;
-            percent: number;
+            pct: number;
             walletAddress: OpendexApi.Address;
         }
     }

@@ -14,8 +14,8 @@ export namespace WatchlistRankingResponse {
 
     export namespace Items {
         export interface Item {
-            averageMultiplier: Item.AverageMultiplier;
-            highestMultiplier: Item.HighestMultiplier;
+            averageMultiplier: number;
+            highestMultiplier: number;
             /** Age in seconds at serialization time. */
             latestCallAgeSeconds: number;
             latestCallTimestamp: number;
@@ -29,25 +29,17 @@ export namespace WatchlistRankingResponse {
             topCall?: Item.TopCall | undefined;
             topCalls: Item.TopCalls.Item[];
             totalCalls: number;
-            winRatePct: Item.WinRatePct;
+            winRatePct: number;
             wins: number;
         }
 
         export namespace Item {
-            export interface AverageMultiplier {
-                multiplier: number;
-            }
-
-            export interface HighestMultiplier {
-                multiplier: number;
-            }
-
             export type MultiplierBuckets = MultiplierBuckets.Item[];
 
             export namespace MultiplierBuckets {
                 export interface Item {
                     count: number;
-                    label: string;
+                    tier: string;
                 }
             }
 
@@ -60,43 +52,24 @@ export namespace WatchlistRankingResponse {
             export type Timeframe = (typeof Timeframe)[keyof typeof Timeframe];
 
             export interface TopCall {
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
-                address: string;
-                chain: TopCall.Chain;
-                decimals: number;
-                highestMultiplier: TopCall.HighestMultiplier;
-                name: string;
-                symbol: string;
+                /** Age in seconds at serialization time. */
+                calledAtAgeSeconds: number;
+                calledAtTimestamp: number;
+                /** ISO 8601 timestamp string. */
+                calledAtTimestampStr: string;
+                multiplier: number;
+                token: TopCall.Token;
             }
 
             export namespace TopCall {
-                export const Chain = {
-                    Eth: "ETH",
-                    Sol: "SOL",
-                    Base: "BASE",
-                    Bsc: "BSC",
-                } as const;
-                export type Chain = (typeof Chain)[keyof typeof Chain];
-
-                export interface HighestMultiplier {
-                    multiplier: number;
-                }
-            }
-
-            export type TopCalls = TopCalls.Item[];
-
-            export namespace TopCalls {
-                export interface Item {
+                export interface Token {
                     /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
                     address: string;
-                    chain: Item.Chain;
-                    decimals: number;
-                    highestMultiplier: Item.HighestMultiplier;
-                    name: string;
+                    chain: Token.Chain;
                     symbol: string;
                 }
 
-                export namespace Item {
+                export namespace Token {
                     export const Chain = {
                         Eth: "ETH",
                         Sol: "SOL",
@@ -104,15 +77,40 @@ export namespace WatchlistRankingResponse {
                         Bsc: "BSC",
                     } as const;
                     export type Chain = (typeof Chain)[keyof typeof Chain];
-
-                    export interface HighestMultiplier {
-                        multiplier: number;
-                    }
                 }
             }
 
-            export interface WinRatePct {
-                pct: number;
+            export type TopCalls = TopCalls.Item[];
+
+            export namespace TopCalls {
+                export interface Item {
+                    /** Age in seconds at serialization time. */
+                    calledAtAgeSeconds: number;
+                    calledAtTimestamp: number;
+                    /** ISO 8601 timestamp string. */
+                    calledAtTimestampStr: string;
+                    multiplier: number;
+                    token: Item.Token;
+                }
+
+                export namespace Item {
+                    export interface Token {
+                        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                        address: string;
+                        chain: Token.Chain;
+                        symbol: string;
+                    }
+
+                    export namespace Token {
+                        export const Chain = {
+                            Eth: "ETH",
+                            Sol: "SOL",
+                            Base: "BASE",
+                            Bsc: "BSC",
+                        } as const;
+                        export type Chain = (typeof Chain)[keyof typeof Chain];
+                    }
+                }
             }
         }
     }

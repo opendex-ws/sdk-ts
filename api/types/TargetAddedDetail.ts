@@ -32,7 +32,7 @@ export namespace TargetAddedDetail {
         id: string;
         kind: Target.Kind;
         mode?: Target.Mode | undefined;
-        sellPct: Target.SellPct;
+        sellPct: number;
         status: Target.Status;
         trigger: OpendexApi.TradeTargetTrigger;
     }
@@ -48,11 +48,6 @@ export namespace TargetAddedDetail {
             Trailing: "TRAILING",
         } as const;
         export type Mode = (typeof Mode)[keyof typeof Mode];
-
-        export interface SellPct {
-            pct: number;
-        }
-
         export const Status = {
             Live: "LIVE",
             Met: "MET",

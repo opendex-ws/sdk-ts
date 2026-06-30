@@ -15,7 +15,8 @@ export interface UserListCaller {
     /** Photo ID for the user list, if set. */
     photoId?: (string | null) | undefined;
     /**
-     * Telegram sender IDs this list filters by. These are sender IDs from `GET /v2/callers/senders`.
+     * Telegram sender IDs this list filters by. Discover sender IDs with
+     * `GET /v2/watchlist/manage/tg/chats/{chatId}/senders`.
      * If empty or null, the list accepts calls from all senders.
      */
     senderFilter?: (number[] | null) | undefined;

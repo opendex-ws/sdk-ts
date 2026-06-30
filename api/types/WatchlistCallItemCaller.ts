@@ -41,31 +41,49 @@ export namespace WatchlistCallItemCaller {
         id: string;
         name: string;
         photoId?: string | undefined;
-        trigger: WatchlistCallItemCallerList.Trigger;
-    }
-
-    export namespace WatchlistCallItemCallerList {
-        export interface Trigger {
-            source: OpendexApi.WatchlistCallItemCallerListTriggerSource;
-            triggerId: string;
-            triggerType: Trigger.TriggerType;
-        }
-
-        export namespace Trigger {
-            export const TriggerType = {
-                Tokencall: "TOKENCALL",
-            } as const;
-            export type TriggerType = (typeof TriggerType)[keyof typeof TriggerType];
-        }
+        trigger: OpendexApi.WatchlistCallItemCallerListTrigger;
     }
 
     export interface Wallet {
         type: "WALLET";
+        /** Age in seconds at serialization time. */
+        ageSeconds: number;
+        /** Native/quote-token value. */
+        amountNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        amountNativeStr: string;
+        amountToken: number;
+        /** Exact string representation of this decimal field. */
+        amountTokenStr: string;
+        /** USD value. */
+        amountUsd: number;
+        /** Exact string representation of the USD value. */
+        amountUsdStr: string;
         chain: WatchlistCallItemCallerWallet.Chain;
         id: string;
+        /** Native/quote-token value. */
+        marketCapNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        marketCapNativeStr: string;
+        /** USD value. */
+        marketCapUsd: number;
+        /** Exact string representation of the USD value. */
+        marketCapUsdStr: string;
         name: string;
         photoId?: string | undefined;
-        swap: WatchlistCallItemCallerWallet.Swap;
+        /** Native/quote-token value. */
+        priceNative: number;
+        /** Exact string representation of the native/quote-token value. */
+        priceNativeStr: string;
+        /** USD value. */
+        priceUsd: number;
+        /** Exact string representation of the USD value. */
+        priceUsdStr: string;
+        side: WatchlistCallItemCallerWallet.Side;
+        timestamp: number;
+        /** ISO 8601 timestamp string. */
+        timestampStr: string;
+        token: WatchlistCallItemCallerWallet.Token;
         walletAddress: OpendexApi.Address;
     }
 
@@ -77,72 +95,32 @@ export namespace WatchlistCallItemCaller {
             Bsc: "BSC",
         } as const;
         export type Chain = (typeof Chain)[keyof typeof Chain];
+        export const Side = {
+            Buy: "BUY",
+            Sell: "SELL",
+        } as const;
+        export type Side = (typeof Side)[keyof typeof Side];
 
-        export interface Swap {
-            /** Age in seconds at serialization time. */
-            ageSeconds: number;
-            /** Native/quote-token value. */
-            amountNative: number;
-            /** Exact string representation of the native/quote-token value. */
-            amountNativeStr: string;
-            amountToken: number;
+        export interface Token {
+            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            address: string;
+            chain: Token.Chain;
+            decimals: number;
+            name: string;
+            symbol: string;
+            tokenSupply: number;
             /** Exact string representation of this decimal field. */
-            amountTokenStr: string;
-            /** USD value. */
-            amountUsd: number;
-            /** Exact string representation of the USD value. */
-            amountUsdStr: string;
-            /** Native/quote-token value. */
-            marketCapNative: number;
-            /** Exact string representation of the native/quote-token value. */
-            marketCapNativeStr: string;
-            /** USD value. */
-            marketCapUsd: number;
-            /** Exact string representation of the USD value. */
-            marketCapUsdStr: string;
-            /** Native/quote-token value. */
-            priceNative: number;
-            /** Exact string representation of the native/quote-token value. */
-            priceNativeStr: string;
-            /** USD value. */
-            priceUsd: number;
-            /** Exact string representation of the USD value. */
-            priceUsdStr: string;
-            side: Swap.Side;
-            timestamp: number;
-            /** ISO 8601 timestamp string. */
-            timestampStr: string;
-            token: Swap.Token;
+            tokenSupplyStr: string;
         }
 
-        export namespace Swap {
-            export const Side = {
-                Buy: "BUY",
-                Sell: "SELL",
+        export namespace Token {
+            export const Chain = {
+                Eth: "ETH",
+                Sol: "SOL",
+                Base: "BASE",
+                Bsc: "BSC",
             } as const;
-            export type Side = (typeof Side)[keyof typeof Side];
-
-            export interface Token {
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
-                address: string;
-                chain: Token.Chain;
-                decimals: number;
-                name: string;
-                symbol: string;
-                tokenSupply: number;
-                /** Exact string representation of this decimal field. */
-                tokenSupplyStr: string;
-            }
-
-            export namespace Token {
-                export const Chain = {
-                    Eth: "ETH",
-                    Sol: "SOL",
-                    Base: "BASE",
-                    Bsc: "BSC",
-                } as const;
-                export type Chain = (typeof Chain)[keyof typeof Chain];
-            }
+            export type Chain = (typeof Chain)[keyof typeof Chain];
         }
     }
 }

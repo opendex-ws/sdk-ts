@@ -82,15 +82,9 @@ export namespace TokenSnapshotBase {
 
     export namespace LaunchPad {
         export interface Pumpfun {
-            cashbackPct: Pumpfun.CashbackPct;
+            cashbackPct: number;
             isAgent: boolean;
             isMayhem: boolean;
-        }
-
-        export namespace Pumpfun {
-            export interface CashbackPct {
-                pct: number;
-            }
         }
     }
 
@@ -206,7 +200,7 @@ export namespace TokenSnapshotBase {
                 netVolume: number;
                 /** Exact string representation of this decimal field. */
                 netVolumeStr: string;
-                priceChangePercent: number;
+                priceChangePct: number;
                 sellVolume: number;
                 sellVolumePct: number;
                 /** Exact string representation of this decimal field. */
@@ -290,7 +284,7 @@ export namespace TokenSnapshotBase {
                 netVolume: number;
                 /** Exact string representation of this decimal field. */
                 netVolumeStr: string;
-                priceChangePercent: number;
+                priceChangePct: number;
                 sellVolume: number;
                 sellVolumePct: number;
                 /** Exact string representation of this decimal field. */
@@ -374,7 +368,7 @@ export namespace TokenSnapshotBase {
                 netVolume: number;
                 /** Exact string representation of this decimal field. */
                 netVolumeStr: string;
-                priceChangePercent: number;
+                priceChangePct: number;
                 sellVolume: number;
                 sellVolumePct: number;
                 /** Exact string representation of this decimal field. */
@@ -458,7 +452,7 @@ export namespace TokenSnapshotBase {
                 netVolume: number;
                 /** Exact string representation of this decimal field. */
                 netVolumeStr: string;
-                priceChangePercent: number;
+                priceChangePct: number;
                 sellVolume: number;
                 sellVolumePct: number;
                 /** Exact string representation of this decimal field. */

@@ -11,6 +11,6 @@ export interface TokenHolderBalanceRow {
     balanceUsdStr: string;
     blockNumber: number;
     label?: string | undefined;
-    percent: number;
+    pct: number;
     walletAddress: OpendexApi.Address;
 }

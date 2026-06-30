@@ -21,6 +21,11 @@ export namespace WatchlistFeedResponse {
 
         export namespace Item {
             export interface CallDetails {
+                /** Age in seconds at serialization time. */
+                athAtAgeSeconds: number;
+                athAtTimestamp: number;
+                /** ISO 8601 timestamp string. */
+                athAtTimestampStr: string;
                 /** Native/quote-token value. */
                 athMarketCapNative: number;
                 /** Exact string representation of the native/quote-token value. */
@@ -50,6 +55,7 @@ export namespace WatchlistFeedResponse {
                 /** ISO 8601 timestamp string. */
                 calledAtTimestampStr: string;
                 chain: CallDetails.Chain;
+                currentMultiplier: number;
                 /** Native/quote-token value. */
                 marketCapAtCallNative: number;
                 /** Exact string representation of the native/quote-token value. */
@@ -74,14 +80,17 @@ export namespace WatchlistFeedResponse {
                 marketCapUsd: number;
                 /** Exact string representation of the USD value. */
                 marketCapUsdStr: string;
-                migrated: boolean;
-                migrationPct: number;
                 /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
                 pairAddress: string;
                 /** Native/quote-token value. */
                 priceNative: number;
                 /** Exact string representation of the native/quote-token value. */
                 priceNativeStr: string;
+                /** Age in seconds at serialization time. */
+                priceObservedAtAgeSeconds: number;
+                priceObservedAtTimestamp: number;
+                /** ISO 8601 timestamp string. */
+                priceObservedAtTimestampStr: string;
                 /** USD value. */
                 priceUsd: number;
                 /** Exact string representation of the USD value. */

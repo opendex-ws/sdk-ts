@@ -10,9 +10,7 @@ import type * as OpendexApi from "../../../../index.js";
  *         id: "id",
  *         body: {
  *             kind: "TAKE_PROFIT",
- *             sellPct: {
- *                 pct: 1.1
- *             },
+ *             sellPct: 1.1,
  *             trigger: {
  *                 type: "MULTIPLIER",
  *                 multiplier: 1.1

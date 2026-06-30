@@ -13,12 +13,6 @@ export namespace SellCreatedDetail {
     export type Action = (typeof Action)[keyof typeof Action];
 
     export interface Request {
-        pct: Request.Pct;
-    }
-
-    export namespace Request {
-        export interface Pct {
-            pct: number;
-        }
+        pct: number;
     }
 }

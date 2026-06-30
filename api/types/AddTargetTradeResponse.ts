@@ -68,7 +68,7 @@ export namespace AddTargetTradeResponse {
                 id: string;
                 kind: Item.Kind;
                 mode?: Item.Mode | undefined;
-                sellPct: Item.SellPct;
+                sellPct: number;
                 status: Item.Status;
                 trigger: OpendexApi.TradeTargetTrigger;
             }
@@ -84,11 +84,6 @@ export namespace AddTargetTradeResponse {
                     Trailing: "TRAILING",
                 } as const;
                 export type Mode = (typeof Mode)[keyof typeof Mode];
-
-                export interface SellPct {
-                    pct: number;
-                }
-
                 export const Status = {
                     Live: "LIVE",
                     Met: "MET",
@@ -173,7 +168,7 @@ export namespace AddTargetTradeResponse {
                 kind: Item.Kind;
                 metAt: Item.MetAt;
                 mode?: Item.Mode | undefined;
-                sellPct: Item.SellPct;
+                sellPct: number;
                 status: Item.Status;
                 swapIds: number[];
                 trigger: OpendexApi.TradeTargetTrigger;
@@ -199,11 +194,6 @@ export namespace AddTargetTradeResponse {
                     Trailing: "TRAILING",
                 } as const;
                 export type Mode = (typeof Mode)[keyof typeof Mode];
-
-                export interface SellPct {
-                    pct: number;
-                }
-
                 export const Status = {
                     Live: "LIVE",
                     Met: "MET",

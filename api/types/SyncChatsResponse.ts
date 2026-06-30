@@ -22,6 +22,7 @@ export namespace SyncChatsResponse {
             isEnabled: boolean;
             isSuperGroup: boolean;
             pendingTask: boolean;
+            photoId?: (string | null) | undefined;
         }
     }
 }

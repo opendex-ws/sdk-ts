@@ -2,57 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
-/**
- * All filters applied to tokens in a user list. All specified filters are AND'd together — a token must match every filter to be included.
- * Omit any field to skip that filter entirely.
- */
 export interface TokenFilter {
-    activity?: (OpendexApi.ActivityFilter | null) | undefined;
-    /** Token age range in hours since first trade. */
-    ageHours?: (TokenFilter.AgeHours | null) | undefined;
-    chain?: (OpendexApi.Chain | null) | undefined;
-    /** Only include tokens that have paid for DEX promotion/listing. */
-    dexPaid?: (boolean | null) | undefined;
-    holders?: (OpendexApi.HolderFilter | null) | undefined;
-    /** Liquidity pool value range in USD. */
-    liquidity?: (TokenFilter.Liquidity | null) | undefined;
-    /** Fully diluted market cap range in USD. */
-    marketCap?: (TokenFilter.MarketCap | null) | undefined;
-    /**
-     * Filter by launch platform. Accepts both DEX routers (e.g. RAYDIUM, PUMPFUN) and
-     * sub-platforms (e.g. BELIEVE, LETS_BONK, BAGS). When both are present they are OR'd.
-     */
-    platforms?: (OpendexApi.DexFilter[] | null) | undefined;
-    security?: (OpendexApi.SecurityFilter | null) | undefined;
-    socials?: (OpendexApi.SocialsFilter | null) | undefined;
-    sources?: (OpendexApi.SourcesFilter | null) | undefined;
-    tax?: (OpendexApi.TaxFilter | null) | undefined;
+    activity?: (OpendexApi.TokenActivityFilter | null) | undefined;
+    callCount?: (TokenFilter.CallCount | null) | undefined;
+    holders?: (OpendexApi.TokenHolderFilter | null) | undefined;
+    market?: (OpendexApi.TokenMarketFilter | null) | undefined;
+    scope?: (OpendexApi.TokenFilterScope | null) | undefined;
+    security?: (OpendexApi.TokenSecurityFilter | null) | undefined;
+    socials?: (OpendexApi.TokenSocialFilter | null) | undefined;
+    sources?: (OpendexApi.TokenSourceFilter | null) | undefined;
+    tax?: (OpendexApi.TokenTaxFilter | null) | undefined;
 }
 
 export namespace TokenFilter {
-    /**
-     * A min/max range filter. Both bounds are inclusive and optional.
-     * Omit a bound to leave it unbounded (e.g. `{"min": 1000}` means >= 1000 with no upper limit).
-     */
-    export interface AgeHours {
-        max?: number | undefined;
-        min?: number | undefined;
-    }
-
-    /**
-     * A min/max range filter. Both bounds are inclusive and optional.
-     * Omit a bound to leave it unbounded (e.g. `{"min": 1000}` means >= 1000 with no upper limit).
-     */
-    export interface Liquidity {
-        max?: number | undefined;
-        min?: number | undefined;
-    }
-
-    /**
-     * A min/max range filter. Both bounds are inclusive and optional.
-     * Omit a bound to leave it unbounded (e.g. `{"min": 1000}` means >= 1000 with no upper limit).
-     */
-    export interface MarketCap {
+    export interface CallCount {
         max?: number | undefined;
         min?: number | undefined;
     }

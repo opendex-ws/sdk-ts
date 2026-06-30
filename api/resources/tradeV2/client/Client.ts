@@ -357,9 +357,7 @@ export class TradeV2Client {
      *                 sellSlippagePct: "AUTO",
      *                 targets: [{
      *                         kind: "TAKE_PROFIT",
-     *                         sellPct: {
-     *                             pct: 1.1
-     *                         },
+     *                         sellPct: 1.1,
      *                         trigger: {
      *                             type: "MULTIPLIER",
      *                             multiplier: 1.1
@@ -955,9 +953,7 @@ export class TradeV2Client {
      *         chain: "ETH",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
-     *             pct: {
-     *                 pct: 1.1
-     *             }
+     *             pct: 1.1
      *         }
      *     })
      */
@@ -1064,9 +1060,7 @@ export class TradeV2Client {
      *         sellSlippagePct: "AUTO",
      *         targets: [{
      *                 kind: "TAKE_PROFIT",
-     *                 sellPct: {
-     *                     pct: 1.1
-     *                 },
+     *                 sellPct: 1.1,
      *                 trigger: {
      *                     type: "MULTIPLIER",
      *                     multiplier: 1.1
@@ -1175,9 +1169,7 @@ export class TradeV2Client {
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
      *             kind: "TAKE_PROFIT",
-     *             sellPct: {
-     *                 pct: 1.1
-     *             },
+     *             sellPct: 1.1,
      *             trigger: {
      *                 type: "MULTIPLIER",
      *                 multiplier: 1.1
@@ -1380,9 +1372,7 @@ export class TradeV2Client {
      *         id: "id",
      *         body: {
      *             kind: "TAKE_PROFIT",
-     *             sellPct: {
-     *                 pct: 1.1
-     *             },
+     *             sellPct: 1.1,
      *             trigger: {
      *                 type: "MULTIPLIER",
      *                 multiplier: 1.1

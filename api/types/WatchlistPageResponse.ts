@@ -5,23 +5,13 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full watchlist page payload.
  *
- * Contains the feed data for each watchlist tab (caller signals, copy-trade activity,
- * Telegram-sourced calls, user-list calls) **plus** the source catalogs needed to
- * populate picker UIs (builtin callers, user's Telegram chats, user lists, tracked wallets)
- * and the user's Telegram login status.
- *
- * When unauthenticated, only `callers` and `builtinCallers` are populated — all
- * user-specific fields (`copyTrade`, `telegram`, `userList`, source catalogs,
- * `telegramStatus`) are `null`.
+ * Canonical Watchlist page aggregate. Each field reuses the public Watchlist
+ * DTO returned by the corresponding `/v2/watchlist/*` route. Sub-call failures
+ * are represented as `null`, matching the other page composites.
  */
 export interface WatchlistPageResponse {
-    builtinCallers?: (OpendexApi.PaginatedBuiltinCallerResponse | null) | undefined;
-    callerWallets?: (OpendexApi.PaginatedWalletCallerResponse | null) | undefined;
-    callers?: (OpendexApi.WatchlistCallResponse | null) | undefined;
-    copyTrade?: (OpendexApi.WatchlistCallResponse | null) | undefined;
-    telegram?: (OpendexApi.WatchlistCallResponse | null) | undefined;
-    telegramChats?: (OpendexApi.PaginatedTelegramChatCallerResponse | null) | undefined;
-    telegramStatus?: (OpendexApi.LoginStatusResponse | null) | undefined;
-    userList?: (OpendexApi.WatchlistCallResponse | null) | undefined;
-    userLists?: (OpendexApi.PaginatedUserListCallerResponse | null) | undefined;
+    feed?: (OpendexApi.WatchlistFeedResponse | null) | undefined;
+    ranking?: (OpendexApi.WatchlistRankingResponse | null) | undefined;
+    sources?: (OpendexApi.WatchlistSourcesResponse | null) | undefined;
+    tgLoginStatus?: (OpendexApi.TgLoginStatusResponse | null) | undefined;
 }

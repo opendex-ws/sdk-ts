@@ -55,7 +55,7 @@ export namespace ExecutedTradeSwapRow {
     export interface Target {
         kind: Target.Kind;
         mode?: Target.Mode | undefined;
-        sellPct: Target.SellPct;
+        sellPct: number;
         targetId: string;
         trigger: OpendexApi.TradeTargetTrigger;
     }
@@ -71,10 +71,6 @@ export namespace ExecutedTradeSwapRow {
             Trailing: "TRAILING",
         } as const;
         export type Mode = (typeof Mode)[keyof typeof Mode];
-
-        export interface SellPct {
-            pct: number;
-        }
     }
 
     export interface Value {

@@ -10,7 +10,7 @@ export interface TokenMarketTimeframeStats {
     netVolume: number;
     /** Exact string representation of this decimal field. */
     netVolumeStr: string;
-    priceChangePercent: number;
+    priceChangePct: number;
     sellVolume: number;
     sellVolumePct: number;
     /** Exact string representation of this decimal field. */

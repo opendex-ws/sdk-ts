@@ -10,4 +10,5 @@ export interface TgManagedChat {
     isEnabled: boolean;
     isSuperGroup: boolean;
     pendingTask: boolean;
+    photoId?: (string | null) | undefined;
 }
