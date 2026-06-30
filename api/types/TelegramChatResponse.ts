@@ -5,20 +5,34 @@ import type * as OpendexApi from "../index.js";
 /**
  * Details of a single Telegram chat and its optional message filter.
  */
-export interface TelegramChatResponse {
-    /** Telegram-native chat identifier. */
+export type TelegramChatResponse = {
+    /**
+     * Telegram-native chat identifier.
+     */
     chatId: number;
-    /** Display name of the chat. */
+    /**
+     * Display name of the chat.
+     */
     chatName: string;
-    /** Category of the chat (group, user, bot, or channel). */
+    /**
+     * Category of the chat (group, user, bot, or channel).
+     */
     chatType: OpendexApi.ChatType;
     filter?: (OpendexApi.TelegramChatFilter | null) | undefined;
-    /** Whether monitoring is enabled for this chat. */
+    /**
+     * Whether monitoring is enabled for this chat.
+     */
     isEnabled: boolean;
-    /** Whether the chat is a Telegram supergroup (supports topics). */
+    /**
+     * Whether the chat is a Telegram supergroup (supports topics).
+     */
     isSuperGroup: boolean;
-    /** `true` while a background message-parse task is in progress for this chat. */
+    /**
+     * `true` while a background message-parse task is in progress for this chat.
+     */
     pendingTask: boolean;
-    /** Telegram file-reference for the chat's profile photo, if available. */
+    /**
+     * Telegram file-reference for the chat's profile photo, if available.
+     */
     photoId?: (string | null) | undefined;
-}
+};

@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface B2BFeesResponse {
+export type B2BFeesResponse = {
     points: OpendexApi.FeeTimeseriesPoint[];
     totalFees?: (OpendexApi.AllTimeFees | null) | undefined;
-}
+};

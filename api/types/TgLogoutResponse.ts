@@ -5,6 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Response from logging out of Telegram.
  */
-export interface TgLogoutResponse {
+export type TgLogoutResponse = {
     message: OpendexApi.TgLogoutStatus;
-}
+};

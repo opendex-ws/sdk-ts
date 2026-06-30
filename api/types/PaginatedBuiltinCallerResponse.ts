@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedBuiltinCallerResponse {
+export type PaginatedBuiltinCallerResponse = {
     data: OpendexApi.BuiltinCaller[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

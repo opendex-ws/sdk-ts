@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface B2BUserProfileResponse {
+export type B2BUserProfileResponse = {
     affiliateCount: number;
     dailyMaxMultiplier: OpendexApi.UserSlotDailyMaxMultiplier[];
     fees?: (OpendexApi.UserFeeData | null) | undefined;
@@ -22,4 +22,4 @@ export interface B2BUserProfileResponse {
     username: string;
     winRate: OpendexApi.StringEncodedDecimal;
     wins: number;
-}
+};

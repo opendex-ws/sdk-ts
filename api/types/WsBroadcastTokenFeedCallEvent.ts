@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `TOKEN_FEED_CALL` events on the v2 WebSocket.
  */
-export interface WsBroadcastTokenFeedCallEvent {
+export type WsBroadcastTokenFeedCallEvent = {
     data: OpendexApi.WatchlistCallItem;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsBroadcastTokenFeedCallEvent.Event;
     meta: OpendexApi.TokenWatchlistFeedMeta;
-    /** Token-scoped watchlist feed topic emitted as `token:{chain}:{address}:feed`. */
+    /**
+     * Token-scoped watchlist feed topic emitted as `token:{chain}:{address}:feed`.
+     */
     topic: string;
-}
+};
 
 export namespace WsBroadcastTokenFeedCallEvent {
     /** Wire event name for this broadcast frame. */

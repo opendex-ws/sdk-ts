@@ -2,124 +2,211 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenTradesResponse {
+export type TokenTradesResponse = {
     cursor: string;
     limit: number;
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
     trades: TokenTradesResponse.Trades.Item[];
-}
+};
 
 export namespace TokenTradesResponse {
     export type Trades = Trades.Item[];
 
     export namespace Trades {
-        export interface Item {
-            /** Age in seconds at serialization time. */
+        export type Item = {
+            /**
+             * Age in seconds at serialization time.
+             */
             ageSeconds: number;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             amountNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             amountNativeStr: string;
             amountToken: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             amountTokenStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             amountUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             amountUsdStr: string;
             botProgram?: string | undefined;
             fees: Item.Fees;
             id: string;
             isOutlier: boolean;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             marketCapNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             marketCapNativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             marketCapUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             marketCapUsdStr: string;
-            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            /**
+             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+             */
             pairAddress: string;
             platformType: Item.PlatformType;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             priceNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             priceNativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             priceUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             priceUsdStr: string;
             side: Item.Side;
             timestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             timestampStr: string;
             token: Item.Token;
             txHash: string;
             walletAddress: OpendexApi.Address;
-        }
+        };
 
         export namespace Item {
-            export interface Fees {
-                /** Native/quote-token value. */
+            export type Fees = {
+                /**
+                 * Native/quote-token value.
+                 */
                 cashbackNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 cashbackNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 cashbackUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 cashbackUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 creatorFeeNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 creatorFeeNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 creatorFeeUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 creatorFeeUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 gasFeeNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 gasFeeNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 gasFeeUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 gasFeeUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 mevFeeNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 mevFeeNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 mevFeeUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 mevFeeUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 netFeeNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 netFeeNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 netFeeUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 netFeeUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 platformFeeNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 platformFeeNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 platformFeeUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 platformFeeUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 totalFeeNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 totalFeeNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 totalFeeUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 totalFeeUsdStr: string;
-            }
-
+            };
             export const PlatformType = {
                 UniswapV2: "UNISWAP_V2",
                 UniswapV3: "UNISWAP_V3",
@@ -148,18 +235,21 @@ export namespace TokenTradesResponse {
                 Sell: "SELL",
             } as const;
             export type Side = (typeof Side)[keyof typeof Side];
-
-            export interface Token {
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            export type Token = {
+                /**
+                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                 */
                 address: string;
                 chain: Token.Chain;
                 decimals: number;
                 name: string;
                 symbol: string;
                 tokenSupply: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 tokenSupplyStr: string;
-            }
+            };
 
             export namespace Token {
                 export const Chain = {

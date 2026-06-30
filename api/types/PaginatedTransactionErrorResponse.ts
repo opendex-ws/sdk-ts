@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedTransactionErrorResponse {
+export type PaginatedTransactionErrorResponse = {
     data: OpendexApi.TransactionErrorResponse[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

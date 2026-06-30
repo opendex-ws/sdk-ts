@@ -6,7 +6,9 @@
  *         chatId: 1000000
  *     }
  */
-export interface GetFilterRequest {
-    /** Telegram chat id */
+export type GetFilterRequest = {
+    /**
+     * Telegram chat id
+     */
     chatId: number;
-}
+};

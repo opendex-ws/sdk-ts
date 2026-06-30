@@ -3,9 +3,13 @@
 /**
  * The authenticated user's referral code.
  */
-export interface ReferralCodeResponse {
-    /** The referral code. Either the user's username or a short UUID. */
+export type ReferralCodeResponse = {
+    /**
+     * The referral code. Either the user's username or a short UUID.
+     */
     code: string;
-    /** Whether the code is the user's username (`true`) or a generated short UUID (`false`). */
+    /**
+     * Whether the code is the user's username (`true`) or a generated short UUID (`false`).
+     */
     isUsername: boolean;
-}
+};

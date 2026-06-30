@@ -4,6 +4,6 @@
  * @example
  *     {}
  */
-export interface GetTgSourcesRequest {
+export type GetTgSourcesRequest = {
     cursor?: string;
-}
+};

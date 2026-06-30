@@ -4,6 +4,6 @@
  * @example
  *     {}
  */
-export interface GetWalletSourcesRequest {
+export type GetWalletSourcesRequest = {
     cursor?: string;
-}
+};

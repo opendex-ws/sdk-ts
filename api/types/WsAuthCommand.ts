@@ -3,10 +3,10 @@
 /**
  * Authenticate the WebSocket connection with a JWT.
  */
-export interface WsAuthCommand {
+export type WsAuthCommand = {
     token: string;
     type: WsAuthCommand.Type;
-}
+};
 
 export namespace WsAuthCommand {
     export const Type = {

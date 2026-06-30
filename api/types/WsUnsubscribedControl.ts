@@ -3,11 +3,11 @@
 /**
  * Acknowledges a successful unsubscribe.
  */
-export interface WsUnsubscribedControl {
+export type WsUnsubscribedControl = {
     requestId?: string | undefined;
     subId: string;
     type: WsUnsubscribedControl.Type;
-}
+};
 
 export namespace WsUnsubscribedControl {
     export const Type = {

@@ -2,15 +2,19 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenHolderBalanceRow {
+export type TokenHolderBalanceRow = {
     balanceToken: number;
-    /** Exact string representation of this decimal field. */
+    /**
+     * Exact string representation of this decimal field.
+     */
     balanceTokenStr: string;
     balanceUsd: number;
-    /** Exact string representation of this decimal field. */
+    /**
+     * Exact string representation of this decimal field.
+     */
     balanceUsdStr: string;
     blockNumber: number;
     label?: string | undefined;
     pct: number;
     walletAddress: OpendexApi.Address;
-}
+};

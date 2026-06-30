@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         tokenAddress: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface AddFavouriteRequest {
-    /** Blockchain the token is on. */
+export type AddFavouriteRequest = {
+    /**
+     * Blockchain the token is on.
+     */
     chain: OpendexApi.Chain;
-    /** Contract address of the token to favourite. */
+    /**
+     * Contract address of the token to favourite.
+     */
     tokenAddress: OpendexApi.Address;
-}
+};

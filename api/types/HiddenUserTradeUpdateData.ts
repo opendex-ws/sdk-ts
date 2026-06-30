@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface HiddenUserTradeUpdateData {
+export type HiddenUserTradeUpdateData = {
     detail: OpendexApi.SolSwapQuickConfirmDetail;
-}
+};

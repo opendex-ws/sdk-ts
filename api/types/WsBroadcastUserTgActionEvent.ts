@@ -5,15 +5,21 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `USER_TG_ACTION` events on the v2 WebSocket.
  */
-export interface WsBroadcastUserTgActionEvent {
+export type WsBroadcastUserTgActionEvent = {
     data: OpendexApi.WsTgAction;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsBroadcastUserTgActionEvent.Event;
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
+    /**
+     * Event type discriminator for broadcast frames that share the same wire `event`.
+     */
     eventType: WsBroadcastUserTgActionEvent.EventType;
-    /** Authenticated user topic emitted as `user:{userId}`. */
+    /**
+     * Authenticated user topic emitted as `user:{userId}`.
+     */
     topic: string;
-}
+};
 
 export namespace WsBroadcastUserTgActionEvent {
     /** Wire event name for this broadcast frame. */

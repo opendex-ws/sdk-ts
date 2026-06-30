@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         address: "address"
  *     }
  */
-export interface TokenImageRequest {
-    /** Chain name */
+export type TokenImageRequest = {
+    /**
+     * Chain name
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     address: OpendexApi.Address;
-}
+};

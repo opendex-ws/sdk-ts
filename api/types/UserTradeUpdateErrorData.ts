@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserTradeUpdateErrorData {
+export type UserTradeUpdateErrorData = {
     detail: OpendexApi.TradeUpdateErrorDetail;
-}
+};

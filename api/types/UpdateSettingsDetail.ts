@@ -2,34 +2,33 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UpdateSettingsDetail {
+export type UpdateSettingsDetail = {
     appliedSettings?: UpdateSettingsDetail.AppliedSettings | undefined;
     request: UpdateSettingsDetail.Request;
-}
+};
 
 export namespace UpdateSettingsDetail {
-    export interface AppliedSettings {
+    export type AppliedSettings = {
         antiMev?: (boolean | null) | undefined;
         buyGas?: (OpendexApi.GasSetting | null) | undefined;
         buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    }
-
-    export interface Request {
+    };
+    export type Request = {
         settings: Request.Settings;
-    }
+    };
 
     export namespace Request {
-        export interface Settings {
+        export type Settings = {
             antiMev: boolean;
             buyGas: Settings.BuyGas;
             buySlippagePct: Settings.BuySlippagePct;
             sellGas: Settings.SellGas;
             sellSlippagePct: Settings.SellSlippagePct;
             targets: OpendexApi.UpdateSettingsDetailRequestSettingsTargetsItem[];
-        }
+        };
 
         export namespace Settings {
             export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

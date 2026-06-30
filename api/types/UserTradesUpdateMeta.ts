@@ -2,11 +2,11 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserTradesUpdateMeta {
+export type UserTradesUpdateMeta = {
     tradeScope?: OpendexApi.TradeWsScope | undefined;
     tradeUpdateType?: UserTradesUpdateMeta.TradeUpdateType | undefined;
     eventType: UserTradesUpdateMeta.EventType;
-}
+};
 
 export namespace UserTradesUpdateMeta {
     export const TradeUpdateType = {

@@ -2,21 +2,37 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TgChatFilterConfig {
-    /** Include messages sent by chat administrators. */
+export type TgChatFilterConfig = {
+    /**
+     * Include messages sent by chat administrators.
+     */
     admin: boolean;
-    /** Include messages sent by bots. */
+    /**
+     * Include messages sent by bots.
+     */
     bot: boolean;
-    /** Include forwarded messages. */
+    /**
+     * Include forwarded messages.
+     */
     forwarded: boolean;
-    /** Include messages that are pinned in the chat. */
+    /**
+     * Include messages that are pinned in the chat.
+     */
     pinned: boolean;
-    /** Include reply messages. */
+    /**
+     * Include reply messages.
+     */
     reply: boolean;
-    /** Sender restriction. Empty means unrestricted. */
+    /**
+     * Sender restriction. Empty means unrestricted.
+     */
     senders: OpendexApi.TgSenderEntry[];
-    /** Forum topic restriction. Empty means unrestricted. */
+    /**
+     * Forum topic restriction. Empty means unrestricted.
+     */
     topics: OpendexApi.TgTopicEntry[];
-    /** Include messages sent by regular users. */
+    /**
+     * Include messages sent by regular users.
+     */
     users: boolean;
-}
+};

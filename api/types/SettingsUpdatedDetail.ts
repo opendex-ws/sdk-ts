@@ -2,40 +2,38 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface SettingsUpdatedDetail {
+export type SettingsUpdatedDetail = {
     action: SettingsUpdatedDetail.Action;
     appliedSettings: SettingsUpdatedDetail.AppliedSettings;
     request: SettingsUpdatedDetail.Request;
-}
+};
 
 export namespace SettingsUpdatedDetail {
     export const Action = {
         UpdateSettings: "UPDATE_SETTINGS",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
-
-    export interface AppliedSettings {
+    export type AppliedSettings = {
         antiMev?: (boolean | null) | undefined;
         buyGas?: (OpendexApi.GasSetting | null) | undefined;
         buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    }
-
-    export interface Request {
+    };
+    export type Request = {
         settings: Request.Settings;
-    }
+    };
 
     export namespace Request {
-        export interface Settings {
+        export type Settings = {
             antiMev: boolean;
             buyGas: Settings.BuyGas;
             buySlippagePct: Settings.BuySlippagePct;
             sellGas: Settings.SellGas;
             sellSlippagePct: Settings.SellSlippagePct;
             targets: OpendexApi.SettingsUpdatedDetailRequestSettingsTargetsItem[];
-        }
+        };
 
         export namespace Settings {
             export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

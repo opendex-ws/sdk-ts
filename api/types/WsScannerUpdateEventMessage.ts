@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `SCANNER_UPDATE` events on the v2 WebSocket.
  */
-export interface WsScannerUpdateEventMessage {
+export type WsScannerUpdateEventMessage = {
     data: OpendexApi.ScannerItemsUpdate;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsScannerUpdateEventMessage.Event;
     meta: OpendexApi.ScannerWsMeta;
-    /** Canonical scanner websocket topic. */
+    /**
+     * Canonical scanner websocket topic.
+     */
     topic: string;
-}
+};
 
 export namespace WsScannerUpdateEventMessage {
     /** Wire event name for this broadcast frame. */

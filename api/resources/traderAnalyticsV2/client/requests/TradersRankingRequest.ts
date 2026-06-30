@@ -9,7 +9,7 @@ import type * as OpendexApi from "../../../../index.js";
  *         timeRange: "ONE_DAY"
  *     }
  */
-export interface TradersRankingRequest {
+export type TradersRankingRequest = {
     chain: OpendexApi.Chain;
     timeRange: OpendexApi.WalletTimeRange;
     cursor?: string;
@@ -23,4 +23,4 @@ export interface TradersRankingRequest {
     sellCountMax?: number;
     latestSwapAgeMinutesMin?: number;
     latestSwapAgeMinutesMax?: number;
-}
+};

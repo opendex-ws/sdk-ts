@@ -10,9 +10,9 @@ import type * as OpendexApi from "../../../../index.js";
  *         tokenAddress: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface TradersTokenSwapsRequest {
+export type TradersTokenSwapsRequest = {
     chain: OpendexApi.Chain;
     walletAddress: OpendexApi.Address;
     tokenAddress: OpendexApi.Address;
     cursor?: string;
-}
+};

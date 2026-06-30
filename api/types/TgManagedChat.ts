@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TgManagedChat {
+export type TgManagedChat = {
     chatId: number;
     chatName: string;
     chatType: OpendexApi.TgChatType;
@@ -11,4 +11,4 @@ export interface TgManagedChat {
     isSuperGroup: boolean;
     pendingTask: boolean;
     photoId?: (string | null) | undefined;
-}
+};

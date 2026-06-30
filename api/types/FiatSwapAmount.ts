@@ -5,12 +5,16 @@ import type * as OpendexApi from "../index.js";
 /**
  * Amount in USD.
  */
-export interface FiatSwapAmount {
-    /** Decimal USD amount. */
+export type FiatSwapAmount = {
+    /**
+     * Decimal USD amount.
+     */
     amount: OpendexApi.StringEncodedDecimal;
-    /** Discriminator for fiat buy amounts. */
+    /**
+     * Discriminator for fiat buy amounts.
+     */
     amountType: FiatSwapAmount.AmountType;
-}
+};
 
 export namespace FiatSwapAmount {
     /** Discriminator for fiat buy amounts. */

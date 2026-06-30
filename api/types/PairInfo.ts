@@ -5,15 +5,25 @@ import type * as OpendexApi from "../index.js";
 /**
  * Primary trading pair metadata.
  */
-export interface PairInfo {
-    /** On-chain pair/pool contract address. */
+export type PairInfo = {
+    /**
+     * On-chain pair/pool contract address.
+     */
     address: OpendexApi.Address;
-    /** Blockchain where the pair is deployed. */
+    /**
+     * Blockchain where the pair is deployed.
+     */
     chain: OpendexApi.Chain;
-    /** Pair creation timestamp in seconds since Unix epoch. */
+    /**
+     * Pair creation timestamp in seconds since Unix epoch.
+     */
     createdAt: number;
-    /** DEX platform identifier (e.g. Raydium, Uniswap, PumpFun). */
+    /**
+     * DEX platform identifier (e.g. Raydium, Uniswap, PumpFun).
+     */
     platform: OpendexApi.DexFilter;
-    /** Router or AMM program address that created the pair. */
+    /**
+     * Router or AMM program address that created the pair.
+     */
     router: OpendexApi.Address;
-}
+};

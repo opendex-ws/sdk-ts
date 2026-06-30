@@ -3,11 +3,11 @@
 /**
  * Reports a WebSocket control-message error.
  */
-export interface WsErrorControl {
+export type WsErrorControl = {
     message: string;
     requestId?: string | undefined;
     type: WsErrorControl.Type;
-}
+};
 
 export namespace WsErrorControl {
     export const Type = {

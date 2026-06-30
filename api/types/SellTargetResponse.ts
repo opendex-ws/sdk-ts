@@ -5,18 +5,26 @@ import type * as OpendexApi from "../index.js";
 /**
  * Read-only representation of a single sell target within a position.
  */
-export interface SellTargetResponse {
-    /** Unique sell-target identifier. */
+export type SellTargetResponse = {
+    /**
+     * Unique sell-target identifier.
+     */
     id: string;
     isStoploss: boolean;
     multiple?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** Percentage: `50.0` = 50%, `100.0` = 100%. */
+    /**
+     * Percentage: `50.0` = 50%, `100.0` = 100%.
+     */
     percentToSell: OpendexApi.StringEncodedDecimal;
     sellAtMarketcap?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellAtPercent?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellAtUsd?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** The type of sell target (multiple, percentage, marketcap, or USD). */
+    /**
+     * The type of sell target (multiple, percentage, marketcap, or USD).
+     */
     sellTargetType: OpendexApi.PgSellTargetType;
-    /** Current execution status of this sell target. */
+    /**
+     * Current execution status of this sell target.
+     */
     status: OpendexApi.SellTargetStatus;
-}
+};

@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedProfileResponse {
+export type PaginatedProfileResponse = {
     data: OpendexApi.ProfileResponse[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

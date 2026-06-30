@@ -3,12 +3,12 @@
 /**
  * Complete a Telegram QR login session with the cloud password.
  */
-export interface WsTgQrLoginCompleteCommand {
+export type WsTgQrLoginCompleteCommand = {
     action: WsTgQrLoginCompleteCommand.Action;
     password: string;
     sessionId: string;
     type: WsTgQrLoginCompleteCommand.Type;
-}
+};
 
 export namespace WsTgQrLoginCompleteCommand {
     export const Action = {

@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface AbortExecutionDetail {
+export type AbortExecutionDetail = {
     mode: OpendexApi.PendingCancelMode;
     swapId?: (OpendexApi.SwapId | null) | undefined;
-}
+};

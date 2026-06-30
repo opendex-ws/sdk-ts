@@ -6,7 +6,9 @@
  *         code: "code"
  *     }
  */
-export interface ReferralResolveCodeRequest {
-    /** The referral code to resolve (username or short UUID). */
+export type ReferralResolveCodeRequest = {
+    /**
+     * The referral code to resolve (username or short UUID).
+     */
     code: string;
-}
+};

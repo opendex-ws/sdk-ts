@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `WATCHLIST_CALL` events on the v2 WebSocket.
  */
-export interface WsWatchlistCallEventMessage {
+export type WsWatchlistCallEventMessage = {
     data: OpendexApi.WatchlistCallItem;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsWatchlistCallEventMessage.Event;
     meta: OpendexApi.WatchlistCallMeta;
-    /** Watchlist topic on the emitted broadcast frame. */
+    /**
+     * Watchlist topic on the emitted broadcast frame.
+     */
     topic: WsWatchlistCallEventMessage.Topic;
-}
+};
 
 export namespace WsWatchlistCallEventMessage {
     /** Wire event name for this broadcast frame. */

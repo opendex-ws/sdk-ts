@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CancelExecutionDetail {
+export type CancelExecutionDetail = {
     mode: OpendexApi.TrackingCancelMode;
-}
+};

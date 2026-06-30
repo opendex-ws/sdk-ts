@@ -6,7 +6,9 @@
  *         code: "code"
  *     }
  */
-export interface SetReferrerRequest {
-    /** The referrer's referral code (username or short UUID). */
+export type SetReferrerRequest = {
+    /**
+     * The referrer's referral code (username or short UUID).
+     */
     code: string;
-}
+};

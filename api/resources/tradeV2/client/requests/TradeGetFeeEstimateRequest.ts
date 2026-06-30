@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         type: "LOW"
  *     }
  */
-export interface TradeGetFeeEstimateRequest {
-    /** Target blockchain */
+export type TradeGetFeeEstimateRequest = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Gas price strategy to estimate fees for. */
+    /**
+     * Gas price strategy to estimate fees for.
+     */
     type: OpendexApi.GasPriceType;
-}
+};

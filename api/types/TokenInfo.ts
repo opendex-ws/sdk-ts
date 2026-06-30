@@ -5,6 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Core token metadata.
  */
-export interface TokenInfo extends OpendexApi.Token {
+export type TokenInfo = OpendexApi.Token & {
     devAddress?: (OpendexApi.Address | null) | undefined;
-}
+};

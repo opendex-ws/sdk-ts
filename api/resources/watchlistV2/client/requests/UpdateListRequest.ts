@@ -12,8 +12,10 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface UpdateListRequest {
-    /** Saved list id (UserList.id) */
+export type UpdateListRequest = {
+    /**
+     * Saved list id (UserList.id)
+     */
     listId: string;
     body: OpendexApi.CreateListSourceRequest;
-}
+};

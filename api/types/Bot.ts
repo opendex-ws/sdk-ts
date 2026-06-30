@@ -2,43 +2,41 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface Bot {
+export type Bot = {
     chainConfigs: Record<string, Bot.ChainConfigs.Value>;
     createdAt: Bot.CreatedAt;
     id: string;
     source: OpendexApi.BotSource;
     stats: OpendexApi.BotStats;
     status: Bot.Status;
-}
+};
 
 export namespace Bot {
     export namespace ChainConfigs {
-        export interface Value {
+        export type Value = {
             buy: Value.Buy;
             sourceStrategy?: Value.SourceStrategy | undefined;
             trade: Value.Trade;
             walletAddress: OpendexApi.Address;
-        }
+        };
 
         export namespace Value {
-            export interface Buy {
+            export type Buy = {
                 amount?: OpendexApi.BotChainConfigsValueBuyAmount | undefined;
                 strategy: OpendexApi.BotChainConfigsValueBuyStrategy;
-            }
-
-            export interface SourceStrategy {
+            };
+            export type SourceStrategy = {
                 buy?: OpendexApi.BotChainConfigsValueSourceStrategyBuy | undefined;
                 sell?: OpendexApi.BotChainConfigsValueSourceStrategySell | undefined;
-            }
-
-            export interface Trade {
+            };
+            export type Trade = {
                 antiMev: boolean;
                 buyGas: Trade.BuyGas;
                 buySlippagePct: Trade.BuySlippagePct;
                 sellGas: Trade.SellGas;
                 sellSlippagePct: Trade.SellSlippagePct;
                 targets: OpendexApi.BotChainConfigsValueTradeTargetsItem[];
-            }
+            };
 
             export namespace Trade {
                 export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
@@ -49,14 +47,17 @@ export namespace Bot {
         }
     }
 
-    export interface CreatedAt {
-        /** Age in seconds at serialization time. */
+    export type CreatedAt = {
+        /**
+         * Age in seconds at serialization time.
+         */
         ageSeconds: number;
         timestamp: number;
-        /** ISO 8601 timestamp string. */
+        /**
+         * ISO 8601 timestamp string.
+         */
         timestampStr: string;
-    }
-
+    };
     export const Status = {
         Active: "ACTIVE",
         Paused: "PAUSED",

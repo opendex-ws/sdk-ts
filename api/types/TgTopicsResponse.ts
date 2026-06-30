@@ -5,6 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full list of forum topics for a chat (live relay enumeration; not paginated).
  */
-export interface TgTopicsResponse {
+export type TgTopicsResponse = {
     topics: OpendexApi.TgTopicEntry[];
-}
+};

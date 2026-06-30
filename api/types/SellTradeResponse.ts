@@ -2,24 +2,30 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface SellTradeResponse {
+export type SellTradeResponse = {
     execution: OpendexApi.SellExecution;
     trade: SellTradeResponse.Trade;
-}
+};
 
 export namespace SellTradeResponse {
-    export interface Trade {
+    export type Trade = {
         activeTargets: Trade.ActiveTargets.Item[];
         automation: Trade.Automation;
         avgEntryMcap: Trade.AvgEntryMcap;
         avgEntryPrice: Trade.AvgEntryPrice;
-        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        /**
+         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         */
         bestPairAddress?: string | undefined;
         chain: Trade.Chain;
-        /** Age in seconds at serialization time. */
+        /**
+         * Age in seconds at serialization time.
+         */
         createdAtAgeSeconds: number;
         createdAtTimestamp: number;
-        /** ISO 8601 timestamp string. */
+        /**
+         * ISO 8601 timestamp string.
+         */
         createdAtTimestampStr: string;
         currentMcap: Trade.CurrentMcap;
         currentPrice: Trade.CurrentPrice;
@@ -31,7 +37,9 @@ export namespace SellTradeResponse {
         settings: Trade.Settings;
         status: Trade.Status;
         swaps: Trade.Swaps.Item[];
-        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        /**
+         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         */
         tokenAddress: string;
         tokenDecimals: number;
         tokenName: string;
@@ -41,25 +49,29 @@ export namespace SellTradeResponse {
         totalFees: Trade.TotalFees;
         totalSold: Trade.TotalSold;
         totalSupply: number;
-        /** Age in seconds at serialization time. */
+        /**
+         * Age in seconds at serialization time.
+         */
         updatedAtAgeSeconds: number;
         updatedAtTimestamp: number;
-        /** ISO 8601 timestamp string. */
+        /**
+         * ISO 8601 timestamp string.
+         */
         updatedAtTimestampStr: string;
-    }
+    };
 
     export namespace Trade {
         export type ActiveTargets = ActiveTargets.Item[];
 
         export namespace ActiveTargets {
-            export interface Item {
+            export type Item = {
                 id: string;
                 kind: Item.Kind;
                 mode?: Item.Mode | undefined;
                 sellPct: number;
                 status: Item.Status;
                 trigger: OpendexApi.TradeTargetTrigger;
-            }
+            };
 
             export namespace Item {
                 export const Kind = {
@@ -80,33 +92,46 @@ export namespace SellTradeResponse {
             }
         }
 
-        export interface Automation {
+        export type Automation = {
             botIds: string[];
             hasBot: boolean;
-        }
-
-        export interface AvgEntryMcap {
-            /** Native/quote-token value. */
+        };
+        export type AvgEntryMcap = {
+            /**
+             * Native/quote-token value.
+             */
             native: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             nativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             usd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             usdStr: string;
-        }
-
-        export interface AvgEntryPrice {
-            /** Native/quote-token value. */
+        };
+        export type AvgEntryPrice = {
+            /**
+             * Native/quote-token value.
+             */
             native: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             nativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             usd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             usdStr: string;
-        }
-
+        };
         export const Chain = {
             Eth: "ETH",
             Sol: "SOL",
@@ -114,44 +139,64 @@ export namespace SellTradeResponse {
             Bsc: "BSC",
         } as const;
         export type Chain = (typeof Chain)[keyof typeof Chain];
-
-        export interface CurrentMcap {
-            /** Native/quote-token value. */
+        export type CurrentMcap = {
+            /**
+             * Native/quote-token value.
+             */
             native: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             nativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             usd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             usdStr: string;
-        }
-
-        export interface CurrentPrice {
-            /** Native/quote-token value. */
+        };
+        export type CurrentPrice = {
+            /**
+             * Native/quote-token value.
+             */
             native: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             nativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             usd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             usdStr: string;
-        }
-
-        export interface CurrentValue {
-            /** Native/quote-token value. */
+        };
+        export type CurrentValue = {
+            /**
+             * Native/quote-token value.
+             */
             native: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             nativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             usd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             usdStr: string;
-        }
-
+        };
         export type MetTargets = MetTargets.Item[];
 
         export namespace MetTargets {
-            export interface Item {
+            export type Item = {
                 id: string;
                 kind: Item.Kind;
                 metAt: Item.MetAt;
@@ -160,7 +205,7 @@ export namespace SellTradeResponse {
                 status: Item.Status;
                 swapIds: number[];
                 trigger: OpendexApi.TradeTargetTrigger;
-            }
+            };
 
             export namespace Item {
                 export const Kind = {
@@ -168,15 +213,17 @@ export namespace SellTradeResponse {
                     StopLoss: "STOP_LOSS",
                 } as const;
                 export type Kind = (typeof Kind)[keyof typeof Kind];
-
-                export interface MetAt {
-                    /** Age in seconds at serialization time. */
+                export type MetAt = {
+                    /**
+                     * Age in seconds at serialization time.
+                     */
                     ageSeconds: number;
                     timestamp: number;
-                    /** ISO 8601 timestamp string. */
+                    /**
+                     * ISO 8601 timestamp string.
+                     */
                     timestampStr: string;
-                }
-
+                };
                 export const Mode = {
                     Normal: "NORMAL",
                     Trailing: "TRAILING",
@@ -203,21 +250,20 @@ export namespace SellTradeResponse {
                   };
         }
 
-        export interface Pnl {
+        export type Pnl = {
             multiplier: OpendexApi.Multiplier;
             native: OpendexApi.DecimalNumber;
             pct: OpendexApi.ChangePercent;
             usd: OpendexApi.DecimalNumber;
-        }
-
-        export interface Settings {
+        };
+        export type Settings = {
             antiMev: boolean;
             buyGas: Settings.BuyGas;
             buySlippagePct: Settings.BuySlippagePct;
             sellGas: Settings.SellGas;
             sellSlippagePct: Settings.SellSlippagePct;
             targets: OpendexApi.SellTradeResponseTradeSettingsTargetsItem[];
-        }
+        };
 
         export namespace Settings {
             export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
@@ -244,27 +290,33 @@ export namespace SellTradeResponse {
                   };
         }
 
-        export interface TotalBought {
+        export type TotalBought = {
             native: OpendexApi.DecimalNumber;
             tokens: OpendexApi.DecimalNumber;
             usd: OpendexApi.DecimalNumber;
-        }
-
-        export interface TotalFees {
-            /** Native/quote-token value. */
+        };
+        export type TotalFees = {
+            /**
+             * Native/quote-token value.
+             */
             native: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             nativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             usd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             usdStr: string;
-        }
-
-        export interface TotalSold {
+        };
+        export type TotalSold = {
             native: OpendexApi.DecimalNumber;
             tokens: OpendexApi.DecimalNumber;
             usd: OpendexApi.DecimalNumber;
-        }
+        };
     }
 }

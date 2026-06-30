@@ -5,13 +5,21 @@ import type * as OpendexApi from "../index.js";
 /**
  * Summary statistics for a single bot (autobuy or copytrade).
  */
-export interface BotStatsItem {
-    /** Unique bot identifier. */
+export type BotStatsItem = {
+    /**
+     * Unique bot identifier.
+     */
     id: string;
-    /** User-defined bot name. */
+    /**
+     * User-defined bot name.
+     */
     name: string;
-    /** Total number of trades executed by this bot. */
+    /**
+     * Total number of trades executed by this bot.
+     */
     trades: number;
-    /** Total unrealized value of open positions in USD. */
+    /**
+     * Total unrealized value of open positions in USD.
+     */
     unrealizedValueUsd: OpendexApi.StringEncodedDecimal;
-}
+};

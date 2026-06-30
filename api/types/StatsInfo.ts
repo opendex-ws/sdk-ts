@@ -2,13 +2,21 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface StatsInfo {
-    /** Rolling stats for the last 1 hour. */
+export type StatsInfo = {
+    /**
+     * Rolling stats for the last 1 hour.
+     */
     "1h": OpendexApi.TimeframeStats;
-    /** Rolling stats for the last 24 hours. */
+    /**
+     * Rolling stats for the last 24 hours.
+     */
     "24h": OpendexApi.TimeframeStats;
-    /** Rolling stats for the last 5 minutes. */
+    /**
+     * Rolling stats for the last 5 minutes.
+     */
     "5m": OpendexApi.TimeframeStats;
-    /** Rolling stats for the last 6 hours. */
+    /**
+     * Rolling stats for the last 6 hours.
+     */
     "6h": OpendexApi.TimeframeStats;
-}
+};

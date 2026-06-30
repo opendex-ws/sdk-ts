@@ -2,10 +2,10 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface MostProfitableUserListDetails {
+export type MostProfitableUserListDetails = {
     listId: string;
     listName: string;
     marketplaceId: string;
     photoId?: (string | null) | undefined;
     profit: OpendexApi.StringEncodedDecimal;
-}
+};

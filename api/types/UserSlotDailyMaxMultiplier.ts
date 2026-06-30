@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserSlotDailyMaxMultiplier {
+export type UserSlotDailyMaxMultiplier = {
     date: string;
     multiplier: OpendexApi.StringEncodedDecimal;
-}
+};

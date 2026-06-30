@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface WatchlistSourcesResponse {
+export type WatchlistSourcesResponse = {
     cursor: string;
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
     sources: OpendexApi.WatchlistSourcesResponseSourcesItem[];
-}
+};

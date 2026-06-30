@@ -9,8 +9,8 @@ import type * as OpendexApi from "../../../../index.js";
  *         address: "address"
  *     }
  */
-export interface TokenHoldersRequest {
+export type TokenHoldersRequest = {
     chain: OpendexApi.Chain;
     address: string;
     cursor?: string;
-}
+};

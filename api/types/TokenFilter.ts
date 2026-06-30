@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenFilter {
+export type TokenFilter = {
     activity?: (OpendexApi.TokenActivityFilter | null) | undefined;
     callCount?: (TokenFilter.CallCount | null) | undefined;
     holders?: (OpendexApi.TokenHolderFilter | null) | undefined;
@@ -12,11 +12,11 @@ export interface TokenFilter {
     socials?: (OpendexApi.TokenSocialFilter | null) | undefined;
     sources?: (OpendexApi.TokenSourceFilter | null) | undefined;
     tax?: (OpendexApi.TokenTaxFilter | null) | undefined;
-}
+};
 
 export namespace TokenFilter {
-    export interface CallCount {
+    export type CallCount = {
         max?: number | undefined;
         min?: number | undefined;
-    }
+    };
 }

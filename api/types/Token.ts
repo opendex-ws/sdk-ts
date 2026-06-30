@@ -2,11 +2,11 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface Token {
+export type Token = {
     address: OpendexApi.Address;
     chainId: OpendexApi.SupportedChainId;
     decimals: number;
     imageUrl?: (string | null) | undefined;
     name: string;
     symbol: string;
-}
+};

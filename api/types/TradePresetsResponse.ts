@@ -2,28 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TradePresetsResponse {
+export type TradePresetsResponse = {
     S1?: TradePresetsResponse.S1 | undefined;
     S2?: TradePresetsResponse.S2 | undefined;
     S3?: TradePresetsResponse.S3 | undefined;
-}
+};
 
 export namespace TradePresetsResponse {
-    export interface S1 {
+    export type S1 = {
         amount: OpendexApi.TradePresetsResponseS1Amount;
         settings: S1.Settings;
         strategy: OpendexApi.TradePresetsResponseS1Strategy;
-    }
+    };
 
     export namespace S1 {
-        export interface Settings {
+        export type Settings = {
             antiMev: boolean;
             buyGas: Settings.BuyGas;
             buySlippagePct: Settings.BuySlippagePct;
             sellGas: Settings.SellGas;
             sellSlippagePct: Settings.SellSlippagePct;
             targets: OpendexApi.TradePresetsResponseS1SettingsTargetsItem[];
-        }
+        };
 
         export namespace Settings {
             export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
@@ -33,21 +33,21 @@ export namespace TradePresetsResponse {
         }
     }
 
-    export interface S2 {
+    export type S2 = {
         amount: OpendexApi.TradePresetsResponseS2Amount;
         settings: S2.Settings;
         strategy: OpendexApi.TradePresetsResponseS2Strategy;
-    }
+    };
 
     export namespace S2 {
-        export interface Settings {
+        export type Settings = {
             antiMev: boolean;
             buyGas: Settings.BuyGas;
             buySlippagePct: Settings.BuySlippagePct;
             sellGas: Settings.SellGas;
             sellSlippagePct: Settings.SellSlippagePct;
             targets: OpendexApi.TradePresetsResponseS2SettingsTargetsItem[];
-        }
+        };
 
         export namespace Settings {
             export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
@@ -57,21 +57,21 @@ export namespace TradePresetsResponse {
         }
     }
 
-    export interface S3 {
+    export type S3 = {
         amount: OpendexApi.TradePresetsResponseS3Amount;
         settings: S3.Settings;
         strategy: OpendexApi.TradePresetsResponseS3Strategy;
-    }
+    };
 
     export namespace S3 {
-        export interface Settings {
+        export type Settings = {
             antiMev: boolean;
             buyGas: Settings.BuyGas;
             buySlippagePct: Settings.BuySlippagePct;
             sellGas: Settings.SellGas;
             sellSlippagePct: Settings.SellSlippagePct;
             targets: OpendexApi.TradePresetsResponseS3SettingsTargetsItem[];
-        }
+        };
 
         export namespace Settings {
             export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

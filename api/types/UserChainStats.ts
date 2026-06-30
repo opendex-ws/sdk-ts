@@ -3,8 +3,10 @@
 /**
  * Trade statistics for a single blockchain.
  */
-export interface UserChainStats {
-    /** Cumulative cost basis in USD. */
+export type UserChainStats = {
+    /**
+     * Cumulative cost basis in USD.
+     */
     boughtUsd: number;
     /**
      * Cumulative cost basis in USD.
@@ -12,9 +14,13 @@ export interface UserChainStats {
      * Exact string representation of this decimal field.
      */
     boughtUsdStr: string;
-    /** Number of unprofitable trades. */
+    /**
+     * Number of unprofitable trades.
+     */
     losses: number;
-    /** Cumulative revenue (return minus cost) in USD. */
+    /**
+     * Cumulative revenue (return minus cost) in USD.
+     */
     profitUsd: number;
     /**
      * Cumulative revenue (return minus cost) in USD.
@@ -22,7 +28,9 @@ export interface UserChainStats {
      * Exact string representation of this decimal field.
      */
     profitUsdStr: string;
-    /** Cumulative return value in USD. */
+    /**
+     * Cumulative return value in USD.
+     */
     soldUsd: number;
     /**
      * Cumulative return value in USD.
@@ -30,8 +38,12 @@ export interface UserChainStats {
      * Exact string representation of this decimal field.
      */
     soldUsdStr: string;
-    /** Total number of closed trades on this chain. */
+    /**
+     * Total number of closed trades on this chain.
+     */
     trades: number;
-    /** Number of profitable trades. */
+    /**
+     * Number of profitable trades.
+     */
     wins: number;
-}
+};

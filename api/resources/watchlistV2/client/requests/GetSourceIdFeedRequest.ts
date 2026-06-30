@@ -15,31 +15,57 @@ import type * as OpendexApi from "../../../../index.js";
  *         maxMarketcap: "1234567890.123456789"
  *     }
  */
-export interface GetSourceIdFeedRequest {
-    /** Source family: callers, tg, lists, wallets */
+export type GetSourceIdFeedRequest = {
+    /**
+     * Source family: callers, tg, lists, wallets
+     */
     source: string;
-    /** Source id (caller id, TG filter UUID, wallet-source UUID) */
+    /**
+     * Source id (caller id, TG filter UUID, wallet-source UUID)
+     */
     id: string;
-    /** Filter by a specific caller identifier. */
+    /**
+     * Filter by a specific caller identifier.
+     */
     callerId?: string;
-    /** Minimum current token price in USD. */
+    /**
+     * Minimum current token price in USD.
+     */
     minPrice?: OpendexApi.StringEncodedDecimal;
-    /** Maximum current token price in USD. */
+    /**
+     * Maximum current token price in USD.
+     */
     maxPrice?: OpendexApi.StringEncodedDecimal;
-    /** Minimum ATH market-cap multiplier relative to initial market cap. */
+    /**
+     * Minimum ATH market-cap multiplier relative to initial market cap.
+     */
     minMultiplier?: OpendexApi.StringEncodedDecimal;
-    /** Maximum ATH market-cap multiplier relative to initial market cap. */
+    /**
+     * Maximum ATH market-cap multiplier relative to initial market cap.
+     */
     maxMultiplier?: OpendexApi.StringEncodedDecimal;
-    /** Minimum market cap in USD. */
+    /**
+     * Minimum market cap in USD.
+     */
     minMarketcap?: OpendexApi.StringEncodedDecimal;
-    /** Maximum market cap in USD. */
+    /**
+     * Maximum market cap in USD.
+     */
     maxMarketcap?: OpendexApi.StringEncodedDecimal;
-    /** Filter by supported chain names. */
+    /**
+     * Filter by supported chain names.
+     */
     chains?: OpendexApi.Chain | OpendexApi.Chain[];
-    /** Maximum number of results to return. */
+    /**
+     * Maximum number of results to return.
+     */
     limit?: number;
-    /** Opaque cursor for pagination. */
+    /**
+     * Opaque cursor for pagination.
+     */
     cursor?: string;
-    /** Filter by swap direction (buy or sell). */
+    /**
+     * Filter by swap direction (buy or sell).
+     */
     swapType?: OpendexApi.SwapType;
-}
+};

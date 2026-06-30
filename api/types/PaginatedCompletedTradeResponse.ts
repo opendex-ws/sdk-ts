@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedCompletedTradeResponse {
+export type PaginatedCompletedTradeResponse = {
     data: OpendexApi.CompletedTrade[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

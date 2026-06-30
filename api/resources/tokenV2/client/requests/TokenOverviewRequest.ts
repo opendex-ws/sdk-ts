@@ -9,7 +9,7 @@ import type * as OpendexApi from "../../../../index.js";
  *         address: "address"
  *     }
  */
-export interface TokenOverviewRequest {
+export type TokenOverviewRequest = {
     chain: OpendexApi.Chain;
     address: string;
-}
+};

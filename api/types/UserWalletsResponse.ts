@@ -2,47 +2,55 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserWalletsResponse {
+export type UserWalletsResponse = {
     appWallets: Record<string, UserWalletsResponse.AppWallets.Value>;
     connectedWallets: UserWalletsResponse.ConnectedWallets.Item[];
     totalAssetsUsd: number;
-}
+};
 
 export namespace UserWalletsResponse {
     export namespace AppWallets {
-        export interface Value {
+        export type Value = {
             address: OpendexApi.Address;
             assets: Value.Assets.Item[];
             totalValueUsd: number;
-        }
+        };
 
         export namespace Value {
             export type Assets = Assets.Item[];
 
             export namespace Assets {
-                export interface Item {
+                export type Item = {
                     isNative: boolean;
                     priceUsd: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     priceUsdStr: string;
                     token: Item.Token;
                     tokensBalance: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     tokensBalanceStr: string;
                     valueUsd: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     valueUsdStr: string;
-                }
+                };
 
                 export namespace Item {
-                    export interface Token {
-                        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                    export type Token = {
+                        /**
+                         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                         */
                         address: string;
                         chain: Token.Chain;
                         decimals: number;
                         name: string;
                         symbol: string;
-                    }
+                    };
 
                     export namespace Token {
                         export const Chain = {
@@ -61,40 +69,48 @@ export namespace UserWalletsResponse {
     export type ConnectedWallets = ConnectedWallets.Item[];
 
     export namespace ConnectedWallets {
-        export interface Item {
+        export type Item = {
             address: OpendexApi.Address;
             assets: Item.Assets.Item[];
             chain: Item.Chain;
             totalValueUsd: number;
-        }
+        };
 
         export namespace Item {
             export type Assets = Assets.Item[];
 
             export namespace Assets {
-                export interface Item {
+                export type Item = {
                     isNative: boolean;
                     priceUsd: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     priceUsdStr: string;
                     token: Item.Token;
                     tokensBalance: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     tokensBalanceStr: string;
                     valueUsd: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     valueUsdStr: string;
-                }
+                };
 
                 export namespace Item {
-                    export interface Token {
-                        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                    export type Token = {
+                        /**
+                         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                         */
                         address: string;
                         chain: Token.Chain;
                         decimals: number;
                         name: string;
                         symbol: string;
-                    }
+                    };
 
                     export namespace Token {
                         export const Chain = {

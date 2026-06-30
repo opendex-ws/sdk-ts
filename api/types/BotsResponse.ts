@@ -2,54 +2,52 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface BotsResponse {
+export type BotsResponse = {
     bots: BotsResponse.Bots.Item[];
     cursor: string;
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
-}
+};
 
 export namespace BotsResponse {
     export type Bots = Bots.Item[];
 
     export namespace Bots {
-        export interface Item {
+        export type Item = {
             chainConfigs: Record<string, Item.ChainConfigs.Value>;
             createdAt: Item.CreatedAt;
             id: string;
             source: OpendexApi.BotsResponseBotsItemSource;
             stats: Item.Stats;
             status: Item.Status;
-        }
+        };
 
         export namespace Item {
             export namespace ChainConfigs {
-                export interface Value {
+                export type Value = {
                     buy: Value.Buy;
                     sourceStrategy?: Value.SourceStrategy | undefined;
                     trade: Value.Trade;
                     walletAddress: OpendexApi.Address;
-                }
+                };
 
                 export namespace Value {
-                    export interface Buy {
+                    export type Buy = {
                         amount?: OpendexApi.BotsResponseBotsItemChainConfigsValueBuyAmount | undefined;
                         strategy: OpendexApi.BotsResponseBotsItemChainConfigsValueBuyStrategy;
-                    }
-
-                    export interface SourceStrategy {
+                    };
+                    export type SourceStrategy = {
                         buy?: OpendexApi.BotsResponseBotsItemChainConfigsValueSourceStrategyBuy | undefined;
                         sell?: OpendexApi.BotsResponseBotsItemChainConfigsValueSourceStrategySell | undefined;
-                    }
-
-                    export interface Trade {
+                    };
+                    export type Trade = {
                         antiMev: boolean;
                         buyGas: Trade.BuyGas;
                         buySlippagePct: Trade.BuySlippagePct;
                         sellGas: Trade.SellGas;
                         sellSlippagePct: Trade.SellSlippagePct;
                         targets: OpendexApi.BotsResponseBotsItemChainConfigsValueTradeTargetsItem[];
-                    }
+                    };
 
                     export namespace Trade {
                         export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
@@ -60,15 +58,18 @@ export namespace BotsResponse {
                 }
             }
 
-            export interface CreatedAt {
-                /** Age in seconds at serialization time. */
+            export type CreatedAt = {
+                /**
+                 * Age in seconds at serialization time.
+                 */
                 ageSeconds: number;
                 timestamp: number;
-                /** ISO 8601 timestamp string. */
+                /**
+                 * ISO 8601 timestamp string.
+                 */
                 timestampStr: string;
-            }
-
-            export interface Stats {
+            };
+            export type Stats = {
                 boughtUsd: number;
                 feesUsd: number;
                 losses: number;
@@ -76,8 +77,7 @@ export namespace BotsResponse {
                 soldUsd: number;
                 trades: number;
                 wins: number;
-            }
-
+            };
             export const Status = {
                 Active: "ACTIVE",
                 Paused: "PAUSED",

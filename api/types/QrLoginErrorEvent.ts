@@ -3,11 +3,11 @@
 /**
  * Telegram QR login failed with a relay or validation error.
  */
-export interface QrLoginErrorEvent {
+export type QrLoginErrorEvent = {
     errorMessage: string;
     eventType: QrLoginErrorEvent.EventType;
     sessionId: string;
-}
+};
 
 export namespace QrLoginErrorEvent {
     export const EventType = {

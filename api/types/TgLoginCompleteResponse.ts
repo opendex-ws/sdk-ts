@@ -5,6 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Response from completing a Telegram login.
  */
-export interface TgLoginCompleteResponse {
+export type TgLoginCompleteResponse = {
     message: OpendexApi.TgLoginStatus;
-}
+};

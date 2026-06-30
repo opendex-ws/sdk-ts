@@ -3,10 +3,10 @@
 /**
  * Clear authentication for the WebSocket connection.
  */
-export interface WsUnauthCommand {
+export type WsUnauthCommand = {
     requestId?: string | undefined;
     type: WsUnauthCommand.Type;
-}
+};
 
 export namespace WsUnauthCommand {
     export const Type = {

@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenMultiQuery {
+export type TokenMultiQuery = {
     lookup?: OpendexApi.TokenMultiLookupKey[] | undefined;
-}
+};

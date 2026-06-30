@@ -3,6 +3,6 @@
 /**
  * Response from deleting a saved list source.
  */
-export interface DeleteListResponse {
+export type DeleteListResponse = {
     id: string;
-}
+};

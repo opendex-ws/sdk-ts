@@ -2,12 +2,18 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface WalletPageResponse {
-    /** Fee rates for all supported chains. */
+export type WalletPageResponse = {
+    /**
+     * Fee rates for all supported chains.
+     */
     feeRates?: (OpendexApi.ChainFeeRateResponse[] | null) | undefined;
-    /** JWT token. Present only in the login (`POST`) response. */
+    /**
+     * JWT token. Present only in the login (`POST`) response.
+     */
     token?: (string | null) | undefined;
-    /** Sum of `totalValueUsd` across all wallet slots. */
+    /**
+     * Sum of `totalValueUsd` across all wallet slots.
+     */
     totalValueUsd: OpendexApi.StringEncodedDecimal;
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
     /**
@@ -15,4 +21,4 @@ export interface WalletPageResponse {
      * Merges current `FeeBalance` entries with legacy `Fee` aggregates.
      */
     withdrawDestinations: OpendexApi.WithdrawDestination[];
-}
+};

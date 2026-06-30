@@ -5,13 +5,17 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `PEG_PRICES` events on the v2 WebSocket.
  */
-export interface WsBroadcastPegPricesEvent {
+export type WsBroadcastPegPricesEvent = {
     data: OpendexApi.NativePricesResponse;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsBroadcastPegPricesEvent.Event;
-    /** Peg-price broadcast topic. */
+    /**
+     * Peg-price broadcast topic.
+     */
     topic: WsBroadcastPegPricesEvent.Topic;
-}
+};
 
 export namespace WsBroadcastPegPricesEvent {
     /** Wire event name for this broadcast frame. */

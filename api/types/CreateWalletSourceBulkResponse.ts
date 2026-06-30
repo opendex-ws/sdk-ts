@@ -2,23 +2,23 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CreateWalletSourceBulkResponse {
+export type CreateWalletSourceBulkResponse = {
     results: CreateWalletSourceBulkResponse.Results.Item[];
     wallets: CreateWalletSourceBulkResponse.Wallets.Item[];
-}
+};
 
 export namespace CreateWalletSourceBulkResponse {
     export type Results = Results.Item[];
 
     export namespace Results {
-        export interface Item {
+        export type Item = {
             inputIndex: number;
             normalizedWalletAddress?: string | undefined;
             reason?: string | undefined;
             status: Item.Status;
             wallet?: Item.Wallet | undefined;
             walletAddress: string;
-        }
+        };
 
         export namespace Item {
             export const Status = {
@@ -29,14 +29,13 @@ export namespace CreateWalletSourceBulkResponse {
                 Failed: "FAILED",
             } as const;
             export type Status = (typeof Status)[keyof typeof Status];
-
-            export interface Wallet {
+            export type Wallet = {
                 chain: Wallet.Chain;
                 id: string;
                 name: string;
                 photoId?: string | undefined;
                 walletAddress: OpendexApi.Address;
-            }
+            };
 
             export namespace Wallet {
                 export const Chain = {
@@ -53,13 +52,13 @@ export namespace CreateWalletSourceBulkResponse {
     export type Wallets = Wallets.Item[];
 
     export namespace Wallets {
-        export interface Item {
+        export type Item = {
             chain: Item.Chain;
             id: string;
             name: string;
             photoId?: string | undefined;
             walletAddress: OpendexApi.Address;
-        }
+        };
 
         export namespace Item {
             export const Chain = {

@@ -3,23 +3,35 @@
 /**
  * A built-in (platform-curated) caller with aggregated trading performance stats.
  */
-export interface BuiltinCaller {
+export type BuiltinCaller = {
     /**
      * The caller identifier. Use this value in `tokenFilter.sources.callers` when creating
      * a Watchlist list via `POST /v2/watchlist/manage/lists/create`, or as a `/v2/bots`
      * source ref with `type: CALLER`.
      */
     callerId: string;
-    /** Number of losing calls. */
+    /**
+     * Number of losing calls.
+     */
     losses: number;
-    /** Display name of the caller. */
+    /**
+     * Display name of the caller.
+     */
     name: string;
-    /** Telegram photo file ID for the caller's avatar, if available. */
+    /**
+     * Telegram photo file ID for the caller's avatar, if available.
+     */
     photoId?: (string | null) | undefined;
-    /** Total number of token calls made by this caller. */
+    /**
+     * Total number of token calls made by this caller.
+     */
     totalCalls: number;
-    /** Win rate as a decimal percentage (e.g. 65.50 means 65.50%). */
+    /**
+     * Win rate as a decimal percentage (e.g. 65.50 means 65.50%).
+     */
     winRate: number;
-    /** Number of winning calls. */
+    /**
+     * Number of winning calls.
+     */
     wins: number;
-}
+};

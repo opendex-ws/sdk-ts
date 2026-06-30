@@ -2,11 +2,11 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CancelExecution {
+export type CancelExecution = {
     action: CancelExecution.Action;
     detail: OpendexApi.CancelExecutionDetail;
     swapIds: OpendexApi.SwapId[];
-}
+};
 
 export namespace CancelExecution {
     export const Action = {

@@ -2,15 +2,15 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenMarketLaunchPad {
+export type TokenMarketLaunchPad = {
     bondingCurve: OpendexApi.TokenMarketLaunchPadBondingCurve;
     pumpfun?: TokenMarketLaunchPad.Pumpfun | undefined;
-}
+};
 
 export namespace TokenMarketLaunchPad {
-    export interface Pumpfun {
+    export type Pumpfun = {
         cashbackPct: number;
         isAgent: boolean;
         isMayhem: boolean;
-    }
+    };
 }

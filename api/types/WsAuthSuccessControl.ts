@@ -3,10 +3,10 @@
 /**
  * Confirms that authentication succeeded.
  */
-export interface WsAuthSuccessControl {
+export type WsAuthSuccessControl = {
     type: WsAuthSuccessControl.Type;
     userId: string;
-}
+};
 
 export namespace WsAuthSuccessControl {
     export const Type = {

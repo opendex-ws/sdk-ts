@@ -2,13 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TargetMetDetail {
+export type TargetMetDetail = {
     swapIds: number[];
     target: TargetMetDetail.Target;
-}
+};
 
 export namespace TargetMetDetail {
-    export interface Target {
+    export type Target = {
         id: string;
         kind: Target.Kind;
         metAt: Target.MetAt;
@@ -17,7 +17,7 @@ export namespace TargetMetDetail {
         status: Target.Status;
         swapIds: number[];
         trigger: OpendexApi.TradeTargetTrigger;
-    }
+    };
 
     export namespace Target {
         export const Kind = {
@@ -25,15 +25,17 @@ export namespace TargetMetDetail {
             StopLoss: "STOP_LOSS",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
-
-        export interface MetAt {
-            /** Age in seconds at serialization time. */
+        export type MetAt = {
+            /**
+             * Age in seconds at serialization time.
+             */
             ageSeconds: number;
             timestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             timestampStr: string;
-        }
-
+        };
         export const Mode = {
             Normal: "NORMAL",
             Trailing: "TRAILING",

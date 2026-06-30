@@ -9,11 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         token: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface BotsGetActiveTradesRequest {
-    /** Bot id */
+export type BotsGetActiveTradesRequest = {
+    /**
+     * Bot id
+     */
     id: string;
     limit?: number;
     cursor?: string;
     token?: OpendexApi.Address;
     chain?: OpendexApi.Chain;
-}
+};

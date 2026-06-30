@@ -3,20 +3,26 @@
 /**
  * Aggregated trade statistics grouped by chain plus recent swap activity.
  */
-export interface UserStats {
-    /** Per-chain trade statistics. */
+export type UserStats = {
+    /**
+     * Per-chain trade statistics.
+     */
     chains: Record<string, UserStats.Chains.Value>;
-    /** Most recent confirmed swaps (up to 50). */
+    /**
+     * Most recent confirmed swaps (up to 50).
+     */
     recentSwaps: UserStats.RecentSwaps.Item[];
-}
+};
 
 export namespace UserStats {
     export namespace Chains {
         /**
          * Trade statistics for a single blockchain.
          */
-        export interface Value {
-            /** Cumulative cost basis in USD. */
+        export type Value = {
+            /**
+             * Cumulative cost basis in USD.
+             */
             boughtUsd: number;
             /**
              * Cumulative cost basis in USD.
@@ -24,9 +30,13 @@ export namespace UserStats {
              * Exact string representation of this decimal field.
              */
             boughtUsdStr: string;
-            /** Number of unprofitable trades. */
+            /**
+             * Number of unprofitable trades.
+             */
             losses: number;
-            /** Cumulative revenue (return minus cost) in USD. */
+            /**
+             * Cumulative revenue (return minus cost) in USD.
+             */
             profitUsd: number;
             /**
              * Cumulative revenue (return minus cost) in USD.
@@ -34,7 +44,9 @@ export namespace UserStats {
              * Exact string representation of this decimal field.
              */
             profitUsdStr: string;
-            /** Cumulative return value in USD. */
+            /**
+             * Cumulative return value in USD.
+             */
             soldUsd: number;
             /**
              * Cumulative return value in USD.
@@ -42,52 +54,86 @@ export namespace UserStats {
              * Exact string representation of this decimal field.
              */
             soldUsdStr: string;
-            /** Total number of closed trades on this chain. */
+            /**
+             * Total number of closed trades on this chain.
+             */
             trades: number;
-            /** Number of profitable trades. */
+            /**
+             * Number of profitable trades.
+             */
             wins: number;
-        }
+        };
     }
 
     export type RecentSwaps = RecentSwaps.Item[];
 
     export namespace RecentSwaps {
-        export interface Item {
-            /** Age in seconds at serialization time. */
+        export type Item = {
+            /**
+             * Age in seconds at serialization time.
+             */
             ageSeconds: number;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             amountNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             amountNativeStr: string;
             amountToken: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             amountTokenStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             amountUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             amountUsdStr: string;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             marketCapNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             marketCapNativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             marketCapUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             marketCapUsdStr: string;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             priceNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             priceNativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             priceUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             priceUsdStr: string;
             side: Item.Side;
             timestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             timestampStr: string;
             token: Item.Token;
-        }
+        };
 
         export namespace Item {
             export const Side = {
@@ -95,18 +141,21 @@ export namespace UserStats {
                 Sell: "SELL",
             } as const;
             export type Side = (typeof Side)[keyof typeof Side];
-
-            export interface Token {
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            export type Token = {
+                /**
+                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                 */
                 address: string;
                 chain: Token.Chain;
                 decimals: number;
                 name: string;
                 symbol: string;
                 tokenSupply: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 tokenSupplyStr: string;
-            }
+            };
 
             export namespace Token {
                 export const Chain = {

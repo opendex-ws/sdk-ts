@@ -5,12 +5,16 @@ import type * as OpendexApi from "../index.js";
 /**
  * Amount in the chain's native token.
  */
-export interface NativeSwapAmount {
-    /** Raw on-chain integer in the chain's smallest unit. */
+export type NativeSwapAmount = {
+    /**
+     * Raw on-chain integer in the chain's smallest unit.
+     */
     amount: OpendexApi.StringEncodedInt;
-    /** Discriminator for native-token buy amounts. */
+    /**
+     * Discriminator for native-token buy amounts.
+     */
     amountType: NativeSwapAmount.AmountType;
-}
+};
 
 export namespace NativeSwapAmount {
     /** Discriminator for native-token buy amounts. */

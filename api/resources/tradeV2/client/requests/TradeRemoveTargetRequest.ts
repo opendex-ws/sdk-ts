@@ -10,11 +10,17 @@ import type * as OpendexApi from "../../../../index.js";
  *         id: "id"
  *     }
  */
-export interface TradeRemoveTargetRequest {
-    /** Target blockchain */
+export type TradeRemoveTargetRequest = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     token: OpendexApi.Address;
-    /** Target row id */
+    /**
+     * Target row id
+     */
     id: OpendexApi.TargetId;
-}
+};

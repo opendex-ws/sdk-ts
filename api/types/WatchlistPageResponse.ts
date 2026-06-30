@@ -9,9 +9,9 @@ import type * as OpendexApi from "../index.js";
  * DTO returned by the corresponding `/v2/watchlist/*` route. Sub-call failures
  * are represented as `null`, matching the other page composites.
  */
-export interface WatchlistPageResponse {
+export type WatchlistPageResponse = {
     feed?: (OpendexApi.WatchlistFeedResponse | null) | undefined;
     ranking?: (OpendexApi.WatchlistRankingResponse | null) | undefined;
     sources?: (OpendexApi.WatchlistSourcesResponse | null) | undefined;
     tgLoginStatus?: (OpendexApi.TgLoginStatusResponse | null) | undefined;
-}
+};

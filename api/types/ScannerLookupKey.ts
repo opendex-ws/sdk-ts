@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerLookupKey {
+export type ScannerLookupKey = {
     chain: OpendexApi.Chain;
     tokenOrPairAddress: OpendexApi.Address;
-}
+};

@@ -12,6 +12,6 @@ import type * as OpendexApi from "../../../../index.js";
  *             }]
  *     }
  */
-export interface CreateWalletSourceBulkRequest {
+export type CreateWalletSourceBulkRequest = {
     wallets: OpendexApi.CreateWalletSourceBulkItem[];
-}
+};

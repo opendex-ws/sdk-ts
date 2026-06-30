@@ -3,6 +3,6 @@
 /**
  * Current Telegram session status.
  */
-export interface TgLoginStatusResponse {
+export type TgLoginStatusResponse = {
     loggedIn: boolean;
-}
+};

@@ -6,7 +6,9 @@
  *         chatId: 1000000
  *     }
  */
-export interface EnableChatRequest {
-    /** Telegram chat id */
+export type EnableChatRequest = {
+    /**
+     * Telegram chat id
+     */
     chatId: number;
-}
+};

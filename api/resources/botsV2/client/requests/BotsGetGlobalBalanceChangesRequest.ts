@@ -6,9 +6,9 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {}
  */
-export interface BotsGetGlobalBalanceChangesRequest {
+export type BotsGetGlobalBalanceChangesRequest = {
     limit?: number;
     cursor?: string;
     sourceType?: OpendexApi.CallerSource;
     chain?: OpendexApi.Chain;
-}
+};

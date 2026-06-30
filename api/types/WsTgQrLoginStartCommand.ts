@@ -3,11 +3,11 @@
 /**
  * Start a Telegram QR login session.
  */
-export interface WsTgQrLoginStartCommand {
+export type WsTgQrLoginStartCommand = {
     action: WsTgQrLoginStartCommand.Action;
     sessionId: string;
     type: WsTgQrLoginStartCommand.Type;
-}
+};
 
 export namespace WsTgQrLoginStartCommand {
     export const Action = {

@@ -2,13 +2,19 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerSearchQueryParams {
+export type ScannerSearchQueryParams = {
     chain?: (OpendexApi.Chain | null) | undefined;
-    /** Opaque cursor from a prior response. */
+    /**
+     * Opaque cursor from a prior response.
+     */
     cursor?: (string | null) | undefined;
-    /** Repeatable compact lookup keys, formatted as `CHAIN:ADDRESS`. */
+    /**
+     * Repeatable compact lookup keys, formatted as `CHAIN:ADDRESS`.
+     */
     lookup?: string[] | undefined;
-    /** Token name, symbol, token address, or pair address query. */
+    /**
+     * Token name, symbol, token address, or pair address query.
+     */
     query?: (string | null) | undefined;
     timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
-}
+};

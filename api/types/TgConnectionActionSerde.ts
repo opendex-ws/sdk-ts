@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TgConnectionActionSerde {
+export type TgConnectionActionSerde = {
     action?: (OpendexApi.TgConnectionActionDataSerde | null) | undefined;
-}
+};

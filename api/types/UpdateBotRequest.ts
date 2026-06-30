@@ -5,31 +5,29 @@ import type * as OpendexApi from "../index.js";
 export type UpdateBotRequest = Record<string, UpdateBotRequest.Value | null> | null;
 
 export namespace UpdateBotRequest {
-    export interface Value {
+    export type Value = {
         buy?: Value.Buy | undefined;
         sourceStrategy?: (Value.SourceStrategy | null) | undefined;
         trade?: Value.Trade | undefined;
         walletAddress?: OpendexApi.Address | undefined;
-    }
+    };
 
     export namespace Value {
-        export interface Buy {
+        export type Buy = {
             amount?: (OpendexApi.UpdateBotRequestValueBuyAmount | null) | undefined;
             strategy?: OpendexApi.UpdateBotRequestValueBuyStrategy | undefined;
-        }
-
-        export interface SourceStrategy {
+        };
+        export type SourceStrategy = {
             buy?: OpendexApi.UpdateBotRequestValueSourceStrategyBuy | undefined;
             sell?: OpendexApi.UpdateBotRequestValueSourceStrategySell | undefined;
-        }
-
-        export interface Trade {
+        };
+        export type Trade = {
             antiMev?: (boolean | null) | undefined;
             buyGas?: (OpendexApi.GasSetting | null) | undefined;
             buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
             sellGas?: (OpendexApi.GasSetting | null) | undefined;
             sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
             targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-        }
+        };
     }
 }

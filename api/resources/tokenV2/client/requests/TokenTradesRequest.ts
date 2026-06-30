@@ -10,7 +10,7 @@ import type * as OpendexApi from "../../../../index.js";
  *         walletAddress: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface TokenTradesRequest {
+export type TokenTradesRequest = {
     chain: OpendexApi.Chain;
     address: string;
     limit?: number;
@@ -20,4 +20,4 @@ export interface TokenTradesRequest {
     maxUsd?: number;
     walletAddress?: OpendexApi.WalletAddress;
     includeOutlier?: boolean;
-}
+};

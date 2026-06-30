@@ -5,23 +5,41 @@ import type * as OpendexApi from "../index.js";
 /**
  * Message filter configuration controlling which Telegram messages are processed.
  */
-export interface TelegramChatFilter {
-    /** Include messages sent by chat administrators. */
+export type TelegramChatFilter = {
+    /**
+     * Include messages sent by chat administrators.
+     */
     admin: boolean;
-    /** Include messages sent by bots. */
+    /**
+     * Include messages sent by bots.
+     */
     bot: boolean;
-    /** Include forwarded messages. */
+    /**
+     * Include forwarded messages.
+     */
     forwarded: boolean;
-    /** Unique identifier of this filter. */
+    /**
+     * Unique identifier of this filter.
+     */
     id: string;
-    /** Include messages that are pinned in the chat. */
+    /**
+     * Include messages that are pinned in the chat.
+     */
     pinned: boolean;
-    /** Include reply messages. */
+    /**
+     * Include reply messages.
+     */
     reply: boolean;
-    /** Restrict to messages from specific senders. `None` means no sender restriction. */
+    /**
+     * Restrict to messages from specific senders. `None` means no sender restriction.
+     */
     senders?: (OpendexApi.SenderEntry[] | null) | undefined;
-    /** Restrict to messages in specific forum topics. `None` means no topic restriction. */
+    /**
+     * Restrict to messages in specific forum topics. `None` means no topic restriction.
+     */
     topics?: (OpendexApi.TopicEntry[] | null) | undefined;
-    /** Include messages sent by regular users. */
+    /**
+     * Include messages sent by regular users.
+     */
     users: boolean;
-}
+};

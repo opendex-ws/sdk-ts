@@ -6,7 +6,7 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {}
  */
-export interface GetTgRankingRequest {
+export type GetTgRankingRequest = {
     timeframe?: OpendexApi.WatchlistRankingTimeframe;
     cursor?: string;
-}
+};

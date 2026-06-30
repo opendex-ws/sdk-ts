@@ -2,25 +2,26 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface BuyExecutionDetail {
+export type BuyExecutionDetail = {
     appliedSettings?: BuyExecutionDetail.AppliedSettings | undefined;
     request: BuyExecutionDetail.Request;
-}
+};
 
 export namespace BuyExecutionDetail {
-    export interface AppliedSettings {
+    export type AppliedSettings = {
         antiMev?: (boolean | null) | undefined;
         buyGas?: (OpendexApi.GasSetting | null) | undefined;
         buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    }
-
-    export interface Request {
+    };
+    export type Request = {
         amount: OpendexApi.BuyExecutionDetailRequestAmount;
-        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        /**
+         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         */
         pairAddress?: string | undefined;
         strategy: OpendexApi.BuyExecutionDetailRequestStrategy;
-    }
+    };
 }

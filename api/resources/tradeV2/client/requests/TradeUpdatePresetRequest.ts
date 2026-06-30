@@ -32,8 +32,10 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface TradeUpdatePresetRequest {
-    /** Preset slot */
+export type TradeUpdatePresetRequest = {
+    /**
+     * Preset slot
+     */
     slot: OpendexApi.TradePresetSlot;
     body: OpendexApi.TradePreset;
-}
+};

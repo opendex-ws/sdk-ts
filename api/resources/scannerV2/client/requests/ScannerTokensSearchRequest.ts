@@ -6,15 +6,25 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {}
  */
-export interface ScannerTokensSearchRequest {
-    /** Token name, symbol, token address, or pair address query. */
+export type ScannerTokensSearchRequest = {
+    /**
+     * Token name, symbol, token address, or pair address query.
+     */
     query?: string;
-    /** Optional chain restriction for text search. */
+    /**
+     * Optional chain restriction for text search.
+     */
     chain?: OpendexApi.Chain;
-    /** Time frame for query result metrics. Defaults to `24H`. */
+    /**
+     * Time frame for query result metrics. Defaults to `24H`.
+     */
     timeFrame?: OpendexApi.TimeFrame;
-    /** Opaque cursor from a prior response. */
+    /**
+     * Opaque cursor from a prior response.
+     */
     cursor?: string;
-    /** Repeatable compact lookup keys, formatted as `CHAIN:ADDRESS`. */
+    /**
+     * Repeatable compact lookup keys, formatted as `CHAIN:ADDRESS`.
+     */
     lookup?: string | string[];
-}
+};

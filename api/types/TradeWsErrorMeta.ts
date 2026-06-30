@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TradeWsErrorMeta extends OpendexApi.TradeWsMetaFields {
+export type TradeWsErrorMeta = OpendexApi.TradeWsMetaFields & {
     tradeUpdateType: TradeWsErrorMeta.TradeUpdateType;
-}
+};
 
 export namespace TradeWsErrorMeta {
     export const TradeUpdateType = {

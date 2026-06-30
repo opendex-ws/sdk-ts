@@ -2,24 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface WatchlistRankingResponse {
+export type WatchlistRankingResponse = {
     cursor: string;
     items: WatchlistRankingResponse.Items.Item[];
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
-}
+};
 
 export namespace WatchlistRankingResponse {
     export type Items = Items.Item[];
 
     export namespace Items {
-        export interface Item {
+        export type Item = {
             averageMultiplier: number;
             highestMultiplier: number;
-            /** Age in seconds at serialization time. */
+            /**
+             * Age in seconds at serialization time.
+             */
             latestCallAgeSeconds: number;
             latestCallTimestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             latestCallTimestampStr: string;
             losses: number;
             multiplierBuckets: Item.MultiplierBuckets.Item[];
@@ -31,16 +35,16 @@ export namespace WatchlistRankingResponse {
             totalCalls: number;
             winRatePct: number;
             wins: number;
-        }
+        };
 
         export namespace Item {
             export type MultiplierBuckets = MultiplierBuckets.Item[];
 
             export namespace MultiplierBuckets {
-                export interface Item {
+                export type Item = {
                     count: number;
                     tier: string;
-                }
+                };
             }
 
             export const Timeframe = {
@@ -50,24 +54,29 @@ export namespace WatchlistRankingResponse {
                 ThirtyD: "30d",
             } as const;
             export type Timeframe = (typeof Timeframe)[keyof typeof Timeframe];
-
-            export interface TopCall {
-                /** Age in seconds at serialization time. */
+            export type TopCall = {
+                /**
+                 * Age in seconds at serialization time.
+                 */
                 calledAtAgeSeconds: number;
                 calledAtTimestamp: number;
-                /** ISO 8601 timestamp string. */
+                /**
+                 * ISO 8601 timestamp string.
+                 */
                 calledAtTimestampStr: string;
                 multiplier: number;
                 token: TopCall.Token;
-            }
+            };
 
             export namespace TopCall {
-                export interface Token {
-                    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                export type Token = {
+                    /**
+                     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                     */
                     address: string;
                     chain: Token.Chain;
                     symbol: string;
-                }
+                };
 
                 export namespace Token {
                     export const Chain = {
@@ -83,23 +92,29 @@ export namespace WatchlistRankingResponse {
             export type TopCalls = TopCalls.Item[];
 
             export namespace TopCalls {
-                export interface Item {
-                    /** Age in seconds at serialization time. */
+                export type Item = {
+                    /**
+                     * Age in seconds at serialization time.
+                     */
                     calledAtAgeSeconds: number;
                     calledAtTimestamp: number;
-                    /** ISO 8601 timestamp string. */
+                    /**
+                     * ISO 8601 timestamp string.
+                     */
                     calledAtTimestampStr: string;
                     multiplier: number;
                     token: Item.Token;
-                }
+                };
 
                 export namespace Item {
-                    export interface Token {
-                        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                    export type Token = {
+                        /**
+                         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                         */
                         address: string;
                         chain: Token.Chain;
                         symbol: string;
-                    }
+                    };
 
                     export namespace Token {
                         export const Chain = {

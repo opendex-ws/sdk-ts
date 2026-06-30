@@ -5,13 +5,21 @@ import type * as OpendexApi from "../index.js";
 /**
  * Per-chain configuration as returned by the API.
  */
-export interface ChainConfigResponse {
-    /** Buy amount per trade, in native token (raw integer) or USD. */
+export type ChainConfigResponse = {
+    /**
+     * Buy amount per trade, in native token (raw integer) or USD.
+     */
     amount: OpendexApi.SwapAmountType;
-    /** Blockchain network this config applies to. */
+    /**
+     * Blockchain network this config applies to.
+     */
     chain: OpendexApi.Chain;
-    /** Gas, slippage, and transport settings for this chain. */
+    /**
+     * Gas, slippage, and transport settings for this chain.
+     */
     prioritySettings: OpendexApi.ChainPrioritySettingsResponse;
-    /** Wallet (slot) address used for trading on this chain. */
+    /**
+     * Wallet (slot) address used for trading on this chain.
+     */
     walletAddress: OpendexApi.Address;
-}
+};

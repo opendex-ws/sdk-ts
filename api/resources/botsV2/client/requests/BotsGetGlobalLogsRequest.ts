@@ -6,11 +6,11 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {}
  */
-export interface BotsGetGlobalLogsRequest {
+export type BotsGetGlobalLogsRequest = {
     limit?: number;
     cursor?: string;
     sourceType?: OpendexApi.CallerSource;
     chain?: OpendexApi.Chain;
     category?: OpendexApi.BotLogCategory;
     status?: OpendexApi.BotLogStatus;
-}
+};

@@ -5,12 +5,12 @@ import type * as OpendexApi from "../index.js";
 /**
  * Subscribe to a WebSocket topic, optionally with topic-specific params.
  */
-export interface WsSubscribeCommand {
+export type WsSubscribeCommand = {
     params?: OpendexApi.Value | undefined;
     requestId?: string | undefined;
     topic: string;
     type: WsSubscribeCommand.Type;
-}
+};
 
 export namespace WsSubscribeCommand {
     export const Type = {

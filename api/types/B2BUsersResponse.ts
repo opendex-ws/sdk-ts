@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface B2BUsersResponse {
+export type B2BUsersResponse = {
     hasMore: boolean;
     users: OpendexApi.B2BUserListItem[];
-}
+};

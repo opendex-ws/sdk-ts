@@ -6,7 +6,9 @@
  *         userId: "userId"
  *     }
  */
-export interface UserFollowRequest {
-    /** User ID to follow */
+export type UserFollowRequest = {
+    /**
+     * User ID to follow
+     */
     userId: string;
-}
+};

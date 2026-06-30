@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenMultiLookupKey {
+export type TokenMultiLookupKey = {
     address: OpendexApi.Address;
     chain: OpendexApi.Chain;
-}
+};

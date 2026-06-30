@@ -6,7 +6,9 @@
  *         chatId: 1000000
  *     }
  */
-export interface ListTopicsRequest {
-    /** Telegram chat id */
+export type ListTopicsRequest = {
+    /**
+     * Telegram chat id
+     */
     chatId: number;
-}
+};

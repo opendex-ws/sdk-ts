@@ -3,14 +3,16 @@
 /**
  * User settings with metadata timestamps.
  */
-export interface SettingsResponse {
+export type SettingsResponse = {
     /**
      * When the settings record was first created.
      *
      * Age in seconds at serialization time.
      */
     createdAtAgeSeconds: number;
-    /** When the settings record was first created. */
+    /**
+     * When the settings record was first created.
+     */
     createdAtTimestamp: number;
     /**
      * When the settings record was first created.
@@ -18,7 +20,9 @@ export interface SettingsResponse {
      * ISO 8601 timestamp string.
      */
     createdAtTimestampStr: string;
-    /** The user's current settings object. */
+    /**
+     * The user's current settings object.
+     */
     settings: SettingsResponse.Settings;
     /**
      * When the settings were last modified.
@@ -26,7 +30,9 @@ export interface SettingsResponse {
      * Age in seconds at serialization time.
      */
     updatedAtAgeSeconds: number;
-    /** When the settings were last modified. */
+    /**
+     * When the settings were last modified.
+     */
     updatedAtTimestamp: number;
     /**
      * When the settings were last modified.
@@ -34,18 +40,24 @@ export interface SettingsResponse {
      * ISO 8601 timestamp string.
      */
     updatedAtTimestampStr: string;
-}
+};
 
 export namespace SettingsResponse {
     /**
      * The user's current settings object.
      */
-    export interface Settings {
-        /** Whether this user is hidden from profile search and public lookup. */
+    export type Settings = {
+        /**
+         * Whether this user is hidden from profile search and public lookup.
+         */
         anonymous: boolean;
-        /** Whether fees are shown in UI summaries. */
+        /**
+         * Whether fees are shown in UI summaries.
+         */
         showFees: boolean;
-        /** Whether values are displayed in fiat. */
+        /**
+         * Whether values are displayed in fiat.
+         */
         showInFiat: boolean;
-    }
+    };
 }

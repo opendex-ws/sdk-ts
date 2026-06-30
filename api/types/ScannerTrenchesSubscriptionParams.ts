@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerTrenchesSubscriptionParams extends OpendexApi.TokenFilter {
+export type ScannerTrenchesSubscriptionParams = OpendexApi.TokenFilter & {
     cursor: string;
     phase: OpendexApi.TrenchesPhase;
-}
+};

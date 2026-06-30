@@ -5,13 +5,21 @@ import type * as OpendexApi from "../index.js";
 /**
  * Commission totals for a single blockchain network, broken down by fee type.
  */
-export interface ChainCommissionSummary {
-    /** Total affiliate trade commission revenue in USD. */
+export type ChainCommissionSummary = {
+    /**
+     * Total affiliate trade commission revenue in USD.
+     */
     affiliateRevenueUsd: OpendexApi.StringEncodedDecimal;
-    /** Total boost (node subscription) commission revenue in USD. */
+    /**
+     * Total boost (node subscription) commission revenue in USD.
+     */
     boostRevenueUsd: OpendexApi.StringEncodedDecimal;
-    /** The blockchain network. */
+    /**
+     * The blockchain network.
+     */
     chain: OpendexApi.Chain;
-    /** Total pool (node trade) commission revenue in USD. */
+    /**
+     * Total pool (node trade) commission revenue in USD.
+     */
     poolRevenueUsd: OpendexApi.StringEncodedDecimal;
-}
+};

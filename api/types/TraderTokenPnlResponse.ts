@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TraderTokenPnlResponse {
+export type TraderTokenPnlResponse = {
     chain: TraderTokenPnlResponse.Chain;
     cursor: string;
     items: TraderTokenPnlResponse.Items.Item[];
@@ -10,15 +10,23 @@ export interface TraderTokenPnlResponse {
     prevCursor?: string | undefined;
     timeRange: TraderTokenPnlResponse.TimeRange;
     walletAddress: OpendexApi.Address;
-    /** Native/quote-token value. */
+    /**
+     * Native/quote-token value.
+     */
     walletBalanceNative?: number | undefined;
-    /** Exact string representation of the native/quote-token value. */
+    /**
+     * Exact string representation of the native/quote-token value.
+     */
     walletBalanceNativeStr?: string | undefined;
-    /** USD value. */
+    /**
+     * USD value.
+     */
     walletBalanceUsd?: number | undefined;
-    /** Exact string representation of the USD value. */
+    /**
+     * Exact string representation of the USD value.
+     */
     walletBalanceUsdStr?: string | undefined;
-}
+};
 
 export namespace TraderTokenPnlResponse {
     export const Chain = {
@@ -31,65 +39,97 @@ export namespace TraderTokenPnlResponse {
     export type Items = Items.Item[];
 
     export namespace Items {
-        export interface Item {
+        export type Item = {
             avgCostBought: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             avgCostBoughtStr: string;
             avgCostSold?: number | undefined;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             avgCostSoldStr?: string | undefined;
             balancePctOfSupply: number;
-            /** Exact string representation of this percent field. */
+            /**
+             * Exact string representation of this percent field.
+             */
             balancePctOfSupplyStr: string;
             balanceUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             balanceUsdStr: string;
             boughtUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             boughtUsdStr: string;
             buys: number;
             currentMarketCapUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             currentMarketCapUsdStr: string;
             currentPriceUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             currentPriceUsdStr: string;
             holdingDurationSeconds?: number | undefined;
             pnlVolumeRatio?: number | undefined;
-            /** Exact string representation of this ratio field. */
+            /**
+             * Exact string representation of this ratio field.
+             */
             pnlVolumeRatioStr?: string | undefined;
             profitPct?: number | undefined;
             profitUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             profitUsdStr: string;
             remainingTokens: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             remainingTokensStr: string;
             sells: number;
             soldUsd?: number | undefined;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             soldUsdStr?: string | undefined;
             status: Item.Status;
-            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            /**
+             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+             */
             tokenAddress: string;
             tokenDecimals: number;
             tokenName: string;
             tokenSymbol: string;
             totalFeesUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             totalFeesUsdStr: string;
             totalTokens: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             totalTokensStr: string;
             totalTradingDays?: number | undefined;
             totalVolumeUsd?: number | undefined;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             totalVolumeUsdStr?: string | undefined;
             unrealizedProfitPct: number;
             unrealizedProfitUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             unrealizedProfitUsdStr: string;
-        }
+        };
 
         export namespace Item {
             export const Status = {

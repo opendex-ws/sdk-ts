@@ -5,9 +5,13 @@ import type * as OpendexApi from "../index.js";
 /**
  * Request body to withdraw affiliate commissions or cashback.
  */
-export interface WithdrawRequest {
-    /** The wallet address to withdraw to. Must belong to the authenticated user. */
+export type WithdrawRequest = {
+    /**
+     * The wallet address to withdraw to. Must belong to the authenticated user.
+     */
     address: OpendexApi.Address;
-    /** The blockchain network to withdraw on. */
+    /**
+     * The blockchain network to withdraw on.
+     */
     chain: OpendexApi.Chain;
-}
+};

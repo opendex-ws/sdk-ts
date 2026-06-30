@@ -2,23 +2,25 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface InlineBuyTradeRequest {
+export type InlineBuyTradeRequest = {
     amount: OpendexApi.InlineBuyTradeRequestAmount;
-    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+    /**
+     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     */
     pairAddress?: string | undefined;
     settings?: InlineBuyTradeRequest.Settings | undefined;
     strategy: OpendexApi.InlineBuyTradeRequestStrategy;
-}
+};
 
 export namespace InlineBuyTradeRequest {
-    export interface Settings {
+    export type Settings = {
         antiMev: boolean;
         buyGas: Settings.BuyGas;
         buySlippagePct: Settings.BuySlippagePct;
         sellGas: Settings.SellGas;
         sellSlippagePct: Settings.SellSlippagePct;
         targets: OpendexApi.InlineBuyTradeRequestSettingsTargetsItem[];
-    }
+    };
 
     export namespace Settings {
         export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

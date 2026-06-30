@@ -6,9 +6,9 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {}
  */
-export interface BotsListRequest {
+export type BotsListRequest = {
     limit?: number;
     cursor?: string;
     sourceType?: OpendexApi.CallerSource;
     chain?: OpendexApi.Chain;
-}
+};

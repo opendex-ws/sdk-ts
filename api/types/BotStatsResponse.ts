@@ -5,7 +5,9 @@ import type * as OpendexApi from "../index.js";
 /**
  * Response containing aggregated stats for all bots.
  */
-export interface BotStatsResponse {
-    /** List of per-bot statistics. */
+export type BotStatsResponse = {
+    /**
+     * List of per-bot statistics.
+     */
     data: OpendexApi.BotStatsItem[];
-}
+};

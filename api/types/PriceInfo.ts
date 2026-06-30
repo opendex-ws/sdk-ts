@@ -2,9 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PriceInfo {
-    /** Current token price in the chain's canonical peg asset. */
+export type PriceInfo = {
+    /**
+     * Current token price in the chain's canonical peg asset.
+     */
     peg: OpendexApi.StringEncodedDecimal;
-    /** Current token price in USD. */
+    /**
+     * Current token price in USD.
+     */
     usd: OpendexApi.StringEncodedDecimal;
-}
+};

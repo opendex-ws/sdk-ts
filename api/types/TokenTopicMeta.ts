@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenTopicMeta {
+export type TokenTopicMeta = {
     address: OpendexApi.Address;
     chain: OpendexApi.Chain;
-}
+};

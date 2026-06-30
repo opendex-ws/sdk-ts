@@ -3,12 +3,12 @@
 /**
  * Cursor-paginated favourite token response.
  */
-export interface UserFavouritesResponse {
+export type UserFavouritesResponse = {
     cursor: string;
     favourites: UserFavouritesResponse.Favourites.Item[];
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
-}
+};
 
 export namespace UserFavouritesResponse {
     export type Favourites = Favourites.Item[];
@@ -17,26 +17,46 @@ export namespace UserFavouritesResponse {
         /**
          * A favourited token with enriched market data.
          */
-        export interface Item {
-            /** Native/quote-token value. */
+        export type Item = {
+            /**
+             * Native/quote-token value.
+             */
             marketCapNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             marketCapNativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             marketCapUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             marketCapUsdStr: string;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             priceNative: number;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             priceNativeStr: string;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             priceUsd: number;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             priceUsdStr: string;
-            /** Required token identity. */
+            /**
+             * Required token identity.
+             */
             token: Item.Token;
-            /** 24-hour volume in USD. */
+            /**
+             * 24-hour volume in USD.
+             */
             volume24hUsd: number;
             /**
              * 24-hour volume in USD.
@@ -44,20 +64,22 @@ export namespace UserFavouritesResponse {
              * Exact string representation of this decimal field.
              */
             volume24hUsdStr: string;
-        }
+        };
 
         export namespace Item {
             /**
              * Required token identity.
              */
-            export interface Token {
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            export type Token = {
+                /**
+                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                 */
                 address: string;
                 chain: Token.Chain;
                 decimals: number;
                 name: string;
                 symbol: string;
-            }
+            };
 
             export namespace Token {
                 export const Chain = {

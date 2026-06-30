@@ -3,10 +3,10 @@
 /**
  * Submitted Telegram cloud password was rejected.
  */
-export interface QrLoginInvalidPasswordEvent {
+export type QrLoginInvalidPasswordEvent = {
     eventType: QrLoginInvalidPasswordEvent.EventType;
     sessionId: string;
-}
+};
 
 export namespace QrLoginInvalidPasswordEvent {
     export const EventType = {

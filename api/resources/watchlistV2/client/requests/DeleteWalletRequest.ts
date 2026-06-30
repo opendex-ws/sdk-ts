@@ -6,7 +6,9 @@
  *         walletId: "walletId"
  *     }
  */
-export interface DeleteWalletRequest {
-    /** Wallet source id */
+export type DeleteWalletRequest = {
+    /**
+     * Wallet source id
+     */
     walletId: string;
-}
+};

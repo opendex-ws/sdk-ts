@@ -2,10 +2,10 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerLookupSubscriptionParams {
+export type ScannerLookupSubscriptionParams = {
     chain?: (OpendexApi.Chain | null) | undefined;
     query?: string | undefined;
     timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
     lookup?: OpendexApi.ScannerLookupKey[] | undefined;
     cursor: string;
-}
+};

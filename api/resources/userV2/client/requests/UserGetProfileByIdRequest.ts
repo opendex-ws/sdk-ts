@@ -6,7 +6,9 @@
  *         idOrUsername: "idOrUsername"
  *     }
  */
-export interface UserGetProfileByIdRequest {
-    /** User ID or username */
+export type UserGetProfileByIdRequest = {
+    /**
+     * User ID or username
+     */
     idOrUsername: string;
-}
+};

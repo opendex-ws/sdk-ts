@@ -4,9 +4,13 @@
  * @example
  *     {}
  */
-export interface B2BUsersRequest {
-    /** 0-indexed page number */
+export type B2BUsersRequest = {
+    /**
+     * 0-indexed page number
+     */
     page?: number;
-    /** Page size, defaults to 50, max 100 */
+    /**
+     * Page size, defaults to 50, max 100
+     */
     pageSize?: number;
-}
+};

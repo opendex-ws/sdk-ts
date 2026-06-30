@@ -2,25 +2,29 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenHolderBalanceUpdate {
+export type TokenHolderBalanceUpdate = {
     holders: TokenHolderBalanceUpdate.Holders.Item[];
-}
+};
 
 export namespace TokenHolderBalanceUpdate {
     export type Holders = Holders.Item[];
 
     export namespace Holders {
-        export interface Item {
+        export type Item = {
             balanceToken: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             balanceTokenStr: string;
             balanceUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             balanceUsdStr: string;
             blockNumber: number;
             label?: string | undefined;
             pct: number;
             walletAddress: OpendexApi.Address;
-        }
+        };
     }
 }

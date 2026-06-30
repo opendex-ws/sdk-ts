@@ -5,11 +5,17 @@ import type * as OpendexApi from "../index.js";
 /**
  * Summary info for the tracked wallet referenced by a copytrade bot.
  */
-export interface CopyWalletInfo {
-    /** On-chain address of the tracked wallet. */
+export type CopyWalletInfo = {
+    /**
+     * On-chain address of the tracked wallet.
+     */
     address: OpendexApi.Address;
-    /** Tracked wallet ID (from `POST /wallets`). */
+    /**
+     * Tracked wallet ID (from `POST /wallets`).
+     */
     id: string;
-    /** User-defined label for the tracked wallet. */
+    /**
+     * User-defined label for the tracked wallet.
+     */
     name: string;
-}
+};

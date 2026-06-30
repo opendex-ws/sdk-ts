@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         address: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface PagesTerminalRequest {
-    /** Blockchain network (e.g. solana) */
+export type PagesTerminalRequest = {
+    /**
+     * Blockchain network (e.g. solana)
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     address: OpendexApi.Address;
-}
+};

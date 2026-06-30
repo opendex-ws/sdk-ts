@@ -5,25 +5,45 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full representation of a copytrade bot returned by list/get endpoints.
  */
-export interface CopytradeBotResponse {
-    /** Copy amount configuration. */
+export type CopytradeBotResponse = {
+    /**
+     * Copy amount configuration.
+     */
     amount: OpendexApi.CopyTradeAmount;
-    /** Blockchain network the bot operates on. */
+    /**
+     * Blockchain network the bot operates on.
+     */
     chain: OpendexApi.Chain;
-    /** Tracked wallet this bot copies. */
+    /**
+     * Tracked wallet this bot copies.
+     */
     copyWallet: OpendexApi.CopyWalletInfo;
-    /** Timestamp when the bot was created. */
+    /**
+     * Timestamp when the bot was created.
+     */
     createdAt: string;
-    /** Unique bot identifier. */
+    /**
+     * Unique bot identifier.
+     */
     id: string;
-    /** Whether the bot is currently enabled. */
+    /**
+     * Whether the bot is currently enabled.
+     */
     isActive: boolean;
-    /** Position settings (slippage, gas, sell targets, stop loss, etc.). */
+    /**
+     * Position settings (slippage, gas, sell targets, stop loss, etc.).
+     */
     position: OpendexApi.PositionConfigResponse;
-    /** Number of open positions created by this bot. */
+    /**
+     * Number of open positions created by this bot.
+     */
     positionCount: number;
-    /** Total USD value of open positions (4 dp). */
+    /**
+     * Total USD value of open positions (4 dp).
+     */
     positionValueUsd: OpendexApi.StringEncodedDecimal;
-    /** Trading wallet (slot) address that executes the copied trades. */
+    /**
+     * Trading wallet (slot) address that executes the copied trades.
+     */
     walletAddress: OpendexApi.Address;
-}
+};

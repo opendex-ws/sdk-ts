@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `TOKEN_HOLDERS_CHANGE` events on the v2 WebSocket.
  */
-export interface WsTokenHoldersChangeEventMessage {
+export type WsTokenHoldersChangeEventMessage = {
     data: OpendexApi.TokenHolderDistributionUpdate;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsTokenHoldersChangeEventMessage.Event;
     meta: OpendexApi.TokenEventMeta;
-    /** Token holders topic emitted as `token:{chain}:{address}:holders`. */
+    /**
+     * Token holders topic emitted as `token:{chain}:{address}:holders`.
+     */
     topic: string;
-}
+};
 
 export namespace WsTokenHoldersChangeEventMessage {
     /** Wire event name for this broadcast frame. */

@@ -3,9 +3,13 @@
 /**
  * A forum topic in a Telegram supergroup used in topic-based filtering.
  */
-export interface TopicEntry {
-    /** Telegram forum topic identifier. */
+export type TopicEntry = {
+    /**
+     * Telegram forum topic identifier.
+     */
     id: number;
-    /** Display name of the topic. */
+    /**
+     * Display name of the topic.
+     */
     name: string;
-}
+};

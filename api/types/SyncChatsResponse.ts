@@ -6,15 +6,15 @@ import type * as OpendexApi from "../index.js";
  * Response from `POST /manage/tg/chats/sync`. Carries only the chats that were
  * newly discovered during the sync, not the full inventory.
  */
-export interface SyncChatsResponse {
+export type SyncChatsResponse = {
     chats: SyncChatsResponse.Chats.Item[];
-}
+};
 
 export namespace SyncChatsResponse {
     export type Chats = Chats.Item[];
 
     export namespace Chats {
-        export interface Item {
+        export type Item = {
             chatId: number;
             chatName: string;
             chatType: OpendexApi.TgChatType;
@@ -23,6 +23,6 @@ export namespace SyncChatsResponse {
             isSuperGroup: boolean;
             pendingTask: boolean;
             photoId?: (string | null) | undefined;
-        }
+        };
     }
 }

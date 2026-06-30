@@ -3,11 +3,11 @@
 /**
  * New Telegram QR code is available for the login session.
  */
-export interface QrLoginNewQrEvent {
+export type QrLoginNewQrEvent = {
     eventType: QrLoginNewQrEvent.EventType;
     qrCodeUrl: string;
     sessionId: string;
-}
+};
 
 export namespace QrLoginNewQrEvent {
     export const EventType = {

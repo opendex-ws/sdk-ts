@@ -2,32 +2,39 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ExecutedTradeSwapRow {
-    /** Age in seconds at serialization time. */
+export type ExecutedTradeSwapRow = {
+    /**
+     * Age in seconds at serialization time.
+     */
     ageSeconds: number;
     fees: ExecutedTradeSwapRow.Fees;
     id: number;
-    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+    /**
+     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     */
     pairAddress: string;
-    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+    /**
+     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     */
     platformAddress: string;
     platformName: string;
     platformType: ExecutedTradeSwapRow.PlatformType;
     target?: ExecutedTradeSwapRow.Target | undefined;
     timestamp: number;
-    /** ISO 8601 timestamp string. */
+    /**
+     * ISO 8601 timestamp string.
+     */
     timestampStr: string;
     txHash: string;
     value: ExecutedTradeSwapRow.Value;
     walletAddress: OpendexApi.Address;
-}
+};
 
 export namespace ExecutedTradeSwapRow {
-    export interface Fees {
+    export type Fees = {
         native: OpendexApi.DecimalNumber;
         usd: OpendexApi.DecimalNumber;
-    }
-
+    };
     export const PlatformType = {
         UniswapV2: "UNISWAP_V2",
         UniswapV3: "UNISWAP_V3",
@@ -51,14 +58,13 @@ export namespace ExecutedTradeSwapRow {
         Printr: "PRINTR",
     } as const;
     export type PlatformType = (typeof PlatformType)[keyof typeof PlatformType];
-
-    export interface Target {
+    export type Target = {
         kind: Target.Kind;
         mode?: Target.Mode | undefined;
         sellPct: number;
         targetId: string;
         trigger: OpendexApi.TradeTargetTrigger;
-    }
+    };
 
     export namespace Target {
         export const Kind = {
@@ -73,27 +79,25 @@ export namespace ExecutedTradeSwapRow {
         export type Mode = (typeof Mode)[keyof typeof Mode];
     }
 
-    export interface Value {
+    export type Value = {
         amount: Value.Amount;
         amountToken: number;
         marketCap: Value.MarketCap;
         price: Value.Price;
-    }
+    };
 
     export namespace Value {
-        export interface Amount {
+        export type Amount = {
             native: number;
             usd: number;
-        }
-
-        export interface MarketCap {
+        };
+        export type MarketCap = {
             native: number;
             usd: number;
-        }
-
-        export interface Price {
+        };
+        export type Price = {
             native: number;
             usd: number;
-        }
+        };
     }
 }

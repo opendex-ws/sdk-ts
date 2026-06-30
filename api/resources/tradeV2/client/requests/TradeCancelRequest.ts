@@ -12,10 +12,14 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface TradeCancelRequest {
-    /** Target blockchain */
+export type TradeCancelRequest = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     token: OpendexApi.Address;
     body: OpendexApi.CancelTradeRequest;
-}
+};

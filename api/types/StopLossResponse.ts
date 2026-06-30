@@ -5,15 +5,19 @@ import type * as OpendexApi from "../index.js";
 /**
  * Read-only representation of a position's stop-loss configuration.
  */
-export interface StopLossResponse {
+export type StopLossResponse = {
     percent?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellAtMarketcap?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellAtPercent?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellAtUsd?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** The sell-target type used for the stop-loss (multiple, percentage, marketcap, or USD). */
+    /**
+     * The sell-target type used for the stop-loss (multiple, percentage, marketcap, or USD).
+     */
     targetType: OpendexApi.PgSellTargetType;
     trailingAth?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     trigger?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** Whether this is a normal or trailing stop-loss. */
+    /**
+     * Whether this is a normal or trailing stop-loss.
+     */
     type: OpendexApi.StopLossTypeResult;
-}
+};

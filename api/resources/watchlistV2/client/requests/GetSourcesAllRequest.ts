@@ -4,6 +4,6 @@
  * @example
  *     {}
  */
-export interface GetSourcesAllRequest {
+export type GetSourcesAllRequest = {
     cursor?: string;
-}
+};

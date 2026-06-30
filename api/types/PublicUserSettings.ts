@@ -3,11 +3,17 @@
 /**
  * Public user settings exposed by v2.
  */
-export interface PublicUserSettings {
-    /** Whether this user is hidden from profile search and public lookup. */
+export type PublicUserSettings = {
+    /**
+     * Whether this user is hidden from profile search and public lookup.
+     */
     anonymous: boolean;
-    /** Whether fees are shown in UI summaries. */
+    /**
+     * Whether fees are shown in UI summaries.
+     */
     showFees: boolean;
-    /** Whether values are displayed in fiat. */
+    /**
+     * Whether values are displayed in fiat.
+     */
     showInFiat: boolean;
-}
+};

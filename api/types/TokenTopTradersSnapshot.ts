@@ -2,49 +2,69 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenTopTradersSnapshot {
+export type TokenTopTradersSnapshot = {
     traders: TokenTopTradersSnapshot.Traders.Item[];
-}
+};
 
 export namespace TokenTopTradersSnapshot {
     export type Traders = Traders.Item[];
 
     export namespace Traders {
-        export interface Item {
+        export type Item = {
             balancePct: number;
             boughtToken: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             boughtTokenStr: string;
             boughtUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             boughtUsdStr: string;
             buys: number;
-            /** Age in seconds at serialization time. */
+            /**
+             * Age in seconds at serialization time.
+             */
             holderSinceAgeSeconds: number;
             holderSinceTimestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             holderSinceTimestampStr: string;
             pnlUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             pnlUsdStr: string;
             rank: number;
             remainingToken: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             remainingTokenStr: string;
             remainingUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             remainingUsdStr: string;
             sells: number;
             soldToken: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             soldTokenStr: string;
             soldUsd: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             soldUsdStr: string;
             totalTokens: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             totalTokensStr: string;
             walletAddress: OpendexApi.Address;
-        }
+        };
     }
 }

@@ -5,6 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full list of senders for a chat (live relay enumeration; not paginated).
  */
-export interface TgSendersResponse {
+export type TgSendersResponse = {
     senders: OpendexApi.TgSenderEntry[];
-}
+};

@@ -5,10 +5,14 @@ import type * as OpendexApi from "../index.js";
 /**
  * A wallet tracked for copytrade, representing an on-chain address the user follows.
  */
-export interface WalletCaller {
-    /** On-chain wallet address being tracked. */
+export type WalletCaller = {
+    /**
+     * On-chain wallet address being tracked.
+     */
     address: OpendexApi.Address;
-    /** Blockchain network this wallet belongs to. */
+    /**
+     * Blockchain network this wallet belongs to.
+     */
     chain: OpendexApi.Chain;
     /**
      * The wallet list identifier. Use this value in `tokenFilter.sources.wallets` when
@@ -16,6 +20,8 @@ export interface WalletCaller {
      * `/v2/bots` source ref with `type: WALLET`.
      */
     id: string;
-    /** User-assigned name for this wallet. */
+    /**
+     * User-assigned name for this wallet.
+     */
     name: string;
-}
+};

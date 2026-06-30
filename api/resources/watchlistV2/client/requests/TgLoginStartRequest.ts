@@ -6,7 +6,9 @@
  *         phoneNumber: "phoneNumber"
  *     }
  */
-export interface TgLoginStartRequest {
-    /** International phone number including country code (e.g. `+1234567890`). */
+export type TgLoginStartRequest = {
+    /**
+     * International phone number including country code (e.g. `+1234567890`).
+     */
     phoneNumber: string;
-}
+};

@@ -2,10 +2,10 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserFeeData {
+export type UserFeeData = {
     allTime: OpendexApi.AllTimeFees;
     day1: OpendexApi.RollingFees;
     day30: OpendexApi.RollingFees;
     day7: OpendexApi.RollingFees;
     day90: OpendexApi.RollingFees;
-}
+};

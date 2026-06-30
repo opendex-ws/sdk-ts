@@ -6,7 +6,9 @@
  *         imageData: "imageData"
  *     }
  */
-export interface ProfilePictureRequest {
-    /** Base64-encoded image data. */
+export type ProfilePictureRequest = {
+    /**
+     * Base64-encoded image data.
+     */
     imageData: string;
-}
+};

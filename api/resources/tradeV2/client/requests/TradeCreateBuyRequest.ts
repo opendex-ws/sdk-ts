@@ -12,10 +12,14 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface TradeCreateBuyRequest {
-    /** Target blockchain */
+export type TradeCreateBuyRequest = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     token: OpendexApi.Address;
     body: OpendexApi.BuyTradeRequest;
-}
+};

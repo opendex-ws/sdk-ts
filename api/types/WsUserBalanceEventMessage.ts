@@ -5,13 +5,17 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `USER_BALANCE` events on the v2 WebSocket.
  */
-export interface WsUserBalanceEventMessage {
+export type WsUserBalanceEventMessage = {
     data: OpendexApi.WsUserBalance;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsUserBalanceEventMessage.Event;
-    /** Authenticated user topic emitted as `user:{userId}`. */
+    /**
+     * Authenticated user topic emitted as `user:{userId}`.
+     */
     topic: string;
-}
+};
 
 export namespace WsUserBalanceEventMessage {
     /** Wire event name for this broadcast frame. */

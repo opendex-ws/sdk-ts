@@ -5,15 +5,15 @@ import type * as OpendexApi from "../index.js";
 /**
  * Response from bulk-enabling TG chats: the updated inventory rows.
  */
-export interface EnableChatsBulkResponse {
+export type EnableChatsBulkResponse = {
     chats: EnableChatsBulkResponse.Chats.Item[];
-}
+};
 
 export namespace EnableChatsBulkResponse {
     export type Chats = Chats.Item[];
 
     export namespace Chats {
-        export interface Item {
+        export type Item = {
             chatId: number;
             chatName: string;
             chatType: OpendexApi.TgChatType;
@@ -22,6 +22,6 @@ export namespace EnableChatsBulkResponse {
             isSuperGroup: boolean;
             pendingTask: boolean;
             photoId?: (string | null) | undefined;
-        }
+        };
     }
 }

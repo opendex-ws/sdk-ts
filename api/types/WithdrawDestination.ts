@@ -5,11 +5,17 @@ import type * as OpendexApi from "../index.js";
 /**
  * A wallet address with accrued referral commission balance available for withdrawal.
  */
-export interface WithdrawDestination {
-    /** The wallet address that earned the commission. */
+export type WithdrawDestination = {
+    /**
+     * The wallet address that earned the commission.
+     */
     address: OpendexApi.Address;
-    /** Accrued commission balance in the chain's native peg token (e.g. WSOL, WETH). */
+    /**
+     * Accrued commission balance in the chain's native peg token (e.g. WSOL, WETH).
+     */
     balance: OpendexApi.StringEncodedDecimal;
-    /** The blockchain network the commission was earned on. */
+    /**
+     * The blockchain network the commission was earned on.
+     */
     chain: OpendexApi.Chain;
-}
+};

@@ -3,11 +3,11 @@
 /**
  * Telegram QR login completed successfully.
  */
-export interface QrLoginSuccessEvent {
+export type QrLoginSuccessEvent = {
     eventType: QrLoginSuccessEvent.EventType;
     phoneNumber: string;
     sessionId: string;
-}
+};
 
 export namespace QrLoginSuccessEvent {
     export const EventType = {

@@ -5,13 +5,21 @@ import type * as OpendexApi from "../index.js";
 /**
  * A tracked wallet returned by the wallet list endpoint.
  */
-export interface CopyWalletResponse {
-    /** On-chain address of the tracked wallet. */
+export type CopyWalletResponse = {
+    /**
+     * On-chain address of the tracked wallet.
+     */
     address: OpendexApi.Address;
-    /** Blockchain network the wallet belongs to. */
+    /**
+     * Blockchain network the wallet belongs to.
+     */
     chain: OpendexApi.Chain;
-    /** Tracked wallet ID. */
+    /**
+     * Tracked wallet ID.
+     */
     id: string;
-    /** User-defined label for the tracked wallet. */
+    /**
+     * User-defined label for the tracked wallet.
+     */
     name: string;
-}
+};

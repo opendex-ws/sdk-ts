@@ -2,13 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface WalletSourceIdentity {
+export type WalletSourceIdentity = {
     chain: WalletSourceIdentity.Chain;
     id: string;
     name: string;
     photoId?: string | undefined;
     walletAddress: OpendexApi.Address;
-}
+};
 
 export namespace WalletSourceIdentity {
     export const Chain = {

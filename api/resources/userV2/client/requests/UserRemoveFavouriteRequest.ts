@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         tokenAddress: "tokenAddress"
  *     }
  */
-export interface UserRemoveFavouriteRequest {
-    /** Chain */
+export type UserRemoveFavouriteRequest = {
+    /**
+     * Chain
+     */
     chain: OpendexApi.Chain;
-    /** Token address */
+    /**
+     * Token address
+     */
     tokenAddress: string;
-}
+};

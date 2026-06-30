@@ -5,31 +5,57 @@ import type * as OpendexApi from "../index.js";
 /**
  * A failed transaction error record.
  */
-export interface TransactionErrorResponse {
-    /** Name of the copy-trade caller that triggered the trade, if applicable. */
+export type TransactionErrorResponse = {
+    /**
+     * Name of the copy-trade caller that triggered the trade, if applicable.
+     */
     callerName?: (string | null) | undefined;
-    /** Blockchain the transaction was on. */
+    /**
+     * Blockchain the transaction was on.
+     */
     chain: OpendexApi.Chain;
-    /** Name of the copy-trade wallet used, if applicable. */
+    /**
+     * Name of the copy-trade wallet used, if applicable.
+     */
     copyWalletName?: (string | null) | undefined;
-    /** When the error occurred. */
+    /**
+     * When the error occurred.
+     */
     createdAt: string;
-    /** Error message describing the failure. */
+    /**
+     * Error message describing the failure.
+     */
     error: string;
-    /** Whether the failed transaction was a buy or sell. */
+    /**
+     * Whether the failed transaction was a buy or sell.
+     */
     side: OpendexApi.SwapType;
-    /** Source type of the intention (e.g. "AUTO_BUY", "COPY_TRADE"). */
+    /**
+     * Source type of the intention (e.g. "AUTO_BUY", "COPY_TRADE").
+     */
     sourceType?: (string | null) | undefined;
-    /** ID of the specific swap that failed. */
+    /**
+     * ID of the specific swap that failed.
+     */
     swapId: number;
-    /** Contract address of the token involved. */
+    /**
+     * Contract address of the token involved.
+     */
     tokenAddress: OpendexApi.Address;
-    /** Human-readable token name. */
+    /**
+     * Human-readable token name.
+     */
     tokenName?: (string | null) | undefined;
-    /** Ticker symbol of the token. */
+    /**
+     * Ticker symbol of the token.
+     */
     tokenSymbol?: (string | null) | undefined;
-    /** ID of the parent trade. */
+    /**
+     * ID of the parent trade.
+     */
     tradeId: number;
-    /** On-chain transaction hash, if the transaction was submitted. */
+    /**
+     * On-chain transaction hash, if the transaction was submitted.
+     */
     transactionHash?: (string | null) | undefined;
-}
+};

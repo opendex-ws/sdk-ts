@@ -5,12 +5,16 @@ import type * as OpendexApi from "../index.js";
 /**
  * Bonding-curve migration progress and origin details.
  */
-export interface ScannerMigrationInfo {
-    /** Creation timestamp of the original bonding-curve pair. */
+export type ScannerMigrationInfo = {
+    /**
+     * Creation timestamp of the original bonding-curve pair.
+     */
     migratedFromCreatedAt?: (string | null) | undefined;
     migratedFromPair?: (OpendexApi.Address | null) | undefined;
     migratedFromPlatform?: (OpendexApi.DexFilter | null) | undefined;
     migratedFromRouter?: (OpendexApi.Address | null) | undefined;
-    /** Migration progress percentage (0.00–100.00). 0 if not yet started. */
+    /**
+     * Migration progress percentage (0.00–100.00). 0 if not yet started.
+     */
     progress: OpendexApi.StringEncodedDecimal;
-}
+};

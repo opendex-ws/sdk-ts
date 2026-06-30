@@ -5,33 +5,51 @@ import type * as OpendexApi from "../index.js";
 /**
  * Read-only representation of a position's configuration returned by the API.
  */
-export interface PositionConfigResponse {
-    /** Whether automatic slippage calculation is enabled. */
+export type PositionConfigResponse = {
+    /**
+     * Whether automatic slippage calculation is enabled.
+     */
     autoSlippage?: (boolean | null) | undefined;
-    /** Number of blocks to wait before submitting the buy transaction. */
+    /**
+     * Number of blocks to wait before submitting the buy transaction.
+     */
     blockDelay?: (number | null) | undefined;
     buyAt?: (OpendexApi.BuyAtConfig | null) | undefined;
     buyGasLimit?: (OpendexApi.U256 | null) | undefined;
     buyGasPrice?: (OpendexApi.U256 | null) | undefined;
-    /** Gas price strategy used for the buy transaction. */
+    /**
+     * Gas price strategy used for the buy transaction.
+     */
     buyGasPriceType: OpendexApi.GasPriceType;
     buySlippage?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** Unique position identifier. */
+    /**
+     * Unique position identifier.
+     */
     id: string;
-    /** Whether the anti-rug defender is enabled. */
+    /**
+     * Whether the anti-rug defender is enabled.
+     */
     isDefender: boolean;
     maxBuyFee?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     maxSellFee?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellGasLimit?: (OpendexApi.U256 | null) | undefined;
     sellGasPrice?: (OpendexApi.U256 | null) | undefined;
-    /** Gas price strategy used for sell transactions. */
+    /**
+     * Gas price strategy used for sell transactions.
+     */
     sellGasPriceType: OpendexApi.GasPriceType;
     sellSlippage?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** List of configured sell targets. */
+    /**
+     * List of configured sell targets.
+     */
     sellTargets: OpendexApi.SellTargetResponse[];
     stopLoss?: (OpendexApi.StopLossResponse | null) | undefined;
-    /** Transaction confirmation timeout in seconds. */
+    /**
+     * Transaction confirmation timeout in seconds.
+     */
     timeout?: (number | null) | undefined;
-    /** How the transaction is submitted to the network. */
+    /**
+     * How the transaction is submitted to the network.
+     */
     transactionTransport: OpendexApi.TransactionTransport;
-}
+};

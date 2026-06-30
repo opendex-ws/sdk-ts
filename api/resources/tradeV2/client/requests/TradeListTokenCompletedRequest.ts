@@ -9,13 +9,21 @@ import type * as OpendexApi from "../../../../index.js";
  *         token: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface TradeListTokenCompletedRequest {
-    /** Target blockchain */
+export type TradeListTokenCompletedRequest = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     token: OpendexApi.Address;
-    /** Maximum number of items per page. Defaults to `20`, clamped to `100`. */
+    /**
+     * Maximum number of items per page. Defaults to `20`, clamped to `100`.
+     */
     limit?: number;
-    /** Opaque cursor returned by a previous response. */
+    /**
+     * Opaque cursor returned by a previous response.
+     */
     cursor?: string;
-}
+};

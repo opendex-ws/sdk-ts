@@ -10,8 +10,8 @@ import type * as OpendexApi from "../../../../index.js";
  *         walletAddress: "walletAddress"
  *     }
  */
-export interface CreateWalletSourceRequest {
+export type CreateWalletSourceRequest = {
     chain: OpendexApi.Chain;
     name: string;
     walletAddress: string;
-}
+};

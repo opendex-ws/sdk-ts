@@ -5,7 +5,7 @@ import type * as OpendexApi from "../index.js";
 /**
  * A trigger rule within a user list, linking a caller source to the list.
  */
-export interface UserListTriggerInfo {
+export type UserListTriggerInfo = {
     callType?: (OpendexApi.CallerSource | null) | undefined;
     /**
      * The caller ID that triggers this list. Format depends on `callType`:
@@ -14,6 +14,8 @@ export interface UserListTriggerInfo {
      * - `WALLET`: a wallet ID from `GET /v2/watchlist/sources/wallets`
      */
     callerId?: (string | null) | undefined;
-    /** How this trigger fires: `TOKEN_CALL` for token call events, `PAIR_UPDATE` for new pair detection. */
+    /**
+     * How this trigger fires: `TOKEN_CALL` for token call events, `PAIR_UPDATE` for new pair detection.
+     */
     triggerType: OpendexApi.UserListTriggerType;
-}
+};

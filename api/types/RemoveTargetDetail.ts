@@ -2,22 +2,21 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface RemoveTargetDetail {
+export type RemoveTargetDetail = {
     appliedSettings?: RemoveTargetDetail.AppliedSettings | undefined;
     request: RemoveTargetDetail.Request;
-}
+};
 
 export namespace RemoveTargetDetail {
-    export interface AppliedSettings {
+    export type AppliedSettings = {
         antiMev?: (boolean | null) | undefined;
         buyGas?: (OpendexApi.GasSetting | null) | undefined;
         buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    }
-
-    export interface Request {
+    };
+    export type Request = {
         targetId: string;
-    }
+    };
 }

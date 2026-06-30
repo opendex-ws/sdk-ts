@@ -3,9 +3,13 @@
 /**
  * A Telegram user who has sent messages in a connected chat.
  */
-export interface TelegramSender {
-    /** Telegram user ID of the sender. */
+export type TelegramSender = {
+    /**
+     * Telegram user ID of the sender.
+     */
     senderId: number;
-    /** Display name of the sender. */
+    /**
+     * Display name of the sender.
+     */
     senderName: string;
-}
+};

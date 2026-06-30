@@ -3,10 +3,10 @@
 /**
  * Reports an authentication failure.
  */
-export interface WsAuthErrorControl {
+export type WsAuthErrorControl = {
     message: string;
     type: WsAuthErrorControl.Type;
-}
+};
 
 export namespace WsAuthErrorControl {
     export const Type = {

@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TgChatFilter extends OpendexApi.TgChatFilterConfig {
+export type TgChatFilter = OpendexApi.TgChatFilterConfig & {
     filterId: string;
-}
+};

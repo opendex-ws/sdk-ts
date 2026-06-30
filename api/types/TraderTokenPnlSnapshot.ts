@@ -2,19 +2,27 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TraderTokenPnlSnapshot {
+export type TraderTokenPnlSnapshot = {
     chain: TraderTokenPnlSnapshot.Chain;
     timeRange: TraderTokenPnlSnapshot.TimeRange;
     walletAddress: OpendexApi.Address;
-    /** Native/quote-token value. */
+    /**
+     * Native/quote-token value.
+     */
     walletBalanceNative?: number | undefined;
-    /** Exact string representation of the native/quote-token value. */
+    /**
+     * Exact string representation of the native/quote-token value.
+     */
     walletBalanceNativeStr?: string | undefined;
-    /** USD value. */
+    /**
+     * USD value.
+     */
     walletBalanceUsd?: number | undefined;
-    /** Exact string representation of the USD value. */
+    /**
+     * Exact string representation of the USD value.
+     */
     walletBalanceUsdStr?: string | undefined;
-}
+};
 
 export namespace TraderTokenPnlSnapshot {
     export const Chain = {

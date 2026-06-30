@@ -6,7 +6,9 @@
  *         id: "id"
  *     }
  */
-export interface BotsGetRequest {
-    /** Bot id */
+export type BotsGetRequest = {
+    /**
+     * Bot id
+     */
     id: string;
-}
+};

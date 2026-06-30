@@ -2,48 +2,55 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PendingTradeSwapRow {
+export type PendingTradeSwapRow = {
     createdAt: PendingTradeSwapRow.CreatedAt;
     id: number;
-    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+    /**
+     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     */
     pairAddress: string;
     status: PendingTradeSwapRow.Status;
     submittedAt?: PendingTradeSwapRow.SubmittedAt | undefined;
     target?: PendingTradeSwapRow.Target | undefined;
     txHash?: (string | null) | undefined;
     walletAddress: OpendexApi.Address;
-}
+};
 
 export namespace PendingTradeSwapRow {
-    export interface CreatedAt {
-        /** Age in seconds at serialization time. */
+    export type CreatedAt = {
+        /**
+         * Age in seconds at serialization time.
+         */
         ageSeconds: number;
         timestamp: number;
-        /** ISO 8601 timestamp string. */
+        /**
+         * ISO 8601 timestamp string.
+         */
         timestampStr: string;
-    }
-
+    };
     export const Status = {
         Pending: "PENDING",
         Submitted: "SUBMITTED",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
-
-    export interface SubmittedAt {
-        /** Age in seconds at serialization time. */
+    export type SubmittedAt = {
+        /**
+         * Age in seconds at serialization time.
+         */
         ageSeconds: number;
         timestamp: number;
-        /** ISO 8601 timestamp string. */
+        /**
+         * ISO 8601 timestamp string.
+         */
         timestampStr: string;
-    }
-
-    export interface Target {
+    };
+    export type Target = {
         kind: Target.Kind;
         mode?: Target.Mode | undefined;
         sellPct: number;
         targetId: string;
         trigger: OpendexApi.TradeTargetTrigger;
-    }
+    };
 
     export namespace Target {
         export const Kind = {

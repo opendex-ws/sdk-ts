@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
  */
-export interface WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent {
+export type WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent = {
     data: OpendexApi.UserTradesUpdateData;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent.Event;
     meta: WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent.Meta;
-    /** Authenticated user trades topic emitted as `trades:{userId}`. */
+    /**
+     * Authenticated user trades topic emitted as `trades:{userId}`.
+     */
     topic: string;
-}
+};
 
 export namespace WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent {
     /** Wire event name for this broadcast frame. */
@@ -20,19 +24,26 @@ export namespace WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent {
         TradesUpdate: "trades_update",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
-
-    export interface Meta {
-        /** Trade IDs refreshed by this frame. */
+    export type Meta = {
+        /**
+         * Trade IDs refreshed by this frame.
+         */
         affectedTradeIds: OpendexApi.TradeId[];
         emittedAt: OpendexApi.ReadableTimestamp;
-        /** Trading websocket meta event type. */
+        /**
+         * Trading websocket meta event type.
+         */
         eventType: Meta.EventType;
-        /** Trade IDs removed from the represented list scope. */
+        /**
+         * Trade IDs removed from the represented list scope.
+         */
         removedTradeIds: OpendexApi.TradeId[];
         tradeScope: OpendexApi.TradeWsScope;
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
+        /**
+         * Concrete Trading lifecycle represented by this broadcast frame.
+         */
         tradeUpdateType: Meta.TradeUpdateType;
-    }
+    };
 
     export namespace Meta {
         /** Trading websocket meta event type. */

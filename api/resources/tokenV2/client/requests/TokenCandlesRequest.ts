@@ -10,7 +10,7 @@ import type * as OpendexApi from "../../../../index.js";
  *         timeframe: "1s"
  *     }
  */
-export interface TokenCandlesRequest {
+export type TokenCandlesRequest = {
     chain: OpendexApi.Chain;
     address: string;
     timeframe: OpendexApi.CandleFrame;
@@ -18,4 +18,4 @@ export interface TokenCandlesRequest {
     from?: number;
     to?: number;
     count?: number;
-}
+};

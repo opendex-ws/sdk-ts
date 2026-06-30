@@ -22,10 +22,14 @@ import type * as OpendexApi from "../../../../index.js";
  *             }]
  *     }
  */
-export interface TradeSettings {
-    /** Target blockchain */
+export type TradeSettings = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     token: OpendexApi.Address;
     antiMev: boolean;
     buyGas: TradeSettings.BuyGas;
@@ -33,7 +37,7 @@ export interface TradeSettings {
     sellGas: TradeSettings.SellGas;
     sellSlippagePct: TradeSettings.SellSlippagePct;
     targets: OpendexApi.TradeSettingsTargetsItem[];
-}
+};
 
 export namespace TradeSettings {
     export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

@@ -2,10 +2,10 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenCandlesQuery {
+export type TokenCandlesQuery = {
     count?: (number | null) | undefined;
     from?: (number | null) | undefined;
     mode?: (OpendexApi.CandleMode | null) | undefined;
     timeframe: OpendexApi.CandleFrame;
     to?: (number | null) | undefined;
-}
+};

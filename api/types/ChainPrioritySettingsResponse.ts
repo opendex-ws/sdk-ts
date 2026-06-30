@@ -5,17 +5,23 @@ import type * as OpendexApi from "../index.js";
 /**
  * Per-chain priority settings as returned by the API.
  */
-export interface ChainPrioritySettingsResponse {
+export type ChainPrioritySettingsResponse = {
     buyGasLimit?: (OpendexApi.U256 | null) | undefined;
     buyGasPrice?: (OpendexApi.U256 | null) | undefined;
-    /** Gas price strategy for buy transactions. */
+    /**
+     * Gas price strategy for buy transactions.
+     */
     buyGasPriceType: OpendexApi.GasPriceType;
     buySlippage?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     sellGasLimit?: (OpendexApi.U256 | null) | undefined;
     sellGasPrice?: (OpendexApi.U256 | null) | undefined;
-    /** Gas price strategy for sell transactions. */
+    /**
+     * Gas price strategy for sell transactions.
+     */
     sellGasPriceType: OpendexApi.GasPriceType;
     sellSlippage?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** Transaction submission method: `MEMPOOL` or `BUILDER`. */
+    /**
+     * Transaction submission method: `MEMPOOL` or `BUILDER`.
+     */
     transactionTransport: OpendexApi.TransactionTransport;
-}
+};

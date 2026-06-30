@@ -3,10 +3,10 @@
 /**
  * Confirms that authentication was cleared.
  */
-export interface WsUnauthSuccessControl {
+export type WsUnauthSuccessControl = {
     requestId?: string | undefined;
     type: WsUnauthSuccessControl.Type;
-}
+};
 
 export namespace WsUnauthSuccessControl {
     export const Type = {

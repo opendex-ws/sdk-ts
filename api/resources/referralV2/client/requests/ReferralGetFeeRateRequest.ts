@@ -8,7 +8,9 @@ import type * as OpendexApi from "../../../../index.js";
  *         chain: "ETH"
  *     }
  */
-export interface ReferralGetFeeRateRequest {
-    /** The blockchain network to query. */
+export type ReferralGetFeeRateRequest = {
+    /**
+     * The blockchain network to query.
+     */
     chain: OpendexApi.Chain;
-}
+};

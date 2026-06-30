@@ -2,8 +2,8 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CreateWalletSourceBulkItem {
+export type CreateWalletSourceBulkItem = {
     chain: OpendexApi.Chain;
     name: string;
     walletAddress: string;
-}
+};

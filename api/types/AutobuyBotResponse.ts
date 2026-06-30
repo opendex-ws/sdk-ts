@@ -5,28 +5,46 @@ import type * as OpendexApi from "../index.js";
 /**
  * Full autobuy bot representation returned by list and detail endpoints.
  */
-export interface AutobuyBotResponse {
-    /** Source family the bot listens to for token calls. */
+export type AutobuyBotResponse = {
+    /**
+     * Source family the bot listens to for token calls.
+     */
     autoBuyType: OpendexApi.CallerSource;
-    /** Per-chain configurations (wallet, amount, priority settings). */
+    /**
+     * Per-chain configurations (wallet, amount, priority settings).
+     */
     chainConfigs: OpendexApi.ChainConfigResponse[];
-    /** Timestamp when the bot was created. */
+    /**
+     * Timestamp when the bot was created.
+     */
     createdAt: string;
-    /** Unique bot identifier. */
+    /**
+     * Unique bot identifier.
+     */
     id: string;
     /**
      * Source ID — see `/v2/watchlist/sources/callers`, `/v2/watchlist/sources/tg`,
      * `/v2/watchlist/sources/lists`, and `/v2/watchlist/sources/wallets` for ID discovery.
      */
     identifier: string;
-    /** Whether the bot is currently active and processing calls. */
+    /**
+     * Whether the bot is currently active and processing calls.
+     */
     isActive: boolean;
-    /** Shared position settings (gas, slippage, sell targets, stop loss) for all trades. */
+    /**
+     * Shared position settings (gas, slippage, sell targets, stop loss) for all trades.
+     */
     position: OpendexApi.PositionConfigResponse;
-    /** Total number of open trades created by this bot. */
+    /**
+     * Total number of open trades created by this bot.
+     */
     positionCount: number;
-    /** Aggregate USD value of all open positions held by this bot. */
+    /**
+     * Aggregate USD value of all open positions held by this bot.
+     */
     positionValueUsd: OpendexApi.StringEncodedDecimal;
-    /** Human-readable name of the signal source (e.g. Telegram channel name). Absent when unnamed. */
+    /**
+     * Human-readable name of the signal source (e.g. Telegram channel name). Absent when unnamed.
+     */
     sourceName?: (string | null) | undefined;
-}
+};

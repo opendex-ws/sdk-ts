@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `TOKEN_MIGRATION` events on the v2 WebSocket.
  */
-export interface WsTokenMigrationEventMessage {
+export type WsTokenMigrationEventMessage = {
     data: OpendexApi.TokenMigrationUpdate;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsTokenMigrationEventMessage.Event;
     meta: OpendexApi.TokenTopicMeta;
-    /** Token migration topic emitted as `token:{chain}:{address}:migration`. */
+    /**
+     * Token migration topic emitted as `token:{chain}:{address}:migration`.
+     */
     topic: string;
-}
+};
 
 export namespace WsTokenMigrationEventMessage {
     /** Wire event name for this broadcast frame. */

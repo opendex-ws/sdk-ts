@@ -6,9 +6,11 @@
  *         id: "id"
  *     }
  */
-export interface BotsGetBalanceChangesRequest {
-    /** Bot id */
+export type BotsGetBalanceChangesRequest = {
+    /**
+     * Bot id
+     */
     id: string;
     limit?: number;
     cursor?: string;
-}
+};

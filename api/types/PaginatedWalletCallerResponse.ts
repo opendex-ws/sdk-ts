@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedWalletCallerResponse {
+export type PaginatedWalletCallerResponse = {
     data: OpendexApi.WalletCaller[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

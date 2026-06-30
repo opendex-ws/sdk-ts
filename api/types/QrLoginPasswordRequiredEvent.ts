@@ -3,10 +3,10 @@
 /**
  * Telegram account requires a cloud password to complete QR login.
  */
-export interface QrLoginPasswordRequiredEvent {
+export type QrLoginPasswordRequiredEvent = {
     eventType: QrLoginPasswordRequiredEvent.EventType;
     sessionId: string;
-}
+};
 
 export namespace QrLoginPasswordRequiredEvent {
     export const EventType = {

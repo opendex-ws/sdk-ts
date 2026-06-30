@@ -2,34 +2,32 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface AddTargetDetail {
+export type AddTargetDetail = {
     appliedSettings?: AddTargetDetail.AppliedSettings | undefined;
     request: AddTargetDetail.Request;
     target: AddTargetDetail.Target;
-}
+};
 
 export namespace AddTargetDetail {
-    export interface AppliedSettings {
+    export type AppliedSettings = {
         antiMev?: (boolean | null) | undefined;
         buyGas?: (OpendexApi.GasSetting | null) | undefined;
         buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    }
-
-    export interface Request {
+    };
+    export type Request = {
         target: OpendexApi.AddTargetDetailRequestTarget;
-    }
-
-    export interface Target {
+    };
+    export type Target = {
         id: string;
         kind: Target.Kind;
         mode?: Target.Mode | undefined;
         sellPct: number;
         status: Target.Status;
         trigger: OpendexApi.TradeTargetTrigger;
-    }
+    };
 
     export namespace Target {
         export const Kind = {

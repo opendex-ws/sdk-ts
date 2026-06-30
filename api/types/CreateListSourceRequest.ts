@@ -2,8 +2,8 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CreateListSourceRequest {
+export type CreateListSourceRequest = {
     name: string;
     photoId?: (string | null) | undefined;
     tokenFilter: OpendexApi.TokenFilter;
-}
+};

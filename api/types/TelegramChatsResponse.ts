@@ -5,7 +5,9 @@ import type * as OpendexApi from "../index.js";
 /**
  * Wrapper containing a list of Telegram chats.
  */
-export interface TelegramChatsResponse {
-    /** List of Telegram chats for the authenticated user. */
+export type TelegramChatsResponse = {
+    /**
+     * List of Telegram chats for the authenticated user.
+     */
     data: OpendexApi.TelegramChatResponse[];
-}
+};

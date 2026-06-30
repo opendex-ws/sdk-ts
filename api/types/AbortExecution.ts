@@ -2,11 +2,11 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface AbortExecution {
+export type AbortExecution = {
     action: AbortExecution.Action;
     detail: OpendexApi.AbortExecutionDetail;
     swapIds: OpendexApi.SwapId[];
-}
+};
 
 export namespace AbortExecution {
     export const Action = {

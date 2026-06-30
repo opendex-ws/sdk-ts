@@ -2,37 +2,69 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TimeframeStats {
-    /** Percentage of timeframe volume that was buy volume. */
+export type TimeframeStats = {
+    /**
+     * Percentage of timeframe volume that was buy volume.
+     */
     buyVolPercent: OpendexApi.StringEncodedDecimal;
-    /** Buy-side traded volume in USD. */
+    /**
+     * Buy-side traded volume in USD.
+     */
     buyVolume: OpendexApi.StringEncodedDecimal;
-    /** Number of buy transactions in the timeframe. */
+    /**
+     * Number of buy transactions in the timeframe.
+     */
     buys: number;
-    /** Total cashback in USD. */
+    /**
+     * Total cashback in USD.
+     */
     cashbackUsd: OpendexApi.StringEncodedDecimal;
-    /** Total creator fees in USD. */
+    /**
+     * Total creator fees in USD.
+     */
     creatorFeeUsd: OpendexApi.StringEncodedDecimal;
-    /** Total gas fees in USD. */
+    /**
+     * Total gas fees in USD.
+     */
     gasFeeUsd: OpendexApi.StringEncodedDecimal;
-    /** Number of distinct makers in the timeframe. */
+    /**
+     * Number of distinct makers in the timeframe.
+     */
     makers: number;
-    /** Total MEV fees in USD. */
+    /**
+     * Total MEV fees in USD.
+     */
     mevFeeUsd: OpendexApi.StringEncodedDecimal;
-    /** Buy volume minus sell volume in USD. */
+    /**
+     * Buy volume minus sell volume in USD.
+     */
     netVolume: OpendexApi.StringEncodedDecimal;
-    /** Total platform fees in USD. */
+    /**
+     * Total platform fees in USD.
+     */
     platformFeeUsd: OpendexApi.StringEncodedDecimal;
-    /** Price change percentage over the timeframe. */
+    /**
+     * Price change percentage over the timeframe.
+     */
     priceChange: OpendexApi.StringEncodedDecimal;
-    /** Percentage of timeframe volume that was sell volume. */
+    /**
+     * Percentage of timeframe volume that was sell volume.
+     */
     sellVolPercent: OpendexApi.StringEncodedDecimal;
-    /** Sell-side traded volume in USD. */
+    /**
+     * Sell-side traded volume in USD.
+     */
     sellVolume: OpendexApi.StringEncodedDecimal;
-    /** Number of sell transactions in the timeframe. */
+    /**
+     * Number of sell transactions in the timeframe.
+     */
     sells: number;
-    /** Total transaction count in the timeframe. */
+    /**
+     * Total transaction count in the timeframe.
+     */
     txns: number;
-    /** Total traded volume in USD for the timeframe. */
+    /**
+     * Total traded volume in USD for the timeframe.
+     */
     volume: OpendexApi.StringEncodedDecimal;
-}
+};

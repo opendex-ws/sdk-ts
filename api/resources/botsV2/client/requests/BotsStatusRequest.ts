@@ -9,8 +9,10 @@ import type * as OpendexApi from "../../../../index.js";
  *         body: "ACTIVE"
  *     }
  */
-export interface BotsStatusRequest {
-    /** Bot id */
+export type BotsStatusRequest = {
+    /**
+     * Bot id
+     */
     id: string;
     body: OpendexApi.UpdateBotStatusRequest;
-}
+};

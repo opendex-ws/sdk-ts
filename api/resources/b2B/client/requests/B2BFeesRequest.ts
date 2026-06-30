@@ -6,9 +6,13 @@
  *         timeRange: "timeRange"
  *     }
  */
-export interface B2BFeesRequest {
-    /** Time range: 7d, 30d, or 90d */
+export type B2BFeesRequest = {
+    /**
+     * Time range: 7d, 30d, or 90d
+     */
     timeRange: string;
-    /** Optional chain_id filter */
+    /**
+     * Optional chain_id filter
+     */
     chainId?: number;
-}
+};

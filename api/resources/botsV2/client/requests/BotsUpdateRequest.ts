@@ -11,8 +11,10 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface BotsUpdateRequest {
-    /** Bot id */
+export type BotsUpdateRequest = {
+    /**
+     * Bot id
+     */
     id: string;
     body: OpendexApi.UpdateBotRequest | null;
-}
+};

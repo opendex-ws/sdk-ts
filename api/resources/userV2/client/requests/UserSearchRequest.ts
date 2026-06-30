@@ -4,7 +4,9 @@
  * @example
  *     {}
  */
-export interface UserSearchRequest {
-    /** Username substring to search for. If omitted, returns top users by wagered amount. */
+export type UserSearchRequest = {
+    /**
+     * Username substring to search for. If omitted, returns top users by wagered amount.
+     */
     query?: string;
-}
+};

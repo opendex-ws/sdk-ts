@@ -3,11 +3,11 @@
 /**
  * Cancel a Telegram QR login session.
  */
-export interface WsTgQrLoginCancelCommand {
+export type WsTgQrLoginCancelCommand = {
     action: WsTgQrLoginCancelCommand.Action;
     sessionId: string;
     type: WsTgQrLoginCancelCommand.Type;
-}
+};
 
 export namespace WsTgQrLoginCancelCommand {
     export const Action = {

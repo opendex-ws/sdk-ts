@@ -2,26 +2,34 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CompletedTrade {
+export type CompletedTrade = {
     automation: CompletedTrade.Automation;
     avgClosingMcap: CompletedTrade.AvgClosingMcap;
     avgClosingPrice: CompletedTrade.AvgClosingPrice;
     avgEntryMcap: CompletedTrade.AvgEntryMcap;
     avgEntryPrice: CompletedTrade.AvgEntryPrice;
-    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+    /**
+     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     */
     bestPairAddress?: string | undefined;
     chain: CompletedTrade.Chain;
-    /** Age in seconds at serialization time. */
+    /**
+     * Age in seconds at serialization time.
+     */
     createdAtAgeSeconds: number;
     createdAtTimestamp: number;
-    /** ISO 8601 timestamp string. */
+    /**
+     * ISO 8601 timestamp string.
+     */
     createdAtTimestampStr: string;
     id: number;
     metTargets: CompletedTrade.MetTargets.Item[];
     pnl: CompletedTrade.Pnl;
     status: CompletedTrade.Status;
     swaps: CompletedTrade.Swaps.Item[];
-    /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+    /**
+     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     */
     tokenAddress: string;
     tokenDecimals: number;
     tokenName: string;
@@ -31,63 +39,94 @@ export interface CompletedTrade {
     totalFees: CompletedTrade.TotalFees;
     totalSold: CompletedTrade.TotalSold;
     totalSupply: number;
-    /** Age in seconds at serialization time. */
+    /**
+     * Age in seconds at serialization time.
+     */
     updatedAtAgeSeconds: number;
     updatedAtTimestamp: number;
-    /** ISO 8601 timestamp string. */
+    /**
+     * ISO 8601 timestamp string.
+     */
     updatedAtTimestampStr: string;
-}
+};
 
 export namespace CompletedTrade {
-    export interface Automation {
+    export type Automation = {
         botIds: string[];
         hasBot: boolean;
-    }
-
-    export interface AvgClosingMcap {
-        /** Native/quote-token value. */
+    };
+    export type AvgClosingMcap = {
+        /**
+         * Native/quote-token value.
+         */
         native: number;
-        /** Exact string representation of the native/quote-token value. */
+        /**
+         * Exact string representation of the native/quote-token value.
+         */
         nativeStr: string;
-        /** USD value. */
+        /**
+         * USD value.
+         */
         usd: number;
-        /** Exact string representation of the USD value. */
+        /**
+         * Exact string representation of the USD value.
+         */
         usdStr: string;
-    }
-
-    export interface AvgClosingPrice {
-        /** Native/quote-token value. */
+    };
+    export type AvgClosingPrice = {
+        /**
+         * Native/quote-token value.
+         */
         native: number;
-        /** Exact string representation of the native/quote-token value. */
+        /**
+         * Exact string representation of the native/quote-token value.
+         */
         nativeStr: string;
-        /** USD value. */
+        /**
+         * USD value.
+         */
         usd: number;
-        /** Exact string representation of the USD value. */
+        /**
+         * Exact string representation of the USD value.
+         */
         usdStr: string;
-    }
-
-    export interface AvgEntryMcap {
-        /** Native/quote-token value. */
+    };
+    export type AvgEntryMcap = {
+        /**
+         * Native/quote-token value.
+         */
         native: number;
-        /** Exact string representation of the native/quote-token value. */
+        /**
+         * Exact string representation of the native/quote-token value.
+         */
         nativeStr: string;
-        /** USD value. */
+        /**
+         * USD value.
+         */
         usd: number;
-        /** Exact string representation of the USD value. */
+        /**
+         * Exact string representation of the USD value.
+         */
         usdStr: string;
-    }
-
-    export interface AvgEntryPrice {
-        /** Native/quote-token value. */
+    };
+    export type AvgEntryPrice = {
+        /**
+         * Native/quote-token value.
+         */
         native: number;
-        /** Exact string representation of the native/quote-token value. */
+        /**
+         * Exact string representation of the native/quote-token value.
+         */
         nativeStr: string;
-        /** USD value. */
+        /**
+         * USD value.
+         */
         usd: number;
-        /** Exact string representation of the USD value. */
+        /**
+         * Exact string representation of the USD value.
+         */
         usdStr: string;
-    }
-
+    };
     export const Chain = {
         Eth: "ETH",
         Sol: "SOL",
@@ -98,7 +137,7 @@ export namespace CompletedTrade {
     export type MetTargets = MetTargets.Item[];
 
     export namespace MetTargets {
-        export interface Item {
+        export type Item = {
             id: string;
             kind: Item.Kind;
             metAt: Item.MetAt;
@@ -107,7 +146,7 @@ export namespace CompletedTrade {
             status: Item.Status;
             swapIds: number[];
             trigger: OpendexApi.TradeTargetTrigger;
-        }
+        };
 
         export namespace Item {
             export const Kind = {
@@ -115,15 +154,17 @@ export namespace CompletedTrade {
                 StopLoss: "STOP_LOSS",
             } as const;
             export type Kind = (typeof Kind)[keyof typeof Kind];
-
-            export interface MetAt {
-                /** Age in seconds at serialization time. */
+            export type MetAt = {
+                /**
+                 * Age in seconds at serialization time.
+                 */
                 ageSeconds: number;
                 timestamp: number;
-                /** ISO 8601 timestamp string. */
+                /**
+                 * ISO 8601 timestamp string.
+                 */
                 timestampStr: string;
-            }
-
+            };
             export const Mode = {
                 Normal: "NORMAL",
                 Trailing: "TRAILING",
@@ -137,13 +178,12 @@ export namespace CompletedTrade {
         }
     }
 
-    export interface Pnl {
+    export type Pnl = {
         multiplier: OpendexApi.Multiplier;
         native: OpendexApi.DecimalNumber;
         pct: OpendexApi.ChangePercent;
         usd: OpendexApi.DecimalNumber;
-    }
-
+    };
     export const Status = {
         Completed: "COMPLETED",
     } as const;
@@ -161,26 +201,32 @@ export namespace CompletedTrade {
               };
     }
 
-    export interface TotalBought {
+    export type TotalBought = {
         native: OpendexApi.DecimalNumber;
         tokens: OpendexApi.DecimalNumber;
         usd: OpendexApi.DecimalNumber;
-    }
-
-    export interface TotalFees {
-        /** Native/quote-token value. */
+    };
+    export type TotalFees = {
+        /**
+         * Native/quote-token value.
+         */
         native: number;
-        /** Exact string representation of the native/quote-token value. */
+        /**
+         * Exact string representation of the native/quote-token value.
+         */
         nativeStr: string;
-        /** USD value. */
+        /**
+         * USD value.
+         */
         usd: number;
-        /** Exact string representation of the USD value. */
+        /**
+         * Exact string representation of the USD value.
+         */
         usdStr: string;
-    }
-
-    export interface TotalSold {
+    };
+    export type TotalSold = {
         native: OpendexApi.DecimalNumber;
         tokens: OpendexApi.DecimalNumber;
         usd: OpendexApi.DecimalNumber;
-    }
+    };
 }

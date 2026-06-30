@@ -2,37 +2,49 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TraderRankingResponse {
+export type TraderRankingResponse = {
     cursor: string;
     items: TraderRankingResponse.Items.Item[];
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
-}
+};
 
 export namespace TraderRankingResponse {
     export type Items = Items.Item[];
 
     export namespace Items {
-        export interface Item {
+        export type Item = {
             chain: Item.Chain;
-            /** Age in seconds at serialization time. */
+            /**
+             * Age in seconds at serialization time.
+             */
             latestSwapAgeSeconds: number;
             latestSwapTimestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             latestSwapTimestampStr: string;
             stats: Item.Stats;
             timeRange: Item.TimeRange;
             totalStats: Item.TotalStats;
             walletAddress: OpendexApi.Address;
-            /** Native/quote-token value. */
+            /**
+             * Native/quote-token value.
+             */
             walletBalanceNative?: number | undefined;
-            /** Exact string representation of the native/quote-token value. */
+            /**
+             * Exact string representation of the native/quote-token value.
+             */
             walletBalanceNativeStr?: string | undefined;
-            /** USD value. */
+            /**
+             * USD value.
+             */
             walletBalanceUsd?: number | undefined;
-            /** Exact string representation of the USD value. */
+            /**
+             * Exact string representation of the USD value.
+             */
             walletBalanceUsdStr?: string | undefined;
-        }
+        };
 
         export namespace Item {
             export const Chain = {
@@ -42,24 +54,28 @@ export namespace TraderRankingResponse {
                 Bsc: "BSC",
             } as const;
             export type Chain = (typeof Chain)[keyof typeof Chain];
-
-            export interface Stats {
+            export type Stats = {
                 buyCount: number;
                 pnlUsd: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 pnlUsdStr: string;
                 sellCount: number;
                 totalCostUsd: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 totalCostUsdStr: string;
                 totalFeesUsd: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 totalFeesUsdStr: string;
                 tradeCount: number;
                 uniqueTokensBought: number;
                 winRatePct: number;
-            }
-
+            };
             export const TimeRange = {
                 OneDay: "ONE_DAY",
                 SevenDay: "SEVEN_DAY",
@@ -67,23 +83,28 @@ export namespace TraderRankingResponse {
                 NinetyDay: "NINETY_DAY",
             } as const;
             export type TimeRange = (typeof TimeRange)[keyof typeof TimeRange];
-
-            export interface TotalStats {
+            export type TotalStats = {
                 buyCount: number;
                 pnlUsd: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 pnlUsdStr: string;
                 sellCount: number;
                 totalCostUsd: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 totalCostUsdStr: string;
                 totalFeesUsd: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 totalFeesUsdStr: string;
                 tradeCount: number;
                 uniqueTokensBought: number;
                 winRatePct: number;
-            }
+            };
         }
     }
 }

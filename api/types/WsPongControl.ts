@@ -3,9 +3,9 @@
 /**
  * Response to a client `ping` message.
  */
-export interface WsPongControl {
+export type WsPongControl = {
     type: WsPongControl.Type;
-}
+};
 
 export namespace WsPongControl {
     export const Type = {

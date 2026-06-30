@@ -8,8 +8,10 @@ import type * as OpendexApi from "../../../../index.js";
  *         chatId: 1000000
  *     }
  */
-export interface UpdateTgChatFilterRequest {
-    /** Telegram chat id */
+export type UpdateTgChatFilterRequest = {
+    /**
+     * Telegram chat id
+     */
     chatId: number;
     admin?: boolean | null;
     bot?: boolean | null;
@@ -19,4 +21,4 @@ export interface UpdateTgChatFilterRequest {
     senders?: OpendexApi.TgSenderEntry[] | null;
     topics?: OpendexApi.TgTopicEntry[] | null;
     users?: boolean | null;
-}
+};

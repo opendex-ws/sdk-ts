@@ -3,9 +3,13 @@
 /**
  * The user that a referral code resolves to.
  */
-export interface ResolvedReferralResponse {
-    /** The resolved user's unique identifier. */
+export type ResolvedReferralResponse = {
+    /**
+     * The resolved user's unique identifier.
+     */
     userId: string;
-    /** The resolved user's username, if set. */
+    /**
+     * The resolved user's username, if set.
+     */
     username?: (string | null) | undefined;
-}
+};

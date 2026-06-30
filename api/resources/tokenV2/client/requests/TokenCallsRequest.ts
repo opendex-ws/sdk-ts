@@ -9,10 +9,14 @@ import type * as OpendexApi from "../../../../index.js";
  *         address: "address"
  *     }
  */
-export interface TokenCallsRequest {
-    /** Blockchain */
+export type TokenCallsRequest = {
+    /**
+     * Blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token or pair address */
+    /**
+     * Token or pair address
+     */
     address: string;
     cursor?: string;
-}
+};

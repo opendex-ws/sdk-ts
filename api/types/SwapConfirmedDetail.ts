@@ -2,12 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface SwapConfirmedDetail {
+export type SwapConfirmedDetail = {
     side: SwapConfirmedDetail.Side;
     swapId: number;
     target?: SwapConfirmedDetail.Target | undefined;
     txHash?: string | undefined;
-}
+};
 
 export namespace SwapConfirmedDetail {
     export const Side = {
@@ -15,14 +15,13 @@ export namespace SwapConfirmedDetail {
         Sell: "SELL",
     } as const;
     export type Side = (typeof Side)[keyof typeof Side];
-
-    export interface Target {
+    export type Target = {
         kind: Target.Kind;
         mode?: Target.Mode | undefined;
         sellPct: number;
         targetId: string;
         trigger: OpendexApi.TradeTargetTrigger;
-    }
+    };
 
     export namespace Target {
         export const Kind = {

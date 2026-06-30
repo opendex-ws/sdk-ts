@@ -36,39 +36,37 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface CreateBotRequest {
+export type CreateBotRequest = {
     chainConfigs: Record<string, CreateBotRequest.ChainConfigs.Value>;
     source: OpendexApi.CreateBotRequestSource;
-}
+};
 
 export namespace CreateBotRequest {
     export namespace ChainConfigs {
-        export interface Value {
+        export type Value = {
             buy: Value.Buy;
             sourceStrategy?: Value.SourceStrategy | undefined;
             trade: Value.Trade;
             walletAddress: OpendexApi.Address;
-        }
+        };
 
         export namespace Value {
-            export interface Buy {
+            export type Buy = {
                 amount?: OpendexApi.CreateBotRequestChainConfigsValueBuyAmount | undefined;
                 strategy: OpendexApi.CreateBotRequestChainConfigsValueBuyStrategy;
-            }
-
-            export interface SourceStrategy {
+            };
+            export type SourceStrategy = {
                 buy?: OpendexApi.CreateBotRequestChainConfigsValueSourceStrategyBuy | undefined;
                 sell?: OpendexApi.CreateBotRequestChainConfigsValueSourceStrategySell | undefined;
-            }
-
-            export interface Trade {
+            };
+            export type Trade = {
                 antiMev: boolean;
                 buyGas: Trade.BuyGas;
                 buySlippagePct: Trade.BuySlippagePct;
                 sellGas: Trade.SellGas;
                 sellSlippagePct: Trade.SellSlippagePct;
                 targets: OpendexApi.CreateBotRequestChainConfigsValueTradeTargetsItem[];
-            }
+            };
 
             export namespace Trade {
                 export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

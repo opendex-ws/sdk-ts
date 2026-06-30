@@ -10,7 +10,7 @@ import type * as OpendexApi from "../index.js";
  * is independently fetched — a failure in one (e.g. holders DB timeout) returns `null`
  * for that field while the rest of the page data is still returned.
  */
-export interface TerminalPageResponse {
+export type TerminalPageResponse = {
     calls?: (OpendexApi.TokenCallsResponse | null) | undefined;
     candles?: (OpendexApi.CandlesResponse | null) | undefined;
     devTokens?: (OpendexApi.DevTokensResponse | null) | undefined;
@@ -20,4 +20,4 @@ export interface TerminalPageResponse {
     token?: (OpendexApi.TokenSnapshot | null) | undefined;
     traders?: (OpendexApi.TokenTopTradersResponse | null) | undefined;
     trades?: (OpendexApi.TokenTradesResponse | null) | undefined;
-}
+};

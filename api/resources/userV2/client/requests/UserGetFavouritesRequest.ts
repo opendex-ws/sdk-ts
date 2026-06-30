@@ -4,7 +4,9 @@
  * @example
  *     {}
  */
-export interface UserGetFavouritesRequest {
-    /** Opaque pagination cursor. Omit for the first page. */
+export type UserGetFavouritesRequest = {
+    /**
+     * Opaque pagination cursor. Omit for the first page.
+     */
     cursor?: string;
-}
+};

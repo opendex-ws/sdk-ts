@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenMarketStats {
+export type TokenMarketStats = {
     timeframes: OpendexApi.TokenMarketStatsTimeframes;
     total: OpendexApi.TokenMarketStatsTotal;
-}
+};

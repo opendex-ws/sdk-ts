@@ -7,8 +7,8 @@
  *         phoneNumber: "phoneNumber"
  *     }
  */
-export interface TgLoginCompleteRequest {
+export type TgLoginCompleteRequest = {
     cloudPassword?: string | null;
     code: string;
     phoneNumber: string;
-}
+};

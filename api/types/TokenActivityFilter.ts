@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenActivityFilter {
+export type TokenActivityFilter = {
     fiveMin?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
     oneHour?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
     sixHours?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
     twentyFourHours?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
-}
+};

@@ -2,8 +2,8 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TgConnectionActionDataSerde {
+export type TgConnectionActionDataSerde = {
     chatTitleWasEdited?: (OpendexApi.ChatTitleWasEditedSerde | null) | undefined;
     userJoinedChat?: (OpendexApi.UserJoinedChatSerde | null) | undefined;
     userLeftChat?: (OpendexApi.UserLeftChatSerde | null) | undefined;
-}
+};

@@ -5,15 +5,21 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `USER_TG_QR_LOGIN` events on the v2 WebSocket.
  */
-export interface WsBroadcastUserTgQrLoginEvent {
+export type WsBroadcastUserTgQrLoginEvent = {
     data: OpendexApi.QrLoginEventSerde;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsBroadcastUserTgQrLoginEvent.Event;
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
+    /**
+     * Event type discriminator for broadcast frames that share the same wire `event`.
+     */
     eventType: WsBroadcastUserTgQrLoginEvent.EventType;
-    /** Authenticated user topic emitted as `user:{userId}`. */
+    /**
+     * Authenticated user topic emitted as `user:{userId}`.
+     */
     topic: string;
-}
+};
 
 export namespace WsBroadcastUserTgQrLoginEvent {
     /** Wire event name for this broadcast frame. */

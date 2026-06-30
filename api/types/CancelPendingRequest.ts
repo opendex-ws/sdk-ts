@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface CancelPendingRequest {
+export type CancelPendingRequest = {
     mode: OpendexApi.PendingCancelMode;
     swapId?: (OpendexApi.SwapId | null) | undefined;
-}
+};

@@ -3,9 +3,9 @@
 /**
  * Ping the server; the server responds with `pong`.
  */
-export interface WsPingCommand {
+export type WsPingCommand = {
     type: WsPingCommand.Type;
-}
+};
 
 export namespace WsPingCommand {
     export const Type = {

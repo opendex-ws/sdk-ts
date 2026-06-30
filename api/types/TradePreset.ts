@@ -2,21 +2,21 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TradePreset {
+export type TradePreset = {
     amount: OpendexApi.TradePresetAmount;
     settings: TradePreset.Settings;
     strategy: OpendexApi.TradePresetStrategy;
-}
+};
 
 export namespace TradePreset {
-    export interface Settings {
+    export type Settings = {
         antiMev: boolean;
         buyGas: Settings.BuyGas;
         buySlippagePct: Settings.BuySlippagePct;
         sellGas: Settings.SellGas;
         sellSlippagePct: Settings.SellSlippagePct;
         targets: OpendexApi.TradePresetSettingsTargetsItem[];
-    }
+    };
 
     export namespace Settings {
         export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

@@ -5,9 +5,13 @@ import type * as OpendexApi from "../index.js";
 /**
  * Aggregated commission summary with per-chain totals and top-earning referrals.
  */
-export interface CommissionSummaryResponse {
-    /** Commission totals broken down by blockchain network. */
+export type CommissionSummaryResponse = {
+    /**
+     * Commission totals broken down by blockchain network.
+     */
     byChain: OpendexApi.ChainCommissionSummary[];
-    /** Top referred users ranked by revenue generated, up to 100 entries. */
+    /**
+     * Top referred users ranked by revenue generated, up to 100 entries.
+     */
     topReferrals: OpendexApi.ReferralRevenue[];
-}
+};

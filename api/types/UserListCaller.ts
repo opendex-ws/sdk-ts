@@ -5,14 +5,22 @@ import type * as OpendexApi from "../index.js";
 /**
  * A user-created custom list that aggregates calls from multiple sources with trigger rules.
  */
-export interface UserListCaller {
-    /** The user list identifier. Use this value as a `/v2/bots` source ref with `type: LIST`. */
+export type UserListCaller = {
+    /**
+     * The user list identifier. Use this value as a `/v2/bots` source ref with `type: LIST`.
+     */
     id: string;
-    /** Whether the user list is currently active. */
+    /**
+     * Whether the user list is currently active.
+     */
     isActive: boolean;
-    /** Display name of the user list. */
+    /**
+     * Display name of the user list.
+     */
     name: string;
-    /** Photo ID for the user list, if set. */
+    /**
+     * Photo ID for the user list, if set.
+     */
     photoId?: (string | null) | undefined;
     /**
      * Telegram sender IDs this list filters by. Discover sender IDs with
@@ -20,6 +28,8 @@ export interface UserListCaller {
      * If empty or null, the list accepts calls from all senders.
      */
     senderFilter?: (number[] | null) | undefined;
-    /** Trigger rules that define which callers feed into this list. */
+    /**
+     * Trigger rules that define which callers feed into this list.
+     */
     triggers: OpendexApi.UserListTriggerInfo[];
-}
+};

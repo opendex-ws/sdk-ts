@@ -11,9 +11,9 @@ import type * as OpendexApi from "../../../../index.js";
  *         timeRange: "ONE_HOUR"
  *     }
  */
-export interface TradersTokenPnlRequest {
+export type TradersTokenPnlRequest = {
     chain: OpendexApi.Chain;
     walletAddress: OpendexApi.Address;
     tokenAddress: OpendexApi.Address;
     timeRange: OpendexApi.TokenTimeRange;
-}
+};

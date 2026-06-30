@@ -6,6 +6,6 @@
  *         chatIds: [1000000]
  *     }
  */
-export interface EnableChatsBulkRequest {
+export type EnableChatsBulkRequest = {
     chatIds: number[];
-}
+};

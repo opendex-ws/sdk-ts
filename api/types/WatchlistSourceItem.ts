@@ -27,10 +27,10 @@ export namespace WatchlistSourceItem {
     }
 
     export namespace WatchlistSourceItemTg {
-        export interface SourceDetails {
+        export type SourceDetails = {
             chatType: OpendexApi.TgChatType;
             filter: OpendexApi.TgChatFilter;
-        }
+        };
     }
 
     export interface List {
@@ -42,9 +42,9 @@ export namespace WatchlistSourceItem {
     }
 
     export namespace WatchlistSourceItemList {
-        export interface SourceDetails {
+        export type SourceDetails = {
             tokenFilter: OpendexApi.TokenFilter;
-        }
+        };
     }
 
     export interface Wallet {

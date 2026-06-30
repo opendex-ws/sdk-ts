@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenTradesQuery {
+export type TokenTradesQuery = {
     cursor?: (string | null) | undefined;
     includeOutlier?: boolean | undefined;
     limit?: (number | null) | undefined;
@@ -10,4 +10,4 @@ export interface TokenTradesQuery {
     minUsd?: (number | null) | undefined;
     side?: (OpendexApi.SwapType | null) | undefined;
     walletAddress?: (OpendexApi.WalletAddress | null) | undefined;
-}
+};

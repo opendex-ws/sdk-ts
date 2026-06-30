@@ -2,29 +2,37 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerNewTokensUpdate {
+export type ScannerNewTokensUpdate = {
     tokens: ScannerNewTokensUpdate.Tokens.Item[];
-}
+};
 
 export namespace ScannerNewTokensUpdate {
     export type Tokens = Tokens.Item[];
 
     export namespace Tokens {
-        export interface Item {
+        export type Item = {
             audit: Item.Audit;
             calls: number;
             chain: Item.Chain;
-            /** Age in seconds at serialization time. */
+            /**
+             * Age in seconds at serialization time.
+             */
             createdAtAgeSeconds: number;
             createdAtTimestamp: number;
-            /** ISO 8601 timestamp string. */
+            /**
+             * ISO 8601 timestamp string.
+             */
             createdAtTimestampStr: string;
             holders: Item.Holders;
             isFavourited: boolean;
             launchPad?: Item.LaunchPad | undefined;
-            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            /**
+             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+             */
             pairAddress: string;
-            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            /**
+             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+             */
             platformAddress: string;
             platformName: string;
             platformType: Item.PlatformType;
@@ -34,15 +42,17 @@ export namespace ScannerNewTokensUpdate {
             socials: Item.Socials;
             sparkline: Item.Sparkline.Item[];
             stats: Item.Stats;
-            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+            /**
+             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+             */
             tokenAddress: string;
             tokenDecimals: number;
             tokenName: string;
             tokenSymbol: string;
-        }
+        };
 
         export namespace Item {
-            export interface Audit {
+            export type Audit = {
                 contractVerified: boolean;
                 dexScreenerPaid: boolean;
                 freezable: boolean;
@@ -60,8 +70,7 @@ export namespace ScannerNewTokensUpdate {
                 taxSell: number;
                 taxTransfer: number;
                 upgradeable: boolean;
-            }
-
+            };
             export const Chain = {
                 Eth: "ETH",
                 Sol: "SOL",
@@ -69,8 +78,7 @@ export namespace ScannerNewTokensUpdate {
                 Bsc: "BSC",
             } as const;
             export type Chain = (typeof Chain)[keyof typeof Chain];
-
-            export interface Holders {
+            export type Holders = {
                 bundlers: number;
                 bundlersPct: number;
                 devPct: number;
@@ -82,19 +90,18 @@ export namespace ScannerNewTokensUpdate {
                 top10Pct: number;
                 traders: number;
                 tradersPct: number;
-            }
-
-            export interface LaunchPad {
+            };
+            export type LaunchPad = {
                 bondingCurve: OpendexApi.ScannerNewTokensUpdateTokensItemLaunchPadBondingCurve;
                 pumpfun?: LaunchPad.Pumpfun | undefined;
-            }
+            };
 
             export namespace LaunchPad {
-                export interface Pumpfun {
+                export type Pumpfun = {
                     cashbackPct: number;
                     isAgent: boolean;
                     isMayhem: boolean;
-                }
+                };
             }
 
             export const PlatformType = {
@@ -120,440 +127,745 @@ export namespace ScannerNewTokensUpdate {
                 Printr: "PRINTR",
             } as const;
             export type PlatformType = (typeof PlatformType)[keyof typeof PlatformType];
-
-            export interface Quote {
+            export type Quote = {
                 fullyDilutedValue: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 fullyDilutedValueStr: string;
                 liquidityChangePct: number;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 liquidityInitialNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 liquidityInitialNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 liquidityInitialUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 liquidityInitialUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 liquidityNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 liquidityNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 liquidityUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 liquidityUsdStr: string;
                 marketCapChangePct: number;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 marketCapInitialNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 marketCapInitialNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 marketCapInitialUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 marketCapInitialUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 marketCapNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 marketCapNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 marketCapUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 marketCapUsdStr: string;
                 pooledQuoteToken: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 pooledQuoteTokenStr: string;
                 pooledToken: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 pooledTokenStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 priceNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 priceNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 priceUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 priceUsdStr: string;
                 totalSupply: number;
-                /** Exact string representation of this decimal field. */
+                /**
+                 * Exact string representation of this decimal field.
+                 */
                 totalSupplyStr: string;
-            }
-
-            export interface Socials {
+            };
+            export type Socials = {
                 discord?: string | undefined;
                 telegram?: string | undefined;
                 twitter?: string | undefined;
                 website?: string | undefined;
-            }
-
+            };
             export type Sparkline = Sparkline.Item[];
 
             export namespace Sparkline {
-                export interface Item {
+                export type Item = {
                     value: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     valueStr: string;
-                }
+                };
             }
 
-            export interface Stats {
+            export type Stats = {
                 timeframes: Stats.Timeframes;
                 total: Stats.Total;
-            }
+            };
 
             export namespace Stats {
-                export interface Timeframes {
+                export type Timeframes = {
                     "1h": Timeframes._1H;
                     "24h": Timeframes._24H;
                     "5m": Timeframes._5M;
                     "6h": Timeframes._6H;
-                }
+                };
 
                 export namespace Timeframes {
-                    export interface _1H {
+                    export type _1H = {
                         buyVolume: number;
                         buyVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         buyVolumeStr: string;
                         buys: number;
                         fees: _1H.Fees;
                         netVolume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         netVolumeStr: string;
                         priceChangePct: number;
                         sellVolume: number;
                         sellVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         sellVolumeStr: string;
                         sells: number;
                         traders: number;
                         transactions: number;
                         volume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         volumeStr: string;
-                    }
+                    };
 
                     export namespace _1H {
-                        export interface Fees {
-                            /** Native/quote-token value. */
+                        export type Fees = {
+                            /**
+                             * Native/quote-token value.
+                             */
                             cashbackNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             cashbackNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             cashbackUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             cashbackUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             creatorFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             creatorFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             creatorFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             creatorFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             gasFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             gasFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             gasFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             gasFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             mevFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             mevFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             mevFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             mevFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             netFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             netFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             netFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             netFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             platformFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             platformFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             platformFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             platformFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             totalFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             totalFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             totalFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             totalFeeUsdStr: string;
-                        }
+                        };
                     }
 
-                    export interface _24H {
+                    export type _24H = {
                         buyVolume: number;
                         buyVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         buyVolumeStr: string;
                         buys: number;
                         fees: _24H.Fees;
                         netVolume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         netVolumeStr: string;
                         priceChangePct: number;
                         sellVolume: number;
                         sellVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         sellVolumeStr: string;
                         sells: number;
                         traders: number;
                         transactions: number;
                         volume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         volumeStr: string;
-                    }
+                    };
 
                     export namespace _24H {
-                        export interface Fees {
-                            /** Native/quote-token value. */
+                        export type Fees = {
+                            /**
+                             * Native/quote-token value.
+                             */
                             cashbackNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             cashbackNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             cashbackUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             cashbackUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             creatorFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             creatorFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             creatorFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             creatorFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             gasFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             gasFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             gasFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             gasFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             mevFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             mevFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             mevFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             mevFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             netFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             netFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             netFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             netFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             platformFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             platformFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             platformFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             platformFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             totalFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             totalFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             totalFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             totalFeeUsdStr: string;
-                        }
+                        };
                     }
 
-                    export interface _5M {
+                    export type _5M = {
                         buyVolume: number;
                         buyVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         buyVolumeStr: string;
                         buys: number;
                         fees: _5M.Fees;
                         netVolume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         netVolumeStr: string;
                         priceChangePct: number;
                         sellVolume: number;
                         sellVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         sellVolumeStr: string;
                         sells: number;
                         traders: number;
                         transactions: number;
                         volume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         volumeStr: string;
-                    }
+                    };
 
                     export namespace _5M {
-                        export interface Fees {
-                            /** Native/quote-token value. */
+                        export type Fees = {
+                            /**
+                             * Native/quote-token value.
+                             */
                             cashbackNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             cashbackNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             cashbackUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             cashbackUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             creatorFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             creatorFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             creatorFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             creatorFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             gasFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             gasFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             gasFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             gasFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             mevFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             mevFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             mevFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             mevFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             netFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             netFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             netFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             netFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             platformFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             platformFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             platformFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             platformFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             totalFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             totalFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             totalFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             totalFeeUsdStr: string;
-                        }
+                        };
                     }
 
-                    export interface _6H {
+                    export type _6H = {
                         buyVolume: number;
                         buyVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         buyVolumeStr: string;
                         buys: number;
                         fees: _6H.Fees;
                         netVolume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         netVolumeStr: string;
                         priceChangePct: number;
                         sellVolume: number;
                         sellVolumePct: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         sellVolumeStr: string;
                         sells: number;
                         traders: number;
                         transactions: number;
                         volume: number;
-                        /** Exact string representation of this decimal field. */
+                        /**
+                         * Exact string representation of this decimal field.
+                         */
                         volumeStr: string;
-                    }
+                    };
 
                     export namespace _6H {
-                        export interface Fees {
-                            /** Native/quote-token value. */
+                        export type Fees = {
+                            /**
+                             * Native/quote-token value.
+                             */
                             cashbackNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             cashbackNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             cashbackUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             cashbackUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             creatorFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             creatorFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             creatorFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             creatorFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             gasFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             gasFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             gasFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             gasFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             mevFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             mevFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             mevFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             mevFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             netFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             netFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             netFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             netFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             platformFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             platformFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             platformFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             platformFeeUsdStr: string;
-                            /** Native/quote-token value. */
+                            /**
+                             * Native/quote-token value.
+                             */
                             totalFeeNative: number;
-                            /** Exact string representation of the native/quote-token value. */
+                            /**
+                             * Exact string representation of the native/quote-token value.
+                             */
                             totalFeeNativeStr: string;
-                            /** USD value. */
+                            /**
+                             * USD value.
+                             */
                             totalFeeUsd: number;
-                            /** Exact string representation of the USD value. */
+                            /**
+                             * Exact string representation of the USD value.
+                             */
                             totalFeeUsdStr: string;
-                        }
+                        };
                     }
                 }
 
-                export interface Total {
+                export type Total = {
                     buys: number;
                     sells: number;
                     transactions: number;
                     volume: number;
-                    /** Exact string representation of this decimal field. */
+                    /**
+                     * Exact string representation of this decimal field.
+                     */
                     volumeStr: string;
-                }
+                };
             }
         }
     }

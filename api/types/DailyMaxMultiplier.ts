@@ -3,14 +3,16 @@
 /**
  * A single day's highest trade multiplier.
  */
-export interface DailyMaxMultiplier {
+export type DailyMaxMultiplier = {
     /**
      * UTC date of the record.
      *
      * Age in seconds at serialization time.
      */
     dateAgeSeconds: number;
-    /** UTC date of the record. */
+    /**
+     * UTC date of the record.
+     */
     dateTimestamp: number;
     /**
      * UTC date of the record.
@@ -18,6 +20,8 @@ export interface DailyMaxMultiplier {
      * ISO 8601 timestamp string.
      */
     dateTimestampStr: string;
-    /** Highest multiplier achieved on this date. */
+    /**
+     * Highest multiplier achieved on this date.
+     */
     multiplier: number;
-}
+};

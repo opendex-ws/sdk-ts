@@ -3,7 +3,9 @@
 /**
  * Response indicating whether the user has an active Telegram session.
  */
-export interface LoginStatusResponse {
-    /** `true` if the user's Telegram session is currently valid. */
+export type LoginStatusResponse = {
+    /**
+     * `true` if the user's Telegram session is currently valid.
+     */
     loggedIn: boolean;
-}
+};

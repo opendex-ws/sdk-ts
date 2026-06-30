@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedTelegramChatCallerResponse {
+export type PaginatedTelegramChatCallerResponse = {
     data: OpendexApi.TelegramChatCaller[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

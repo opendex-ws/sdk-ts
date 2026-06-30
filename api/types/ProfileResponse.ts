@@ -3,34 +3,62 @@
 /**
  * User profile with trading stats, social counts, and PnL data.
  */
-export interface ProfileResponse {
-    /** Number of users referred via affiliate link. */
+export type ProfileResponse = {
+    /**
+     * Number of users referred via affiliate link.
+     */
     affiliateCount: number;
-    /** Daily highest trade multiplier over the past year. */
+    /**
+     * Daily highest trade multiplier over the past year.
+     */
     dailyMaxMultipliers: ProfileResponse.DailyMaxMultipliers.Item[];
-    /** Number of users following this user. */
+    /**
+     * Number of users following this user.
+     */
     followerCount: number;
-    /** Number of users this user follows. */
+    /**
+     * Number of users this user follows.
+     */
     followingCount: number;
-    /** Whether the user has explicitly set a username. */
+    /**
+     * Whether the user has explicitly set a username.
+     */
     hasUsername: boolean;
-    /** Unique user identifier. */
+    /**
+     * Unique user identifier.
+     */
     id: string;
-    /** Whether this profile's user follows the requesting user. */
+    /**
+     * Whether this profile's user follows the requesting user.
+     */
     isFollowedBy: boolean;
-    /** Whether the requesting user follows this profile. */
+    /**
+     * Whether the requesting user follows this profile.
+     */
     isFollowing: boolean;
-    /** User level derived from total wagered amount. */
+    /**
+     * User level derived from total wagered amount.
+     */
     level: number;
-    /** Number of losing trades. */
+    /**
+     * Number of losing trades.
+     */
     losses: number;
-    /** The user's most profitable list on the marketplace, if any. */
+    /**
+     * The user's most profitable list on the marketplace, if any.
+     */
     mostProfitableList?: ProfileResponse.MostProfitableList | undefined;
-    /** S3 key of the user's profile picture. */
+    /**
+     * S3 key of the user's profile picture.
+     */
     photoId?: string | undefined;
-    /** Global rank by total revenue among all users. */
+    /**
+     * Global rank by total revenue among all users.
+     */
     rank: number;
-    /** Total profit and loss in USD. */
+    /**
+     * Total profit and loss in USD.
+     */
     totalPnlUsd: number;
     /**
      * Total profit and loss in USD.
@@ -38,9 +66,13 @@ export interface ProfileResponse {
      * Exact string representation of this decimal field.
      */
     totalPnlUsdStr: string;
-    /** Number of closed trades. */
+    /**
+     * Number of closed trades.
+     */
     totalTrades: number;
-    /** Cumulative USD amount wagered across all trades. */
+    /**
+     * Cumulative USD amount wagered across all trades.
+     */
     totalWageredUsd: number;
     /**
      * Cumulative USD amount wagered across all trades.
@@ -48,13 +80,19 @@ export interface ProfileResponse {
      * Exact string representation of this decimal field.
      */
     totalWageredUsdStr: string;
-    /** Display username, falls back to the user ID string if unset. */
+    /**
+     * Display username, falls back to the user ID string if unset.
+     */
     username: string;
-    /** Win rate as a decimal (e.g. 0.65 = 65%). */
+    /**
+     * Win rate as a decimal (e.g. 0.65 = 65%).
+     */
     winRate: number;
-    /** Number of winning trades. */
+    /**
+     * Number of winning trades.
+     */
     wins: number;
-}
+};
 
 export namespace ProfileResponse {
     export type DailyMaxMultipliers = DailyMaxMultipliers.Item[];
@@ -63,14 +101,16 @@ export namespace ProfileResponse {
         /**
          * A single day's highest trade multiplier.
          */
-        export interface Item {
+        export type Item = {
             /**
              * UTC date of the record.
              *
              * Age in seconds at serialization time.
              */
             dateAgeSeconds: number;
-            /** UTC date of the record. */
+            /**
+             * UTC date of the record.
+             */
             dateTimestamp: number;
             /**
              * UTC date of the record.
@@ -78,24 +118,36 @@ export namespace ProfileResponse {
              * ISO 8601 timestamp string.
              */
             dateTimestampStr: string;
-            /** Highest multiplier achieved on this date. */
+            /**
+             * Highest multiplier achieved on this date.
+             */
             multiplier: number;
-        }
+        };
     }
 
     /**
      * The user's most profitable list on the marketplace, if any.
      */
-    export interface MostProfitableList {
-        /** Unique identifier of the user list. */
+    export type MostProfitableList = {
+        /**
+         * Unique identifier of the user list.
+         */
         listId: string;
-        /** Marketplace entry ID associated with this list. */
+        /**
+         * Marketplace entry ID associated with this list.
+         */
         marketplaceId: string;
-        /** Display name of the list (marketplace title). */
+        /**
+         * Display name of the list (marketplace title).
+         */
         name: string;
-        /** S3 key of the list's photo. */
+        /**
+         * S3 key of the list's photo.
+         */
         photoId?: string | undefined;
-        /** Total profit in USD generated by this list. */
+        /**
+         * Total profit in USD generated by this list.
+         */
         profitUsd: number;
         /**
          * Total profit in USD generated by this list.
@@ -103,5 +155,5 @@ export namespace ProfileResponse {
          * Exact string representation of this decimal field.
          */
         profitUsdStr: string;
-    }
+    };
 }

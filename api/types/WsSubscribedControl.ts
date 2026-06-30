@@ -3,12 +3,12 @@
 /**
  * Acknowledges a successful subscription.
  */
-export interface WsSubscribedControl {
+export type WsSubscribedControl = {
     requestId?: string | undefined;
     subId: string;
     topic: string;
     type: WsSubscribedControl.Type;
-}
+};
 
 export namespace WsSubscribedControl {
     export const Type = {

@@ -4,9 +4,13 @@
  * @example
  *     {}
  */
-export interface UserGetFollowersRequest {
-    /** Zero-based page index. Defaults to `0`. */
+export type UserGetFollowersRequest = {
+    /**
+     * Zero-based page index. Defaults to `0`.
+     */
     page?: number;
-    /** Maximum number of items per page. Defaults to `20`, clamped to `100`. */
+    /**
+     * Maximum number of items per page. Defaults to `20`, clamped to `100`.
+     */
     limit?: number;
-}
+};

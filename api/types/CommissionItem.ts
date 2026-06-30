@@ -5,15 +5,25 @@ import type * as OpendexApi from "../index.js";
 /**
  * A single commission fee earned from a referred user's activity.
  */
-export interface CommissionItem {
-    /** The blockchain network where the fee was generated. */
+export type CommissionItem = {
+    /**
+     * The blockchain network where the fee was generated.
+     */
     chain: OpendexApi.Chain;
-    /** The type of fee (e.g. `AffiliateTrade`, `AffiliateNodeSubscribe`, `NodeTrade`). */
+    /**
+     * The type of fee (e.g. `AffiliateTrade`, `AffiliateNodeSubscribe`, `NodeTrade`).
+     */
     feeType: string;
-    /** Username or user ID of the referred user who generated the fee. */
+    /**
+     * Username or user ID of the referred user who generated the fee.
+     */
     fromUser: string;
-    /** The commission amount in USD. */
+    /**
+     * The commission amount in USD.
+     */
     revenueUsd: OpendexApi.StringEncodedDecimal;
-    /** Unix timestamp (seconds) when the commission was recorded. */
+    /**
+     * Unix timestamp (seconds) when the commission was recorded.
+     */
     timestamp: number;
-}
+};

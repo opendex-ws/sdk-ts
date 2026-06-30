@@ -5,9 +5,9 @@ import type * as OpendexApi from "../index.js";
 /**
  * All four scanner tab results (new, hot, volume, gainers) using default filters.
  */
-export interface ScannerPageResponse {
+export type ScannerPageResponse = {
     gainers?: (OpendexApi.ScannerListResponse | null) | undefined;
     hot?: (OpendexApi.ScannerListResponse | null) | undefined;
     "new"?: (OpendexApi.ScannerListResponse | null) | undefined;
     volume?: (OpendexApi.ScannerListResponse | null) | undefined;
-}
+};

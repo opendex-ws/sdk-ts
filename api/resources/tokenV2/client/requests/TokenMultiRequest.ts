@@ -11,6 +11,6 @@ import type * as OpendexApi from "../../../../index.js";
  *             }]
  *     }
  */
-export interface TokenMultiRequest {
+export type TokenMultiRequest = {
     lookup?: OpendexApi.TokenMultiLookupKey | OpendexApi.TokenMultiLookupKey[];
-}
+};

@@ -4,9 +4,13 @@
  * @example
  *     {}
  */
-export interface TradeListActiveRequest {
-    /** Maximum number of items per page. Defaults to `20`, clamped to `100`. */
+export type TradeListActiveRequest = {
+    /**
+     * Maximum number of items per page. Defaults to `20`, clamped to `100`.
+     */
     limit?: number;
-    /** Opaque cursor returned by a previous response. */
+    /**
+     * Opaque cursor returned by a previous response.
+     */
     cursor?: string;
-}
+};

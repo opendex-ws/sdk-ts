@@ -5,8 +5,8 @@ import type * as OpendexApi from "../index.js";
 /**
  * All three memepool (bonding-curve trenches) phases.
  */
-export interface MemepoolPageResponse {
+export type MemepoolPageResponse = {
     graduated?: (OpendexApi.ScannerListResponse | null) | undefined;
     graduating?: (OpendexApi.ScannerListResponse | null) | undefined;
     "new"?: (OpendexApi.ScannerListResponse | null) | undefined;
-}
+};

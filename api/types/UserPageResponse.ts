@@ -9,7 +9,7 @@ import type * as OpendexApi from "../index.js";
  * settings, referral code, commission summary, fee rates for all supported chains,
  * Telegram login status, and Telegram chat list. All sub-queries run concurrently.
  */
-export interface UserPageResponse {
+export type UserPageResponse = {
     commissionsSummary?: (OpendexApi.CommissionSummaryResponse | null) | undefined;
     favourites?: (OpendexApi.UserFavouritesResponse | null) | undefined;
     /**
@@ -24,4 +24,4 @@ export interface UserPageResponse {
     telegramStatus?: (OpendexApi.LoginStatusResponse | null) | undefined;
     tradePresets?: (OpendexApi.TradePresetsResponse | null) | undefined;
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
-}
+};

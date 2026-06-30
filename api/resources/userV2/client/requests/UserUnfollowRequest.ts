@@ -6,7 +6,9 @@
  *         userId: "userId"
  *     }
  */
-export interface UserUnfollowRequest {
-    /** User ID to unfollow */
+export type UserUnfollowRequest = {
+    /**
+     * User ID to unfollow
+     */
     userId: string;
-}
+};

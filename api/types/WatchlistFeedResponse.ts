@@ -2,107 +2,173 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface WatchlistFeedResponse {
+export type WatchlistFeedResponse = {
     cursor: string;
     items: WatchlistFeedResponse.Items.Item[];
     nextCursor?: string | undefined;
     prevCursor?: string | undefined;
-}
+};
 
 export namespace WatchlistFeedResponse {
     export type Items = Items.Item[];
 
     export namespace Items {
-        export interface Item {
+        export type Item = {
             callDetails: Item.CallDetails;
             caller: OpendexApi.WatchlistFeedResponseItemsItemCaller;
             id: string;
-        }
+        };
 
         export namespace Item {
-            export interface CallDetails {
-                /** Age in seconds at serialization time. */
+            export type CallDetails = {
+                /**
+                 * Age in seconds at serialization time.
+                 */
                 athAtAgeSeconds: number;
                 athAtTimestamp: number;
-                /** ISO 8601 timestamp string. */
+                /**
+                 * ISO 8601 timestamp string.
+                 */
                 athAtTimestampStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 athMarketCapNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 athMarketCapNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 athMarketCapUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 athMarketCapUsdStr: string;
                 athMultiplier: number;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 athPriceNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 athPriceNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 athPriceUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 athPriceUsdStr: string;
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                /**
+                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                 */
                 baseTokenAddress: string;
                 baseTokenChain: CallDetails.BaseTokenChain;
                 baseTokenDecimals: number;
                 baseTokenName: string;
                 baseTokenSymbol: string;
-                /** Age in seconds at serialization time. */
+                /**
+                 * Age in seconds at serialization time.
+                 */
                 calledAtAgeSeconds: number;
                 calledAtTimestamp: number;
-                /** ISO 8601 timestamp string. */
+                /**
+                 * ISO 8601 timestamp string.
+                 */
                 calledAtTimestampStr: string;
                 chain: CallDetails.Chain;
                 currentMultiplier: number;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 marketCapAtCallNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 marketCapAtCallNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 marketCapAtCallUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 marketCapAtCallUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 marketCapInitialNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 marketCapInitialNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 marketCapInitialUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 marketCapInitialUsdStr: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 marketCapNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 marketCapNativeStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 marketCapUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 marketCapUsdStr: string;
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                /**
+                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                 */
                 pairAddress: string;
-                /** Native/quote-token value. */
+                /**
+                 * Native/quote-token value.
+                 */
                 priceNative: number;
-                /** Exact string representation of the native/quote-token value. */
+                /**
+                 * Exact string representation of the native/quote-token value.
+                 */
                 priceNativeStr: string;
-                /** Age in seconds at serialization time. */
+                /**
+                 * Age in seconds at serialization time.
+                 */
                 priceObservedAtAgeSeconds: number;
                 priceObservedAtTimestamp: number;
-                /** ISO 8601 timestamp string. */
+                /**
+                 * ISO 8601 timestamp string.
+                 */
                 priceObservedAtTimestampStr: string;
-                /** USD value. */
+                /**
+                 * USD value.
+                 */
                 priceUsd: number;
-                /** Exact string representation of the USD value. */
+                /**
+                 * Exact string representation of the USD value.
+                 */
                 priceUsdStr: string;
-                /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+                /**
+                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+                 */
                 quoteTokenAddress: string;
                 quoteTokenChain: CallDetails.QuoteTokenChain;
                 quoteTokenDecimals: number;
                 quoteTokenName: string;
                 quoteTokenSymbol: string;
                 rugged: boolean;
-            }
+            };
 
             export namespace CallDetails {
                 export const BaseTokenChain = {

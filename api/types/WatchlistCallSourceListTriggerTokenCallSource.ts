@@ -29,10 +29,10 @@ export namespace WatchlistCallSourceListTriggerTokenCallSource {
     }
 
     export namespace WatchlistCallSourceListTriggerTokenCallSourceTg {
-        export interface Topic {
+        export type Topic = {
             topicId: number;
             topicName: string;
-        }
+        };
     }
 
     export interface Wallet {
@@ -91,18 +91,21 @@ export namespace WatchlistCallSourceListTriggerTokenCallSource {
             Sell: "SELL",
         } as const;
         export type Side = (typeof Side)[keyof typeof Side];
-
-        export interface Token {
-            /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        export type Token = {
+            /**
+             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+             */
             address: string;
             chain: Token.Chain;
             decimals: number;
             name: string;
             symbol: string;
             tokenSupply: number;
-            /** Exact string representation of this decimal field. */
+            /**
+             * Exact string representation of this decimal field.
+             */
             tokenSupplyStr: string;
-        }
+        };
 
         export namespace Token {
             export const Chain = {

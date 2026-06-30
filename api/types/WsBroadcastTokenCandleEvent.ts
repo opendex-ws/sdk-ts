@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `TOKEN_CANDLE` events on the v2 WebSocket.
  */
-export interface WsBroadcastTokenCandleEvent {
+export type WsBroadcastTokenCandleEvent = {
     data: OpendexApi.TokenCandleUpdate;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsBroadcastTokenCandleEvent.Event;
     meta: OpendexApi.TokenCandleMeta;
-    /** Token candle topic emitted as `token:{chain}:{address}:candle:{timeframe}:{mode}`. */
+    /**
+     * Token candle topic emitted as `token:{chain}:{address}:candle:{timeframe}:{mode}`.
+     */
     topic: string;
-}
+};
 
 export namespace WsBroadcastTokenCandleEvent {
     /** Wire event name for this broadcast frame. */

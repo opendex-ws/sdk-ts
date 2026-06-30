@@ -3,7 +3,9 @@
 /**
  * Response after successfully uploading a profile picture.
  */
-export interface ProfilePictureResponse {
-    /** S3 key of the uploaded profile picture. */
+export type ProfilePictureResponse = {
+    /**
+     * S3 key of the uploaded profile picture.
+     */
     photoId: string;
-}
+};

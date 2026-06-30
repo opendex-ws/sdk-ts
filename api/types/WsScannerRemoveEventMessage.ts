@@ -5,14 +5,18 @@ import type * as OpendexApi from "../index.js";
 /**
  * Broadcast frame for `SCANNER_REMOVE` events on the v2 WebSocket.
  */
-export interface WsScannerRemoveEventMessage {
+export type WsScannerRemoveEventMessage = {
     data: OpendexApi.ScannerRemoveUpdate;
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Wire event name for this broadcast frame.
+     */
     event: WsScannerRemoveEventMessage.Event;
     meta: OpendexApi.ScannerWsMeta;
-    /** Canonical scanner websocket topic. */
+    /**
+     * Canonical scanner websocket topic.
+     */
     topic: string;
-}
+};
 
 export namespace WsScannerRemoveEventMessage {
     /** Wire event name for this broadcast frame. */

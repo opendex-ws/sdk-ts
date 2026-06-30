@@ -7,7 +7,9 @@ import type * as OpendexApi from "../index.js";
  * Wraps `FeeRateResponse` with a `chain` discriminator so fee rates for all
  * supported chains can be returned in a single array.
  */
-export interface ChainFeeRateResponse extends OpendexApi.FeeRateResponse {
-    /** The blockchain network this fee rate applies to. */
+export type ChainFeeRateResponse = OpendexApi.FeeRateResponse & {
+    /**
+     * The blockchain network this fee rate applies to.
+     */
     chain: OpendexApi.Chain;
-}
+};

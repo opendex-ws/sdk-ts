@@ -9,8 +9,10 @@ import type * as OpendexApi from "../../../../index.js";
  *         body: {}
  *     }
  */
-export interface ScannerTopGainersTokensRequest {
-    /** Activity time frame */
+export type ScannerTopGainersTokensRequest = {
+    /**
+     * Activity time frame
+     */
     timeframe: OpendexApi.TimeFrame;
     body: OpendexApi.ScannerTokensRequest;
-}
+};

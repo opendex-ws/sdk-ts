@@ -4,6 +4,6 @@
  * @example
  *     {}
  */
-export interface GetTgFeedRequest {
+export type GetTgFeedRequest = {
     cursor?: string;
-}
+};

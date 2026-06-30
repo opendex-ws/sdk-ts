@@ -3,9 +3,13 @@
 /**
  * A Telegram chat participant used in sender-based filtering.
  */
-export interface SenderEntry {
-    /** Telegram user or bot identifier. */
+export type SenderEntry = {
+    /**
+     * Telegram user or bot identifier.
+     */
     id: number;
-    /** Display name of the sender. */
+    /**
+     * Display name of the sender.
+     */
     name: string;
-}
+};

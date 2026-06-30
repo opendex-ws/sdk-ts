@@ -2,8 +2,8 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerQueryMode {
+export type ScannerQueryMode = {
     chain?: (OpendexApi.Chain | null) | undefined;
     query: string;
     timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
-}
+};

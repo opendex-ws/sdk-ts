@@ -2,11 +2,11 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface SellExecution {
+export type SellExecution = {
     action: SellExecution.Action;
     detail: OpendexApi.SellExecutionDetail;
     swapIds: OpendexApi.SwapId[];
-}
+};
 
 export namespace SellExecution {
     export const Action = {

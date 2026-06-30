@@ -8,10 +8,10 @@ import type * as OpendexApi from "../index.js";
  * Contains active and completed positions, trading preset slots, user settings,
  * and connected wallets. All sub-queries run concurrently.
  */
-export interface TradingPageResponse {
+export type TradingPageResponse = {
     activeTrades?: (OpendexApi.ActiveTradesResponse | null) | undefined;
     completedTrades?: (OpendexApi.CompletedTradesResponse | null) | undefined;
     settings?: (OpendexApi.SettingsResponse | null) | undefined;
     tradePresets?: (OpendexApi.TradePresetsResponse | null) | undefined;
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
-}
+};

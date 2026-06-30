@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PaginatedCommissionResponse {
+export type PaginatedCommissionResponse = {
     data: OpendexApi.CommissionItem[];
     hasMore: boolean;
     limit: number;
     page: number;
-}
+};

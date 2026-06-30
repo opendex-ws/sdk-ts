@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         token: "So11111111111111111111111111111111111111112"
  *     }
  */
-export interface TradeGetTokenActiveRequest {
-    /** Target blockchain */
+export type TradeGetTokenActiveRequest = {
+    /**
+     * Target blockchain
+     */
     chain: OpendexApi.Chain;
-    /** Token contract address */
+    /**
+     * Token contract address
+     */
     token: OpendexApi.Address;
-}
+};

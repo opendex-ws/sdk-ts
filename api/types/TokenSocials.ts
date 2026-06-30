@@ -3,13 +3,21 @@
 /**
  * Social media and community links associated with a token.
  */
-export interface TokenSocials {
-    /** Discord server invite URL. Absent when not provided. */
+export type TokenSocials = {
+    /**
+     * Discord server invite URL. Absent when not provided.
+     */
     discord?: (string | null) | undefined;
-    /** Telegram group/channel URL. Absent when not provided. */
+    /**
+     * Telegram group/channel URL. Absent when not provided.
+     */
     telegram?: (string | null) | undefined;
-    /** Twitter/X profile URL. Absent when not provided. */
+    /**
+     * Twitter/X profile URL. Absent when not provided.
+     */
     twitter?: (string | null) | undefined;
-    /** Project website URL. Absent when not provided. */
+    /**
+     * Project website URL. Absent when not provided.
+     */
     website?: (string | null) | undefined;
-}
+};

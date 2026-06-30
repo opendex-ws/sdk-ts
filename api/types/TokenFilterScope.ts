@@ -2,8 +2,8 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface TokenFilterScope {
+export type TokenFilterScope = {
     chain?: (OpendexApi.Chain[] | null) | undefined;
     graduation?: (OpendexApi.ScannerGraduation | null) | undefined;
     platforms?: (OpendexApi.PlatformType[] | null) | undefined;
-}
+};

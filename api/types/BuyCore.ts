@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface BuyCore {
+export type BuyCore = {
     amount: OpendexApi.BuyCoreAmount;
     strategy: OpendexApi.BuyCoreStrategy;
-}
+};

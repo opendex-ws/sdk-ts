@@ -6,6 +6,6 @@
  *         usernameOrId: "usernameOrId"
  *     }
  */
-export interface B2BUserRequest {
+export type B2BUserRequest = {
     usernameOrId: string;
-}
+};

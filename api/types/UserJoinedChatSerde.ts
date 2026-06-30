@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface UserJoinedChatSerde {
+export type UserJoinedChatSerde = {
     chat: OpendexApi.DialogChatSerde;
     phoneNumber: string;
-}
+};

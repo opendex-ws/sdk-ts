@@ -3,11 +3,11 @@
 /**
  * Unsubscribe from a previous subscription by `subId`.
  */
-export interface WsUnsubscribeCommand {
+export type WsUnsubscribeCommand = {
     requestId?: string | undefined;
     subId: string;
     type: WsUnsubscribeCommand.Type;
-}
+};
 
 export namespace WsUnsubscribeCommand {
     export const Type = {

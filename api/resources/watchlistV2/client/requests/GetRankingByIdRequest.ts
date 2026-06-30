@@ -9,11 +9,15 @@ import type * as OpendexApi from "../../../../index.js";
  *         id: "id"
  *     }
  */
-export interface GetRankingByIdRequest {
-    /** Source family: callers, tg, lists, wallets */
+export type GetRankingByIdRequest = {
+    /**
+     * Source family: callers, tg, lists, wallets
+     */
     source: string;
-    /** Source id (caller id, TG filter UUID, list id, wallet id) */
+    /**
+     * Source id (caller id, TG filter UUID, list id, wallet id)
+     */
     id: string;
     timeframe?: OpendexApi.WatchlistRankingTimeframe;
     cursor?: string;
-}
+};

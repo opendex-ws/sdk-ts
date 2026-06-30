@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface VisibleUserTradeUpdateData {
+export type VisibleUserTradeUpdateData = {
     detail: OpendexApi.TradeAbortCancelDetail;
     trade: OpendexApi.TradeWsTrade;
-}
+};

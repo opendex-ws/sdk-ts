@@ -5,6 +5,6 @@ import type * as OpendexApi from "../index.js";
 /**
  * Response from `GET /manage/tg/chats/{chatId}/filter`.
  */
-export interface TgChatFilterResponse {
+export type TgChatFilterResponse = {
     filter: OpendexApi.TgChatFilter;
-}
+};

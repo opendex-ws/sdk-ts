@@ -12,6 +12,6 @@ import type * as OpendexApi from "../../../../index.js";
  *         }
  *     }
  */
-export interface UpdateSettingsRequest {
+export type UpdateSettingsRequest = {
     settings: OpendexApi.PublicUserSettings;
-}
+};

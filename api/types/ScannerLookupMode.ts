@@ -2,6 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerLookupMode {
+export type ScannerLookupMode = {
     lookup: OpendexApi.ScannerLookupKey[];
-}
+};

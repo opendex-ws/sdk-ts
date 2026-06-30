@@ -2,9 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface ScannerTokensRequest {
+export type ScannerTokensRequest = {
     cursor?: (string | null) | undefined;
     orderBy?: (OpendexApi.OrderBy | null) | undefined;
     rankBy?: (OpendexApi.RankBy | null) | undefined;
     tokenFilter?: (OpendexApi.TokenFilter | null) | undefined;
-}
+};

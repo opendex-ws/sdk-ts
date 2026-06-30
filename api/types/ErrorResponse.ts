@@ -3,9 +3,13 @@
 /**
  * Standard error response body returned by all API endpoints.
  */
-export interface ErrorResponse {
-    /** Machine-readable error code or category. */
+export type ErrorResponse = {
+    /**
+     * Machine-readable error code or category.
+     */
     error: string;
-    /** Human-readable description of what went wrong. */
+    /**
+     * Human-readable description of what went wrong.
+     */
     message: string;
-}
+};

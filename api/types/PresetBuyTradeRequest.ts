@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export interface PresetBuyTradeRequest extends OpendexApi.BuyCorePartial {
+export type PresetBuyTradeRequest = OpendexApi.BuyCorePartial & {
     pairAddress?: (OpendexApi.Address | null) | undefined;
     preset: OpendexApi.TradePresetSlot;
-}
+};

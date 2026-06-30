@@ -6,7 +6,9 @@
  *         listId: "listId"
  *     }
  */
-export interface DeleteListRequest {
-    /** Saved list id (UserList.id) */
+export type DeleteListRequest = {
+    /**
+     * Saved list id (UserList.id)
+     */
     listId: string;
-}
+};

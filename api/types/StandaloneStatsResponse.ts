@@ -5,22 +5,36 @@ import type * as OpendexApi from "../index.js";
 /**
  * Lightweight stats response returned by the dedicated stats endpoint.
  */
-export interface StandaloneStatsResponse {
-    /** All-time high market cap in USD. */
+export type StandaloneStatsResponse = {
+    /**
+     * All-time high market cap in USD.
+     */
     athMcap: OpendexApi.StringEncodedDecimal;
     athMultiplier?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     athPricePeg?: (OpendexApi.StringEncodedDecimal | null) | undefined;
     athPriceUsd?: (OpendexApi.StringEncodedDecimal | null) | undefined;
-    /** Estimated auto-slippage percentage derived from recent volatility and liquidity. */
+    /**
+     * Estimated auto-slippage percentage derived from recent volatility and liquidity.
+     */
     autoSlippage: number;
-    /** Whether the authenticated user has favourited this token. Absent when unauthenticated. */
+    /**
+     * Whether the authenticated user has favourited this token. Absent when unauthenticated.
+     */
     isFavourited?: (boolean | null) | undefined;
-    /** Current total liquidity in USD (2 dp). */
+    /**
+     * Current total liquidity in USD (2 dp).
+     */
     liquidity: OpendexApi.StringEncodedDecimal;
-    /** Current fully-diluted market cap in USD (2 dp). */
+    /**
+     * Current fully-diluted market cap in USD (2 dp).
+     */
     marketCap: OpendexApi.StringEncodedDecimal;
-    /** Current token price in USD (12 dp). */
+    /**
+     * Current token price in USD (12 dp).
+     */
     price: OpendexApi.StringEncodedDecimal;
-    /** Rolling trade statistics across multiple timeframes. */
+    /**
+     * Rolling trade statistics across multiple timeframes.
+     */
     stats: OpendexApi.StatsInfo;
-}
+};

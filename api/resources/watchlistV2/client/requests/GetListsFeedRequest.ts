@@ -4,6 +4,6 @@
  * @example
  *     {}
  */
-export interface GetListsFeedRequest {
+export type GetListsFeedRequest = {
     cursor?: string;
-}
+};

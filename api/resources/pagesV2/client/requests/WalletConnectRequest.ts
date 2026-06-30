@@ -9,9 +9,13 @@ import type * as OpendexApi from "../../../../index.js";
  *         signature: "signature"
  *     }
  */
-export interface WalletConnectRequest {
-    /** Base58-encoded Solana public key. */
+export type WalletConnectRequest = {
+    /**
+     * Base58-encoded Solana public key.
+     */
     address: OpendexApi.Address;
-    /** Base58-encoded detached signature of the challenge message. */
+    /**
+     * Base58-encoded detached signature of the challenge message.
+     */
     signature: string;
-}
+};
