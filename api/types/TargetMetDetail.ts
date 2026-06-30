@@ -4,47 +4,5 @@ import type * as OpendexApi from "../index.js";
 
 export type TargetMetDetail = {
     swapIds: number[];
-    target: TargetMetDetail.Target;
+    target: OpendexApi.TradeMetTarget;
 };
-
-export namespace TargetMetDetail {
-    export type Target = {
-        id: string;
-        kind: Target.Kind;
-        metAt: Target.MetAt;
-        mode?: Target.Mode | undefined;
-        sellPct: number;
-        status: Target.Status;
-        swapIds: number[];
-        trigger: OpendexApi.TradeTargetTrigger;
-    };
-
-    export namespace Target {
-        export const Kind = {
-            TakeProfit: "TAKE_PROFIT",
-            StopLoss: "STOP_LOSS",
-        } as const;
-        export type Kind = (typeof Kind)[keyof typeof Kind];
-        export type MetAt = {
-            /**
-             * Age in seconds at serialization time.
-             */
-            ageSeconds: number;
-            timestamp: number;
-            /**
-             * ISO 8601 timestamp string.
-             */
-            timestampStr: string;
-        };
-        export const Mode = {
-            Normal: "NORMAL",
-            Trailing: "TRAILING",
-        } as const;
-        export type Mode = (typeof Mode)[keyof typeof Mode];
-        export const Status = {
-            Live: "LIVE",
-            Met: "MET",
-        } as const;
-        export type Status = (typeof Status)[keyof typeof Status];
-    }
-}

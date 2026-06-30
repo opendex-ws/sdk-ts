@@ -15,7 +15,7 @@ export declare namespace PagesV2Client {
 }
 
 /**
- * Composite page endpoints — one API call per page. Each endpoint aggregates multiple resources needed to render a full page of the trading terminal (token terminal, scanner, memepool, watchlist, trading, autobots, user/account). Sub-queries run concurrently and individual failures return null instead of failing the entire request. Designed for initial page load; use the dedicated fine-grained endpoints for subsequent pagination, filtering, or mutations.
+ * Composite page endpoints — one API call per page. Each endpoint aggregates multiple resources needed to render a full page of the trading terminal (token terminal, scanner, memepool, watchlist, trading, bots, user/account). Sub-queries run concurrently and individual failures return null instead of failing the entire request. Designed for initial page load; use the dedicated fine-grained endpoints for subsequent pagination, filtering, or mutations.
  */
 export class PagesV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<PagesV2Client.Options>;
@@ -25,16 +25,16 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the user's autobuy and copytrade bots, aggregate stats per bot, source catalogs for bot creation (built-in callers, Telegram chats, user lists, tracked wallets), connected wallets, copy wallets, and the first page of active/completed positions across all bots of each type. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/bots` endpoints for bot management.
+     * Returns the user's bots, aggregate stats, source catalogs, connected wallets, and first page of active/completed trades. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/bots` endpoints for bot management.
      *
      * ### Live updates
      *
-     * Covers trades and connected wallet balances. Bot configs, source catalogs, and copy wallets need new catalog/config events.
+     * Covers trades and connected wallet balances. Bot configs and source catalogs need catalog/config events.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_autobots` (`page:autobots`)
+     * - `page_bots` (`page:bots`)
      * - `user` (`user:{userId}`)
      * - `trades`
      *
@@ -47,17 +47,17 @@ export class PagesV2Client {
      * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
-     *     await client.pagesV2.pagesAutobots()
+     *     await client.pagesV2.pagesBots()
      */
-    public pagesAutobots(
+    public pagesBots(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.AutobotsPageResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__pagesAutobots(requestOptions));
+    ): core.HttpResponsePromise<OpendexApi.BotsPageResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pagesBots(requestOptions));
     }
 
-    private async __pagesAutobots(
+    private async __pagesBots(
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.AutobotsPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.BotsPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -71,7 +71,7 @@ export class PagesV2Client {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                "v2/pages/autobots",
+                "v2/pages/bots",
             ),
             method: "GET",
             headers: _headers,
@@ -83,7 +83,7 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.AutobotsPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.BotsPageResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -102,7 +102,7 @@ export class PagesV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/autobots");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/bots");
     }
 
     /**
@@ -241,6 +241,85 @@ export class PagesV2Client {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/scanner");
+    }
+
+    /**
+     * @param {OpendexApi.PagesSearchRequest} request
+     * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     *
+     * @example
+     *     await client.pagesV2.pagesSearch()
+     */
+    public pagesSearch(
+        request: OpendexApi.PagesSearchRequest = {},
+        requestOptions?: PagesV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.SearchPageResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pagesSearch(request, requestOptions));
+    }
+
+    private async __pagesSearch(
+        request: OpendexApi.PagesSearchRequest = {},
+        requestOptions?: PagesV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.SearchPageResponse>> {
+        const { query, chain, timeFrame, cursor, lookup } = request;
+        const _queryParams: Record<string, unknown> = {
+            query,
+            chain: chain != null ? chain : undefined,
+            timeFrame: timeFrame != null ? timeFrame : undefined,
+            cursor,
+            lookup,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/pages/search",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.SearchPageResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/search");
     }
 
     /**

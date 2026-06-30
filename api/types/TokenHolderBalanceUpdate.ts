@@ -3,28 +3,5 @@
 import type * as OpendexApi from "../index.js";
 
 export type TokenHolderBalanceUpdate = {
-    holders: TokenHolderBalanceUpdate.Holders.Item[];
+    holders: OpendexApi.TokenHolderBalanceRow[];
 };
-
-export namespace TokenHolderBalanceUpdate {
-    export type Holders = Holders.Item[];
-
-    export namespace Holders {
-        export type Item = {
-            balanceToken: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            balanceTokenStr: string;
-            balanceUsd: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            balanceUsdStr: string;
-            blockNumber: number;
-            label?: string | undefined;
-            pct: number;
-            walletAddress: OpendexApi.Address;
-        };
-    }
-}

@@ -6,17 +6,13 @@ export type UpdateBotRequest = Record<string, UpdateBotRequest.Value | null> | n
 
 export namespace UpdateBotRequest {
     export type Value = {
-        buy?: Value.Buy | undefined;
+        buy?: OpendexApi.BotBuyCoreDiff | undefined;
         sourceStrategy?: (Value.SourceStrategy | null) | undefined;
         trade?: Value.Trade | undefined;
         walletAddress?: OpendexApi.Address | undefined;
     };
 
     export namespace Value {
-        export type Buy = {
-            amount?: (OpendexApi.UpdateBotRequestValueBuyAmount | null) | undefined;
-            strategy?: OpendexApi.UpdateBotRequestValueBuyStrategy | undefined;
-        };
         export type SourceStrategy = {
             buy?: OpendexApi.UpdateBotRequestValueSourceStrategyBuy | undefined;
             sell?: OpendexApi.UpdateBotRequestValueSourceStrategySell | undefined;

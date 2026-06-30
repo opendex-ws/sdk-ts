@@ -74,7 +74,7 @@ export class WatchlistV2Client {
     public async getAllFeed(
         request: OpendexApi.GetAllFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetAllFeedRequest,
@@ -131,7 +131,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -178,7 +178,7 @@ export class WatchlistV2Client {
     public async getCallersFeed(
         request: OpendexApi.GetCallersFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetCallersFeedRequest,
@@ -235,7 +235,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -279,7 +279,7 @@ export class WatchlistV2Client {
     public async getListsFeed(
         request: OpendexApi.GetListsFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetListsFeedRequest,
@@ -346,7 +346,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -390,7 +390,7 @@ export class WatchlistV2Client {
     public async getTgFeed(
         request: OpendexApi.GetTgFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetTgFeedRequest,
@@ -452,7 +452,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -496,7 +496,7 @@ export class WatchlistV2Client {
     public async getWalletsFeed(
         request: OpendexApi.GetWalletsFeedRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetWalletsFeedRequest,
@@ -563,7 +563,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2141,7 +2141,7 @@ export class WatchlistV2Client {
     public async getRankingAll(
         request: OpendexApi.GetRankingAllRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetRankingAllRequest,
@@ -2199,7 +2199,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>({
+        return new core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2230,7 +2230,7 @@ export class WatchlistV2Client {
     public async getCallerRanking(
         request: OpendexApi.GetCallerRankingRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetCallerRankingRequest,
@@ -2298,7 +2298,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>({
+        return new core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2329,7 +2329,7 @@ export class WatchlistV2Client {
     public async getListRanking(
         request: OpendexApi.GetListRankingRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetListRankingRequest,
@@ -2397,7 +2397,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>({
+        return new core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2428,7 +2428,7 @@ export class WatchlistV2Client {
     public async getTgRanking(
         request: OpendexApi.GetTgRankingRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetTgRankingRequest,
@@ -2496,7 +2496,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>({
+        return new core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2527,7 +2527,7 @@ export class WatchlistV2Client {
     public async getWalletRanking(
         request: OpendexApi.GetWalletRankingRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetWalletRankingRequest,
@@ -2595,7 +2595,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>({
+        return new core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2630,7 +2630,7 @@ export class WatchlistV2Client {
     public async getRankingById(
         request: OpendexApi.GetRankingByIdRequest,
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetRankingByIdRequest,
@@ -2703,7 +2703,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistRankingResponse.Items.Item, OpendexApi.WatchlistRankingResponse>({
+        return new core.Page<OpendexApi.WatchlistRankItem, OpendexApi.WatchlistRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2732,7 +2732,7 @@ export class WatchlistV2Client {
     public async getSourcesAll(
         request: OpendexApi.GetSourcesAllRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetSourcesAllRequest,
@@ -2789,7 +2789,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>({
+        return new core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2818,7 +2818,7 @@ export class WatchlistV2Client {
     public async getCallerSources(
         request: OpendexApi.GetCallerSourcesRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetCallerSourcesRequest,
@@ -2875,7 +2875,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>({
+        return new core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -2906,7 +2906,7 @@ export class WatchlistV2Client {
     public async getListSources(
         request: OpendexApi.GetListSourcesRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetListSourcesRequest,
@@ -2973,7 +2973,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>({
+        return new core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -3004,7 +3004,7 @@ export class WatchlistV2Client {
     public async getTgSources(
         request: OpendexApi.GetTgSourcesRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetTgSourcesRequest,
@@ -3071,7 +3071,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>({
+        return new core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -3102,7 +3102,7 @@ export class WatchlistV2Client {
     public async getWalletSources(
         request: OpendexApi.GetWalletSourcesRequest = {},
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetWalletSourcesRequest,
@@ -3169,7 +3169,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistSourcesResponseSourcesItem, OpendexApi.WatchlistSourcesResponse>({
+        return new core.Page<OpendexApi.WatchlistSourceItem, OpendexApi.WatchlistSourcesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -3225,7 +3225,7 @@ export class WatchlistV2Client {
     public async getSourceIdFeed(
         request: OpendexApi.GetSourceIdFeedRequest,
         requestOptions?: WatchlistV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.GetSourceIdFeedRequest,
@@ -3306,7 +3306,7 @@ export class WatchlistV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.WatchlistFeedResponse.Items.Item, OpendexApi.WatchlistFeedResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.WatchlistFeedResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>

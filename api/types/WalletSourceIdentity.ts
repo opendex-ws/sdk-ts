@@ -2,11 +2,8 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type WalletSourceIdentity = {
+export type WalletSourceIdentity = OpendexApi.WatchlistSourceBase & {
     chain: WalletSourceIdentity.Chain;
-    id: string;
-    name: string;
-    photoId?: string | undefined;
     walletAddress: OpendexApi.Address;
 };
 

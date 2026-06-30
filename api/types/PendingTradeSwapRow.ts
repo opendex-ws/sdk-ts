@@ -2,18 +2,11 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type PendingTradeSwapRow = {
-    createdAt: PendingTradeSwapRow.CreatedAt;
-    id: number;
-    /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-     */
-    pairAddress: string;
-    status: PendingTradeSwapRow.Status;
+export type PendingTradeSwapRow = OpendexApi.TradeSwapBase & {
+    createdAt?: PendingTradeSwapRow.CreatedAt | undefined;
+    status?: PendingTradeSwapRow.Status | undefined;
     submittedAt?: PendingTradeSwapRow.SubmittedAt | undefined;
-    target?: PendingTradeSwapRow.Target | undefined;
     txHash?: (string | null) | undefined;
-    walletAddress: OpendexApi.Address;
 };
 
 export namespace PendingTradeSwapRow {
@@ -29,7 +22,6 @@ export namespace PendingTradeSwapRow {
         timestampStr: string;
     };
     export const Status = {
-        Pending: "PENDING",
         Submitted: "SUBMITTED",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
@@ -44,24 +36,4 @@ export namespace PendingTradeSwapRow {
          */
         timestampStr: string;
     };
-    export type Target = {
-        kind: Target.Kind;
-        mode?: Target.Mode | undefined;
-        sellPct: number;
-        targetId: string;
-        trigger: OpendexApi.TradeTargetTrigger;
-    };
-
-    export namespace Target {
-        export const Kind = {
-            TakeProfit: "TAKE_PROFIT",
-            StopLoss: "STOP_LOSS",
-        } as const;
-        export type Kind = (typeof Kind)[keyof typeof Kind];
-        export const Mode = {
-            Normal: "NORMAL",
-            Trailing: "TRAILING",
-        } as const;
-        export type Mode = (typeof Mode)[keyof typeof Mode];
-    }
 }

@@ -15,7 +15,6 @@ export * from "./traderAnalyticsV2/client/requests/index.js";
 export * as traderAnalyticsV2 from "./traderAnalyticsV2/index.js";
 export * from "./tradeV2/client/requests/index.js";
 export * as tradeV2 from "./tradeV2/index.js";
-export * from "./tradeV2/types/index.js";
 export * from "./userV2/client/requests/index.js";
 export * as userV2 from "./userV2/index.js";
 export * from "./watchlistV2/client/requests/index.js";

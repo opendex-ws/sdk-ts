@@ -2,30 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type InlineBuyTradeRequest = {
-    amount: OpendexApi.InlineBuyTradeRequestAmount;
-    /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-     */
-    pairAddress?: string | undefined;
-    settings?: InlineBuyTradeRequest.Settings | undefined;
-    strategy: OpendexApi.InlineBuyTradeRequestStrategy;
+export type InlineBuyTradeRequest = OpendexApi.BuyIntent & {
+    settings?: OpendexApi.TradeSettings | undefined;
 };
-
-export namespace InlineBuyTradeRequest {
-    export type Settings = {
-        antiMev: boolean;
-        buyGas: Settings.BuyGas;
-        buySlippagePct: Settings.BuySlippagePct;
-        sellGas: Settings.SellGas;
-        sellSlippagePct: Settings.SellSlippagePct;
-        targets: OpendexApi.InlineBuyTradeRequestSettingsTargetsItem[];
-    };
-
-    export namespace Settings {
-        export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-        export type BuySlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-        export type SellGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-        export type SellSlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-    }
-}

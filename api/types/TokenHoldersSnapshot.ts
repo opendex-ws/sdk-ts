@@ -3,40 +3,8 @@
 import type * as OpendexApi from "../index.js";
 
 export type TokenHoldersSnapshot = {
-    distribution: TokenHoldersSnapshot.Distribution;
+    distribution: OpendexApi.TokenHolderDistribution;
     holderCount: number;
-    holders: TokenHoldersSnapshot.Holders.Item[];
+    holders: OpendexApi.TokenHolder[];
     uniqueHolderCount: number;
 };
-
-export namespace TokenHoldersSnapshot {
-    export type Distribution = {
-        bundlerPct: number;
-        devPct: number;
-        insiderCount: number;
-        insiderPct: number;
-        othersPct: number;
-        sniperPct: number;
-        top10Pct: number;
-        traderPct: number;
-    };
-    export type Holders = Holders.Item[];
-
-    export namespace Holders {
-        export type Item = {
-            balanceToken: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            balanceTokenStr: string;
-            balanceUsd: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            balanceUsdStr: string;
-            label?: string | undefined;
-            pct: number;
-            walletAddress: OpendexApi.Address;
-        };
-    }
-}

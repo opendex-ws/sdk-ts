@@ -2,199 +2,19 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type TokenTrade = {
-    /**
-     * Age in seconds at serialization time.
-     */
-    ageSeconds: number;
-    /**
-     * Native/quote-token value.
-     */
-    amountNative: number;
-    /**
-     * Exact string representation of the native/quote-token value.
-     */
-    amountNativeStr: string;
-    amountToken: number;
-    /**
-     * Exact string representation of this decimal field.
-     */
-    amountTokenStr: string;
-    /**
-     * USD value.
-     */
-    amountUsd: number;
-    /**
-     * Exact string representation of the USD value.
-     */
-    amountUsdStr: string;
+export type TokenTrade = OpendexApi.TokenSwapRecord & {
     botProgram?: string | undefined;
-    fees: TokenTrade.Fees;
     id: string;
     isOutlier: boolean;
-    /**
-     * Native/quote-token value.
-     */
-    marketCapNative: number;
-    /**
-     * Exact string representation of the native/quote-token value.
-     */
-    marketCapNativeStr: string;
-    /**
-     * USD value.
-     */
-    marketCapUsd: number;
-    /**
-     * Exact string representation of the USD value.
-     */
-    marketCapUsdStr: string;
     /**
      * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
      */
     pairAddress: string;
     platformType: TokenTrade.PlatformType;
-    /**
-     * Native/quote-token value.
-     */
-    priceNative: number;
-    /**
-     * Exact string representation of the native/quote-token value.
-     */
-    priceNativeStr: string;
-    /**
-     * USD value.
-     */
-    priceUsd: number;
-    /**
-     * Exact string representation of the USD value.
-     */
-    priceUsdStr: string;
-    side: TokenTrade.Side;
-    timestamp: number;
-    /**
-     * ISO 8601 timestamp string.
-     */
-    timestampStr: string;
-    token: TokenTrade.Token;
-    txHash: string;
     walletAddress: OpendexApi.Address;
 };
 
 export namespace TokenTrade {
-    export type Fees = {
-        /**
-         * Native/quote-token value.
-         */
-        cashbackNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        cashbackNativeStr: string;
-        /**
-         * USD value.
-         */
-        cashbackUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        cashbackUsdStr: string;
-        /**
-         * Native/quote-token value.
-         */
-        creatorFeeNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        creatorFeeNativeStr: string;
-        /**
-         * USD value.
-         */
-        creatorFeeUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        creatorFeeUsdStr: string;
-        /**
-         * Native/quote-token value.
-         */
-        gasFeeNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        gasFeeNativeStr: string;
-        /**
-         * USD value.
-         */
-        gasFeeUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        gasFeeUsdStr: string;
-        /**
-         * Native/quote-token value.
-         */
-        mevFeeNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        mevFeeNativeStr: string;
-        /**
-         * USD value.
-         */
-        mevFeeUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        mevFeeUsdStr: string;
-        /**
-         * Native/quote-token value.
-         */
-        netFeeNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        netFeeNativeStr: string;
-        /**
-         * USD value.
-         */
-        netFeeUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        netFeeUsdStr: string;
-        /**
-         * Native/quote-token value.
-         */
-        platformFeeNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        platformFeeNativeStr: string;
-        /**
-         * USD value.
-         */
-        platformFeeUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        platformFeeUsdStr: string;
-        /**
-         * Native/quote-token value.
-         */
-        totalFeeNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        totalFeeNativeStr: string;
-        /**
-         * USD value.
-         */
-        totalFeeUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        totalFeeUsdStr: string;
-    };
     export const PlatformType = {
         UniswapV2: "UNISWAP_V2",
         UniswapV3: "UNISWAP_V3",
@@ -218,34 +38,4 @@ export namespace TokenTrade {
         Printr: "PRINTR",
     } as const;
     export type PlatformType = (typeof PlatformType)[keyof typeof PlatformType];
-    export const Side = {
-        Buy: "BUY",
-        Sell: "SELL",
-    } as const;
-    export type Side = (typeof Side)[keyof typeof Side];
-    export type Token = {
-        /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-         */
-        address: string;
-        chain: Token.Chain;
-        decimals: number;
-        name: string;
-        symbol: string;
-        tokenSupply: number;
-        /**
-         * Exact string representation of this decimal field.
-         */
-        tokenSupplyStr: string;
-    };
-
-    export namespace Token {
-        export const Chain = {
-            Eth: "ETH",
-            Sol: "SOL",
-            Base: "BASE",
-            Bsc: "BSC",
-        } as const;
-        export type Chain = (typeof Chain)[keyof typeof Chain];
-    }
 }

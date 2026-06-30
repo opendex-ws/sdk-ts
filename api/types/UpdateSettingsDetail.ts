@@ -4,7 +4,7 @@ import type * as OpendexApi from "../index.js";
 
 export type UpdateSettingsDetail = {
     appliedSettings?: UpdateSettingsDetail.AppliedSettings | undefined;
-    request: UpdateSettingsDetail.Request;
+    request: OpendexApi.UpdateSettingsRequest;
 };
 
 export namespace UpdateSettingsDetail {
@@ -16,25 +16,4 @@ export namespace UpdateSettingsDetail {
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
     };
-    export type Request = {
-        settings: Request.Settings;
-    };
-
-    export namespace Request {
-        export type Settings = {
-            antiMev: boolean;
-            buyGas: Settings.BuyGas;
-            buySlippagePct: Settings.BuySlippagePct;
-            sellGas: Settings.SellGas;
-            sellSlippagePct: Settings.SellSlippagePct;
-            targets: OpendexApi.UpdateSettingsDetailRequestSettingsTargetsItem[];
-        };
-
-        export namespace Settings {
-            export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-            export type BuySlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-            export type SellGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-            export type SellSlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-        }
-    }
 }

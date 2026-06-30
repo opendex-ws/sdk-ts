@@ -85,7 +85,7 @@ export class TradeV2Client {
     public async tradeListActive(
         request: OpendexApi.TradeListActiveRequest = {},
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.ActiveTrade, OpendexApi.ActiveTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradeListActiveRequest,
@@ -148,7 +148,7 @@ export class TradeV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>({
+        return new core.Page<OpendexApi.ActiveTrade, OpendexApi.ActiveTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -189,7 +189,7 @@ export class TradeV2Client {
     public async tradeListCompleted(
         request: OpendexApi.TradeListCompletedRequest = {},
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.CompletedTrade, OpendexApi.CompletedTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradeListCompletedRequest,
@@ -252,7 +252,7 @@ export class TradeV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>({
+        return new core.Page<OpendexApi.CompletedTrade, OpendexApi.CompletedTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -349,6 +349,9 @@ export class TradeV2Client {
      *                 type: "NATIVE",
      *                 value: 1.1
      *             },
+     *             strategy: {
+     *                 type: "MARKET"
+     *             },
      *             settings: {
      *                 antiMev: true,
      *                 buyGas: "AUTO",
@@ -363,9 +366,6 @@ export class TradeV2Client {
      *                             multiplier: 1.1
      *                         }
      *                     }]
-     *             },
-     *             strategy: {
-     *                 type: "MARKET"
      *             }
      *         }
      *     })
@@ -446,7 +446,7 @@ export class TradeV2Client {
      * @example
      *     await client.tradeV2.tradeGetFeeEstimate({
      *         chain: "ETH",
-     *         type: "LOW"
+     *         type: "AUTO"
      *     })
      */
     public tradeGetFeeEstimate(
@@ -836,9 +836,7 @@ export class TradeV2Client {
     public async tradeListTokenCompleted(
         request: OpendexApi.TradeListTokenCompletedRequest,
         requestOptions?: TradeV2Client.RequestOptions,
-    ): Promise<
-        core.Page<OpendexApi.TokenCompletedTradesResponse.Trades.Item, OpendexApi.TokenCompletedTradesResponse>
-    > {
+    ): Promise<core.Page<OpendexApi.CompletedTrade, OpendexApi.TokenCompletedTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradeListTokenCompletedRequest,
@@ -906,10 +904,7 @@ export class TradeV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<
-            OpendexApi.TokenCompletedTradesResponse.Trades.Item,
-            OpendexApi.TokenCompletedTradesResponse
-        >({
+        return new core.Page<OpendexApi.CompletedTrade, OpendexApi.TokenCompletedTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -1043,7 +1038,7 @@ export class TradeV2Client {
      * - `USER_TRADE_UPDATE_ERROR`
      * - `USER_TRADES_UPDATE`
      *
-     * @param {OpendexApi.TradeSettings} request
+     * @param {OpendexApi.TradeUpdateSettingsRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
@@ -1053,33 +1048,35 @@ export class TradeV2Client {
      *     await client.tradeV2.tradeUpdateSettings({
      *         chain: "ETH",
      *         token: "So11111111111111111111111111111111111111112",
-     *         antiMev: true,
-     *         buyGas: "AUTO",
-     *         buySlippagePct: "AUTO",
-     *         sellGas: "AUTO",
-     *         sellSlippagePct: "AUTO",
-     *         targets: [{
-     *                 kind: "TAKE_PROFIT",
-     *                 sellPct: 1.1,
-     *                 trigger: {
-     *                     type: "MULTIPLIER",
-     *                     multiplier: 1.1
-     *                 }
-     *             }]
+     *         body: {
+     *             antiMev: true,
+     *             buyGas: "AUTO",
+     *             buySlippagePct: "AUTO",
+     *             sellGas: "AUTO",
+     *             sellSlippagePct: "AUTO",
+     *             targets: [{
+     *                     kind: "TAKE_PROFIT",
+     *                     sellPct: 1.1,
+     *                     trigger: {
+     *                         type: "MULTIPLIER",
+     *                         multiplier: 1.1
+     *                     }
+     *                 }]
+     *         }
      *     })
      */
     public tradeUpdateSettings(
-        request: OpendexApi.TradeSettings,
+        request: OpendexApi.TradeUpdateSettingsRequest,
         requestOptions?: TradeV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.UpdateSettingsTradeResponse> {
         return core.HttpResponsePromise.fromPromise(this.__tradeUpdateSettings(request, requestOptions));
     }
 
     private async __tradeUpdateSettings(
-        request: OpendexApi.TradeSettings,
+        request: OpendexApi.TradeUpdateSettingsRequest,
         requestOptions?: TradeV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.UpdateSettingsTradeResponse>> {
-        const { chain, token, ..._body } = request;
+        const { chain, token, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,

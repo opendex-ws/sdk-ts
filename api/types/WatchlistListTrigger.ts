@@ -9,7 +9,7 @@ export type WatchlistListTrigger =
 export namespace WatchlistListTrigger {
     export interface TokenCall {
         type: "TOKEN_CALL";
-        source: OpendexApi.WatchlistListTriggerTokenCallSource;
+        source: OpendexApi.WatchlistListTriggerSource;
         triggerId: string;
     }
 

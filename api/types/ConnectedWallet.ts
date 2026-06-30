@@ -4,59 +4,12 @@ import type * as OpendexApi from "../index.js";
 
 export type ConnectedWallet = {
     address: OpendexApi.Address;
-    assets: ConnectedWallet.Assets.Item[];
+    assets: OpendexApi.WalletAsset[];
     chain: ConnectedWallet.Chain;
     totalValueUsd: number;
 };
 
 export namespace ConnectedWallet {
-    export type Assets = Assets.Item[];
-
-    export namespace Assets {
-        export type Item = {
-            isNative: boolean;
-            priceUsd: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            priceUsdStr: string;
-            token: Item.Token;
-            tokensBalance: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            tokensBalanceStr: string;
-            valueUsd: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            valueUsdStr: string;
-        };
-
-        export namespace Item {
-            export type Token = {
-                /**
-                 * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-                 */
-                address: string;
-                chain: Token.Chain;
-                decimals: number;
-                name: string;
-                symbol: string;
-            };
-
-            export namespace Token {
-                export const Chain = {
-                    Eth: "ETH",
-                    Sol: "SOL",
-                    Base: "BASE",
-                    Bsc: "BSC",
-                } as const;
-                export type Chain = (typeof Chain)[keyof typeof Chain];
-            }
-        }
-    }
-
     export const Chain = {
         Eth: "ETH",
         Sol: "SOL",

@@ -6,7 +6,7 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {
  *         chain: "ETH",
- *         type: "LOW"
+ *         type: "AUTO"
  *     }
  */
 export type TradeGetFeeEstimateRequest = {
@@ -15,7 +15,7 @@ export type TradeGetFeeEstimateRequest = {
      */
     chain: OpendexApi.Chain;
     /**
-     * Gas price strategy to estimate fees for.
+     * Gas preset to estimate fees for.
      */
-    type: OpendexApi.GasPriceType;
+    type: OpendexApi.GasPreset;
 };

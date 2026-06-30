@@ -2,68 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type TraderOverview = {
-    chain: TraderOverview.Chain;
-    /**
-     * Age in seconds at serialization time.
-     */
-    latestSwapAgeSeconds: number;
-    latestSwapTimestamp: number;
-    /**
-     * ISO 8601 timestamp string.
-     */
-    latestSwapTimestampStr: string;
-    stats: TraderOverview.Stats;
+export type TraderOverview = OpendexApi.TraderSnapshotBase & {
+    stats: OpendexApi.TraderPnlStats;
     timeRange: TraderOverview.TimeRange;
-    walletAddress: OpendexApi.Address;
-    /**
-     * Native/quote-token value.
-     */
-    walletBalanceNative?: number | undefined;
-    /**
-     * Exact string representation of the native/quote-token value.
-     */
-    walletBalanceNativeStr?: string | undefined;
-    /**
-     * USD value.
-     */
-    walletBalanceUsd?: number | undefined;
-    /**
-     * Exact string representation of the USD value.
-     */
-    walletBalanceUsdStr?: string | undefined;
 };
 
 export namespace TraderOverview {
-    export const Chain = {
-        Eth: "ETH",
-        Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
-    } as const;
-    export type Chain = (typeof Chain)[keyof typeof Chain];
-    export type Stats = {
-        buyCount: number;
-        pnlUsd: number;
-        /**
-         * Exact string representation of this decimal field.
-         */
-        pnlUsdStr: string;
-        sellCount: number;
-        totalCostUsd: number;
-        /**
-         * Exact string representation of this decimal field.
-         */
-        totalCostUsdStr: string;
-        totalFeesUsd: number;
-        /**
-         * Exact string representation of this decimal field.
-         */
-        totalFeesUsdStr: string;
-        tradeCount: number;
-        uniqueTokensBought: number;
-        winRatePct: number;
-    };
     export const TimeRange = {
         OneDay: "ONE_DAY",
         SevenDay: "SEVEN_DAY",

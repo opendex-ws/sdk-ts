@@ -1,7 +1,6 @@
 export type { AddFavouriteRequest } from "./AddFavouriteRequest.js";
 export type { ProfilePictureRequest } from "./ProfilePictureRequest.js";
 export type { SetUsernameRequest } from "./SetUsernameRequest.js";
-export type { UpdateSettingsRequest } from "./UpdateSettingsRequest.js";
 export type { UserFollowRequest } from "./UserFollowRequest.js";
 export type { UserGetFavouritesRequest } from "./UserGetFavouritesRequest.js";
 export type { UserGetFollowersRequest } from "./UserGetFollowersRequest.js";

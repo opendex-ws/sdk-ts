@@ -11,6 +11,9 @@ import type * as OpendexApi from "../../../../index.js";
  *                 type: "NATIVE",
  *                 value: 1.1
  *             },
+ *             strategy: {
+ *                 type: "MARKET"
+ *             },
  *             settings: {
  *                 antiMev: true,
  *                 buyGas: "AUTO",
@@ -25,9 +28,6 @@ import type * as OpendexApi from "../../../../index.js";
  *                             multiplier: 1.1
  *                         }
  *                     }]
- *             },
- *             strategy: {
- *                 type: "MARKET"
  *             }
  *         }
  *     }

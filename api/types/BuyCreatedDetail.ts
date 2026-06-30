@@ -5,7 +5,7 @@ import type * as OpendexApi from "../index.js";
 export type BuyCreatedDetail = {
     action: BuyCreatedDetail.Action;
     appliedSettings?: BuyCreatedDetail.AppliedSettings | undefined;
-    request: BuyCreatedDetail.Request;
+    request: OpendexApi.BuyIntent;
     swapIds: number[];
 };
 
@@ -21,13 +21,5 @@ export namespace BuyCreatedDetail {
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    };
-    export type Request = {
-        amount: OpendexApi.BuyCreatedDetailRequestAmount;
-        /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-         */
-        pairAddress?: string | undefined;
-        strategy: OpendexApi.BuyCreatedDetailRequestStrategy;
     };
 }

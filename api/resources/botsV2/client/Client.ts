@@ -34,7 +34,7 @@ export class BotsV2Client {
     public async botsList(
         request: OpendexApi.BotsListRequest = {},
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.BotsResponse.Bots.Item, OpendexApi.BotsResponse>> {
+    ): Promise<core.Page<OpendexApi.Bot, OpendexApi.BotsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (request: OpendexApi.BotsListRequest): Promise<core.WithRawResponse<OpendexApi.BotsResponse>> => {
                 const { limit, cursor, sourceType, chain } = request;
@@ -99,7 +99,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.BotsResponse.Bots.Item, OpendexApi.BotsResponse>({
+        return new core.Page<OpendexApi.Bot, OpendexApi.BotsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -131,9 +131,7 @@ export class BotsV2Client {
     public async botsGetGlobalBalanceChanges(
         request: OpendexApi.BotsGetGlobalBalanceChangesRequest = {},
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<
-        core.Page<OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item, OpendexApi.BotBalanceChangesResponse>
-    > {
+    ): Promise<core.Page<OpendexApi.BotBalanceChange, OpendexApi.BotBalanceChangesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetGlobalBalanceChangesRequest,
@@ -208,10 +206,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<
-            OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item,
-            OpendexApi.BotBalanceChangesResponse
-        >({
+        return new core.Page<OpendexApi.BotBalanceChange, OpendexApi.BotBalanceChangesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -343,7 +338,7 @@ export class BotsV2Client {
     public async botsGetGlobalLogs(
         request: OpendexApi.BotsGetGlobalLogsRequest = {},
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>> {
+    ): Promise<core.Page<OpendexApi.BotLog, OpendexApi.BotLogsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetGlobalLogsRequest,
@@ -412,7 +407,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>({
+        return new core.Page<OpendexApi.BotLog, OpendexApi.BotLogsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -526,7 +521,7 @@ export class BotsV2Client {
     public async botsGetGlobalActiveTrades(
         request: OpendexApi.BotsGetGlobalActiveTradesRequest = {},
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.ActiveTrade, OpendexApi.ActiveTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetGlobalActiveTradesRequest,
@@ -601,7 +596,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>({
+        return new core.Page<OpendexApi.ActiveTrade, OpendexApi.ActiveTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -633,7 +628,7 @@ export class BotsV2Client {
     public async botsGetGlobalCompletedTrades(
         request: OpendexApi.BotsGetGlobalCompletedTradesRequest = {},
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.CompletedTrade, OpendexApi.CompletedTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetGlobalCompletedTradesRequest,
@@ -708,7 +703,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>({
+        return new core.Page<OpendexApi.CompletedTrade, OpendexApi.CompletedTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -894,9 +889,7 @@ export class BotsV2Client {
     public async botsGetBalanceChanges(
         request: OpendexApi.BotsGetBalanceChangesRequest,
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<
-        core.Page<OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item, OpendexApi.BotBalanceChangesResponse>
-    > {
+    ): Promise<core.Page<OpendexApi.BotBalanceChange, OpendexApi.BotBalanceChangesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetBalanceChangesRequest,
@@ -969,10 +962,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<
-            OpendexApi.BotBalanceChangesResponse.BalanceChanges.Item,
-            OpendexApi.BotBalanceChangesResponse
-        >({
+        return new core.Page<OpendexApi.BotBalanceChange, OpendexApi.BotBalanceChangesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -1006,7 +996,7 @@ export class BotsV2Client {
     public async botsGetLogs(
         request: OpendexApi.BotsGetLogsRequest,
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>> {
+    ): Promise<core.Page<OpendexApi.BotLog, OpendexApi.BotLogsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetLogsRequest,
@@ -1071,7 +1061,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.BotLogsResponse.Logs.Item, OpendexApi.BotLogsResponse>({
+        return new core.Page<OpendexApi.BotLog, OpendexApi.BotLogsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -1186,7 +1176,7 @@ export class BotsV2Client {
     public async botsGetActiveTrades(
         request: OpendexApi.BotsGetActiveTradesRequest,
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.ActiveTrade, OpendexApi.ActiveTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetActiveTradesRequest,
@@ -1261,7 +1251,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ActiveTradesResponse.Trades.Item, OpendexApi.ActiveTradesResponse>({
+        return new core.Page<OpendexApi.ActiveTrade, OpendexApi.ActiveTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -1296,7 +1286,7 @@ export class BotsV2Client {
     public async botsGetCompletedTrades(
         request: OpendexApi.BotsGetCompletedTradesRequest,
         requestOptions?: BotsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.CompletedTrade, OpendexApi.CompletedTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.BotsGetCompletedTradesRequest,
@@ -1371,7 +1361,7 @@ export class BotsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.CompletedTradesResponse.Trades.Item, OpendexApi.CompletedTradesResponse>({
+        return new core.Page<OpendexApi.CompletedTrade, OpendexApi.CompletedTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>

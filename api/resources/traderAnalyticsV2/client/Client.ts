@@ -48,7 +48,7 @@ export class TraderAnalyticsV2Client {
     public async tradersRanking(
         request: OpendexApi.TradersRankingRequest,
         requestOptions?: TraderAnalyticsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TraderRankingResponse.Items.Item, OpendexApi.TraderRankingResponse>> {
+    ): Promise<core.Page<OpendexApi.TraderRankItem, OpendexApi.TraderRankingResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradersRankingRequest,
@@ -126,7 +126,7 @@ export class TraderAnalyticsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TraderRankingResponse.Items.Item, OpendexApi.TraderRankingResponse>({
+        return new core.Page<OpendexApi.TraderRankItem, OpendexApi.TraderRankingResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -230,7 +230,7 @@ export class TraderAnalyticsV2Client {
     public async tradersSwaps(
         request: OpendexApi.TradersSwapsRequest,
         requestOptions?: TraderAnalyticsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TraderTokenSwapsResponse.Swaps.Item, OpendexApi.TraderTokenSwapsResponse>> {
+    ): Promise<core.Page<OpendexApi.TraderTokenSwapEntry, OpendexApi.TraderTokenSwapsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradersSwapsRequest,
@@ -287,7 +287,7 @@ export class TraderAnalyticsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TraderTokenSwapsResponse.Swaps.Item, OpendexApi.TraderTokenSwapsResponse>({
+        return new core.Page<OpendexApi.TraderTokenSwapEntry, OpendexApi.TraderTokenSwapsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -320,7 +320,7 @@ export class TraderAnalyticsV2Client {
     public async tradersTokens(
         request: OpendexApi.TradersTokensRequest,
         requestOptions?: TraderAnalyticsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TraderTokenPnlResponse.Items.Item, OpendexApi.TraderTokenPnlResponse>> {
+    ): Promise<core.Page<OpendexApi.TraderTokenPnlItem, OpendexApi.TraderTokenPnlResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradersTokensRequest,
@@ -379,7 +379,7 @@ export class TraderAnalyticsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TraderTokenPnlResponse.Items.Item, OpendexApi.TraderTokenPnlResponse>({
+        return new core.Page<OpendexApi.TraderTokenPnlItem, OpendexApi.TraderTokenPnlResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -488,7 +488,7 @@ export class TraderAnalyticsV2Client {
     public async tradersTokenSwaps(
         request: OpendexApi.TradersTokenSwapsRequest,
         requestOptions?: TraderAnalyticsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TraderTokenSwapsResponse.Swaps.Item, OpendexApi.TraderTokenSwapsResponse>> {
+    ): Promise<core.Page<OpendexApi.TraderTokenSwapEntry, OpendexApi.TraderTokenSwapsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TradersTokenSwapsRequest,
@@ -545,7 +545,7 @@ export class TraderAnalyticsV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TraderTokenSwapsResponse.Swaps.Item, OpendexApi.TraderTokenSwapsResponse>({
+        return new core.Page<OpendexApi.TraderTokenSwapEntry, OpendexApi.TraderTokenSwapsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>

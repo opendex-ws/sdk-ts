@@ -62,7 +62,7 @@ export class UserV2Client {
     public async userGetFavourites(
         request: OpendexApi.UserGetFavouritesRequest = {},
         requestOptions?: UserV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.UserFavouritesResponse.Favourites.Item, OpendexApi.UserFavouritesResponse>> {
+    ): Promise<core.Page<OpendexApi.UserFavouriteToken, OpendexApi.UserFavouritesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.UserGetFavouritesRequest,
@@ -124,7 +124,7 @@ export class UserV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.UserFavouritesResponse.Favourites.Item, OpendexApi.UserFavouritesResponse>({
+        return new core.Page<OpendexApi.UserFavouriteToken, OpendexApi.UserFavouritesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -741,9 +741,19 @@ export class UserV2Client {
      * @example
      *     await client.userV2.userUpdateSettings({
      *         settings: {
-     *             anonymous: true,
-     *             showFees: true,
-     *             showInFiat: true
+     *             antiMev: true,
+     *             buyGas: "AUTO",
+     *             buySlippagePct: "AUTO",
+     *             sellGas: "AUTO",
+     *             sellSlippagePct: "AUTO",
+     *             targets: [{
+     *                     kind: "TAKE_PROFIT",
+     *                     sellPct: 1.1,
+     *                     trigger: {
+     *                         type: "MULTIPLIER",
+     *                         multiplier: 1.1
+     *                     }
+     *                 }]
      *         }
      *     })
      */

@@ -37,43 +37,6 @@ import type * as OpendexApi from "../../../../index.js";
  *     }
  */
 export type CreateBotRequest = {
-    chainConfigs: Record<string, CreateBotRequest.ChainConfigs.Value>;
+    chainConfigs: Record<string, OpendexApi.BotChainConfig>;
     source: OpendexApi.CreateBotRequestSource;
 };
-
-export namespace CreateBotRequest {
-    export namespace ChainConfigs {
-        export type Value = {
-            buy: Value.Buy;
-            sourceStrategy?: Value.SourceStrategy | undefined;
-            trade: Value.Trade;
-            walletAddress: OpendexApi.Address;
-        };
-
-        export namespace Value {
-            export type Buy = {
-                amount?: OpendexApi.CreateBotRequestChainConfigsValueBuyAmount | undefined;
-                strategy: OpendexApi.CreateBotRequestChainConfigsValueBuyStrategy;
-            };
-            export type SourceStrategy = {
-                buy?: OpendexApi.CreateBotRequestChainConfigsValueSourceStrategyBuy | undefined;
-                sell?: OpendexApi.CreateBotRequestChainConfigsValueSourceStrategySell | undefined;
-            };
-            export type Trade = {
-                antiMev: boolean;
-                buyGas: Trade.BuyGas;
-                buySlippagePct: Trade.BuySlippagePct;
-                sellGas: Trade.SellGas;
-                sellSlippagePct: Trade.SellSlippagePct;
-                targets: OpendexApi.CreateBotRequestChainConfigsValueTradeTargetsItem[];
-            };
-
-            export namespace Trade {
-                export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-                export type BuySlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-                export type SellGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-                export type SellSlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-            }
-        }
-    }
-}

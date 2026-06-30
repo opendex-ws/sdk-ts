@@ -41,7 +41,7 @@ export namespace WatchlistCallSource {
         id: string;
         name: string;
         photoId?: string | undefined;
-        trigger: OpendexApi.WatchlistCallSourceListTrigger;
+        trigger: OpendexApi.WatchlistListTrigger;
     }
 
     export interface Wallet {
@@ -83,7 +83,7 @@ export namespace WatchlistCallSource {
         timestamp: number;
         /** ISO 8601 timestamp string. */
         timestampStr: string;
-        token: WatchlistCallSourceWallet.Token;
+        token: OpendexApi.TokenSwapTokenDetail;
         walletAddress: OpendexApi.Address;
     }
 
@@ -100,30 +100,5 @@ export namespace WatchlistCallSource {
             Sell: "SELL",
         } as const;
         export type Side = (typeof Side)[keyof typeof Side];
-        export type Token = {
-            /**
-             * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-             */
-            address: string;
-            chain: Token.Chain;
-            decimals: number;
-            name: string;
-            symbol: string;
-            tokenSupply: number;
-            /**
-             * Exact string representation of this decimal field.
-             */
-            tokenSupplyStr: string;
-        };
-
-        export namespace Token {
-            export const Chain = {
-                Eth: "ETH",
-                Sol: "SOL",
-                Base: "BASE",
-                Bsc: "BSC",
-            } as const;
-            export type Chain = (typeof Chain)[keyof typeof Chain];
-        }
     }
 }

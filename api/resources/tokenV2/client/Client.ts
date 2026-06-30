@@ -478,7 +478,7 @@ export class TokenV2Client {
     public async tokenCalls(
         request: OpendexApi.TokenCallsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TokenCallsResponse.Calls.Item, OpendexApi.TokenCallsResponse>> {
+    ): Promise<core.Page<OpendexApi.WatchlistCallItem, OpendexApi.TokenCallsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TokenCallsRequest,
@@ -537,7 +537,7 @@ export class TokenV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TokenCallsResponse.Calls.Item, OpendexApi.TokenCallsResponse>({
+        return new core.Page<OpendexApi.WatchlistCallItem, OpendexApi.TokenCallsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -754,7 +754,7 @@ export class TokenV2Client {
     public async tokenHolders(
         request: OpendexApi.TokenHoldersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TokenHoldersResponse.Holders.Item, OpendexApi.TokenHoldersResponse>> {
+    ): Promise<core.Page<OpendexApi.TokenHolder, OpendexApi.TokenHoldersResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TokenHoldersRequest,
@@ -819,7 +819,7 @@ export class TokenV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TokenHoldersResponse.Holders.Item, OpendexApi.TokenHoldersResponse>({
+        return new core.Page<OpendexApi.TokenHolder, OpendexApi.TokenHoldersResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -1011,7 +1011,7 @@ export class TokenV2Client {
     public async tokenTopTraders(
         request: OpendexApi.TokenTopTradersRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TokenTopTradersResponse.Traders.Item, OpendexApi.TokenTopTradersResponse>> {
+    ): Promise<core.Page<OpendexApi.TokenTopTrader, OpendexApi.TokenTopTradersResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TokenTopTradersRequest,
@@ -1077,7 +1077,7 @@ export class TokenV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TokenTopTradersResponse.Traders.Item, OpendexApi.TokenTopTradersResponse>({
+        return new core.Page<OpendexApi.TokenTopTrader, OpendexApi.TokenTopTradersResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -1215,7 +1215,7 @@ export class TokenV2Client {
     public async tokenTrades(
         request: OpendexApi.TokenTradesRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TokenTradesResponse.Trades.Item, OpendexApi.TokenTradesResponse>> {
+    ): Promise<core.Page<OpendexApi.TokenTrade, OpendexApi.TokenTradesResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.TokenTradesRequest,
@@ -1286,7 +1286,7 @@ export class TokenV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TokenTradesResponse.Trades.Item, OpendexApi.TokenTradesResponse>({
+        return new core.Page<OpendexApi.TokenTrade, OpendexApi.TokenTradesResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>

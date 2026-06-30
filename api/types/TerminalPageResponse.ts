@@ -16,7 +16,6 @@ export type TerminalPageResponse = {
     devTokens?: (OpendexApi.DevTokensResponse | null) | undefined;
     holders?: (OpendexApi.TokenHoldersResponse | null) | undefined;
     safety?: (OpendexApi.TokenSafetyResponse | null) | undefined;
-    stats?: (OpendexApi.StandaloneStatsResponse | null) | undefined;
     token?: (OpendexApi.TokenSnapshot | null) | undefined;
     traders?: (OpendexApi.TokenTopTradersResponse | null) | undefined;
     trades?: (OpendexApi.TokenTradesResponse | null) | undefined;

@@ -74,7 +74,7 @@ export class ScannerV2Client {
     public async scannerTokens(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTokensRequest,
@@ -123,7 +123,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -165,7 +165,7 @@ export class ScannerV2Client {
     public async scannerNewTokens(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTokensRequest,
@@ -219,7 +219,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -250,7 +250,7 @@ export class ScannerV2Client {
     public async scannerTokensSearch(
         request: OpendexApi.ScannerTokensSearchRequest = {},
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTokensSearchRequest,
@@ -313,7 +313,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -358,7 +358,7 @@ export class ScannerV2Client {
     public async scannerTopGainersTokens(
         request: OpendexApi.ScannerTopGainersTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTopGainersTokensRequest,
@@ -413,7 +413,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -458,7 +458,7 @@ export class ScannerV2Client {
     public async scannerTopVolumeTokens(
         request: OpendexApi.ScannerTopVolumeTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTopVolumeTokensRequest,
@@ -513,7 +513,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -558,7 +558,7 @@ export class ScannerV2Client {
     public async scannerTrendingTokens(
         request: OpendexApi.ScannerTrendingTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTrendingTokensRequest,
@@ -613,7 +613,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -691,7 +691,7 @@ export class ScannerV2Client {
     public async scannerTrenchesGraduated(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTokensRequest,
@@ -745,7 +745,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -821,7 +821,7 @@ export class ScannerV2Client {
     public async scannerTrenchesGraduating(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTokensRequest,
@@ -875,7 +875,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
@@ -951,7 +951,7 @@ export class ScannerV2Client {
     public async scannerTrenchesNew(
         request: OpendexApi.ScannerTokensRequest,
         requestOptions?: ScannerV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>> {
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
                 request: OpendexApi.ScannerTokensRequest,
@@ -1005,7 +1005,7 @@ export class ScannerV2Client {
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.ScannerListResponse.Tokens.Item, OpendexApi.ScannerListResponse>({
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>

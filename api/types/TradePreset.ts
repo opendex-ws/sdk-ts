@@ -2,26 +2,6 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type TradePreset = {
-    amount: OpendexApi.TradePresetAmount;
-    settings: TradePreset.Settings;
-    strategy: OpendexApi.TradePresetStrategy;
+export type TradePreset = OpendexApi.BuyCore & {
+    settings: OpendexApi.TradeSettings;
 };
-
-export namespace TradePreset {
-    export type Settings = {
-        antiMev: boolean;
-        buyGas: Settings.BuyGas;
-        buySlippagePct: Settings.BuySlippagePct;
-        sellGas: Settings.SellGas;
-        sellSlippagePct: Settings.SellSlippagePct;
-        targets: OpendexApi.TradePresetSettingsTargetsItem[];
-    };
-
-    export namespace Settings {
-        export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-        export type BuySlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-        export type SellGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-        export type SellSlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-    }
-}

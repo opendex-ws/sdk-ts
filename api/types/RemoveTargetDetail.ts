@@ -4,7 +4,7 @@ import type * as OpendexApi from "../index.js";
 
 export type RemoveTargetDetail = {
     appliedSettings?: RemoveTargetDetail.AppliedSettings | undefined;
-    request: RemoveTargetDetail.Request;
+    request: OpendexApi.RemoveTargetRequest;
 };
 
 export namespace RemoveTargetDetail {
@@ -15,8 +15,5 @@ export namespace RemoveTargetDetail {
         sellGas?: (OpendexApi.GasSetting | null) | undefined;
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
-    };
-    export type Request = {
-        targetId: string;
     };
 }

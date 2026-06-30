@@ -5,8 +5,8 @@ import type * as OpendexApi from "../index.js";
 export type TargetAddedDetail = {
     action: TargetAddedDetail.Action;
     appliedSettings: TargetAddedDetail.AppliedSettings;
-    request: TargetAddedDetail.Request;
-    target: TargetAddedDetail.Target;
+    request: OpendexApi.AddTargetRequest;
+    target: OpendexApi.TradeTarget;
 };
 
 export namespace TargetAddedDetail {
@@ -22,33 +22,4 @@ export namespace TargetAddedDetail {
         sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
         targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
     };
-    export type Request = {
-        target: OpendexApi.TargetAddedDetailRequestTarget;
-    };
-    export type Target = {
-        id: string;
-        kind: Target.Kind;
-        mode?: Target.Mode | undefined;
-        sellPct: number;
-        status: Target.Status;
-        trigger: OpendexApi.TradeTargetTrigger;
-    };
-
-    export namespace Target {
-        export const Kind = {
-            TakeProfit: "TAKE_PROFIT",
-            StopLoss: "STOP_LOSS",
-        } as const;
-        export type Kind = (typeof Kind)[keyof typeof Kind];
-        export const Mode = {
-            Normal: "NORMAL",
-            Trailing: "TRAILING",
-        } as const;
-        export type Mode = (typeof Mode)[keyof typeof Mode];
-        export const Status = {
-            Live: "LIVE",
-            Met: "MET",
-        } as const;
-        export type Status = (typeof Status)[keyof typeof Status];
-    }
 }

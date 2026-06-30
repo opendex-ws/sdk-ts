@@ -2,137 +2,17 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type ActiveTrade = {
-    activeTargets: ActiveTrade.ActiveTargets.Item[];
-    automation: ActiveTrade.Automation;
-    avgEntryMcap: ActiveTrade.AvgEntryMcap;
-    avgEntryPrice: ActiveTrade.AvgEntryPrice;
-    /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-     */
-    bestPairAddress?: string | undefined;
-    chain: ActiveTrade.Chain;
-    /**
-     * Age in seconds at serialization time.
-     */
-    createdAtAgeSeconds: number;
-    createdAtTimestamp: number;
-    /**
-     * ISO 8601 timestamp string.
-     */
-    createdAtTimestampStr: string;
+export type ActiveTrade = OpendexApi.TradeBase & {
+    activeTargets: OpendexApi.TradeTarget[];
     currentMcap: ActiveTrade.CurrentMcap;
     currentPrice: ActiveTrade.CurrentPrice;
     currentValue: ActiveTrade.CurrentValue;
-    id: number;
-    metTargets: ActiveTrade.MetTargets.Item[];
     pendingSwaps: ActiveTrade.PendingSwaps.Item[];
-    pnl: ActiveTrade.Pnl;
-    settings: ActiveTrade.Settings;
+    settings: OpendexApi.TradeSettings;
     status: ActiveTrade.Status;
-    swaps: ActiveTrade.Swaps.Item[];
-    /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
-     */
-    tokenAddress: string;
-    tokenDecimals: number;
-    tokenName: string;
-    tokenSymbol: string;
-    tokensRemaining: number;
-    totalBought: ActiveTrade.TotalBought;
-    totalFees: ActiveTrade.TotalFees;
-    totalSold: ActiveTrade.TotalSold;
-    totalSupply: number;
-    /**
-     * Age in seconds at serialization time.
-     */
-    updatedAtAgeSeconds: number;
-    updatedAtTimestamp: number;
-    /**
-     * ISO 8601 timestamp string.
-     */
-    updatedAtTimestampStr: string;
 };
 
 export namespace ActiveTrade {
-    export type ActiveTargets = ActiveTargets.Item[];
-
-    export namespace ActiveTargets {
-        export type Item = {
-            id: string;
-            kind: Item.Kind;
-            mode?: Item.Mode | undefined;
-            sellPct: number;
-            status: Item.Status;
-            trigger: OpendexApi.TradeTargetTrigger;
-        };
-
-        export namespace Item {
-            export const Kind = {
-                TakeProfit: "TAKE_PROFIT",
-                StopLoss: "STOP_LOSS",
-            } as const;
-            export type Kind = (typeof Kind)[keyof typeof Kind];
-            export const Mode = {
-                Normal: "NORMAL",
-                Trailing: "TRAILING",
-            } as const;
-            export type Mode = (typeof Mode)[keyof typeof Mode];
-            export const Status = {
-                Live: "LIVE",
-                Met: "MET",
-            } as const;
-            export type Status = (typeof Status)[keyof typeof Status];
-        }
-    }
-
-    export type Automation = {
-        botIds: string[];
-        hasBot: boolean;
-    };
-    export type AvgEntryMcap = {
-        /**
-         * Native/quote-token value.
-         */
-        native: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        nativeStr: string;
-        /**
-         * USD value.
-         */
-        usd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        usdStr: string;
-    };
-    export type AvgEntryPrice = {
-        /**
-         * Native/quote-token value.
-         */
-        native: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        nativeStr: string;
-        /**
-         * USD value.
-         */
-        usd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        usdStr: string;
-    };
-    export const Chain = {
-        Eth: "ETH",
-        Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
-    } as const;
-    export type Chain = (typeof Chain)[keyof typeof Chain];
     export type CurrentMcap = {
         /**
          * Native/quote-token value.
@@ -187,50 +67,6 @@ export namespace ActiveTrade {
          */
         usdStr: string;
     };
-    export type MetTargets = MetTargets.Item[];
-
-    export namespace MetTargets {
-        export type Item = {
-            id: string;
-            kind: Item.Kind;
-            metAt: Item.MetAt;
-            mode?: Item.Mode | undefined;
-            sellPct: number;
-            status: Item.Status;
-            swapIds: number[];
-            trigger: OpendexApi.TradeTargetTrigger;
-        };
-
-        export namespace Item {
-            export const Kind = {
-                TakeProfit: "TAKE_PROFIT",
-                StopLoss: "STOP_LOSS",
-            } as const;
-            export type Kind = (typeof Kind)[keyof typeof Kind];
-            export type MetAt = {
-                /**
-                 * Age in seconds at serialization time.
-                 */
-                ageSeconds: number;
-                timestamp: number;
-                /**
-                 * ISO 8601 timestamp string.
-                 */
-                timestampStr: string;
-            };
-            export const Mode = {
-                Normal: "NORMAL",
-                Trailing: "TRAILING",
-            } as const;
-            export type Mode = (typeof Mode)[keyof typeof Mode];
-            export const Status = {
-                Live: "LIVE",
-                Met: "MET",
-            } as const;
-            export type Status = (typeof Status)[keyof typeof Status];
-        }
-    }
-
     export type PendingSwaps = PendingSwaps.Item[];
 
     export namespace PendingSwaps {
@@ -244,72 +80,9 @@ export namespace ActiveTrade {
               };
     }
 
-    export type Pnl = {
-        multiplier: OpendexApi.Multiplier;
-        native: OpendexApi.DecimalNumber;
-        pct: OpendexApi.ChangePercent;
-        usd: OpendexApi.DecimalNumber;
-    };
-    export type Settings = {
-        antiMev: boolean;
-        buyGas: Settings.BuyGas;
-        buySlippagePct: Settings.BuySlippagePct;
-        sellGas: Settings.SellGas;
-        sellSlippagePct: Settings.SellSlippagePct;
-        targets: OpendexApi.ActiveTradeSettingsTargetsItem[];
-    };
-
-    export namespace Settings {
-        export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-        export type BuySlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-        export type SellGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
-        export type SellSlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
-    }
-
     export const Status = {
         Pending: "PENDING",
         Active: "ACTIVE",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
-    export type Swaps = Swaps.Item[];
-
-    export namespace Swaps {
-        export type Item =
-            | {
-                  strategy: OpendexApi.BuyStrategy;
-                  side: "BUY";
-              }
-            | {
-                  side: "SELL";
-              };
-    }
-
-    export type TotalBought = {
-        native: OpendexApi.DecimalNumber;
-        tokens: OpendexApi.DecimalNumber;
-        usd: OpendexApi.DecimalNumber;
-    };
-    export type TotalFees = {
-        /**
-         * Native/quote-token value.
-         */
-        native: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        nativeStr: string;
-        /**
-         * USD value.
-         */
-        usd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        usdStr: string;
-    };
-    export type TotalSold = {
-        native: OpendexApi.DecimalNumber;
-        tokens: OpendexApi.DecimalNumber;
-        usd: OpendexApi.DecimalNumber;
-    };
 }

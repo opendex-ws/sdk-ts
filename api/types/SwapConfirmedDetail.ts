@@ -5,7 +5,7 @@ import type * as OpendexApi from "../index.js";
 export type SwapConfirmedDetail = {
     side: SwapConfirmedDetail.Side;
     swapId: number;
-    target?: SwapConfirmedDetail.Target | undefined;
+    target?: OpendexApi.TradeSwapTargetSnapshot | undefined;
     txHash?: string | undefined;
 };
 
@@ -15,24 +15,4 @@ export namespace SwapConfirmedDetail {
         Sell: "SELL",
     } as const;
     export type Side = (typeof Side)[keyof typeof Side];
-    export type Target = {
-        kind: Target.Kind;
-        mode?: Target.Mode | undefined;
-        sellPct: number;
-        targetId: string;
-        trigger: OpendexApi.TradeTargetTrigger;
-    };
-
-    export namespace Target {
-        export const Kind = {
-            TakeProfit: "TAKE_PROFIT",
-            StopLoss: "STOP_LOSS",
-        } as const;
-        export type Kind = (typeof Kind)[keyof typeof Kind];
-        export const Mode = {
-            Normal: "NORMAL",
-            Trailing: "TRAILING",
-        } as const;
-        export type Mode = (typeof Mode)[keyof typeof Mode];
-    }
 }
