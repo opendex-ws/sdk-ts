@@ -62,27 +62,27 @@ test(
 
         try {
             const requestId = `live-smoke-sub-${Date.now()}`;
-            socket.send(JSON.stringify({ type: "subscribe", topic: "peg-prices", requestId }));
+            socket.send(JSON.stringify({ type: "subscribe", topic: "scanner:stats", requestId }));
 
             const subscribed = await waitForFrame(
                 frames,
                 (frame) => frame.type === "subscribed" && frame.requestId === requestId,
                 10_000,
             );
-            assert.equal(subscribed.topic, "peg-prices");
+            assert.equal(subscribed.topic, "scanner:stats");
             assert.equal(typeof subscribed.subId, "string");
 
             const broadcast = await waitForFrame(
                 frames,
-                (frame) => frame.topic === "peg-prices" && typeof frame.event === "string",
+                (frame) => frame.topic === "scanner:stats" && typeof frame.event === "string",
                 10_000,
             );
-            assert.equal(broadcast.topic, "peg-prices");
+            assert.equal(broadcast.topic, "scanner:stats");
 
             const parsedBroadcast = parseWebsocketV2Frame(JSON.stringify(broadcast));
             assert.equal(parsedBroadcast.kind, "topic");
             if (parsedBroadcast.kind === "topic") {
-                assert.equal(parsedBroadcast.message.eventType, "PEG_PRICES");
+                assert.equal(parsedBroadcast.message.eventType, "SCANNER_OVERVIEW");
             }
 
             const unsubscribeRequestId = `live-smoke-unsub-${Date.now()}`;

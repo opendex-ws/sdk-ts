@@ -17,35 +17,70 @@ type UserTradesUpdateData = {
 };
 
 export type WebsocketV2EventType =
+    | "BOTS"
+    | "BOTS_BALANCE_CHANGES"
+    | "BOTS_LOGS"
+    | "BOTS_STATS"
+    | "BOTS_TRADES"
+    | "CHART_MARKERS"
+    | "FEE_ESTIMATE"
+    | "LABELED_WALLET_SWAP"
     | "PEG_PRICES"
-    | "TOKEN_CANDLE"
-    | "TOKEN_PRICE"
-    | "TOKEN_STATS"
-    | "TOKEN_SWAPS"
-    | "TOKEN_HOLDER_COUNT"
-    | "TOKEN_HOLDER_BALANCES"
-    | "TOKEN_HOLDERS_CHANGE"
-    | "TOKEN_TOP_TRADERS"
-    | "TOKEN_MIGRATION"
-    | "USER_TRADE_UPDATE"
-    | "USER_TRADES_UPDATE"
-    | "USER_TRADE_UPDATE_ERROR"
-    | "USER_BALANCE"
-    | "USER_PNL"
-    | "USER_DEPOSIT"
-    | "USER_WITHDRAW"
-    | "VENUE_FUNDING_STATUS"
-    | "USER_TG_QR_LOGIN"
-    | "USER_TG_ACTION"
-    | "WATCHLIST_CALL"
-    | "TOKEN_FEED_CALL"
+    | "REFERRAL_CODE"
+    | "REFERRAL_COMMISSIONS_SUMMARY"
+    | "REWARDS_CLAIMED_CONFIRMED"
+    | "RINGS_FEED_ROW"
+    | "SCANNER_OVERVIEW"
     | "SCANNER_TOKENS"
     | "SCANNER_UPDATE"
-    | "SCANNER_OVERVIEW"
+    | "THESIS"
+    | "TOKEN_CANDLE"
+    | "TOKEN_DEV_TOKENS"
+    | "TOKEN_FEED"
+    | "TOKEN_FEED_CALL"
+    | "TOKEN_FEED_UPDATE"
+    | "TOKEN_HOLDERS"
+    | "TOKEN_HOLDERS_CHANGE"
+    | "TOKEN_HOLDER_BALANCES"
+    | "TOKEN_HOLDER_COUNT"
+    | "TOKEN_MIGRATION"
+    | "TOKEN_PRICE"
+    | "TOKEN_SAFETY"
+    | "TOKEN_STATS"
+    | "TOKEN_SWAPS"
+    | "TOKEN_TOP_TRADERS"
+    | "TRADER_OVERVIEW"
+    | "TRADER_RANKING"
+    | "TRADER_SWAPS"
+    | "TRADER_TOKEN_PNL"
+    | "TRADER_TOKEN_PNL_DETAIL"
+    | "TRADER_TOKEN_SWAPS"
+    | "TRADE_PRESETS"
     | "TRADE_QUOTE"
-    | "RINGS_FEED_ROW"
-    | "LABELED_WALLET_SWAP"
-    | "THESIS";
+    | "TWITTER_EVENT"
+    | "USER_BALANCE"
+    | "USER_DEPOSIT"
+    | "USER_FAVOURITES"
+    | "USER_PNL"
+    | "USER_PROFILE"
+    | "USER_SETTINGS"
+    | "USER_TG_ACTION"
+    | "USER_TG_QR_LOGIN"
+    | "USER_TG_STATUS"
+    | "USER_TRADES"
+    | "USER_TRADES_UPDATE"
+    | "USER_TRADE_UPDATE"
+    | "USER_TRADE_UPDATE_ERROR"
+    | "USER_WITHDRAW"
+    | "VENUE_FUNDING_STATUS"
+    | "WATCHLIST_CALL"
+    | "WATCHLIST_FEED"
+    | "WATCHLIST_RANKING"
+    | "WATCHLIST_SOURCES"
+    | "WATCHLIST_TG_CHATS"
+    | "WATCHLIST_TG_CHAT_SENDERS"
+    | "WATCHLIST_TG_CHAT_TOPICS"
+    | "WATCHLIST_UPDATE";
 
 export type WebsocketV2TradeUpdateType =
     | "BUY_CREATED"
@@ -486,6 +521,13 @@ export type ThesisTopicMessage = ParsedTopicMessage<
     OpendexApi.WsBroadcastThesisEvent
 >;
 
+export type UnmodeledTopicMessage = ParsedTopicMessage<
+    WebsocketV2EventType,
+    string,
+    unknown,
+    JsonObject
+>;
+
 export type TopicMessage =
     | PegPricesTopicMessage
     | TokenCandleTopicMessage
@@ -515,7 +557,8 @@ export type TopicMessage =
     | TradeQuoteTopicMessage
     | RingsFeedRowTopicMessage
     | LabeledWalletSwapTopicMessage
-    | ThesisTopicMessage;
+    | ThesisTopicMessage
+    | UnmodeledTopicMessage;
 
 type TokenMarketTopicMessage =
     | TokenPriceTopicMessage
@@ -693,6 +736,73 @@ const CONTROL_TYPES = new Set([
     "unauth_success",
     "pong",
 ]);
+
+export const WEBSOCKET_V2_KNOWN_EVENTS: Record<string, WebsocketV2EventType> = {
+    "BOTS": "BOTS",
+    "BOTS_BALANCE_CHANGES": "BOTS_BALANCE_CHANGES",
+    "BOTS_LOGS": "BOTS_LOGS",
+    "BOTS_STATS": "BOTS_STATS",
+    "BOTS_TRADES": "BOTS_TRADES",
+    "CHART_MARKERS": "CHART_MARKERS",
+    "FEE_ESTIMATE": "FEE_ESTIMATE",
+    "LABELED_WALLET_SWAP": "LABELED_WALLET_SWAP",
+    "PEG_PRICES": "PEG_PRICES",
+    "REFERRAL_CODE": "REFERRAL_CODE",
+    "REFERRAL_COMMISSIONS_SUMMARY": "REFERRAL_COMMISSIONS_SUMMARY",
+    "REWARDS_CLAIMED_CONFIRMED": "REWARDS_CLAIMED_CONFIRMED",
+    "RINGS_FEED_ROW": "RINGS_FEED_ROW",
+    "SCANNER_OVERVIEW": "SCANNER_OVERVIEW",
+    "SCANNER_TOKENS": "SCANNER_TOKENS",
+    "SCANNER_UPDATE": "SCANNER_UPDATE",
+    "THESIS": "THESIS",
+    "TOKEN_CANDLE": "TOKEN_CANDLE",
+    "TOKEN_DEV_TOKENS": "TOKEN_DEV_TOKENS",
+    "TOKEN_FEED": "TOKEN_FEED",
+    "TOKEN_FEED_CALL": "TOKEN_FEED_CALL",
+    "TOKEN_FEED_UPDATE": "TOKEN_FEED_UPDATE",
+    "TOKEN_HOLDERS": "TOKEN_HOLDERS",
+    "TOKEN_HOLDERS_CHANGE": "TOKEN_HOLDERS_CHANGE",
+    "TOKEN_HOLDER_BALANCES": "TOKEN_HOLDER_BALANCES",
+    "TOKEN_HOLDER_COUNT": "TOKEN_HOLDER_COUNT",
+    "TOKEN_MIGRATION": "TOKEN_MIGRATION",
+    "TOKEN_PRICE": "TOKEN_PRICE",
+    "TOKEN_SAFETY": "TOKEN_SAFETY",
+    "TOKEN_STATS": "TOKEN_STATS",
+    "TOKEN_SWAPS": "TOKEN_SWAPS",
+    "TOKEN_TOP_TRADERS": "TOKEN_TOP_TRADERS",
+    "TRADER_OVERVIEW": "TRADER_OVERVIEW",
+    "TRADER_RANKING": "TRADER_RANKING",
+    "TRADER_SWAPS": "TRADER_SWAPS",
+    "TRADER_TOKEN_PNL": "TRADER_TOKEN_PNL",
+    "TRADER_TOKEN_PNL_DETAIL": "TRADER_TOKEN_PNL_DETAIL",
+    "TRADER_TOKEN_SWAPS": "TRADER_TOKEN_SWAPS",
+    "TRADE_PRESETS": "TRADE_PRESETS",
+    "TRADE_QUOTE": "TRADE_QUOTE",
+    "TWITTER_EVENT": "TWITTER_EVENT",
+    "USER_BALANCE": "USER_BALANCE",
+    "USER_DEPOSIT": "USER_DEPOSIT",
+    "USER_FAVOURITES": "USER_FAVOURITES",
+    "USER_PNL": "USER_PNL",
+    "USER_PROFILE": "USER_PROFILE",
+    "USER_SETTINGS": "USER_SETTINGS",
+    "USER_TG_ACTION": "USER_TG_ACTION",
+    "USER_TG_QR_LOGIN": "USER_TG_QR_LOGIN",
+    "USER_TG_STATUS": "USER_TG_STATUS",
+    "USER_TRADES": "USER_TRADES",
+    "USER_TRADES_UPDATE": "USER_TRADES_UPDATE",
+    "USER_TRADE_UPDATE": "USER_TRADE_UPDATE",
+    "USER_TRADE_UPDATE_ERROR": "USER_TRADE_UPDATE_ERROR",
+    "USER_WITHDRAW": "USER_WITHDRAW",
+    "VENUE_FUNDING_STATUS": "VENUE_FUNDING_STATUS",
+    "WATCHLIST_CALL": "WATCHLIST_CALL",
+    "WATCHLIST_FEED": "WATCHLIST_FEED",
+    "WATCHLIST_RANKING": "WATCHLIST_RANKING",
+    "WATCHLIST_SOURCES": "WATCHLIST_SOURCES",
+    "WATCHLIST_TG_CHATS": "WATCHLIST_TG_CHATS",
+    "WATCHLIST_TG_CHAT_SENDERS": "WATCHLIST_TG_CHAT_SENDERS",
+    "WATCHLIST_TG_CHAT_TOPICS": "WATCHLIST_TG_CHAT_TOPICS",
+    "WATCHLIST_UPDATE": "WATCHLIST_UPDATE",
+};
 
 const parser = <TEventType extends WebsocketV2EventType, TEvent extends string, TData, TRaw>(
     eventType: TEventType,
@@ -881,6 +991,27 @@ function parseBroadcastFrame(frame: JsonObject, rawFrame: unknown): WebsocketV2P
               : undefined;
 
     if (registryEntry == null) {
+        if (candidates.length > 0) {
+            return diagnostic("unknown_broadcast", "Broadcast event family did not match its discriminator.", rawFrame, {
+                frame,
+                rawPayload: frame.data,
+            });
+        }
+        const eventType = WEBSOCKET_V2_KNOWN_EVENTS[frame.event];
+        if (eventType != null) {
+            return {
+                kind: "topic",
+                message: {
+                    kind: "topic",
+                    eventType,
+                    event: frame.event,
+                    topic: frame.topic as string,
+                    data: frame.data,
+                    raw: frame
+                },
+                rawFrame: frame
+            };
+        }
         return diagnostic("unknown_broadcast", "No parser registered for broadcast event family.", rawFrame, {
             frame,
             rawPayload: frame.data,

@@ -333,6 +333,21 @@ test("sg-aovl: representative token, user, watchlist, and scanner frames parse t
     }
 });
 
+test("sg-aovl: unmodeled known event families fall back to a typed topic envelope", () => {
+    for (const event of ["WATCHLIST_FEED", "WATCHLIST_UPDATE", "BOTS", "TRADER_RANKING"]) {
+        const parsed = parseWebsocketV2Frame(
+            JSON.stringify({
+                topic: "watchlist:all",
+                event,
+                data: { id: `${event}-payload` },
+            }),
+        );
+        assert.equal(parsed.kind, "topic");
+        assert.equal(parsed.message.eventType, event);
+        assert.equal(parsed.message.event, event);
+    }
+});
+
 test("sg-aovl: ambiguous broadcast families use metadata and topic routing", () => {
     const trade = parseWebsocketV2Frame(
         JSON.stringify({
