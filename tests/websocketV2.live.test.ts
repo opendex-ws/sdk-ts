@@ -6,6 +6,7 @@ import WebSocket from "ws";
 import { parseWebsocketV2Frame } from "../api/resources/websocketV2/client/parser.js";
 
 const websocketUrl = process.env.OPENDEX_WS_URL;
+const websocketToken = process.env.OPENDEX_WS_TOKEN;
 
 type JsonObject = Record<string, unknown>;
 
@@ -61,6 +62,12 @@ test(
         });
 
         try {
+            if (websocketToken != null) {
+                socket.send(JSON.stringify({ type: "auth", token: websocketToken }));
+                const authSuccess = await waitForFrame(frames, (frame) => frame.type === "auth_success", 10_000);
+                assert.equal(typeof authSuccess.userId, "string");
+            }
+
             const requestId = `live-smoke-sub-${Date.now()}`;
             socket.send(JSON.stringify({ type: "subscribe", topic: "scanner:stats", requestId }));
 
