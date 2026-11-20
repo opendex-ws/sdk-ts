@@ -480,7 +480,7 @@ test("sg-aovl sg-9md4: parser inventory covers every x-websocket-v2 event family
     const parserInventory = WEBSOCKET_V2_PARSER_INVENTORY.map(inventoryForAssertion);
 
     assert.deepEqual(parserInventory, registryInventory);
-    assert.equal(parserInventory.length, 55);
+    assert.equal(parserInventory.length, 90);
     assert.ok(
         parserInventory.some(
             (entry) =>
