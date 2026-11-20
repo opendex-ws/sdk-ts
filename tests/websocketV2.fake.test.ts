@@ -292,6 +292,42 @@ test("sg-6x6z: data frames route to matching topic handlers and skip unrelated t
     assert.deepEqual((delivered[0] as { data: unknown }).data, { sol: "150.00" });
 });
 
+test("sg-4vor: unexpected transport close resubscribes open subscriptions", async () => {
+    const first = new FakeReconnectingWebSocket();
+    const second = new FakeReconnectingWebSocket();
+    const transports = [first, second];
+    const requestIds = ["req-before-reconnect", "req-after-reconnect"];
+    const session = createClient().websocketV2.session({
+        transportFactory: () => transports.shift() ?? second,
+        requestIdFactory: () => requestIds.shift() ?? "req-reconnect-fallback",
+        commandTimeoutMs: 100,
+    });
+
+    const subscriptionPromise = session.subscribe({ topic: "peg-prices" }, { timeoutMs: 100 });
+    await flush();
+    first.emitJson({ type: "subscribed", topic: "peg-prices", subId: "sub-before", requestId: "req-before-reconnect" });
+    const subscription = await subscriptionPromise;
+
+    first.close();
+    await flush();
+
+    assert.equal(second.sent.length, 1);
+    assert.deepEqual(JSON.parse(second.sent[0] ?? "{}"), {
+        type: "subscribe",
+        topic: "peg-prices",
+        requestId: "req-after-reconnect",
+    });
+
+    second.emitJson({ type: "subscribed", topic: "peg-prices", subId: "sub-after", requestId: "req-after-reconnect" });
+    await flush();
+    assert.equal(subscription.subId, "sub-after");
+
+    const messages: unknown[] = [];
+    subscription.onMessage((message) => messages.push(message));
+    second.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: { n: 1 } });
+    assert.equal(messages.length, 1);
+});
+
 test("sg-4vor: bounded subscription queues drop oldest and async iterators drain", async () => {
     const fake = new FakeReconnectingWebSocket();
     const requestIds = ["req-queue", "req-queue-unsub"];

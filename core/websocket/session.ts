@@ -32,13 +32,17 @@ export type SubscriptionCloseReason =
     | { type: "deauth"; subId: string }
     | { type: "session-close"; code?: number; reason?: string }
     | { type: "transport-close"; event: CloseEvent }
+    | { type: "reconnect" }
     | { type: "error"; error: Error };
 
 export type WebSocketProtocolEvent =
     | { type: "malformed"; raw: unknown; error: Error }
     | { type: "unmatched-control"; message: WebSocketSessionMessage }
     | { type: "unknown"; message: WebSocketSessionMessage }
-    | { type: "transport-error"; error: Error };
+    | { type: "transport-error"; error: Error }
+    | { type: "transport-close"; event: CloseEvent }
+    | { type: "reconnect"; attempt: number }
+    | { type: "reconnect-failed"; error: Error };
 
 export type WebSocketParserEvent = { type: "parser-error"; raw: WebSocketSessionMessage; error: Error };
 
@@ -111,6 +115,10 @@ export class WebSocketSession {
     private requestCounter = 0;
     private authState: "anonymous" | "authenticating" | "authenticated" | "deauthenticating" = "anonymous";
     private authUserId: string | undefined;
+    private authToken: string | undefined;
+    private closing = false;
+    private reconnectPromise: Promise<void> | undefined;
+    private reconnectAttempts = 0;
     private authOperation:
         | {
               resolve: () => void;
@@ -182,6 +190,7 @@ export class WebSocketSession {
             this.authOperation = { resolve, reject, timeout };
         });
         this.authState = "authenticating";
+        this.authToken = token;
         transport.send(JSON.stringify({ type: "auth", token }));
         return promise;
     }
@@ -197,6 +206,7 @@ export class WebSocketSession {
         await responsePromise;
         this.authState = "anonymous";
         this.authUserId = undefined;
+        this.authToken = undefined;
         this.closeAuthOwnedSubscriptions();
     }
 
@@ -228,6 +238,7 @@ export class WebSocketSession {
     }
 
     public async close(code = 1000, reason?: string): Promise<void> {
+        this.closing = true;
         const closeReason: SubscriptionCloseReason = { type: "session-close", code, reason };
         const transport = this.transport;
         this.rejectPendingCommands(new Error("WebSocket session closed before lifecycle command completed."));
@@ -241,6 +252,9 @@ export class WebSocketSession {
         }
         this.transport = undefined;
         this.authState = "anonymous";
+        this.authToken = undefined;
+        this.authUserId = undefined;
+        this.closing = false;
     }
 
     private async openBackendSubscription(
@@ -532,15 +546,111 @@ export class WebSocketSession {
         this.rejectPendingCommands(new Error("WebSocket transport closed before lifecycle command completed."));
         this.pendingSubscribesByKey.clear();
         this.rejectAuthOperation(new Error("WebSocket transport closed before auth completed."));
-        this.closeAllSubscriptions(reason);
-        this.closeCallbacks.forEach((callback) => callback(reason));
         if (this.transport != null) {
             this.detachTransport(this.transport);
         }
         this.transport = undefined;
         this.authState = "anonymous";
         this.authUserId = undefined;
+        if (this.closing) {
+            this.closeAllSubscriptions(reason);
+            this.closeCallbacks.forEach((callback) => callback(reason));
+            return;
+        }
+        this.emitProtocol({ type: "transport-close", event });
+        void this.reconnect();
     };
+
+    private async reconnect(): Promise<void> {
+        if (this.reconnectPromise != null) {
+            return this.reconnectPromise;
+        }
+        this.reconnectPromise = this.reconnectOnce().finally(() => {
+            this.reconnectPromise = undefined;
+        });
+        return this.reconnectPromise;
+    }
+
+    private async reconnectOnce(): Promise<void> {
+        this.reconnectAttempts += 1;
+        if (this.reconnectAttempts > 5) {
+            const error = new Error("WebSocket reconnect attempts exhausted.");
+            this.emitProtocol({ type: "reconnect-failed", error });
+            this.closeAllSubscriptions({ type: "error", error });
+            this.closeCallbacks.forEach((callback) => callback({ type: "error", error }));
+            return;
+        }
+        this.emitProtocol({ type: "reconnect", attempt: this.reconnectAttempts });
+        try {
+            const transport = await this.getTransport();
+            await this.waitForTransportOpen(transport);
+            if (this.authToken != null) {
+                await this.auth(this.authToken);
+            }
+            await this.resubscribeAll();
+            this.reconnectAttempts = 0;
+        } catch (error) {
+            this.emitProtocol({ type: "reconnect-failed", error: asError(error) });
+            if (this.reconnectAttempts <= 5) {
+                await this.reconnectOnce();
+            }
+        }
+    }
+
+    private async waitForTransportOpen(transport: WebSocketSessionTransport): Promise<void> {
+        if (transport.readyState == null || transport.readyState === 1) {
+            return;
+        }
+        await new Promise<void>((resolve, reject) => {
+            const timeout = setTimeout(() => {
+                reject(new Error("Timed out waiting for the WebSocket transport to reopen."));
+            }, this.commandTimeoutMs);
+            const onOpen = () => {
+                clearTimeout(timeout);
+                resolve();
+            };
+            const onClose = () => {
+                clearTimeout(timeout);
+                reject(new Error("WebSocket transport closed while reconnecting."));
+            };
+            transport.addEventListener("open", onOpen);
+            transport.addEventListener("close", onClose);
+        });
+    }
+
+    private async resubscribeAll(): Promise<void> {
+        for (const backend of Array.from(this.subscriptionsByKey.values())) {
+            if (backend.authOwned) {
+                this.subscriptionsByKey.delete(backend.key);
+                this.subscriptionsBySubId.delete(backend.subId);
+                this.closeBackendSubscription(backend, { type: "reconnect" });
+                continue;
+            }
+            const requestId = this.requestIdFactory();
+            const responsePromise = this.waitForCommand("subscribe", requestId, undefined);
+            await this.sendJson({ type: "subscribe", topic: backend.topic, params: backend.params, requestId });
+            const response = await responsePromise;
+            const subId = response.subId;
+            if (typeof subId !== "string" || subId.length === 0) {
+                throw new Error("WebSocket resubscribe response did not include subId.");
+            }
+            this.subscriptionsBySubId.delete(backend.subId);
+            backend.subId = subId;
+            const routingTopics = new Set<string>([backend.topic]);
+            const windowIds = new Set<string>();
+            collectRoutingMetadata(response, routingTopics, windowIds);
+            addDerivedRoutingTopics(backend.topic, this.authUserId, routingTopics);
+            for (const handle of backend.handles) {
+                handle.subId = subId;
+            }
+            for (const handle of this.authOwnedHandles.values()) {
+                if (handle.subId === subId) {
+                    handle.subId = subId;
+                }
+            }
+            this.subscriptionsBySubId.set(subId, backend);
+        }
+    }
 
     private handleError = (event: ErrorEvent | Error): void => {
         const error = event instanceof Error ? event : (event.error ?? new Error(event.message));
@@ -586,7 +696,7 @@ export class WebSocketSession {
 class TopicSubscriptionImpl<TMessage = unknown> implements TopicSubscription<TMessage> {
     public readonly topic: string;
     public readonly params?: unknown;
-    public readonly subId: string;
+    public subId: string;
     private readonly messageCallbacks = new Set<(message: TMessage) => void>();
     private readonly overflowCallbacks = new Set<(dropped: number) => void>();
     private readonly closeCallbacks = new Set<(reason: SubscriptionCloseReason) => void>();
