@@ -40,6 +40,7 @@ export declare namespace WebsocketV2Client {
         requestIdFactory?: core.WebSocketSessionRequestIdFactory;
         topicMetadata?: core.WebSocketSession.Args["topicMetadata"];
         commandTimeoutMs?: number;
+        subscriptionQueueSize?: number;
     }
 }
 
@@ -77,7 +78,7 @@ export class WebsocketV2Client {
     /** Return the singleton WebSocket session for this client instance. The underlying socket is opened lazily on the first auth, deauth, subscribe, or send operation. */
     public session(options: WebsocketV2Client.SessionOptions = {}): WebsocketV2Client.Session {
         if (this._webSocketSession == null) {
-            const { transportFactory, requestIdFactory, topicMetadata, commandTimeoutMs, ...connectArgs } = options;
+            const { transportFactory, requestIdFactory, topicMetadata, commandTimeoutMs, subscriptionQueueSize, ...connectArgs } = options;
             this._webSocketSession = new core.WebSocketSession({
                 transportFactory:
                     transportFactory ??
@@ -85,6 +86,7 @@ export class WebsocketV2Client {
                 requestIdFactory,
                 topicMetadata: topicMetadata ?? resolveWebsocketV2TopicMetadata,
                 commandTimeoutMs,
+                subscriptionQueueSize,
             });
         }
 

@@ -292,6 +292,39 @@ test("sg-6x6z: data frames route to matching topic handlers and skip unrelated t
     assert.deepEqual((delivered[0] as { data: unknown }).data, { sol: "150.00" });
 });
 
+test("sg-4vor: bounded subscription queues drop oldest and async iterators drain", async () => {
+    const fake = new FakeReconnectingWebSocket();
+    const requestIds = ["req-queue", "req-queue-unsub"];
+    const session = createClient().websocketV2.session({
+        transportFactory: () => fake,
+        requestIdFactory: () => requestIds.shift() ?? "req-queue-fallback",
+        subscriptionQueueSize: 2,
+        commandTimeoutMs: 100,
+    });
+    const subscriptionPromise = session.subscribe({ topic: "peg-prices" }, { timeoutMs: 100 });
+    await flush();
+    fake.emitJson({ type: "subscribed", topic: "peg-prices", subId: "sub-queue", requestId: "req-queue" });
+    const subscription = await subscriptionPromise;
+
+    const overflow: number[] = [];
+    subscription.onOverflow((dropped) => overflow.push(dropped));
+
+    fake.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: { n: 1 } });
+    fake.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: { n: 2 } });
+    fake.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: { n: 3 } });
+    assert.deepEqual(overflow, [1]);
+
+    const iterator = subscription[Symbol.asyncIterator]();
+    assert.deepEqual((await iterator.next()).value, { topic: "peg-prices", event: "PEG_PRICES", data: { n: 2 } });
+    assert.deepEqual((await iterator.next()).value, { topic: "peg-prices", event: "PEG_PRICES", data: { n: 3 } });
+
+    const unsubscribe = subscription.unsubscribe({ timeoutMs: 100 });
+    await flush();
+    fake.emitJson({ type: "unsubscribed", subId: "sub-queue", requestId: "req-queue-unsub" });
+    await unsubscribe;
+    assert.equal((await iterator.next()).done, true);
+});
+
 test("sg-2e42: auth-owned subscriptions are exposed as read-only system handles", async () => {
     const fake = new FakeReconnectingWebSocket();
     const session = createClient().websocketV2.session({

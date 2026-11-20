@@ -47,8 +47,10 @@ export interface TopicSubscription<TMessage = unknown> {
     readonly params?: unknown;
     readonly subId: string;
     onMessage(callback: (message: TMessage) => void): () => void;
+    onOverflow(callback: (dropped: number) => void): () => void;
     onClose(callback: (reason: SubscriptionCloseReason) => void): () => void;
     unsubscribe(options?: WebSocketSession.CommandOptions): Promise<void>;
+    [Symbol.asyncIterator](): AsyncIterableIterator<TMessage>;
 }
 
 interface PendingCommand {
@@ -76,6 +78,7 @@ export declare namespace WebSocketSession {
         requestIdFactory?: WebSocketSessionRequestIdFactory;
         topicMetadata?: WebSocketTopicMetadataResolver | Record<string, WebSocketTopicMetadata>;
         commandTimeoutMs?: number;
+        subscriptionQueueSize?: number;
     }
 
     export interface SubscribeRequest {
@@ -94,6 +97,7 @@ export class WebSocketSession {
     private readonly transportFactory: WebSocketSessionTransportFactory;
     private readonly requestIdFactory: WebSocketSessionRequestIdFactory;
     private readonly commandTimeoutMs: number;
+    private readonly subscriptionQueueSize: number;
     private readonly resolveTopicMetadata: WebSocketTopicMetadataResolver;
     private readonly pendingCommands = new Map<string, PendingCommand>();
     private readonly subscriptionsByKey = new Map<string, BackendSubscription>();
@@ -115,7 +119,13 @@ export class WebSocketSession {
           }
         | undefined;
 
-    constructor({ transportFactory, requestIdFactory, topicMetadata, commandTimeoutMs }: WebSocketSession.Args) {
+    constructor({
+        transportFactory,
+        requestIdFactory,
+        topicMetadata,
+        commandTimeoutMs,
+        subscriptionQueueSize,
+    }: WebSocketSession.Args) {
         this.transportFactory = transportFactory;
         this.requestIdFactory =
             requestIdFactory ??
@@ -124,6 +134,7 @@ export class WebSocketSession {
                 return `ws-${Date.now()}-${this.requestCounter}`;
             });
         this.commandTimeoutMs = commandTimeoutMs ?? DEFAULT_COMMAND_TIMEOUT_MS;
+        this.subscriptionQueueSize = subscriptionQueueSize ?? 1000;
         this.resolveTopicMetadata =
             typeof topicMetadata === "function"
                 ? topicMetadata
@@ -273,8 +284,10 @@ export class WebSocketSession {
     }
 
     private createLogicalHandle<TMessage>(backend: BackendSubscription): TopicSubscription<TMessage> {
-        const handle = new TopicSubscriptionImpl<TMessage>(backend, (logicalHandle, releaseOptions) =>
-            this.releaseLogicalHandle(backend, logicalHandle, releaseOptions),
+        const handle = new TopicSubscriptionImpl<TMessage>(
+            backend,
+            this.subscriptionQueueSize,
+            (logicalHandle, releaseOptions) => this.releaseLogicalHandle(backend, logicalHandle, releaseOptions),
         );
         backend.handles.add(handle);
         return handle;
@@ -477,7 +490,7 @@ export class WebSocketSession {
             routingTopics,
             windowIds,
         };
-        const handle = new TopicSubscriptionImpl<any>(backend, async (logicalHandle) => {
+        const handle = new TopicSubscriptionImpl<any>(backend, this.subscriptionQueueSize, async (logicalHandle) => {
             logicalHandle.close({ type: "deauth", subId });
         });
         this.authOwnedHandles.set(subId, handle);
@@ -575,11 +588,16 @@ class TopicSubscriptionImpl<TMessage = unknown> implements TopicSubscription<TMe
     public readonly params?: unknown;
     public readonly subId: string;
     private readonly messageCallbacks = new Set<(message: TMessage) => void>();
+    private readonly overflowCallbacks = new Set<(dropped: number) => void>();
     private readonly closeCallbacks = new Set<(reason: SubscriptionCloseReason) => void>();
+    private readonly queue: TMessage[] = [];
+    private readonly waiters: Array<(result: IteratorResult<TMessage>) => void> = [];
+    private dropped = 0;
     private closed = false;
 
     constructor(
         readonly backend: BackendSubscription,
+        private readonly maxQueueSize: number,
         private readonly release: (
             handle: TopicSubscriptionImpl<any>,
             options: WebSocketSession.CommandOptions,
@@ -600,6 +618,13 @@ class TopicSubscriptionImpl<TMessage = unknown> implements TopicSubscription<TMe
         };
     }
 
+    public onOverflow(callback: (dropped: number) => void): () => void {
+        this.overflowCallbacks.add(callback);
+        return () => {
+            this.overflowCallbacks.delete(callback);
+        };
+    }
+
     public onClose(callback: (reason: SubscriptionCloseReason) => void): () => void {
         if (this.closed) {
             return () => undefined;
@@ -608,6 +633,25 @@ class TopicSubscriptionImpl<TMessage = unknown> implements TopicSubscription<TMe
         return () => {
             this.closeCallbacks.delete(callback);
         };
+    }
+
+    public [Symbol.asyncIterator](): AsyncIterableIterator<TMessage> {
+        const iterator: AsyncIterableIterator<TMessage> = {
+            next: async () => {
+                if (this.queue.length > 0) {
+                    return { value: this.queue.shift() as TMessage, done: false };
+                }
+                if (this.closed) {
+                    return { value: undefined, done: true };
+                }
+                return await new Promise<IteratorResult<TMessage>>((resolve) => {
+                    this.waiters.push(resolve);
+                });
+            },
+            return: async () => ({ value: undefined, done: true }),
+            [Symbol.asyncIterator]: () => iterator,
+        };
+        return iterator;
     }
 
     public async unsubscribe(options: WebSocketSession.CommandOptions = {}): Promise<void> {
@@ -621,6 +665,19 @@ class TopicSubscriptionImpl<TMessage = unknown> implements TopicSubscription<TMe
         if (this.closed) {
             return;
         }
+        const waiter = this.waiters.shift();
+        if (waiter != null) {
+            waiter({ value: message as TMessage, done: false });
+        } else {
+            this.queue.push(message as TMessage);
+            if (this.queue.length > this.maxQueueSize) {
+                this.queue.shift();
+                this.dropped += 1;
+                for (const callback of this.overflowCallbacks) {
+                    callback(this.dropped);
+                }
+            }
+        }
         for (const callback of this.messageCallbacks) {
             callback(message as TMessage);
         }
@@ -631,10 +688,15 @@ class TopicSubscriptionImpl<TMessage = unknown> implements TopicSubscription<TMe
             return;
         }
         this.closed = true;
+        for (const waiter of this.waiters.splice(0)) {
+            waiter({ value: undefined, done: true });
+        }
+        this.queue.length = 0;
         for (const callback of this.closeCallbacks) {
             callback(reason);
         }
         this.messageCallbacks.clear();
+        this.overflowCallbacks.clear();
         this.closeCallbacks.clear();
     }
 }
