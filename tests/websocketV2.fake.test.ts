@@ -292,6 +292,32 @@ test("sg-6x6z: data frames route to matching topic handlers and skip unrelated t
     assert.deepEqual((delivered[0] as { data: unknown }).data, { sol: "150.00" });
 });
 
+test("sg-2e42: auth-owned subscriptions are exposed as read-only system handles", async () => {
+    const fake = new FakeReconnectingWebSocket();
+    const session = createClient().websocketV2.session({
+        transportFactory: () => fake,
+        requestIdFactory: () => "req-system",
+    });
+
+    const auth = session.auth("token");
+    await flush();
+    fake.emitJson({ type: "auth_success", userId: "user-1" });
+    await auth;
+    fake.emitJson({ type: "subscribed", topic: "user:user-1", subId: "sub-system" });
+
+    assert.equal(session.systemSubscriptions.length, 1);
+    const messages: unknown[] = [];
+    session.systemSubscriptions[0]?.onMessage((message) => messages.push(message));
+    fake.emitJson({ topic: "user:user-1", event: "USER_SETTINGS", data: {} });
+    assert.equal(messages.length, 1);
+
+    const deauth = session.deauth({ timeoutMs: 100 });
+    await flush();
+    fake.emitJson({ type: "unauth_success", requestId: "req-system" });
+    await deauth;
+    assert.equal(session.systemSubscriptions.length, 0);
+});
+
 test("sg-payj: socket routes page source topics from the subscription ack", async () => {
     const { fake, socket } = createHarness();
     const subscriptionPromise = socket.subscribe({ topic: "page:scanner", requestId: "req-page-socket" });

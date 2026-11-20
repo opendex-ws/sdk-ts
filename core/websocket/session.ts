@@ -98,6 +98,7 @@ export class WebSocketSession {
     private readonly pendingCommands = new Map<string, PendingCommand>();
     private readonly subscriptionsByKey = new Map<string, BackendSubscription>();
     private readonly subscriptionsBySubId = new Map<string, BackendSubscription>();
+    private readonly authOwnedHandles = new Map<string, TopicSubscriptionImpl<any>>();
     private readonly pendingSubscribesByKey = new Map<string, Promise<BackendSubscription>>();
     private readonly protocolCallbacks = new Set<(event: WebSocketProtocolEvent) => void>();
     private readonly parserCallbacks = new Set<(event: WebSocketParserEvent) => void>();
@@ -141,6 +142,10 @@ export class WebSocketSession {
         return () => {
             this.parserCallbacks.delete(callback);
         };
+    }
+
+    public get systemSubscriptions(): readonly TopicSubscription<any>[] {
+        return Array.from(this.authOwnedHandles.values());
     }
 
     public onClose(callback: (reason: SubscriptionCloseReason) => void): () => void {
@@ -315,6 +320,11 @@ export class WebSocketSession {
         }
         backend.handles.clear();
         backend.refCount = 0;
+        const authOwnedHandle = this.authOwnedHandles.get(backend.subId);
+        if (authOwnedHandle != null) {
+            authOwnedHandle.close(reason);
+            this.authOwnedHandles.delete(backend.subId);
+        }
     }
 
     private async sendJson(message: WebSocketSessionMessage): Promise<void> {
@@ -467,6 +477,10 @@ export class WebSocketSession {
             routingTopics,
             windowIds,
         };
+        const handle = new TopicSubscriptionImpl<any>(backend, async (logicalHandle) => {
+            logicalHandle.close({ type: "deauth", subId });
+        });
+        this.authOwnedHandles.set(subId, handle);
         this.subscriptionsByKey.set(key, backend);
         this.subscriptionsBySubId.set(subId, backend);
         return true;
@@ -489,6 +503,10 @@ export class WebSocketSession {
             routed = true;
             for (const handle of backend.handles) {
                 handle.deliver(message);
+            }
+            const authOwnedHandle = this.authOwnedHandles.get(backend.subId);
+            if (authOwnedHandle != null) {
+                authOwnedHandle.deliver(message);
             }
         }
         if (!routed) {
