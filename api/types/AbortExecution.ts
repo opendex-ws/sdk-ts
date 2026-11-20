@@ -3,12 +3,22 @@
 import type * as OpendexApi from "../index.js";
 
 export type AbortExecution = {
+    /**
+     * Action discriminator for an abort request. This value is always `ABORT`.
+     */
     action: AbortExecution.Action;
+    /**
+     * Details accompanying the abort request. See `AbortExecutionDetail` for the accepted structure and values.
+     */
     detail: OpendexApi.AbortExecutionDetail;
+    /**
+     * Swap IDs selected for the accepted `ABORT` action. For a cancel-by-swap request this contains the requested `swapId`. The IDs describe the requested scope, not completed aborts; completion or failure is reported asynchronously.
+     */
     swapIds: OpendexApi.SwapId[];
 };
 
 export namespace AbortExecution {
+    /** Action discriminator for an abort request. This value is always `ABORT`. */
     export const Action = {
         Abort: "ABORT",
     } as const;

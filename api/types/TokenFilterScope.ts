@@ -2,8 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Optional filters that restrict scanner results by chain, trading platform, and graduation status.
+ */
 export type TokenFilterScope = {
+    /**
+     * Chains to include. An empty list means all chains.
+     */
     chain?: (OpendexApi.Chain[] | null) | undefined;
+    /**
+     * Select current pool display venues, independently of token launch origin. Values within this list use OR; separate filter dimensions use AND. Null, omitted, or empty lists do not restrict this dimension.
+     */
+    currentVenues?: (OpendexApi.PlatformType[] | null) | undefined;
+    /**
+     * Which tokens to include: `all`, `onlyGraduated`, or `ignoreGraduated`. Defaults to `all`. The trenches phases set this themselves.
+     */
     graduation?: (OpendexApi.ScannerGraduation | null) | undefined;
+    /**
+     * Select verified token launch origins, independently of the current pool venue. Missing origin cannot match a selected origin. Values within this list use OR; separate filter dimensions use AND. Null, omitted, or empty lists do not restrict this dimension.
+     */
+    launchOrigins?: (OpendexApi.PlatformType[] | null) | undefined;
+    /**
+     * Platforms to include, launchpads as well as routers. An empty list means all platforms.
+     */
     platforms?: (OpendexApi.PlatformType[] | null) | undefined;
 };

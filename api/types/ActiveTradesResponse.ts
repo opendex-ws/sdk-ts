@@ -2,6 +2,25 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Cursor-paginated response containing the currently active trades.
+ */
 export type ActiveTradesResponse = OpendexApi.CursorPagination & {
+    /**
+     * Total trades with `ACTIVE` status (tokens held) across every page.
+     */
+    totalActiveCount?: number | undefined;
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
+    /**
+     * Total trades with `PENDING` status (no confirmed tokens held yet)
+     * across every page.
+     */
+    totalPendingCount?: number | undefined;
+    /**
+     * Active trades returned on the current page.
+     */
     trades: OpendexApi.ActiveTrade[];
 };

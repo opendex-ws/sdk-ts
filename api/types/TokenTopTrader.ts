@@ -2,59 +2,116 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A wallet ranked among a token’s top traders, including trading totals, current holdings and value, PNL, balance share, transaction counts, earliest activity time, and optional PNL history.
+ */
 export type TokenTopTrader = {
+    /**
+     * Share of the tokens the trader bought that they still hold.
+     */
     balancePct: number;
+    /**
+     * Total amount of tokens acquired by the trader, expressed in human-readable token units and displayed to eight decimal places.
+     */
     boughtToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `boughtToken`.
      */
     boughtTokenStr: string;
+    /**
+     * Total USD purchase value for the trader in the reported top-trader range.
+     */
     boughtUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `boughtUsd`.
      */
     boughtUsdStr: string;
+    /**
+     * Nonnegative count of token-buy transactions attributed to this trader.
+     */
     buys: number;
     /**
-     * Age in seconds at serialization time.
+     * Compact retained-ledger funding evidence. Not sent on the WebSocket.
+     */
+    fundingSource: OpendexApi.FundingSourcePreview | null;
+    /**
+     * How long the trader has held the token.
      */
     holderSinceAgeSeconds: number;
+    /**
+     * When the trader first became a holder.
+     */
     holderSinceTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 timestamp for the same instant as `holderSinceTimestamp`.
      */
     holderSinceTimestampStr: string;
+    /**
+     * Human labels attached to this wallet (empty when unlabeled).
+     */
+    labels?: OpendexApi.WalletLabelInfo[] | undefined;
+    /**
+     * Daily cumulative PnL over the last 90 days, for this token and for the trader overall. Not sent on the WebSocket.
+     */
+    pnlSparkline?: OpendexApi.TokenTopTraderPnlSparkline | undefined;
+    /**
+     * The trader’s profit or loss for this token over the reported top-trader range, in USD.
+     */
     pnlUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `pnlUsd`.
      */
     pnlUsdStr: string;
+    /**
+     * Rank among the token's top traders, best PnL first, starting at 1.
+     */
     rank: number;
+    /**
+     * Current token balance remaining after attributed sells, expressed in the token’s public units. The number is rounded to eight decimal places.
+     */
     remainingToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `remainingToken`.
      */
     remainingTokenStr: string;
+    /**
+     * Current USD value of the trader’s remaining token balance. The number is rounded to four decimal places.
+     */
     remainingUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact unrounded plain-decimal string representing the current USD value of the trader’s remaining token balance.
      */
     remainingUsdStr: string;
+    /**
+     * Non-negative number of sell transactions attributed to this trader for the token.
+     */
     sells: number;
+    /**
+     * Total token amount attributed as sold by this trader, expressed in public token units. The number is rounded to eight decimal places.
+     */
     soldToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `soldToken`.
      */
     soldTokenStr: string;
+    /**
+     * Total USD value attributed to tokens sold by this trader. The number is rounded to four decimal places.
+     */
     soldUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `soldUsd`.
      */
     soldUsdStr: string;
+    /**
+     * Total token amount bought by this trader before attributed sells, expressed in public token units. The number is rounded to eight decimal places.
+     */
     totalTokens: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `totalTokens`.
      */
     totalTokensStr: string;
+    /**
+     * Address of the trader's wallet.
+     */
     walletAddress: OpendexApi.Address;
 };

@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Scanner search input in either text-query mode (`query`, optionally narrowed by `chain` and `timeFrame`) or lookup mode (`lookup`) for explicit chain-and-token-or-pair keys.
+ */
 export type ScannerSearchMode = OpendexApi.ScannerQueryMode | OpendexApi.ScannerLookupMode;

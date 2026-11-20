@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_HOLDER_COUNT` events on the v2 WebSocket.
+ * WebSocket broadcast frame containing a complete holder snapshot for a token.
  */
 export type WsBroadcastTokenHolderCountEvent = {
+    /**
+     * Snapshot of the token’s holder counts, holder records, and holder-distribution data at the time of the broadcast.
+     */
     data: OpendexApi.TokenHoldersSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies this frame as a token holder-count snapshot.
      */
     event: WsBroadcastTokenHolderCountEvent.Event;
+    /**
+     * Identifies the chain and token address for the holder snapshot.
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token holders topic emitted as `token:{chain}:{address}:holders`.
+     * Token holders topic used to route this frame, formatted as `token:{chain}:{address}:holders`.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenHolderCountEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies this frame as a token holder-count snapshot. */
     export const Event = {
-        HolderCount: "holder_count",
+        TokenHolderCount: "TOKEN_HOLDER_COUNT",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

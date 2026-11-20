@@ -3,29 +3,35 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `WATCHLIST_CALL` events on the v2 WebSocket.
+ * WebSocket broadcast frame for a watchlist call or call update. The event is always `WATCHLIST_CALL`; use `meta.eventType` to distinguish a new call from an update.
  */
 export type WsBroadcastWatchlistCallEvent = {
+    /**
+     * Watchlist token-call item emitted for the subscribed watchlist scope.
+     */
     data: OpendexApi.WatchlistCallItem;
     /**
-     * Wire event name for this broadcast frame.
+     * Constant event name `WATCHLIST_CALL` for this watchlist WebSocket broadcast frame.
      */
     event: WsBroadcastWatchlistCallEvent.Event;
-    meta: OpendexApi.WatchlistCallMeta;
     /**
-     * Watchlist topic on the emitted broadcast frame.
+     * Identifies the watchlist source family and subscription scope. The scope is `all`, `family`, or `source`; a source-specific subscription includes the applicable source identifier.
+     */
+    meta: OpendexApi.WatchlistCallTopicMeta;
+    /**
+     * Topic for the stream carrying this frame: `watchlist:all`, a family topic (`watchlist:callers`, `watchlist:tg`, `watchlist:lists`, or `watchlist:wallets`), or a source topic. Caller source topics use `watchlist:callers:{id}`; TG, list, and wallet source topics use UUID identifiers.
      */
     topic: WsBroadcastWatchlistCallEvent.Topic;
 };
 
 export namespace WsBroadcastWatchlistCallEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Constant event name `WATCHLIST_CALL` for this watchlist WebSocket broadcast frame. */
     export const Event = {
-        Call: "call",
+        WatchlistCall: "WATCHLIST_CALL",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     /**
-     * Watchlist topic on the emitted broadcast frame.
+     * Topic for the stream carrying this frame: `watchlist:all`, a family topic (`watchlist:callers`, `watchlist:tg`, `watchlist:lists`, or `watchlist:wallets`), or a source topic. Caller source topics use `watchlist:callers:{id}`; TG, list, and wallet source topics use UUID identifiers.
      */
     export type Topic =
         /**

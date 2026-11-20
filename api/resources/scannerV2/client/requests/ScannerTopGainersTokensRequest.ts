@@ -11,7 +11,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type ScannerTopGainersTokensRequest = {
     /**
-     * Activity time frame
+     * Window the price gain is measured over. It overrides `timeFrame` in the body, but `rankBy` and `orderBy` in the body still win.
      */
     timeframe: OpendexApi.TimeFrame;
     body: OpendexApi.ScannerTokensRequest;

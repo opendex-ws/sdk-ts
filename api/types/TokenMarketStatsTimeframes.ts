@@ -2,9 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Token market statistics for the fixed rolling windows of 5 minutes, 1 hour, 6 hours, and 24 hours.
+ */
 export type TokenMarketStatsTimeframes = {
+    /**
+     * Market statistics for the previous 1 hour.
+     */
     "1h": OpendexApi.TokenMarketTimeframeStats;
+    /**
+     * Market statistics for the previous 24 hours.
+     */
     "24h": OpendexApi.TokenMarketTimeframeStats;
+    /**
+     * Market statistics for the previous 5 minutes.
+     */
     "5m": OpendexApi.TokenMarketTimeframeStats;
+    /**
+     * Market statistics for the previous 6 hours.
+     */
     "6h": OpendexApi.TokenMarketTimeframeStats;
 };

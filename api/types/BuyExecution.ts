@@ -3,12 +3,22 @@
 import type * as OpendexApi from "../index.js";
 
 export type BuyExecution = {
+    /**
+     * The action represented by this execution result. Always `BUY`.
+     */
     action: BuyExecution.Action;
+    /**
+     * Request details and settings applied to this BUY execution.
+     */
     detail: OpendexApi.BuyExecutionDetail;
+    /**
+     * Identifiers of the swap record created for this BUY execution. The array contains the accepted buy's swap ID; the swap may still be pending when the response is returned because submission is asynchronous.
+     */
     swapIds: OpendexApi.SwapId[];
 };
 
 export namespace BuyExecution {
+    /** The action represented by this execution result. Always `BUY`. */
     export const Action = {
         Buy: "BUY",
     } as const;

@@ -5,15 +5,27 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         walletAddress: "So11111111111111111111111111111111111111112",
  *         tokenAddress: "So11111111111111111111111111111111111111112",
  *         timeRange: "ONE_HOUR"
  *     }
  */
 export type TradersTokenPnlRequest = {
+    /**
+     * Chain the wallet is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Address of the wallet.
+     */
     walletAddress: OpendexApi.Address;
+    /**
+     * Address of the token to report PnL for.
+     */
     tokenAddress: OpendexApi.Address;
+    /**
+     * Window the PnL is measured over.
+     */
     timeRange: OpendexApi.TokenTimeRange;
 };

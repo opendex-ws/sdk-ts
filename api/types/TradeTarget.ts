@@ -2,26 +2,50 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A configured take-profit or stop-loss target with its trigger condition, sell percentage, identifier, and current status.
+ */
 export type TradeTarget = {
+    /**
+     * Identifier of the target, used as `{id}` when updating or removing it.
+     */
     id: string;
+    /**
+     * `TAKE_PROFIT` triggers when the price rises; `STOP_LOSS` when it falls.
+     */
     kind: TradeTarget.Kind;
+    /**
+     * `NORMAL` holds the trigger fixed; `TRAILING` follows the position's high-water mark. Stop-loss only, and defaults to `NORMAL`.
+     */
     mode?: TradeTarget.Mode | undefined;
+    /**
+     * Share of the remaining tokens to sell when the target fires, above 0 and up to 100.
+     */
     sellPct: number;
+    /**
+     * `LIVE` while the target can still fire; `MET` once it has.
+     */
     status: TradeTarget.Status;
+    /**
+     * Condition that fires the target. A multiplier or percent change must point the way `kind` implies.
+     */
     trigger: OpendexApi.TradeTargetTrigger;
 };
 
 export namespace TradeTarget {
+    /** `TAKE_PROFIT` triggers when the price rises; `STOP_LOSS` when it falls. */
     export const Kind = {
         TakeProfit: "TAKE_PROFIT",
         StopLoss: "STOP_LOSS",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];
+    /** `NORMAL` holds the trigger fixed; `TRAILING` follows the position's high-water mark. Stop-loss only, and defaults to `NORMAL`. */
     export const Mode = {
         Normal: "NORMAL",
         Trailing: "TRAILING",
     } as const;
     export type Mode = (typeof Mode)[keyof typeof Mode];
+    /** `LIVE` while the target can still fire; `MET` once it has. */
     export const Status = {
         Live: "LIVE",
         Met: "MET",

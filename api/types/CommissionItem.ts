@@ -3,27 +3,27 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * A single commission fee earned from a referred user's activity.
+ * A referral commission record containing the referred user, chain, fee type, recording time, and commission revenue in USD.
  */
 export type CommissionItem = {
     /**
-     * The blockchain network where the fee was generated.
+     * Chain the commission was generated on.
      */
     chain: OpendexApi.Chain;
     /**
-     * The type of fee (e.g. `AffiliateTrade`, `AffiliateNodeSubscribe`, `NodeTrade`).
+     * Fee category behind the commission. Currently always `AffiliateTrade`.
      */
     feeType: string;
     /**
-     * Username or user ID of the referred user who generated the fee.
+     * Username of the referred user who generated the fee, or their user ID when unset.
      */
     fromUser: string;
     /**
-     * The commission amount in USD.
+     * Commission earned, in USD.
      */
-    revenueUsd: OpendexApi.StringEncodedDecimal;
+    revenueUsd: OpendexApi.DecimalNumber;
     /**
-     * Unix timestamp (seconds) when the commission was recorded.
+     * Unix seconds when the commission was recorded.
      */
     timestamp: number;
 };

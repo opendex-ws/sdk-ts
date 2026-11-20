@@ -34,7 +34,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type TradeUpdatePresetRequest = {
     /**
-     * Preset slot
+     * Preset slot to replace.
      */
     slot: OpendexApi.TradePresetSlot;
     body: OpendexApi.TradePreset;

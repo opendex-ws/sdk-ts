@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Best-effort response for bulk wallet-source creation, containing newly created wallet-source identities and one outcome for each submitted item.
+ */
 export type CreateWalletSourceBulkResponse = {
+    /**
+     * One result for each submitted wallet, in the same order.
+     */
     results: OpendexApi.CreateWalletSourceBulkResult[];
+    /**
+     * The wallet sources that were created, in input order. Use `results` for the outcome of every input.
+     */
     wallets: OpendexApi.WalletSourceIdentity[];
 };

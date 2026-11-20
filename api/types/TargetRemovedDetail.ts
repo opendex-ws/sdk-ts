@@ -2,23 +2,57 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details returned after a target is removed, including the removal request and the settings applied at that time. The response does not include the removed target object.
+ */
 export type TargetRemovedDetail = {
+    /**
+     * Identifies the completed action.
+     */
     action: TargetRemovedDetail.Action;
+    /**
+     * Always an empty object. Removing a target does not change trade settings.
+     */
     appliedSettings: TargetRemovedDetail.AppliedSettings;
+    /**
+     * Echo of the remove-target request, holding the removed target's ID.
+     */
     request: OpendexApi.RemoveTargetRequest;
 };
 
 export namespace TargetRemovedDetail {
+    /** Identifies the completed action. */
     export const Action = {
         RemoveTarget: "REMOVE_TARGET",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
+    /**
+     * Always an empty object. Removing a target does not change trade settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV protection was included in the settings change. `true` means enabled and `false` means disabled; when omitted, the removal event did not change this setting.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-side gas preference included in the settings change: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative custom priority fee in the chain's native-currency units. When omitted, the removal event did not change buy gas.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting included in the settings change: `AUTO` or a percentage from 0 through 100, where 1 means 1%. When omitted, the removal event did not change buy slippage.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Sell-side gas preference included in the settings change: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative custom priority fee in the chain's native-currency units. When omitted, the removal event did not change sell gas.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-side slippage setting included in the settings change: `AUTO` or a percentage from 0 through 100, where 1 means 1%. When omitted, the removal event did not change sell slippage.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Replacement list of trade target configurations included in the settings change. When omitted, the removal event did not change the configured target list; this field does not return the removed target.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

@@ -2,18 +2,40 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A wallet’s current token balance, USD value, and percentage share of the token’s total supply.
+ */
 export type TokenHolder = {
+    /**
+     * Token balance in token units.
+     */
     balanceToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `balanceToken`.
      */
     balanceTokenStr: string;
+    /**
+     * Current USD value of the holder's token balance.
+     */
     balanceUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `balanceUsd`.
      */
     balanceUsdStr: string;
-    label?: string | undefined;
+    /**
+     * Compact retained-ledger funding evidence; OpenAPI nullable: `true` preserves old payloads.
+     */
+    fundingSource: OpendexApi.FundingSourcePreview | null;
+    /**
+     * Human labels attached to this wallet; empty when unlabeled.
+     */
+    labels?: OpendexApi.WalletLabelInfo[] | undefined;
+    /**
+     * Share of total supply this holder owns.
+     */
     pct: number;
+    /**
+     * Address of the wallet holding the token.
+     */
     walletAddress: OpendexApi.Address;
 };

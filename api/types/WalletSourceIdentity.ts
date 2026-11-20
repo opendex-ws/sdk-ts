@@ -2,17 +2,25 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies a wallet source by its shared source fields, chain, and wallet address.
+ */
 export type WalletSourceIdentity = OpendexApi.WatchlistSourceBase & {
+    /**
+     * Chain containing the wallet address.
+     */
     chain: WalletSourceIdentity.Chain;
+    /**
+     * Address of the wallet.
+     */
     walletAddress: OpendexApi.Address;
 };
 
 export namespace WalletSourceIdentity {
+    /** Chain containing the wallet address. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

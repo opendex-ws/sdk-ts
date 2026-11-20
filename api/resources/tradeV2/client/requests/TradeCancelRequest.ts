@@ -5,20 +5,20 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         token: "So11111111111111111111111111111111111111112",
  *         body: {
- *             mode: "PENDING"
+ *             swapId: 1000000
  *         }
  *     }
  */
 export type TradeCancelRequest = {
     /**
-     * Target blockchain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token contract address
+     * Address of the token to trade.
      */
     token: OpendexApi.Address;
     body: OpendexApi.CancelTradeRequest;

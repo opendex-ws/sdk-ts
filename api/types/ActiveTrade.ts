@@ -2,68 +2,101 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A current trade with status `PENDING` or `ACTIVE`, including its execution settings, live sell targets, pending swaps, and current token price, market capitalization, and remaining-position value in USD and the chain’s native or quote-token currency.
+ */
 export type ActiveTrade = OpendexApi.TradeBase & {
+    /**
+     * Targets that can still trigger. Triggered ones move to `metTargets`.
+     */
     activeTargets: OpendexApi.TradeTarget[];
+    /**
+     * Current market capitalization of the token.
+     */
     currentMcap: ActiveTrade.CurrentMcap;
+    /**
+     * Current price of one token.
+     */
     currentPrice: ActiveTrade.CurrentPrice;
+    /**
+     * Current value of the tokens still held.
+     */
     currentValue: ActiveTrade.CurrentValue;
+    /**
+     * Swaps waiting to be sent or already in flight. Failed swaps are dropped.
+     */
     pendingSwaps: ActiveTrade.PendingSwaps.Item[];
+    /**
+     * Gas, slippage, anti-MEV, and target settings in force for the trade.
+     */
     settings: OpendexApi.TradeSettings;
+    /**
+     * `PENDING` until the first buy confirms; `ACTIVE` once the trade holds tokens.
+     */
     status: ActiveTrade.Status;
 };
 
 export namespace ActiveTrade {
+    /**
+     * Current market capitalization of the token.
+     */
     export type CurrentMcap = {
         /**
-         * Native/quote-token value.
+         * Current token market capitalization in the chain’s native or quote-token currency. Use `nativeStr` when the exact decimal representation is required.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal string representation of the current market capitalization in the chain’s native or quote-token currency.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Current token market capitalization in USD.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal string representation of the current token market capitalization in USD.
          */
         usdStr: string;
     };
+    /**
+     * Current price of one token.
+     */
     export type CurrentPrice = {
         /**
-         * Native/quote-token value.
+         * Current token price in the chain’s native or quote-token currency. Use `nativeStr` when the exact decimal representation is required.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal string representation of the current token price in the chain’s native or quote-token currency.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Current token price in USD.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal string representation of the current token price in USD.
          */
         usdStr: string;
     };
+    /**
+     * Current value of the tokens still held.
+     */
     export type CurrentValue = {
         /**
-         * Native/quote-token value.
+         * Current value of the tokens still held. `0` once nothing remains.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal representation of currentValue.native in the chain's native or quote-token currency.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Current value of the remaining trade position in USD. Returns 0 when no tokens remain.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal representation of currentValue.usd in USD.
          */
         usdStr: string;
     };
@@ -75,11 +108,13 @@ export namespace ActiveTrade {
                   side: "BUY";
               }
             | {
+                  origin: OpendexApi.PendingSellOrigin;
                   pct: OpendexApi.Percent;
                   side: "SELL";
               };
     }
 
+    /** `PENDING` until the first buy confirms; `ACTIVE` once the trade holds tokens. */
     export const Status = {
         Pending: "PENDING",
         Active: "ACTIVE",

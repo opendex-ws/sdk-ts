@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A trade in a WebSocket update. Values with status PENDING or ACTIVE are active trades; values with status COMPLETED are completed trades.
+ */
 export type TradeWsTrade = OpendexApi.ActiveTrade | OpendexApi.CompletedTrade;

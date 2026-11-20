@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A trade target that has been met, including its target configuration, the time it was reached, and the swaps associated with meeting it.
+ */
 export type TradeMetTarget = OpendexApi.TradeTarget & {
+    /**
+     * When the target fired.
+     */
     metAt: OpendexApi.ReadableTimestamp;
+    /**
+     * Swaps created when this target fired. Find them in `swaps`.
+     */
     swapIds: number[];
 };

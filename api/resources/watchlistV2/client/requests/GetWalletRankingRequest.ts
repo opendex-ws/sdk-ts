@@ -7,6 +7,44 @@ import type * as OpendexApi from "../../../../index.js";
  *     {}
  */
 export type GetWalletRankingRequest = {
+    /**
+     * Window the ranking statistics are measured over. Defaults to `30d`.
+     */
     timeframe?: OpendexApi.WatchlistRankingTimeframe;
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 15 rows.
+     */
     cursor?: string;
+    /**
+     * Inclusive minimum win rate over the timeframe. Omit it for no minimum.
+     */
+    winRatePctMin?: number;
+    /**
+     * Inclusive maximum win rate over the timeframe. Omit it for no maximum.
+     */
+    winRatePctMax?: number;
+    /**
+     * Inclusive minimum calls over the timeframe. Sources with no calls in the timeframe are always left out.
+     */
+    totalCallsMin?: number;
+    /**
+     * Inclusive maximum calls over the timeframe. Omit it for no maximum.
+     */
+    totalCallsMax?: number;
+    /**
+     * Metric to rank by. Defaults to `performanceScore`.
+     */
+    rankBy?: OpendexApi.RankingRankBy;
+    /**
+     * Direction to sort the `rankBy` metric in. Defaults to `desc`.
+     */
+    orderBy?: OpendexApi.OrderBy;
+    /**
+     * Inclusive minimum overall performance score. It uses the overall score, not the timeframe score in the response.
+     */
+    performanceScoreMin?: number;
+    /**
+     * Inclusive maximum overall performance score. It uses the overall score, not the timeframe score in the response.
+     */
+    performanceScoreMax?: number;
 };

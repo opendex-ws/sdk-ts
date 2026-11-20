@@ -2,7 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Complete token snapshot with shared identity, market, status, statistics, holder, social, audit, favourite-state, automatic-slippage, and all-time-high data.
+ */
 export type TokenSnapshot = OpendexApi.TokenSnapshotBase &
     OpendexApi.TokenMarketAth & {
+        /**
+         * Suggested slippage for the token's main pair. It is `50` when the pair has no usable liquidity.
+         */
         autoSlippage: number;
     };

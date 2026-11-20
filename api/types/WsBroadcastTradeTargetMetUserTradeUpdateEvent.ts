@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Authenticated WebSocket broadcast frame notifying the client that a trade target was reached.
  */
 export type WsBroadcastTradeTargetMetUserTradeUpdateEvent = {
-    data: OpendexApi.VisibleUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload containing the refreshed trade record and details of the target-met update.
+     */
+    data: WsBroadcastTradeTargetMetUserTradeUpdateEvent.Data;
+    /**
+     * Identifies the broadcast frame as a `USER_TRADE_UPDATE` event.
      */
     event: WsBroadcastTradeTargetMetUserTradeUpdateEvent.Event;
+    /**
+     * Metadata identifying the TARGET_MET update, its emission time, and trade IDs whose records were refreshed or removed.
+     */
     meta: WsBroadcastTradeTargetMetUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user topic for this frame, formatted as `user:{userId}`, where `userId` is the user's UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeTargetMetUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload containing the refreshed trade record and details of the target-met update.
+     */
+    export type Data = {
+        /**
+         * Details of the target that was met and the swap IDs associated with the update.
+         */
+        detail: OpendexApi.TargetMetDetail;
+        /**
+         * Refreshed trade record associated with the target-met update. The record may represent an active or completed trade.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Identifies the broadcast frame as a `USER_TRADE_UPDATE` event. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata identifying the TARGET_MET update, its emission time, and trade IDs whose records were refreshed or removed.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs refreshed by this `TARGET_MET` update.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time associated with emission of this WebSocket frame. `timestamp` is Unix epoch milliseconds, `timestampStr` is the same time in ISO 8601 format, and `ageSeconds` is the nonnegative whole number of seconds elapsed when serialized; future timestamps have an age of 0.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the trade view represented by this update. The array is empty when no trades are removed.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Identifies this update as `TARGET_MET`, indicating that a configured trade target was reached.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Identifies this update as `TARGET_MET`, indicating that a configured trade target was reached. */
+        export const TradeUpdate = {
             TargetMet: "TARGET_MET",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

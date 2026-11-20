@@ -24,7 +24,10 @@ export declare namespace WebsocketV2Socket {
         close?: (event: core.CloseEvent) => void;
         error?: (error: Error) => void;
     };
-    export type SubscribeArgs<TTopic extends string = string> = Omit<OpendexApi.WsSubscribeCommand, "type" | "topic"> & {
+    export type SubscribeArgs<TTopic extends string = string> = Omit<
+        Extract<OpendexApi.WsSubscribeCommand, { topic: TTopic }>,
+        "type" | "topic"
+    > & {
         topic: TTopic;
     };
     export type UnsubscribeArgs = Omit<OpendexApi.WsUnsubscribeCommand, "type">;

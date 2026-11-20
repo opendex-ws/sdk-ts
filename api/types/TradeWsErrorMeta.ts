@@ -3,12 +3,16 @@
 import type * as OpendexApi from "../index.js";
 
 export type TradeWsErrorMeta = OpendexApi.TradeWsMetaFields & {
-    tradeUpdateType: TradeWsErrorMeta.TradeUpdateType;
+    /**
+     * Event marker identifying this WebSocket metadata as a trade-update error; its value is always `TRADE_UPDATE_ERROR`.
+     */
+    tradeUpdate: TradeWsErrorMeta.TradeUpdate;
 };
 
 export namespace TradeWsErrorMeta {
-    export const TradeUpdateType = {
+    /** Event marker identifying this WebSocket metadata as a trade-update error; its value is always `TRADE_UPDATE_ERROR`. */
+    export const TradeUpdate = {
         TradeUpdateError: "TRADE_UPDATE_ERROR",
     } as const;
-    export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+    export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
 }

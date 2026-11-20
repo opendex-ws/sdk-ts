@@ -3,19 +3,19 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * The user who referred the authenticated user, including their wallets.
+ * Information about the user who referred the authenticated user, including their identifier, optional username, and available wallet addresses.
  */
 export type ReferrerResponse = {
     /**
-     * The referrer's unique identifier.
+     * UUID of the referrer.
      */
     userId: string;
     /**
-     * The referrer's username, if set.
+     * Username of the referrer, when they have one.
      */
     username?: (string | null) | undefined;
     /**
-     * The referrer's wallet addresses across supported chains.
+     * The referrer's wallet addresses that your organization can see.
      */
     wallets: OpendexApi.ReferrerWallet[];
 };

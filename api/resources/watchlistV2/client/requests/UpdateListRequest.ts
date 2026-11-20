@@ -14,7 +14,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type UpdateListRequest = {
     /**
-     * Saved list id (UserList.id)
+     * Identifier of the saved list to update. It must be active and owned by you.
      */
     listId: string;
     body: OpendexApi.CreateListSourceRequest;

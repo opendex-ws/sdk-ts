@@ -3,12 +3,15 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Search page payload.
- *
- * Uses the canonical scanner search/lookup response. An empty page load emits
- * `null` results; requests with `query` or `lookup` use the same validation and
- * cursor semantics as `/v2/scanner/tokens/search`.
+ * Response containing page metadata and optional scanner search or lookup results.
  */
 export type SearchPageResponse = {
+    /**
+     * Page metadata, including source failures for sources that were unavailable or returned an error.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * Tokens matching the search, or `null` when no search was requested or the source failed. A match-free search returns an empty list.
+     */
     results?: (OpendexApi.ScannerListResponse | null) | undefined;
 };

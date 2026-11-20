@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A managed wallet portfolio containing its address, currently held assets, and their total value in US dollars.
+ */
 export type ManagedWallet = {
+    /**
+     * Address of the managed wallet.
+     */
     address: OpendexApi.Address;
+    /**
+     * Complete current asset holdings with positive balances. Assets with zero balances are omitted.
+     */
     assets: OpendexApi.WalletAsset[];
+    /**
+     * Combined value of the wallet's assets, in USD.
+     */
     totalValueUsd: number;
 };

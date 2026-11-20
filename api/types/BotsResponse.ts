@@ -2,6 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Cursor-paginated list of auto-buy and copy-trade bots owned by the authenticated user in the current organization.
+ */
 export type BotsResponse = OpendexApi.CursorPagination & {
+    /**
+     * Bot records returned for the current page.
+     */
     bots: OpendexApi.Bot[];
+    /**
+     * Total active bots matching source type and chain, regardless of the status filter.
+     */
+    totalActiveCount?: number | undefined;
+    /**
+     * Total bots matching status, source type, and chain.
+     */
+    totalCount?: number | undefined;
+    /**
+     * Total paused bots matching source type and chain, regardless of the status filter.
+     */
+    totalPausedCount?: number | undefined;
 };

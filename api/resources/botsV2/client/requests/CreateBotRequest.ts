@@ -7,11 +7,7 @@ import type * as OpendexApi from "../../../../index.js";
  *     {
  *         chainConfigs: {
  *             "key": {
- *                 buy: {
- *                     strategy: {
- *                         type: "MARKET"
- *                     }
- *                 },
+ *                 buy: {},
  *                 trade: {
  *                     antiMev: true,
  *                     buyGas: "AUTO",
@@ -31,12 +27,24 @@ import type * as OpendexApi from "../../../../index.js";
  *             }
  *         },
  *         source: {
- *             type: "CALLER",
- *             id: "id"
+ *             type: "INTEGRATION",
+ *             integrationId: "integrationId",
+ *             metaFilter: [{
+ *                     field: "field",
+ *                     op: "eq",
+ *                     value: "value"
+ *                 }]
  *         }
  *     }
  */
 export type CreateBotRequest = {
-    chainConfigs: Record<string, OpendexApi.BotChainConfig>;
+    /**
+     * Full configuration for each chain the bot trades on. At least one is required. A wallet-source bot keeps only its source wallet's chain.
+     */
+    chainConfigs: Record<string, OpendexApi.BotChainConfigRequest>;
+    limits: OpendexApi.BotLimits | null;
+    /**
+     * What the bot follows: an integration, a caller, a Telegram chat, a list, or a wallet.
+     */
     source: OpendexApi.CreateBotRequestSource;
 };

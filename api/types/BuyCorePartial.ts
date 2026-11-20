@@ -2,7 +2,17 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Optional partial overrides for a preset buy. Omitted or `null` properties inherit their corresponding values from the selected preset; non-`null` properties replace them.
+ */
 export type BuyCorePartial = {
+    /**
+     * Overrides the preset's buy amount. Omit it to keep the preset's own amount.
+     */
     amount?: (OpendexApi.BuyAmount | null) | undefined;
+    buyWith?: (OpendexApi.BuyWith | null) | undefined;
+    /**
+     * Overrides the preset's buy strategy. Omit it to keep the preset's own strategy.
+     */
     strategy?: (OpendexApi.BuyStrategy | null) | undefined;
 };

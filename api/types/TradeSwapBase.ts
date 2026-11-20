@@ -2,12 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Common identifying information for a pending or executed swap, including its swap ID, execution wallet, and selected trading-pair address. For a confirmed swap, it may also include a snapshot of the take-profit or stop-loss target associated with that swap.
+ */
 export type TradeSwapBase = {
+    /**
+     * Identifier of the swap.
+     */
     id: number;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the pair the swap ran on.
      */
     pairAddress: string;
+    /**
+     * The target that triggered this swap, when one did.
+     */
     target?: OpendexApi.TradeSwapTargetSnapshot | undefined;
+    /**
+     * Address of the wallet that executed the swap.
+     */
     walletAddress: OpendexApi.Address;
 };

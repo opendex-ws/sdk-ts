@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response containing the active trade and execution details for a sell operation.
+ */
 export type SellTradeResponse = {
+    /**
+     * Details of the sell execution, including the associated request and swap identifiers.
+     */
     execution: OpendexApi.SellExecution;
+    /**
+     * The active trade associated with the sell operation.
+     */
     trade: OpendexApi.ActiveTrade;
 };

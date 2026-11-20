@@ -3,15 +3,15 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Aggregated trade statistics grouped by chain plus recent swap activity.
+ * Aggregated trade statistics for supported chains, together with the authenticated user's recent confirmed swaps.
  */
 export type UserStats = {
     /**
-     * Per-chain trade statistics.
+     * Trade statistics for each chain the user has traded on.
      */
     chains: Record<string, OpendexApi.UserChainStats>;
     /**
-     * Most recent confirmed swaps (up to 50).
+     * Up to 50 of the user's confirmed swaps, newest first.
      */
     recentSwaps: OpendexApi.TokenSwapEntry[];
 };

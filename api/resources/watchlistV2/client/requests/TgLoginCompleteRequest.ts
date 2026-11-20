@@ -8,7 +8,16 @@
  *     }
  */
 export type TgLoginCompleteRequest = {
+    /**
+     * Two-step verification password. A missing or wrong password fails the login with HTTP 400.
+     */
     cloudPassword?: string | null;
+    /**
+     * Verification code from Telegram, as a string so that leading zeros survive.
+     */
     code: string;
+    /**
+     * Same phone number used to start the login. Logging in with a different one deletes the existing chats and filters.
+     */
     phoneNumber: string;
 };

@@ -3,6 +3,6 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Telegram action event forwarded to the user via `USER_TG_ACTION`.
+ * Asynchronous WebSocket payload notifying an authenticated user about a Telegram connection action: joining a chat, leaving a chat, or editing a chat title.
  */
 export type WsTgAction = OpendexApi.TgConnectionActionSerde;

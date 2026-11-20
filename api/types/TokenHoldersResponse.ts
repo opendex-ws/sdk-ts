@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Paginated snapshot of current token holders with positive balances, holder counts, distribution percentages, and opaque cursors for adjacent pages.
+ */
 export type TokenHoldersResponse = OpendexApi.TokenHoldersSnapshot & OpendexApi.CursorPagination;

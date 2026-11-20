@@ -3,8 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full list of forum topics for a chat (live relay enumeration; not paginated).
+ * Complete list of forum topics available for a chat, returned as one non-paginated collection.
  */
 export type TgTopicsResponse = {
+    /**
+     * Forum topics in the chat. Not paginated.
+     */
     topics: OpendexApi.TgTopicEntry[];
 };

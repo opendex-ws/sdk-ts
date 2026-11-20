@@ -2,46 +2,192 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Shared market snapshot for a token pair, including token and pair identity, creation time, platform and status, valuation and liquidity, trading statistics, holder metrics, social links, audit results, optional launchpad data, and favourite state.
+ */
 export type TokenSnapshotBase = OpendexApi.PlatformInfo &
     OpendexApi.TokenStatusFlags & {
+        /**
+         * Safety and trading-risk indicators for the token.
+         */
         audit: OpendexApi.TokenMarketAudit;
+        /**
+         * Number of times the token was called by a signal channel.
+         */
         calls: number;
+        /**
+         * Independent catalog evidence for display, quote, simulation, and execution support. Each action still requires supported encoding, caller, data, limits, and successful full-route checks. UNKNOWN review alone does not prevent a supported action.
+         */
+        capability: TokenSnapshotBase.Capability | null;
+        /**
+         * Chain for the token and pair: `SOL` and `RH`.
+         */
         chain: TokenSnapshotBase.Chain;
         /**
-         * Age in seconds at serialization time.
+         * Version of the canonical metadata projection for this pool. Apply newer correction snapshots and replace explicit `null` fields to clear retracted facts.
+         */
+        correctionVersion: number | null;
+        /**
+         * Elapsed age of the token's creation time, in whole seconds when the response is serialized.
          */
         createdAtAgeSeconds: number;
+        /**
+         * Token creation time as a Unix epoch milliseconds.
+         */
         createdAtTimestamp: number;
         /**
-         * ISO 8601 timestamp string.
+         * Token creation time as an ISO 8601 timestamp string.
          */
         createdAtTimestampStr: string;
-        holders: OpendexApi.TokenMarketHolderInfo;
-        isFavourited: boolean;
-        launchPad?: OpendexApi.TokenMarketLaunchPad | undefined;
         /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Physical protocol of the selected pool. This is independent of its current display venue and the token launch origin. A brand label does not select an execution codec or grant execution support.
+         */
+        executionProtocol: TokenSnapshotBase.ExecutionProtocol | null;
+        /**
+         * Holder counts and the share of supply each group holds.
+         */
+        holders: OpendexApi.TokenMarketHolderInfo;
+        /**
+         * Whether the authenticated user has favourited the token. Always `false` when the caller is not authenticated.
+         */
+        isFavourited: boolean;
+        /**
+         * Verified launch origin of the selected token. It can remain present when the token trades in a pool at another venue. Null means no canonical origin is available and clears a previous origin.
+         */
+        launchOrigin: TokenSnapshotBase.LaunchOrigin | null;
+        /**
+         * Launchpad and bonding-curve migration data, or `null` when the token has none.
+         */
+        launchPad: OpendexApi.TokenMarketLaunchPad | null;
+        /**
+         * Address of the trading pair or liquidity pool this snapshot describes.
          */
         pairAddress: string;
+        /**
+         * Review of the selected pool and its components, separate from the token audit and execution capability. Missing observation or review remains UNKNOWN. A review of one pool does not apply to another pool for the same token.
+         */
+        poolAssessment: TokenSnapshotBase.PoolAssessment | null;
+        /**
+         * Price, market cap, liquidity, supply, and pooled amounts for the pair, with their initial baselines and the change since.
+         */
         quote: OpendexApi.TokenMarketQuote;
+        /**
+         * Symbol of the pair's quote token. Falls back to the chain's own quote token, such as `SOL` or `WETH`.
+         */
         quoteTokenSymbol: string;
-        socials: OpendexApi.TokenMarketSocials;
+        /**
+         * Social links and scraped social metadata for the token, merged into one set.
+         */
+        socials?: OpendexApi.TokenSocialData | undefined;
+        /**
+         * Trading activity totals, plus the 5-minute, 1-hour, 6-hour, and 24-hour windows.
+         */
         stats: OpendexApi.TokenMarketStats;
         /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Theses posted about this token.
+         */
+        theses: number;
+        /**
+         * Address of the base token, which is neither the pair address nor the quote token.
          */
         tokenAddress: string;
+        /**
+         * Decimals the token uses on chain. Use it to convert raw amounts to whole tokens.
+         */
         tokenDecimals: number;
+        /**
+         * Human-readable name of the base token in the trading pair.
+         */
         tokenName: string;
+        /**
+         * Ticker symbol of the base token in the trading pair.
+         */
         tokenSymbol: string;
+        /**
+         * Tweets that named this token: those in the 7 days before the scanner
+         * started, plus every one since. Not an all-time total.
+         */
+        tweets: number;
     };
 
 export namespace TokenSnapshotBase {
+    /**
+     * Catalog evidence only. Each action still needs exact route validation.
+     */
+    export type Capability = {
+        disabled: boolean;
+        displayable: boolean;
+        executable: boolean;
+        observed: boolean;
+        quotable: boolean;
+        reason: string;
+        simulatable: boolean;
+    };
+    /** Chain for the token and pair: `SOL` and `RH`. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    export const ExecutionProtocol = {
+        UniswapV2: "UNISWAP_V2",
+        UniswapV3: "UNISWAP_V3",
+        Raydium: "RAYDIUM",
+        RaydiumCp: "RAYDIUM_CP",
+        Pumpfun: "PUMPFUN",
+        Moonshot: "MOONSHOT",
+        MeteoraDyn: "METEORA_DYN",
+        MeteoraDlmm: "METEORA_DLMM",
+        RaydiumClmm: "RAYDIUM_CLMM",
+        Pumpswap: "PUMPSWAP",
+        RaydiumLaunch: "RAYDIUM_LAUNCH",
+        MeteoraBondingCurve: "METEORA_BONDING_CURVE",
+        MeteoraDynV2: "METEORA_DYN_V2",
+        Heaven: "HEAVEN",
+        Whirlpool: "WHIRLPOOL",
+        UniswapV4: "UNISWAP_V4",
+        Flap: "FLAP",
+        Pons: "PONS",
+        Manifest: "MANIFEST",
+        Byreal: "BYREAL",
+        MeteoraDlmmPro: "METEORA_DLMM_PRO",
+        Bisonfi: "BISONFI",
+        TesseraV: "TESSERA_V",
+        GoonfiV2: "GOONFI_V2",
+        Scorch: "SCORCH",
+        Humidifi: "HUMIDIFI",
+        Alphaq: "ALPHAQ",
+        SolfiV2: "SOLFI_V2",
+        Aquifer: "AQUIFER",
+        Zerofi: "ZEROFI",
+        Slipstream: "SLIPSTREAM",
+        MetricV1: "METRIC_V1",
+        Unknown: "UNKNOWN",
+    } as const;
+    export type ExecutionProtocol = (typeof ExecutionProtocol)[keyof typeof ExecutionProtocol];
+    export type LaunchOrigin = {
+        chainId: number;
+        launchMode: OpendexApi.LaunchMode;
+        platformType: OpendexApi.VenueLabel;
+        ruleVersion: number;
+        sourceAddress: OpendexApi.Address;
+        stamp: OpendexApi.EvidenceStamp;
+        tokenAddress: OpendexApi.Address;
+    };
+    /**
+     * Public assessment, including the absence of a pool observation. A missing
+     * review has no evidence stamp and cannot borrow a token's launch evidence.
+     */
+    export type PoolAssessment = {
+        component?: (OpendexApi.ComponentIdentity | null) | undefined;
+        hookPresence: OpendexApi.PoolHookPresence;
+        identityVerified: boolean;
+        pool: OpendexApi.PoolIdentity;
+        reason?: (OpendexApi.PoolReviewReason | null) | undefined;
+        reviewSource?: (string | null) | undefined;
+        reviewState: OpendexApi.PoolReviewState;
+        reviewVersion?: (number | null) | undefined;
+        reviewedIdentity?: (OpendexApi.ComponentIdentity | null) | undefined;
+        stamp?: (OpendexApi.EvidenceStamp | null) | undefined;
+    };
 }

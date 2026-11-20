@@ -8,7 +8,7 @@
  */
 export type GetFilterRequest = {
     /**
-     * Telegram chat id
+     * Telegram chat ID, which may be negative. It must be a chat you manage.
      */
     chatId: number;
 };

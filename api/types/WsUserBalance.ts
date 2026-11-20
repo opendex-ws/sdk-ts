@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * WebSocket user-balance message containing the current wallet snapshot and a single-wallet balance update.
+ */
 export type WsUserBalance = {
+    /**
+     * The balance change that triggered this message.
+     */
     balanceUpdate: OpendexApi.UserWalletBalanceUpdate;
+    /**
+     * Full wallet projection after this update.
+     */
     wallets: OpendexApi.UserWalletsResponse;
 };

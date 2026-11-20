@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response returned when a cancel request aborts all pending swaps. It includes the accepted `ABORT_ALL` execution and the IDs of swaps selected for abortion; the abort and tracking cancellation continue asynchronously.
+ */
 export type AbortAllTradeResponse = OpendexApi.AbortAllExecution;

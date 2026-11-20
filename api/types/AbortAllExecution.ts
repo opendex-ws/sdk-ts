@@ -3,12 +3,22 @@
 import type * as OpendexApi from "../index.js";
 
 export type AbortAllExecution = {
+    /**
+     * Action discriminator for aborting all applicable swaps; always `ABORT_ALL`.
+     */
     action: AbortAllExecution.Action;
+    /**
+     * Details of the cancel-by-trade request. The `request` member echoes the submitted `tradeId`.
+     */
     detail: OpendexApi.AbortAllExecutionDetail;
+    /**
+     * IDs of the pending or submitted swaps selected for the abort-all operation in the matched active trade. This server-selected array may be empty when no such swaps are available; it is not a caller-supplied filter.
+     */
     swapIds: OpendexApi.SwapId[];
 };
 
 export namespace AbortAllExecution {
+    /** Action discriminator for aborting all applicable swaps; always `ABORT_ALL`. */
     export const Action = {
         AbortAll: "ABORT_ALL",
     } as const;

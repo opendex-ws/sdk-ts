@@ -6,11 +6,11 @@
  */
 export type ReferralGetCommissionsRequest = {
     /**
-     * Zero-based page index. Defaults to `0`.
+     * Zero-based page index. Defaults to 0.
      */
     page?: number;
     /**
-     * Maximum number of items per page. Defaults to `20`, clamped to `100`.
+     * Maximum commissions in the page. Defaults to 20 and is capped at 100.
      */
     limit?: number;
 };

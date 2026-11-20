@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_SWAPS` events on the v2 WebSocket.
+ * Broadcast frame containing a token swap update for a subscribed v2 WebSocket token-swaps topic.
  */
 export type WsBroadcastTokenSwapsEvent = {
-    data: OpendexApi.TokenTrade;
     /**
-     * Wire event name for this broadcast frame.
+     * A single token swap record for the subscribed token-swaps stream, including swap details, the swap ID, pair and wallet addresses, platform type, and outlier status.
+     */
+    data: OpendexApi.TokenSwap[];
+    /**
+     * Event discriminator for a token swap frame; always `TOKEN_SWAPS`.
      */
     event: WsBroadcastTokenSwapsEvent.Event;
+    /**
+     * Identifies the chain and token address for the subscribed token-swaps stream.
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token swaps topic emitted as `token:{chain}:{address}:swaps`.
+     * Topic carried by the frame, formatted as `token:{chain}:{address}:swaps`; use it to route token swap updates. For a pair-pinned subscription, `{address}` may be the originally subscribed pair address.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenSwapsEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Event discriminator for a token swap frame; always `TOKEN_SWAPS`. */
     export const Event = {
-        Swaps: "swaps",
+        TokenSwaps: "TOKEN_SWAPS",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

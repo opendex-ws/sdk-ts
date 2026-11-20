@@ -3,27 +3,30 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `PEG_PRICES` events on the v2 WebSocket.
+ * Live WebSocket frame emitted on the `peg-prices` topic when native-token prices are broadcast.
  */
 export type WsBroadcastPegPricesEvent = {
+    /**
+     * Native-token price data keyed by supported chain symbol: `SOL` and `RH`. See `NativePricesResponse`.
+     */
     data: OpendexApi.NativePricesResponse;
     /**
-     * Wire event name for this broadcast frame.
+     * Always `PEG_PRICES`; identifies this frame as a native-token price update on the v2 WebSocket.
      */
     event: WsBroadcastPegPricesEvent.Event;
     /**
-     * Peg-price broadcast topic.
+     * WebSocket topic for native-token price updates. Always `peg-prices`; use this literal when subscribing and to identify incoming `PEG_PRICES` broadcast frames, which carry the native-price response payload.
      */
     topic: WsBroadcastPegPricesEvent.Topic;
 };
 
 export namespace WsBroadcastPegPricesEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Always `PEG_PRICES`; identifies this frame as a native-token price update on the v2 WebSocket. */
     export const Event = {
-        PegPrices: "peg_prices",
+        PegPrices: "PEG_PRICES",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
-    /** Peg-price broadcast topic. */
+    /** WebSocket topic for native-token price updates. Always `peg-prices`; use this literal when subscribing and to identify incoming `PEG_PRICES` broadcast frames, which carry the native-price response payload. */
     export const Topic = {
         PegPrices: "peg-prices",
     } as const;

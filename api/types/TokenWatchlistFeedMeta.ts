@@ -2,20 +2,25 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Metadata for a token-scoped watchlist call or update event, identifying the chain and token address associated with the feed.
+ */
 export type TokenWatchlistFeedMeta = OpendexApi.WatchlistCallMetaBase & {
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the token the feed covers.
      */
     address: string;
+    /**
+     * Chain for the token-scoped watchlist feed. Use it with `address` to identify the feed's token.
+     */
     chain: TokenWatchlistFeedMeta.Chain;
 };
 
 export namespace TokenWatchlistFeedMeta {
+    /** Chain for the token-scoped watchlist feed. Use it with `address` to identify the feed's token. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

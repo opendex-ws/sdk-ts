@@ -2,18 +2,48 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details returned after removing a sell target. The `request` echoes the UUID used to identify the target; `appliedSettings` is omitted for this operation.
+ */
 export type RemoveTargetDetail = {
+    /**
+     * Always omitted. Removing a target does not change trade settings.
+     */
     appliedSettings?: RemoveTargetDetail.AppliedSettings | undefined;
+    /**
+     * The request that identified the target to remove, including the target’s UUID.
+     */
     request: OpendexApi.RemoveTargetRequest;
 };
 
 export namespace RemoveTargetDetail {
+    /**
+     * Always omitted. Removing a target does not change trade settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV protection is enabled in the applied settings.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-side gas setting: `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative custom priority fee in the chain’s native currency. Omitted when buy-gas settings were not changed or reported.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting: `AUTO` or a non-negative percentage in percentage points (`3` means 3%). Omitted when buy slippage was not changed or reported.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Sell-side gas setting: `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative custom priority fee in the chain’s native currency. Omitted when sell-gas settings were not changed or reported.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-side slippage setting: `AUTO` or a non-negative percentage in percentage points (`3` means 3%). Omitted when sell slippage was not changed or reported.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Trade-target configurations remaining in the applied settings diff. Entries are `TAKE_PROFIT` or `STOP_LOSS` configurations, not live targets with IDs or statuses. An empty array means no targets are configured; the member is omitted when target settings are not reported.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

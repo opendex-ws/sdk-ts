@@ -2,9 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A page of commission records with its effective zero-based page index, page limit, and an indicator of whether additional pages are available.
+ */
 export type PaginatedCommissionResponse = {
+    /**
+     * Commission records for this page, newest first.
+     */
     data: OpendexApi.CommissionItem[];
+    /**
+     * Whether more records exist after this page.
+     */
     hasMore: boolean;
+    /**
+     * Maximum records in the page. Defaults to 20 and is capped at 100.
+     */
     limit: number;
+    /**
+     * Zero-based index of this page. Defaults to 0.
+     */
     page: number;
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: (number | null) | undefined;
 };

@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response containing a token’s safety, market-risk, and holder-distribution information.
+ */
 export type TokenSafetyResponse = {
+    /**
+     * Safety and trading-risk indicators for the token.
+     */
     audit: OpendexApi.TokenMarketAudit;
+    /**
+     * Holder counts and the share of supply each group holds.
+     */
     holders: OpendexApi.TokenMarketHolderInfo;
 };

@@ -2,24 +2,61 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of an accepted `ADD_TARGET` action, including the submitted target configuration, the live target created by the server, and any trade-setting changes applied by the action.
+ */
 export type TargetAddedDetail = {
+    /**
+     * Identifies the operation that produced this result.
+     */
     action: TargetAddedDetail.Action;
+    /**
+     * Always an empty object. Adding a target does not change trade settings.
+     */
     appliedSettings: TargetAddedDetail.AppliedSettings;
+    /**
+     * The add-target request associated with this result.
+     */
     request: OpendexApi.AddTargetRequest;
+    /**
+     * The new target, with its server-assigned ID and `status` set to `LIVE`. A stop-loss that omits `mode` becomes `NORMAL`.
+     */
     target: OpendexApi.TradeTarget;
 };
 
 export namespace TargetAddedDetail {
+    /** Identifies the operation that produced this result. */
     export const Action = {
         AddTarget: "ADD_TARGET",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
+    /**
+     * Always an empty object. Adding a target does not change trade settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether transactions use anti-MEV builder routing (`true`) or public-mempool routing (`false`). Omitted, rather than set to `null`, when no applied value is reported; this field is omitted from target-added details.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-side gas setting in the applied-settings diff. It is omitted from target-added events because adding a target does not change buy gas. When present, it is `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative custom priority fee in the chain’s native currency.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting in the applied-settings diff. When present, it is `AUTO` for adaptive slippage or a numeric percentage, where `1` means 1%, from 0% through 100% and representable to 0.001 percentage points. It is omitted from `ADD_TARGET` details because no settings are applied; omission does not indicate a default value.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Sell-side gas setting in the applied-settings diff. When present, it is `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative custom priority-fee budget in native-token decimal units. It is omitted when the action does not change sell gas; adding a target omits it.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-side slippage setting in the applied-settings diff: `AUTO` or a numeric percentage from 0 through 100 inclusive, where `12` means 12%. It is omitted when no sell-slippage setting is reported; adding a target does not change this setting, so `ADD_TARGET` details omit it. Omission does not imply a new default; use the trade’s current settings when needed.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * The configured target list reported in the applied-settings diff, not the live target records. When present, an empty array means there are no target configurations; the field is omitted when target settings were not changed or reported. In `ADD_TARGET` details, the newly added live target is returned separately in `target`, so this field is omitted.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Authenticated-user WebSocket update for a confirmed trade abort, containing the affected trade, abort details, lifecycle metadata, and emission time.
  */
 export type WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent = {
-    data: OpendexApi.VisibleUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Contains the affected trade and details of the confirmed abort or cancellation.
+     */
+    data: WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent.Data;
+    /**
+     * Always `USER_TRADE_UPDATE` for this user trade update broadcast frame.
      */
     event: WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent.Event;
+    /**
+     * Identifies a confirmed trade-abort update, the trade IDs refreshed or removed from the user's trade view, and when the server emitted the frame. The lifecycle value is always `TRADE_ABORT_CONFIRMED`.
+     */
     meta: WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user's WebSocket topic, formatted as `user:{userId}`, where `{userId}` is the authenticated user's UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Contains the affected trade and details of the confirmed abort or cancellation.
+     */
+    export type Data = {
+        /**
+         * Describes the confirmed abort or cancellation, including its action type, affected swap IDs, and whether trade tracking stopped.
+         */
+        detail: OpendexApi.TradeAbortCancelDetail;
+        /**
+         * The affected trade after the confirmed abort or cancellation. The trade may still be active or may be completed.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Always `USER_TRADE_UPDATE` for this user trade update broadcast frame. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Identifies a confirmed trade-abort update, the trade IDs refreshed or removed from the user's trade view, and when the server emitted the frame. The lifecycle value is always `TRADE_ABORT_CONFIRMED`.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * IDs of trades whose snapshots were refreshed by this frame.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time when the server emitted this update. Includes `ageSeconds`, the nonnegative elapsed time in seconds; timestamp, Unix epoch milliseconds; and `timestampStr`, the ISO 8601 representation.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * IDs of trades removed from the represented trade-list scope by this frame.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * The confirmed trade lifecycle action represented by this frame. The value is always `TRADE_ABORT_CONFIRMED`.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** The confirmed trade lifecycle action represented by this frame. The value is always `TRADE_ABORT_CONFIRMED`. */
+        export const TradeUpdate = {
             TradeAbortConfirmed: "TRADE_ABORT_CONFIRMED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

@@ -2,10 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Token identity details, including the total token supply as a numeric value rounded to 8 decimal places and as an exact decimal string.
+ */
 export type TokenSwapTokenDetail = OpendexApi.TokenIdentity & {
+    /**
+     * Total supply of the token.
+     */
     tokenSupply: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `tokenSupply`.
      */
     tokenSupplyStr: string;
 };

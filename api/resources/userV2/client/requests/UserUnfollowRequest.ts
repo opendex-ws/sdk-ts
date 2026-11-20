@@ -8,7 +8,7 @@
  */
 export type UserUnfollowRequest = {
     /**
-     * User ID to unfollow
+     * Identifier of the user to unfollow.
      */
     userId: string;
 };

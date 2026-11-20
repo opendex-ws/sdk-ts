@@ -3,57 +3,60 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE_ERROR` events on the v2 WebSocket.
+ * WebSocket frame notifying an authenticated user that a trade update failed.
  */
 export type WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent = {
+    /**
+     * Error payload for a failed user trade update. Its detail contains the error message and may identify related swaps and the trade side.
+     */
     data: OpendexApi.UserTradeUpdateErrorData;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `USER_TRADE_UPDATE_ERROR`.
      */
     event: WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent.Event;
+    /**
+     * Metadata for this failed trade-update broadcast, including the TRADE_UPDATE_ERROR lifecycle, related trade IDs, any removed trade IDs, and the emission time.
+     */
     meta: WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user's WebSocket topic, formatted as `user:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `USER_TRADE_UPDATE_ERROR`. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdateError: "USER_TRADE_UPDATE_ERROR",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for this failed trade-update broadcast, including the TRADE_UPDATE_ERROR lifecycle, related trade IDs, any removed trade IDs, and the emission time.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose current user-trade state should be refreshed in response to this frame. The array may be empty.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time when the server emitted this error frame, represented by a Unix epoch milliseconds, an ISO 8601 string, and the timestamp age in seconds.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the represented user-trade list scope. The array may be empty.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Fixed lifecycle value `TRADE_UPDATE_ERROR` identifying the failed trade update represented by this frame.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdateError: "USER_TRADE_UPDATE_ERROR",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Fixed lifecycle value `TRADE_UPDATE_ERROR` identifying the failed trade update represented by this frame. */
+        export const TradeUpdate = {
             TradeUpdateError: "TRADE_UPDATE_ERROR",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

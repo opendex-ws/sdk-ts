@@ -7,10 +7,28 @@ import type * as OpendexApi from "../../../../index.js";
  *     {}
  */
 export type BotsGetGlobalLogsRequest = {
+    /**
+     * Maximum log entries in the page. Defaults to 20.
+     */
     limit?: number;
+    /**
+     * Cursor from a previous page. Omit it for the first page.
+     */
     cursor?: string;
+    /**
+     * Only return rows from this source family. Omit it to include every family.
+     */
     sourceType?: OpendexApi.CallerSource;
+    /**
+     * Only return logs for this chain. Omit it to include every chain.
+     */
     chain?: OpendexApi.Chain;
+    /**
+     * Only return logs in this category. Omit it to include every category.
+     */
     category?: OpendexApi.BotLogCategory;
+    /**
+     * Only return logs with this outcome. Omit it to include both.
+     */
     status?: OpendexApi.BotLogStatus;
 };

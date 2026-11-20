@@ -6,7 +6,7 @@
  */
 export type UserGetFavouritesRequest = {
     /**
-     * Opaque pagination cursor. Omit for the first page.
+     * Cursor from a previous page. Omit it for the first page. Each page holds 50 favourites.
      */
     cursor?: string;
 };

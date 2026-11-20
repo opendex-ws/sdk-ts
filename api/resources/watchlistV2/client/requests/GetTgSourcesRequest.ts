@@ -5,5 +5,12 @@
  *     {}
  */
 export type GetTgSourcesRequest = {
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 15 sources.
+     */
     cursor?: string;
+    /**
+     * Case-insensitive substring of the chat name to match. Wildcards match literally. Omit it for no filter.
+     */
+    search?: string;
 };

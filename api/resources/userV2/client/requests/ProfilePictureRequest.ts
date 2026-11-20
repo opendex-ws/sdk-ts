@@ -8,7 +8,7 @@
  */
 export type ProfilePictureRequest = {
     /**
-     * Base64-encoded image data.
+     * Base64-encoded JPEG, PNG, WebP, or GIF, optionally with a `data:image/...;base64,` prefix. At most 5 MB and 256x256 pixels.
      */
     imageData: string;
 };

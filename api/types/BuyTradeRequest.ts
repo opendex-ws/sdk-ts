@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A buy request using either a saved trade preset or settings supplied inline. The selected form determines which fields are required and how their values are applied.
+ */
 export type BuyTradeRequest = OpendexApi.PresetBuyTradeRequest | OpendexApi.InlineBuyTradeRequest;

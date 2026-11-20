@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A wallet address: base58-encoded for Solana or 0x-prefixed hexadecimal for EVM-compatible chains.
+ */
 export type WalletAddress = OpendexApi.Address;

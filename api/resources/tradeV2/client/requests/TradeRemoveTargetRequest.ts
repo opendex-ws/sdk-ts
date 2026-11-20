@@ -5,22 +5,22 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         token: "So11111111111111111111111111111111111111112",
  *         id: "id"
  *     }
  */
 export type TradeRemoveTargetRequest = {
     /**
-     * Target blockchain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token contract address
+     * Address of the token to trade.
      */
     token: OpendexApi.Address;
     /**
-     * Target row id
+     * Identifier of the sell target to remove.
      */
     id: OpendexApi.TargetId;
 };

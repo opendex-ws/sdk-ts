@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A scanner token snapshot containing token items, feed statistics, and opaque cursors for navigating adjacent pages.
+ */
 export type ScannerListResponse = OpendexApi.ScannerTokensSnapshot & OpendexApi.CursorPagination;

@@ -2,7 +2,29 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Partial update for buy settings in a bot chain configuration. For an existing configuration, omitted fields preserve their current values; set `amount` to `null` to clear fixed sizing, or `strategy` to `null` to preserve the current strategy.
+ */
 export type BotBuyCoreDiff = {
+    /**
+     * Replaces the fixed buy amount. Send `null` to drop it and size buys from `sourceStrategy.buy` instead.
+     */
     amount?: (OpendexApi.BotBuyCoreDiffAmount | null) | undefined;
-    strategy?: OpendexApi.BotBuyCoreDiffStrategy | undefined;
+    /**
+     * What the bot funds its buys with. Absent leaves the current choice.
+     */
+    buyWith?: (BotBuyCoreDiff.BuyWith | null) | undefined;
+    /**
+     * Replaces the buy strategy. On a brand-new chain it defaults to `MARKET`.
+     */
+    strategy?: (OpendexApi.BotBuyCoreDiffStrategy | null) | undefined;
 };
+
+export namespace BotBuyCoreDiff {
+    /** What the bot funds its buys with. Absent leaves the current choice. */
+    export const BuyWith = {
+        Native: "NATIVE",
+        Fiat: "FIAT",
+    } as const;
+    export type BuyWith = (typeof BuyWith)[keyof typeof BuyWith];
+}

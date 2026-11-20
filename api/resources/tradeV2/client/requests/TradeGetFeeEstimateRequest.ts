@@ -5,17 +5,17 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         type: "AUTO"
  *     }
  */
 export type TradeGetFeeEstimateRequest = {
     /**
-     * Target blockchain
+     * Chain to estimate the fee on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Gas preset to estimate fees for.
+     * Fee tier to price the estimate at.
      */
     type: OpendexApi.GasPreset;
 };

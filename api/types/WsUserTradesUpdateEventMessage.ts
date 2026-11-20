@@ -3,25 +3,29 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * WebSocket message carrying `USER_TRADES_UPDATE` event data.
  */
 export type WsUserTradesUpdateEventMessage = {
-    data: OpendexApi.UserTradesUpdateData;
+    data: WsUserTradesUpdateEventMessage.Data;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `USER_TRADES_UPDATE`.
      */
     event: WsUserTradesUpdateEventMessage.Event;
     meta: WsUserTradesUpdateEventMessage.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated active/completed trade-list update topic.
      */
     topic: string;
 };
 
 export namespace WsUserTradesUpdateEventMessage {
-    /** Wire event name for this broadcast frame. */
+    export type Data = {
+        detail: OpendexApi.TradeAbortCancelDetail;
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Event type. Always `USER_TRADES_UPDATE`. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     export type Meta = {
@@ -31,10 +35,6 @@ export namespace WsUserTradesUpdateEventMessage {
         affectedTradeIds: OpendexApi.TradeId[];
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
          * Trade IDs removed from the represented list scope.
          */
         removedTradeIds: OpendexApi.TradeId[];
@@ -42,19 +42,14 @@ export namespace WsUserTradesUpdateEventMessage {
         /**
          * Concrete Trading lifecycle represented by this broadcast frame.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
         /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        export const TradeUpdate = {
             TradeCancelConfirmed: "TRADE_CANCEL_CONFIRMED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

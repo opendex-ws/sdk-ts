@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Defines when a buy is attempted: immediately at the current market price (`MARKET`), after a specified positive percentage dip (`DIP`), or at a specified positive USD price (`LIMIT`).
+ */
 export type BuyStrategy = OpendexApi.BuyStrategy.Market | OpendexApi.BuyStrategy.Dip | OpendexApi.BuyStrategy.Limit;
 
 export namespace BuyStrategy {
@@ -11,11 +14,13 @@ export namespace BuyStrategy {
 
     export interface Dip {
         type: "DIP";
+        /** Positive price-decrease threshold in percentage points; for example, `12.5` means a 12.5% dip. Values must be greater than 0 and at most 100, in increments of 0.001 percentage points. */
         dipPct: OpendexApi.ChangePercent;
     }
 
     export interface Limit {
         type: "LIMIT";
+        /** Strictly positive USD token price at which the buy is attempted. Send it as a number; zero, negative values, and numeric strings are rejected. */
         priceUsd: OpendexApi.PositiveDecimalNumber;
     }
 }

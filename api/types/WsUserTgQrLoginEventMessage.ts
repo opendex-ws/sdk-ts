@@ -3,18 +3,15 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TG_QR_LOGIN` events on the v2 WebSocket.
+ * WebSocket message carrying `USER_TG_QR_LOGIN` event data.
  */
 export type WsUserTgQrLoginEventMessage = {
     data: OpendexApi.QrLoginEventSerde;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `USER_TG_QR_LOGIN`.
      */
     event: WsUserTgQrLoginEventMessage.Event;
-    /**
-     * Event type discriminator for broadcast frames that share the same wire `event`.
-     */
-    eventType: WsUserTgQrLoginEventMessage.EventType;
+    meta: OpendexApi.QrLoginMeta;
     /**
      * Authenticated user topic emitted as `user:{userId}`.
      */
@@ -22,14 +19,9 @@ export type WsUserTgQrLoginEventMessage = {
 };
 
 export namespace WsUserTgQrLoginEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `USER_TG_QR_LOGIN`. */
     export const Event = {
-        TgAction: "tg_action",
-    } as const;
-    export type Event = (typeof Event)[keyof typeof Event];
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
-    export const EventType = {
         UserTgQrLogin: "USER_TG_QR_LOGIN",
     } as const;
-    export type EventType = (typeof EventType)[keyof typeof EventType];
+    export type Event = (typeof Event)[keyof typeof Event];
 }

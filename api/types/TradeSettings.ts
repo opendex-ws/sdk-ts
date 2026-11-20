@@ -2,18 +2,51 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Execution settings for buy and sell transactions, including gas, slippage, anti-MEV transport, and profit-taking or stop-loss targets.
+ */
 export type TradeSettings = {
+    /**
+     * Whether to route transactions through an anti-MEV builder instead of the public mempool.
+     */
     antiMev: boolean;
+    /**
+     * Gas for buys. Use `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a priority fee in native tokens.
+     */
     buyGas: TradeSettings.BuyGas;
+    /**
+     * Most the price may move on a buy. Use `AUTO` or a percentage. Defaults to 12.
+     */
     buySlippagePct: TradeSettings.BuySlippagePct;
+    /**
+     * Gas for sells. Use `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a priority fee in native tokens.
+     */
     sellGas: TradeSettings.SellGas;
+    /**
+     * Most the price may move on a sell. Use `AUTO` or a percentage. Defaults to 12.
+     */
     sellSlippagePct: TradeSettings.SellSlippagePct;
+    /**
+     * Take-profit and stop-loss rules for the trade. An empty array means none.
+     */
     targets: OpendexApi.TradeTargetConfig[];
 };
 
 export namespace TradeSettings {
+    /**
+     * Gas for buys. Use `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a priority fee in native tokens.
+     */
     export type BuyGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
+    /**
+     * Most the price may move on a buy. Use `AUTO` or a percentage. Defaults to 12.
+     */
     export type BuySlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
+    /**
+     * Gas for sells. Use `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a priority fee in native tokens.
+     */
     export type SellGas = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;
+    /**
+     * Most the price may move on a sell. Use `AUTO` or a percentage. Defaults to 12.
+     */
     export type SellSlippagePct = OpendexApi.SlippageAuto | OpendexApi.Percent;
 }

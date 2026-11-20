@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type DevTokensResponse = {
+/**
+ * Paginated response containing the developer address, associated token results, aggregate statistics, and pagination metadata for navigating the result set.
+ */
+export type DevTokensResponse = OpendexApi.CursorPagination & {
+    /**
+     * address of the developer whose token results are returned.
+     */
     devAddress: OpendexApi.Address;
+    /**
+     * Statistics across all the developer's tokens, not just this page.
+     */
     stats: OpendexApi.DevTokensStats;
+    /**
+     * Paginated array of token results associated with the developer address.
+     */
     tokens: OpendexApi.DevTokenItem[];
 };

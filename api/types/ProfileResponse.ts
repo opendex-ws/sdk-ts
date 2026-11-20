@@ -3,95 +3,91 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * User profile with trading stats, social counts, and PnL data.
+ * Public profile summary with identity, follow relationships, trading totals, performance statistics, and recent profit history.
  */
 export type ProfileResponse = {
     /**
-     * Number of users referred via affiliate link.
+     * Number of active users this profile has referred.
      */
     affiliateCount: number;
     /**
-     * Daily highest trade multiplier over the past year.
+     * Best multiplier the user reached on each of the last 365 days.
      */
     dailyMaxMultipliers: OpendexApi.DailyMaxMultiplier[];
     /**
-     * Number of users following this user.
+     * Number of users who follow this profile.
      */
     followerCount: number;
     /**
-     * Number of users this user follows.
+     * Number of profiles this user follows.
      */
     followingCount: number;
     /**
-     * Whether the user has explicitly set a username.
+     * Whether the user has a username set.
      */
     hasUsername: boolean;
     /**
-     * Unique user identifier.
+     * UUID of the user.
      */
     id: string;
     /**
-     * Whether this profile's user follows the requesting user.
+     * Whether this profile follows the authenticated user. Always `false` on your own profile.
      */
     isFollowedBy: boolean;
     /**
-     * Whether the requesting user follows this profile.
+     * Whether the authenticated user follows this profile. Always `false` on your own profile.
      */
     isFollowing: boolean;
     /**
-     * User level derived from total wagered amount.
+     * User level, derived from `totalWageredUsd`. The lowest level is 1.
      */
     level: number;
     /**
-     * Number of losing trades.
+     * Number of the user's closed trades that did not make a profit.
      */
     losses: number;
     /**
-     * The user's most profitable list on the marketplace, if any.
-     */
-    mostProfitableList?: OpendexApi.MostProfitableList | undefined;
-    /**
-     * S3 key of the user's profile picture.
+     * Identifier of the user's profile photo. Fetch the image from `/v2/avatar/{photoId}`.
      */
     photoId?: string | undefined;
     /**
-     * Global rank by total revenue among all users.
+     * Cumulative realized profit in USD, one point per day for the last 30 days.
+     */
+    profitChart: OpendexApi.ProfitChartPoint[];
+    /**
+     * Rank within the user's organization, best realized PnL first. `0` means the user has no closed trades and is unranked.
      */
     rank: number;
     /**
-     * Total profit and loss in USD.
+     * Total profit or loss for the profile, in USD. Negative means a loss.
      */
     totalPnlUsd: number;
     /**
-     * Total profit and loss in USD.
-     *
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `totalPnlUsd`.
      */
     totalPnlUsdStr: string;
     /**
-     * Number of closed trades.
+     * Number of closed trades for the user's wallets in this organization.
      */
     totalTrades: number;
     /**
-     * Cumulative USD amount wagered across all trades.
+     * Total amount wagered across the user's closed trades, in USD.
      */
     totalWageredUsd: number;
     /**
-     * Cumulative USD amount wagered across all trades.
-     *
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `totalWageredUsd`.
      */
     totalWageredUsdStr: string;
     /**
-     * Display username, falls back to the user ID string if unset.
+     * Public username of the user, or `UNKNOWN` when none is set.
      */
     username: string;
     /**
-     * Win rate as a decimal (e.g. 0.65 = 65%).
+     * Share of the user's closed trades that were wins.
      */
-    winRate: number;
+    winRatePct: number;
     /**
-     * Number of winning trades.
+     * Number of the user's closed trades that made a profit.
      */
     wins: number;
 };

@@ -3,15 +3,39 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full watchlist page payload.
- *
- * Canonical Watchlist page aggregate. Each field reuses the public Watchlist
- * DTO returned by the corresponding `/v2/watchlist/*` route. Sub-call failures
- * are represented as `null`, matching the other page composites.
+ * Initial watchlist snapshot containing feed, source catalogs, rankings, and optional Telegram session, managed-chat, sender, and topic data for the requested caller views.
  */
 export type WatchlistPageResponse = {
-    feed?: (OpendexApi.WatchlistFeedResponse | null) | undefined;
-    ranking?: (OpendexApi.WatchlistRankingResponse | null) | undefined;
-    sources?: (OpendexApi.WatchlistSourcesResponse | null) | undefined;
+    /**
+     * Feeds for `all`, `callers`, `tg`, `lists`, and `wallets`. The last three are `null` without authentication; any family is `null` when it fails.
+     */
+    feed: OpendexApi.WatchlistFeedPageFamily;
+    /**
+     * Sections that failed to load, and whether retrying may help. A failed section is `null` while the rest still works.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * Rankings for `all`, `callers`, `tg`, `lists`, and `wallets`. The last three are `null` without authentication; any family is `null` when it fails.
+     */
+    ranking: OpendexApi.WatchlistRankingPageFamily;
+    /**
+     * Source catalogs for `all`, `callers`, `tg`, `lists`, and `wallets`. The last three are `null` without authentication; any catalog is `null` when it fails.
+     */
+    sources: OpendexApi.WatchlistSourcesPageFamily;
+    /**
+     * Every sender in the selected Telegram chat. `null` when no chat was requested or the list cannot be read.
+     */
+    tgChatSenders?: (OpendexApi.TgSendersResponse | null) | undefined;
+    /**
+     * Every forum topic in the selected Telegram chat. `null` when no chat was requested or the list cannot be read.
+     */
+    tgChatTopics?: (OpendexApi.TgTopicsResponse | null) | undefined;
+    /**
+     * Managed Telegram chats available to the authenticated caller. `null` means the chat inventory was not returned, including for unauthenticated requests or an unavailable Telegram service.
+     */
+    tgChats?: (OpendexApi.TgManagedChat[] | null) | undefined;
+    /**
+     * Whether the caller has a working Telegram session. `null` for unauthenticated callers or when the status cannot be read.
+     */
     tgLoginStatus?: (OpendexApi.TgLoginStatusResponse | null) | undefined;
 };

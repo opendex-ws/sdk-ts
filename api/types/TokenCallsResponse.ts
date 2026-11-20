@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A page of token-call records in `calls`, with opaque cursor metadata for navigating to adjacent pages.
+ */
 export type TokenCallsResponse = OpendexApi.CursorPagination & {
+    /**
+     * Calls in this page, newest first. A page holds up to 20.
+     */
     calls: OpendexApi.WatchlistCallItem[];
 };

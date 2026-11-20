@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Request payload containing the complete settings configuration for updating an existing active trade.
+ */
 export type UpdateSettingsRequest = {
+    /**
+     * Complete replacement settings for the trade. The buy trigger and any pending conditional buy are left alone.
+     */
     settings: OpendexApi.TradeSettings;
 };

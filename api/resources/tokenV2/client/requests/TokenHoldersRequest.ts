@@ -5,12 +5,21 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address"
  *     }
  */
 export type TokenHoldersRequest = {
+    /**
+     * Chain the token is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Token or pair address. A token address resolves to its best pair; a pair address stays pinned to that pair through migration.
+     */
     address: string;
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 50 holders.
+     */
     cursor?: string;
 };

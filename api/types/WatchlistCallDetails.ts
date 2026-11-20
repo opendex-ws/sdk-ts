@@ -2,112 +2,124 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies the token pair and reports its status, current and call-time market data, since-call all-time highs, performance multipliers, and call and price-observation timestamps.
+ */
 export type WatchlistCallDetails = OpendexApi.TokenStatusFlags &
     OpendexApi.TokenMarketValuation &
-    OpendexApi.TokenMarketAth & {
+    OpendexApi.WatchlistCallAth & {
         /**
-         * Age in seconds at serialization time.
-         */
-        athAtAgeSeconds: number;
-        athAtTimestamp: number;
-        /**
-         * ISO 8601 timestamp string.
-         */
-        athAtTimestampStr: string;
-        /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Address of the traded base token.
          */
         baseTokenAddress: string;
+        /**
+         * Chain containing the base token: `SOL` and `RH`.
+         */
         baseTokenChain: WatchlistCallDetails.BaseTokenChain;
+        /**
+         * Decimals the base token uses on chain.
+         */
         baseTokenDecimals: number;
+        /**
+         * Human-readable name of the base token.
+         */
         baseTokenName: string;
+        /**
+         * Ticker symbol of the base token.
+         */
         baseTokenSymbol: string;
         /**
-         * Age in seconds at serialization time.
+         * How long ago the call was made.
          */
         calledAtAgeSeconds: number;
+        /**
+         * Time of the watchlist call as Unix epoch milliseconds.
+         */
         calledAtTimestamp: number;
         /**
-         * ISO 8601 timestamp string.
+         * ISO 8601 representation of the watchlist call time.
          */
         calledAtTimestampStr: string;
-        chain: WatchlistCallDetails.Chain;
-        currentMultiplier: number;
         /**
-         * Native/quote-token value.
+         * Chain where the trading pair is located: `SOL` and `RH`.
+         */
+        chain: WatchlistCallDetails.Chain;
+        /**
+         * Market cap now, divided by market cap when the call was made. `2` means it doubled.
+         */
+        currentMultiplier: number;
+        devAddress: OpendexApi.Address | null;
+        /**
+         * Market capitalization when the call was made.
          */
         marketCapAtCallNative: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal string for `marketCapAtCallNative`.
          */
         marketCapAtCallNativeStr: string;
         /**
-         * USD value.
+         * Market capitalization when the call was made, in USD.
          */
         marketCapAtCallUsd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal string for `marketCapAtCallUsd`.
          */
         marketCapAtCallUsdStr: string;
         /**
-         * Native/quote-token value.
-         */
-        marketCapInitialNative: number;
-        /**
-         * Exact string representation of the native/quote-token value.
-         */
-        marketCapInitialNativeStr: string;
-        /**
-         * USD value.
-         */
-        marketCapInitialUsd: number;
-        /**
-         * Exact string representation of the USD value.
-         */
-        marketCapInitialUsdStr: string;
-        /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Address of the trading pair.
          */
         pairAddress: string;
         /**
-         * Age in seconds at serialization time.
+         * How long ago the price was observed.
          */
         priceObservedAtAgeSeconds: number;
+        /**
+         * When the observed price was recorded.
+         */
         priceObservedAtTimestamp: number;
         /**
-         * ISO 8601 timestamp string.
+         * ISO 8601 representation of the time at which the observed price was recorded.
          */
         priceObservedAtTimestampStr: string;
         /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Address of the token the base token is priced in.
          */
         quoteTokenAddress: string;
+        /**
+         * Chain containing the quote token: `SOL` and `RH`.
+         */
         quoteTokenChain: WatchlistCallDetails.QuoteTokenChain;
+        /**
+         * Decimals the quote token uses on chain.
+         */
         quoteTokenDecimals: number;
+        /**
+         * Human-readable name of the quote token used by the trading pair.
+         */
         quoteTokenName: string;
+        /**
+         * Ticker symbol of the quote token used by the trading pair.
+         */
         quoteTokenSymbol: string;
     };
 
 export namespace WatchlistCallDetails {
+    /** Chain containing the base token: `SOL` and `RH`. */
     export const BaseTokenChain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type BaseTokenChain = (typeof BaseTokenChain)[keyof typeof BaseTokenChain];
+    /** Chain where the trading pair is located: `SOL` and `RH`. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    /** Chain containing the quote token: `SOL` and `RH`. */
     export const QuoteTokenChain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type QuoteTokenChain = (typeof QuoteTokenChain)[keyof typeof QuoteTokenChain];
 }

@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_SWAPS` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_SWAPS` event data.
  */
 export type WsTokenSwapsEventMessage = {
-    data: OpendexApi.TokenTrade;
+    data: OpendexApi.TokenSwap[];
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_SWAPS`.
      */
     event: WsTokenSwapsEventMessage.Event;
     meta: OpendexApi.TokenTopicMeta;
@@ -19,9 +19,9 @@ export type WsTokenSwapsEventMessage = {
 };
 
 export namespace WsTokenSwapsEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_SWAPS`. */
     export const Event = {
-        Swaps: "swaps",
+        TokenSwaps: "TOKEN_SWAPS",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

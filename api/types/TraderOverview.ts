@@ -2,12 +2,26 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Overview of a trader for a selected time range, including wallet and chain identity, recent swap timing, optional wallet balance, period statistics, and a PnL sparkline.
+ */
 export type TraderOverview = OpendexApi.TraderSnapshotBase & {
+    /**
+     * Daily cumulative PnL in USD over the last 90 UTC days, whatever `timeRange` is set to.
+     */
+    pnlSparkline: OpendexApi.TraderPnlSparkline;
+    /**
+     * PnL, volume, fees, trade counts, and win rate over the selected `timeRange`.
+     */
     stats: OpendexApi.TraderPnlStats;
+    /**
+     * Window the `stats` cover. `pnlSparkline` always covers the last 90 days regardless.
+     */
     timeRange: TraderOverview.TimeRange;
 };
 
 export namespace TraderOverview {
+    /** Window the `stats` cover. `pnlSparkline` always covers the last 90 days regardless. */
     export const TimeRange = {
         OneDay: "ONE_DAY",
         SevenDay: "SEVEN_DAY",

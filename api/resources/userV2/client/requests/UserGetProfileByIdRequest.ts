@@ -8,7 +8,7 @@
  */
 export type UserGetProfileByIdRequest = {
     /**
-     * User ID or username
+     * UUID or username of the profile to retrieve. An anonymous profile is returned only to its owner.
      */
     idOrUsername: string;
 };

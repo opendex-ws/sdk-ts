@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Asynchronous authenticated WebSocket notification for a `SELL_CREATED` trade lifecycle update. Use `data` for the current trade and sell details, and `meta` to reconcile affected trade IDs.
  */
 export type WsBroadcastTradeSellCreatedUserTradeUpdateEvent = {
-    data: OpendexApi.VisibleUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload containing the current trade state and the details of the sell operation that created or refreshed it.
+     */
+    data: WsBroadcastTradeSellCreatedUserTradeUpdateEvent.Data;
+    /**
+     * Event type. Always `USER_TRADE_UPDATE`.
      */
     event: WsBroadcastTradeSellCreatedUserTradeUpdateEvent.Event;
+    /**
+     * Metadata identifying the `SELL_CREATED` lifecycle update, affected and removed trade IDs, and the frame's emission timestamp.
+     */
     meta: WsBroadcastTradeSellCreatedUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated per-user topic on which this frame is emitted, formatted as `user:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSellCreatedUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload containing the current trade state and the details of the sell operation that created or refreshed it.
+     */
+    export type Data = {
+        /**
+         * Details of the sell operation, including the `SELL` action, the sell request, and the swap IDs associated with the operation.
+         */
+        detail: OpendexApi.SellCreatedDetail;
+        /**
+         * Current state of the trade affected by this sell operation, represented as either an active or completed trade.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Event type. Always `USER_TRADE_UPDATE`. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata identifying the `SELL_CREATED` lifecycle update, affected and removed trade IDs, and the frame's emission timestamp.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * IDs of trades whose visible records were refreshed in this frame. Use them to identify entries that should be updated; the array may be empty when no trade record was refreshed.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Server emission time for the frame. `timestamp` is Unix epoch milliseconds, `timestampStr` is ISO 8601 text, and `ageSeconds` is the elapsed age of that timestamp.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * IDs of trades removed from the visible trade-list scope by this update. Remove these entries from the corresponding client-side list; the array is empty when no trade is removed.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Identifies the trading lifecycle represented by this frame. Its value is always `SELL_CREATED`, indicating that a sell trade was created.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Identifies the trading lifecycle represented by this frame. Its value is always `SELL_CREATED`, indicating that a sell trade was created. */
+        export const TradeUpdate = {
             SellCreated: "SELL_CREATED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

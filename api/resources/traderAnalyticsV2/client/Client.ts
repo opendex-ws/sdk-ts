@@ -6,7 +6,7 @@ import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as OpendexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace TraderAnalyticsV2Client {
     export type Options = BaseClientOptions;
@@ -15,18 +15,7 @@ export declare namespace TraderAnalyticsV2Client {
 }
 
 /**
- * Trader analytics — view any wallet's trading performance, token positions, and swap history. No authentication required.
- *
- * ## Endpoints
- * - **Ranking** (`GET /v2/traders/ranking`): Top traders ranked by PNL over a selected time range.
- * - **Overview** (`GET /v2/traders/{chain}/{walletAddress}`): Wallet summary, total PNL, win rate, total trades, and balance.
- * - **Swaps** (`GET /v2/traders/{chain}/{walletAddress}/swaps`): Paginated list of all swap transactions.
- * - **Tokens** (`GET /v2/traders/{chain}/{walletAddress}/tokens`): All tokens the wallet has traded, with per-token PNL summary.
- * - **Token PNL** (`GET /v2/traders/{chain}/{walletAddress}/tokens/{tokenAddress}/pnl`): Detailed PNL breakdown for a specific token.
- * - **Token swaps** (`GET /v2/traders/{chain}/{walletAddress}/tokens/{tokenAddress}/swaps`): Swap history filtered to a specific token.
- *
- * ## Time Ranges
- * Ranking and overview support time range filtering: `1d`, `7d`, `30d`, `all`.
+ * Public wallet analytics for rankings, overview, token positions, PNL, and swap history. Time-range parameters use the enum values documented on each operation, including `ONE_DAY`, `SEVEN_DAY`, `THIRTY_DAY`, and `NINETY_DAY` where supported. Paginated operations use opaque cursors that must be reused unchanged with the same filters.
  */
 export class TraderAnalyticsV2Client {
     protected readonly _options: NormalizedClientOptions<TraderAnalyticsV2Client.Options>;
@@ -36,12 +25,26 @@ export class TraderAnalyticsV2Client {
     }
 
     /**
+     * Public leaderboard of traders for a chain and time range, ordered by the selected period’s PnL in USD, highest first (wallet address breaks ties). Optional filters narrow it by PnL, win rate, trade counts, how recently the trader last swapped, and labeled-wallet platforms (`FOMO`, `PUMPFUN`, `KOL`).
+     *
+     * ### Live updates
+     *
+     * The public trader ranking is available as a live WebSocket stream on topic `traders:ranking`; authentication is not required. Subscribe with the required `chain` and `timeRange` values and any supported cursor, PnL, win-rate, buy-count, sell-count, latest-swap-age, or `sources` filters. Omitted or `null` filters are not applied to the live window. The server sends `TRADER_RANKING` frames containing ranking data and live-window metadata. The subscription remains active until you unsubscribe or close the WebSocket; use the subscription acknowledgement's `subId` to unsubscribe.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trader_ranking` (`traders:ranking`)
+     *
+     * Related messages:
+     * - `TRADER_RANKING`
+     *
      * @param {OpendexApi.TradersRankingRequest} request
      * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.traderAnalyticsV2.tradersRanking({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         timeRange: "ONE_DAY"
      *     })
      */
@@ -67,6 +70,7 @@ export class TraderAnalyticsV2Client {
                     sellCountMax,
                     latestSwapAgeMinutesMin,
                     latestSwapAgeMinutesMax,
+                    sources,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     chain,
@@ -82,12 +86,11 @@ export class TraderAnalyticsV2Client {
                     sellCountMax,
                     latestSwapAgeMinutesMin,
                     latestSwapAgeMinutesMax,
+                    sources,
                 };
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -146,12 +149,115 @@ export class TraderAnalyticsV2Client {
     }
 
     /**
-     * @param {OpendexApi.TradersOverviewRequest} request
+     * Finds traders whose wallet address starts with the query, or whose label contains it. Returns the same ranking rows as the leaderboard, so the stats reflect the requested `timeRange`.
+     *
+     * @param {OpendexApi.TradersSearchRequest} request
      * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
+     *     await client.traderAnalyticsV2.tradersSearch({
+     *         timeRange: "ONE_DAY",
+     *         q: "q"
+     *     })
+     */
+    public async tradersSearch(
+        request: OpendexApi.TradersSearchRequest,
+        requestOptions?: TraderAnalyticsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.TraderRankItem, OpendexApi.TraderRankingResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.TradersSearchRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.TraderRankingResponse>> => {
+                const { chain, timeRange, q, cursor } = request;
+                const _queryParams: Record<string, unknown> = {
+                    chain: chain != null ? chain : undefined,
+                    timeRange,
+                    q,
+                    cursor,
+                };
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        "v2/traders/search",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.TraderRankingResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/traders/search");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.TraderRankItem, OpendexApi.TraderRankingResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.items ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * Returns public trading analytics for the specified wallet and chain for the selected `timeRange`. No authentication is required; a not-found error is returned when no trading data exists for the requested period. The required `timeRange` query parameter selects the analytics period.
+     *
+     * ### Live updates
+     *
+     * Subscribe to `traders:{chain}:{wallet}:overview` with the chain, wallet, and required `timeRange` parameters to receive `TRADER_OVERVIEW` frames on `traders:{chain}:{wallet}:overview`. Each frame contains the updated overview in `data`. Updates continue until unsubscribed or the WebSocket connection closes; unsubscribe using the subscription acknowledgement's `subId`.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trader_overview` (`traders:{chain}:{wallet}:overview`)
+     *
+     * Related messages:
+     * - `TRADER_OVERVIEW`
+     *
+     * @param {OpendexApi.TradersOverviewRequest} request
+     * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
      *     await client.traderAnalyticsV2.tradersOverview({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         walletAddress: "So11111111111111111111111111111111111111112",
      *         timeRange: "ONE_DAY"
      *     })
@@ -173,9 +279,7 @@ export class TraderAnalyticsV2Client {
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -202,11 +306,16 @@ export class TraderAnalyticsV2Client {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
         return handleNonStatusCodeError(
@@ -218,12 +327,134 @@ export class TraderAnalyticsV2Client {
     }
 
     /**
+     * Traces where a wallet's funds came from, listing each funding transfer with what is known about the sender. Solana only. History reaches back as far as `summary.coverageStart`.
+     *
+     * @param {OpendexApi.TraderWalletFundingRequest} request
+     * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.traderAnalyticsV2.traderWalletFunding({
+     *         chain: "SOL",
+     *         walletAddress: "walletAddress"
+     *     })
+     */
+    public async traderWalletFunding(
+        request: OpendexApi.TraderWalletFundingRequest,
+        requestOptions?: TraderAnalyticsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.FundingEvent, OpendexApi.WalletFundingResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.TraderWalletFundingRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.WalletFundingResponse>> => {
+                const { chain, walletAddress, cursor, limit } = request;
+                const _queryParams: Record<string, unknown> = {
+                    cursor,
+                    limit,
+                };
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/traders/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(walletAddress)}/funding`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.WalletFundingResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new OpendexApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/traders/{chain}/{walletAddress}/funding",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.FundingEvent, OpendexApi.WalletFundingResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.items ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * Returns the selected wallet’s swap history on `SOL` and `RH`, ordered newest first in pages of up to 20 records.
+     *
+     * ### Live updates
+     *
+     * Live swap-history updates are published on the v2 WebSocket topic `traders:{chain}:{wallet}:swaps`. Subscribe with the request’s `chain` and `walletAddress` values and optionally provide an `endCursor` as the subscription’s `from` value. Frames use event `TRADER_SWAPS` and contain a `TraderTokenSwapsResponse` in `data`; the subscription remains active until unsubscribed or the connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trader_swaps` (`traders:{chain}:{wallet}:swaps`)
+     *
+     * Related messages:
+     * - `TRADER_SWAPS`
+     *
      * @param {OpendexApi.TradersSwapsRequest} request
      * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.InternalServerError}
+     *
      * @example
      *     await client.traderAnalyticsV2.tradersSwaps({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         walletAddress: "So11111111111111111111111111111111111111112"
      *     })
      */
@@ -241,9 +472,7 @@ export class TraderAnalyticsV2Client {
                 };
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -272,11 +501,19 @@ export class TraderAnalyticsV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 500:
+                            throw new OpendexApi.InternalServerError(
+                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -307,12 +544,28 @@ export class TraderAnalyticsV2Client {
     }
 
     /**
+     * Returns up to 20 per-token PnL summaries for the wallet and required reporting window. Optionally filter results by `ACTIVE` or `PAUSED` status, and use the returned `nextCursor` as `cursor` to retrieve the next page.
+     *
+     * ### Live updates
+     *
+     * Subscribe to `traders:{chain}:{wallet}:tokens` with required `timeRange` and optional `endCursor` and `status`. The stream sends `TRADER_TOKEN_PNL` frames containing a complete token-PnL response in `data` until you unsubscribe or the WebSocket connection closes; use the subscription acknowledgment’s `subId` to unsubscribe.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trader_token_pnl` (`traders:{chain}:{wallet}:tokens`)
+     *
+     * Related messages:
+     * - `TRADER_TOKEN_PNL`
+     *
      * @param {OpendexApi.TradersTokensRequest} request
      * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.BadRequestError}
+     *
      * @example
      *     await client.traderAnalyticsV2.tradersTokens({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         walletAddress: "So11111111111111111111111111111111111111112",
      *         timeRange: "ONE_HOUR"
      *     })
@@ -333,9 +586,7 @@ export class TraderAnalyticsV2Client {
                 };
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -364,11 +615,19 @@ export class TraderAnalyticsV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new OpendexApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -399,12 +658,28 @@ export class TraderAnalyticsV2Client {
     }
 
     /**
+     * Returns the specified trader’s profit and loss for the specified token over the required period (`ONE_HOUR`, `ONE_DAY`, or `NINETY_DAY`). No authentication is required.
+     *
+     * ### Live updates
+     *
+     * Subscribe to `traders:{chain}:{wallet}:tokens:{token}:pnl` with the required `timeRange` (`ONE_HOUR`, `ONE_DAY`, or `NINETY_DAY`) to receive `TRADER_TOKEN_PNL_DETAIL` events containing the trader-token PnL response. The stream continues until you unsubscribe or the WebSocket connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trader_token_pnl_detail` (`traders:{chain}:{wallet}:tokens:{token}:pnl`)
+     *
+     * Related messages:
+     * - `TRADER_TOKEN_PNL_DETAIL`
+     *
      * @param {OpendexApi.TradersTokenPnlRequest} request
      * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.NotFoundError}
+     *
      * @example
      *     await client.traderAnalyticsV2.tradersTokenPnl({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         walletAddress: "So11111111111111111111111111111111111111112",
      *         tokenAddress: "So11111111111111111111111111111111111111112",
      *         timeRange: "ONE_HOUR"
@@ -427,9 +702,7 @@ export class TraderAnalyticsV2Client {
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -459,11 +732,16 @@ export class TraderAnalyticsV2Client {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
         return handleNonStatusCodeError(
@@ -475,12 +753,26 @@ export class TraderAnalyticsV2Client {
     }
 
     /**
+     * Lists up to 20 newest-first swaps for the specified wallet, token, and chain. This public analytics endpoint requires no authentication; omit `cursor` for the initial page and pass a returned `nextCursor` or `prevCursor` unchanged to navigate.
+     *
+     * ### Live updates
+     *
+     * A related WebSocket subscription to `traders:{chain}:{wallet}:tokens:{token}:swaps` streams `TRADER_TOKEN_SWAPS` data frames containing swap responses for the specified chain, wallet, and token until unsubscribed or the connection closes. An optional cursor may select the initial window.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trader_token_swaps` (`traders:{chain}:{wallet}:tokens:{token}:swaps`)
+     *
+     * Related messages:
+     * - `TRADER_TOKEN_SWAPS`
+     *
      * @param {OpendexApi.TradersTokenSwapsRequest} request
      * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.traderAnalyticsV2.tradersTokenSwaps({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         walletAddress: "So11111111111111111111111111111111111111112",
      *         tokenAddress: "So11111111111111111111111111111111111111112"
      *     })
@@ -499,9 +791,7 @@ export class TraderAnalyticsV2Client {
                 };
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -552,6 +842,129 @@ export class TraderAnalyticsV2Client {
                 response?.nextCursor != null &&
                 !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
             getItems: (response) => response?.swaps ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * Lists transfers into and out of a wallet, each classified by what the surrounding transaction was doing. Solana only. History reaches back `retentionDays`.
+     *
+     * @param {OpendexApi.TraderWalletTransfersRequest} request
+     * @param {TraderAnalyticsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.traderAnalyticsV2.traderWalletTransfers({
+     *         chain: "SOL",
+     *         walletAddress: "walletAddress"
+     *     })
+     */
+    public async traderWalletTransfers(
+        request: OpendexApi.TraderWalletTransfersRequest,
+        requestOptions?: TraderAnalyticsV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.WalletTransferEvent, OpendexApi.WalletTransferHistoryResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.TraderWalletTransfersRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.WalletTransferHistoryResponse>> => {
+                const {
+                    chain,
+                    walletAddress,
+                    cursor,
+                    limit,
+                    direction,
+                    class: class_,
+                    asset,
+                    mint,
+                    from: from_,
+                    to,
+                } = request;
+                const _queryParams: Record<string, unknown> = {
+                    cursor,
+                    limit,
+                    direction,
+                    class: class_,
+                    asset,
+                    mint,
+                    from: from_,
+                    to,
+                };
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/traders/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(walletAddress)}/transfers`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.WalletTransferHistoryResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new OpendexApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v2/traders/{chain}/{walletAddress}/transfers",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.WalletTransferEvent, OpendexApi.WalletTransferHistoryResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.items ?? [],
             loadPage: (response) => {
                 return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
             },

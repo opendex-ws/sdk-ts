@@ -2,22 +2,33 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies a trading pair by its chain, pair address, base token, and quote token.
+ */
 export type TokenPairIdentity = {
+    /**
+     * Token used as the base currency for the pair, including its address, chain, decimals, name, and symbol.
+     */
     baseToken: OpendexApi.TokenIdentity;
+    /**
+     * Chain on which the trading pair exists. Allowed values are SOL and RH. Must match the pair and token addresses.
+     */
     chain: TokenPairIdentity.Chain;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the trading pair on its chain. For Solana, this is a base58 address of up to 44 characters; for EVM chains, it is a 42-character, 0x-prefixed hexadecimal address.
      */
     pairAddress: string;
+    /**
+     * Token used to quote prices for the pair. Includes its address, chain, decimals, name, and symbol.
+     */
     quoteToken: OpendexApi.TokenIdentity;
 };
 
 export namespace TokenPairIdentity {
+    /** Chain on which the trading pair exists. Allowed values are SOL and RH. Must match the pair and token addresses. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

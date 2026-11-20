@@ -2,15 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * All-time-high market data for the requested token or pair over the selected window, including the all-time-high timestamp and window start. The optional `since` query parameter is a Unix epoch timestamp in seconds; when omitted, the window starts at the resolved token or pair creation time.
+ */
 export type TokenAthResponse = OpendexApi.TokenMarketAth & {
+    /**
+     * Unix epoch milliseconds for when the all-time-high value in the window occurred. If no distinct ATH exists, this equals `sinceTimestamp`.
+     */
     athTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 representation of `athTimestamp`, identifying when the all-time-high value in the window occurred.
      */
     athTimestampStr: string;
+    /**
+     * Start of the window the all-time high is measured over. Set by the `since` query parameter, or the token's creation time when `since` is omitted.
+     */
     sinceTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 representation of `sinceTimestamp`, identifying the start of the ATH window.
      */
     sinceTimestampStr: string;
 };

@@ -5,15 +5,22 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address",
  *         wallet: "So11111111111111111111111111111111111111112"
  *     }
  */
 export type TokenTopTraderDetailRequest = {
+    /**
+     * Chain the token is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Token or pair address. A token address resolves to its best pair; a pair address stays pinned to that pair through migration.
+     */
     address: string;
+    /**
+     * Address of the trader wallet to report on.
+     */
     wallet: OpendexApi.Address;
-    range?: string;
-    cursor?: string;
 };

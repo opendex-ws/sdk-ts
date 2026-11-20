@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Telegram chat filter configuration with its stable filter identifier.
+ */
 export type TgChatFilter = OpendexApi.TgChatFilterConfig & {
+    /**
+     * Stable identifier of the Telegram chat filter, returned when the filter is read or updated.
+     */
     filterId: string;
 };

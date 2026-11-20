@@ -2,18 +2,31 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Result of replacing an active trade’s TradeSettings fields while preserving its position-level buy trigger and pending conditional buys. It includes the refreshed active trade and an execution record with the submitted settings.
+ */
 export type UpdateSettingsTradeResponse = {
     execution: UpdateSettingsTradeResponse.Execution;
+    /**
+     * The trade after the settings were replaced.
+     */
     trade: OpendexApi.ActiveTrade;
 };
 
 export namespace UpdateSettingsTradeResponse {
     export type Execution = {
+        /**
+         * Identifies this record as a trade-settings replacement. Its value is always UPDATE_SETTINGS.
+         */
         action: Execution.Action;
+        /**
+         * Details the settings replacement and includes the submitted settings request. `appliedSettings` is omitted in this response.
+         */
         detail: OpendexApi.UpdateSettingsDetail;
     };
 
     export namespace Execution {
+        /** Identifies this record as a trade-settings replacement. Its value is always UPDATE_SETTINGS. */
         export const Action = {
             UpdateSettings: "UPDATE_SETTINGS",
         } as const;

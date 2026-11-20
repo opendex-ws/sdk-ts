@@ -2,40 +2,159 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Live market snapshot for a token pair, emitted with TOKEN_PRICE events. It includes pair identity, creation timing, platform and status information, the current quote, and trading statistics.
+ */
 export type TokenMarketLiveSnapshot = OpendexApi.PlatformInfo &
     OpendexApi.TokenStatusFlags & {
+        /**
+         * Independent catalog evidence for display, quote, simulation, and execution support. Each action still requires supported encoding, caller, data, limits, and successful full-route checks. UNKNOWN review alone does not prevent a supported action.
+         */
+        capability?: (TokenMarketLiveSnapshot.Capability | null) | undefined;
+        /**
+         * Chain on which the token and its trading pair exist: SOL or RH.
+         */
         chain: TokenMarketLiveSnapshot.Chain;
         /**
-         * Age in seconds at serialization time.
+         * Version of the canonical metadata projection for this pool. Apply newer correction snapshots and replace explicit `null` fields to clear retracted facts.
+         */
+        correctionVersion?: (number | null) | undefined;
+        /**
+         * Nonnegative age of the token pair in whole seconds when the response is produced. Fractional seconds are truncated; negative ages are returned as 0.
          */
         createdAtAgeSeconds: number;
+        /**
+         * Creation time of the token pair as a Unix epoch milliseconds.
+         */
         createdAtTimestamp: number;
         /**
-         * ISO 8601 timestamp string.
+         * Creation time of the token pair as an ISO 8601 timestamp string, including its UTC offset. It represents the same time as `createdAtTimestamp`.
          */
         createdAtTimestampStr: string;
         /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Physical protocol of the selected pool. This is independent of its current display venue and the token launch origin. A brand label does not select an execution codec or grant execution support.
+         */
+        executionProtocol?: (TokenMarketLiveSnapshot.ExecutionProtocol | null) | undefined;
+        /**
+         * Verified launch origin of the selected token. It can remain present when the token trades in a pool at another venue. Null means no canonical origin is available and clears a previous origin.
+         */
+        launchOrigin?: (TokenMarketLiveSnapshot.LaunchOrigin | null) | undefined;
+        /**
+         * Address of the token's trading pair.
          */
         pairAddress: string;
+        /**
+         * Review of the selected pool and its components, separate from the token audit and execution capability. Missing observation or review remains UNKNOWN. A review of one pool does not apply to another pool for the same token.
+         */
+        poolAssessment?: (TokenMarketLiveSnapshot.PoolAssessment | null) | undefined;
+        /**
+         * Current valuation and liquidity data for the selected token pair, including price, market capitalization, fully diluted value, supply, pooled amounts, initial values, and percentage changes where available.
+         */
         quote: OpendexApi.TokenMarketQuote;
+        /**
+         * Symbol of the pair's quote token. If the quote token has no symbol, the chain's peg-token symbol is used.
+         */
         quoteTokenSymbol: string;
+        /**
+         * Trading statistics for the pair, including aggregate 24-hour volume, buy, sell, and transaction totals, plus statistics for the 5m, 1h, 6h, and 24h periods. Each period includes price change, total, buy, sell, and net volume; buy and sell percentages; transactions, buys, sells, traders, and fees.
+         */
         stats: OpendexApi.TokenMarketStats;
         /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Address of the token this snapshot describes.
          */
         tokenAddress: string;
+        /**
+         * Number of decimal places used for the token's on-chain amount representation. Use this value to interpret raw token amounts.
+         */
         tokenDecimals: number;
+        /**
+         * Human-readable name of the token represented by `tokenAddress`.
+         */
         tokenName: string;
+        /**
+         * Ticker symbol of the quoted token, which is the pair’s base token. Used for display and token identification.
+         */
         tokenSymbol: string;
     };
 
 export namespace TokenMarketLiveSnapshot {
+    /**
+     * Catalog evidence only. Each action still needs exact route validation.
+     */
+    export type Capability = {
+        disabled: boolean;
+        displayable: boolean;
+        executable: boolean;
+        observed: boolean;
+        quotable: boolean;
+        reason: string;
+        simulatable: boolean;
+    };
+    /** Chain on which the token and its trading pair exist: SOL or RH. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    export const ExecutionProtocol = {
+        UniswapV2: "UNISWAP_V2",
+        UniswapV3: "UNISWAP_V3",
+        Raydium: "RAYDIUM",
+        RaydiumCp: "RAYDIUM_CP",
+        Pumpfun: "PUMPFUN",
+        Moonshot: "MOONSHOT",
+        MeteoraDyn: "METEORA_DYN",
+        MeteoraDlmm: "METEORA_DLMM",
+        RaydiumClmm: "RAYDIUM_CLMM",
+        Pumpswap: "PUMPSWAP",
+        RaydiumLaunch: "RAYDIUM_LAUNCH",
+        MeteoraBondingCurve: "METEORA_BONDING_CURVE",
+        MeteoraDynV2: "METEORA_DYN_V2",
+        Heaven: "HEAVEN",
+        Whirlpool: "WHIRLPOOL",
+        UniswapV4: "UNISWAP_V4",
+        Flap: "FLAP",
+        Pons: "PONS",
+        Manifest: "MANIFEST",
+        Byreal: "BYREAL",
+        MeteoraDlmmPro: "METEORA_DLMM_PRO",
+        Bisonfi: "BISONFI",
+        TesseraV: "TESSERA_V",
+        GoonfiV2: "GOONFI_V2",
+        Scorch: "SCORCH",
+        Humidifi: "HUMIDIFI",
+        Alphaq: "ALPHAQ",
+        SolfiV2: "SOLFI_V2",
+        Aquifer: "AQUIFER",
+        Zerofi: "ZEROFI",
+        Slipstream: "SLIPSTREAM",
+        MetricV1: "METRIC_V1",
+        Unknown: "UNKNOWN",
+    } as const;
+    export type ExecutionProtocol = (typeof ExecutionProtocol)[keyof typeof ExecutionProtocol];
+    export type LaunchOrigin = {
+        chainId: number;
+        launchMode: OpendexApi.LaunchMode;
+        platformType: OpendexApi.VenueLabel;
+        ruleVersion: number;
+        sourceAddress: OpendexApi.Address;
+        stamp: OpendexApi.EvidenceStamp;
+        tokenAddress: OpendexApi.Address;
+    };
+    /**
+     * Public assessment, including the absence of a pool observation. A missing
+     * review has no evidence stamp and cannot borrow a token's launch evidence.
+     */
+    export type PoolAssessment = {
+        component?: (OpendexApi.ComponentIdentity | null) | undefined;
+        hookPresence: OpendexApi.PoolHookPresence;
+        identityVerified: boolean;
+        pool: OpendexApi.PoolIdentity;
+        reason?: (OpendexApi.PoolReviewReason | null) | undefined;
+        reviewSource?: (string | null) | undefined;
+        reviewState: OpendexApi.PoolReviewState;
+        reviewVersion?: (number | null) | undefined;
+        reviewedIdentity?: (OpendexApi.ComponentIdentity | null) | undefined;
+        stamp?: (OpendexApi.EvidenceStamp | null) | undefined;
+    };
 }

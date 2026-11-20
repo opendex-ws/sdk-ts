@@ -2,14 +2,30 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type PendingTradeSwapRow = OpendexApi.TradeSwapBase & {
+/**
+ * A trade swap that is still in its pending lifecycle, including its identifiers, creation time, and current status.
+ */
+export type PendingTradeSwapRow = OpendexApi.PendingTradeSwapBase & {
+    /**
+     * When the swap was created.
+     */
     createdAt: OpendexApi.ReadableTimestamp;
+    /**
+     * `PENDING` while the swap waits to be sent; `SUBMITTED` once it is in flight.
+     */
     status: PendingTradeSwapRow.Status;
+    /**
+     * When the swap was sent. Present only for `SUBMITTED` swaps.
+     */
     submittedAt?: OpendexApi.ReadableTimestamp | undefined;
+    /**
+     * On-chain transaction hash, once a `SUBMITTED` swap has one.
+     */
     txHash?: (string | null) | undefined;
 };
 
 export namespace PendingTradeSwapRow {
+    /** `PENDING` while the swap waits to be sent; `SUBMITTED` once it is in flight. */
     export const Status = {
         Pending: "PENDING",
         Submitted: "SUBMITTED",

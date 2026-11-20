@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_BALANCE` events on the v2 WebSocket.
+ * WebSocket message carrying `USER_BALANCE` event data.
  */
 export type WsUserBalanceEventMessage = {
     data: OpendexApi.WsUserBalance;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `USER_BALANCE`.
      */
     event: WsUserBalanceEventMessage.Event;
     /**
@@ -18,9 +18,9 @@ export type WsUserBalanceEventMessage = {
 };
 
 export namespace WsUserBalanceEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `USER_BALANCE`. */
     export const Event = {
-        Balance: "balance",
+        UserBalance: "USER_BALANCE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

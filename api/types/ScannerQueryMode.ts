@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Text-based scanner search criteria with a required query and optional chain and metric-window filters.
+ */
 export type ScannerQueryMode = {
+    /**
+     * Optional chain restriction for text search. Accepted values are `SOL` and `RH`; `null` or omission searches across all supported chains.
+     */
     chain?: (OpendexApi.Chain | null) | undefined;
+    /**
+     * Text used to search for a token name, symbol, token address, or pair address.
+     */
     query: string;
+    /**
+     * Optional metric window for query results. Accepted values are `5M`, `1H`, `6H`, and `24H`; `null` or omission uses the `24H` window.
+     */
     timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
 };

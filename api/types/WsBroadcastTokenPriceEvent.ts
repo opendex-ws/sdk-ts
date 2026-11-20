@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_PRICE` events on the v2 WebSocket.
+ * WebSocket broadcast frame for live token market-price updates. It identifies the event and token stream and carries the current market snapshot in `data`.
  */
 export type WsBroadcastTokenPriceEvent = {
+    /**
+     * Latest live market snapshot for the token, including its current price quote and market statistics.
+     */
     data: OpendexApi.TokenMarketLiveSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies this frame as a token price update; always `TOKEN_PRICE`.
      */
     event: WsBroadcastTokenPriceEvent.Event;
+    /**
+     * Identifies the token stream to which this price update applies, including its chain and token address.
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token price topic emitted as `token:{chain}:{address}:price`.
+     * Identifies the token price stream as `token:{chain}:{address}:price`, where `{chain}` is the chain name and `{address}` is the canonical token address. Pair-address subscription aliases resolve to the corresponding canonical token topic.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenPriceEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies this frame as a token price update; always `TOKEN_PRICE`. */
     export const Event = {
-        Price: "price",
+        TokenPrice: "TOKEN_PRICE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

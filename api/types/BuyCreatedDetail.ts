@@ -2,24 +2,61 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details emitted for a `BUY_CREATED` update, identifying the BUY action, associated buy intent, created swap IDs, and any settings reported with the update.
+ */
 export type BuyCreatedDetail = {
+    /**
+     * The action this result reports. Always `BUY`.
+     */
     action: BuyCreatedDetail.Action;
+    /**
+     * Settings applied to the buy. `BUY_CREATED` never sends it, so its absence says nothing about the defaults used.
+     */
     appliedSettings?: BuyCreatedDetail.AppliedSettings | undefined;
-    request: OpendexApi.BuyIntent;
+    /**
+     * The buy intent this result came from.
+     */
+    request: OpendexApi.PendingBuyIntent;
+    /**
+     * Swaps created for this buy. These are 64-bit integers, so keep their precision.
+     */
     swapIds: number[];
 };
 
 export namespace BuyCreatedDetail {
+    /** The action this result reports. Always `BUY`. */
     export const Action = {
         Buy: "BUY",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
+    /**
+     * Settings applied to the buy. `BUY_CREATED` never sends it, so its absence says nothing about the defaults used.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV transaction protection is enabled for the trade.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Gas setting for the buy: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a custom priority fee in native currency.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Slippage allowed on the buy: `AUTO`, or a percentage from 0 through 100.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Gas setting for later sells: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a custom priority fee in native currency.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Slippage allowed on later sells: `AUTO`, or a percentage from 0 through 100.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Take-profit and stop-loss rules configured for later sells, without live IDs or statuses. Empty when no rules are set.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

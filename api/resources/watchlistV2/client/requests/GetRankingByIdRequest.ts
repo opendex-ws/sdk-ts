@@ -11,13 +11,15 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type GetRankingByIdRequest = {
     /**
-     * Source family: callers, tg, lists, wallets
+     * Family the source belongs to. `callers` is public; `tg`, `lists`, and `wallets` need a token and must be owned by you.
      */
     source: string;
     /**
-     * Source id (caller id, TG filter UUID, list id, wallet id)
+     * Identifier of the source, which is a caller ID for `callers` and a UUID otherwise.
      */
     id: string;
+    /**
+     * Window the ranking statistics are measured over. Defaults to `30d`.
+     */
     timeframe?: OpendexApi.WatchlistRankingTimeframe;
-    cursor?: string;
 };

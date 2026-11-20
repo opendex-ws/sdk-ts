@@ -5,15 +5,30 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         walletAddress: "So11111111111111111111111111111111111111112",
  *         timeRange: "ONE_HOUR"
  *     }
  */
 export type TradersTokensRequest = {
+    /**
+     * Chain the wallet is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Address of the wallet.
+     */
     walletAddress: OpendexApi.Address;
+    /**
+     * Window the PnL is measured over, aligned to the hour and including the current partial hour.
+     */
     timeRange: OpendexApi.TokenTimeRange;
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 20 tokens.
+     */
     cursor?: string;
+    /**
+     * Only return positions with this status, where `ACTIVE` means at least 1% of the bought amount is left. Omit it to include both.
+     */
     status?: OpendexApi.TraderTokenPositionStatus;
 };

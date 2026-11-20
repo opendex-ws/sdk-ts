@@ -8,7 +8,7 @@
  */
 export type TgLoginStartRequest = {
     /**
-     * International phone number including country code (e.g. `+1234567890`).
+     * International Telegram phone number, including its country code (for example, `+1234567890`).
      */
     phoneNumber: string;
 };

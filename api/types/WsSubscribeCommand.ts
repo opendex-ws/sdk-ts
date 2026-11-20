@@ -3,18 +3,95 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Subscribe to a WebSocket topic, optionally with topic-specific params.
+ * Client-to-server WebSocket command that creates a subscription to a supported topic, with optional topic-specific parameters.
  */
-export type WsSubscribeCommand = {
-    params?: OpendexApi.Value | undefined;
-    requestId?: string | undefined;
-    topic: string;
-    type: WsSubscribeCommand.Type;
-};
-
-export namespace WsSubscribeCommand {
-    export const Type = {
-        Subscribe: "subscribe",
-    } as const;
-    export type Type = (typeof Type)[keyof typeof Type];
-}
+export type WsSubscribeCommand =
+    | OpendexApi.WsSubscribeUserPnlCommand
+    | OpendexApi.WsSubscribePageTerminalCommand
+    | OpendexApi.WsSubscribePageScannerCommand
+    | OpendexApi.WsSubscribePageSearchCommand
+    | OpendexApi.WsSubscribePageMemepoolCommand
+    | OpendexApi.WsSubscribePageWatchlistCommand
+    | OpendexApi.WsSubscribePageTradingCommand
+    | OpendexApi.WsSubscribePageBotsCommand
+    | OpendexApi.WsSubscribePageUserCommand
+    | OpendexApi.WsSubscribePageWalletCommand
+    | OpendexApi.WsSubscribeTradesActiveCommand
+    | OpendexApi.WsSubscribeTradesCompletedCommand
+    | OpendexApi.WsSubscribeTradePresetsCommand
+    | OpendexApi.WsSubscribeUserSettingsCommand
+    | OpendexApi.WsSubscribeUserWalletsCommand
+    | OpendexApi.WsSubscribeUserProfileCommand
+    | OpendexApi.WsSubscribeReferralCodeCommand
+    | OpendexApi.WsSubscribeReferralCommissionsSummaryCommand
+    | OpendexApi.WsSubscribeWatchlistTgLoginStatusCommand
+    | OpendexApi.WsSubscribeWatchlistTgChatsCommand
+    | OpendexApi.WsSubscribeWatchlistTgChatSendersCommand
+    | OpendexApi.WsSubscribeWatchlistTgChatTopicsCommand
+    | OpendexApi.WsSubscribeWatchlistSourcesAllCommand
+    | OpendexApi.WsSubscribeWatchlistSourcesCallersCommand
+    | OpendexApi.WsSubscribeWatchlistSourcesTgCommand
+    | OpendexApi.WsSubscribeWatchlistSourcesListsCommand
+    | OpendexApi.WsSubscribeWatchlistSourcesWalletsCommand
+    | OpendexApi.WsSubscribeWatchlistRankingAllCommand
+    | OpendexApi.WsSubscribeWatchlistRankingCallersCommand
+    | OpendexApi.WsSubscribeWatchlistRankingTgCommand
+    | OpendexApi.WsSubscribeWatchlistRankingListsCommand
+    | OpendexApi.WsSubscribeWatchlistRankingWalletsCommand
+    | OpendexApi.WsSubscribeWatchlistRankingIntegrationCommand
+    | OpendexApi.WsSubscribeUserFavouritesCommand
+    | OpendexApi.WsSubscribeBotsListCommand
+    | OpendexApi.WsSubscribeBotsStatsCommand
+    | OpendexApi.WsSubscribeBotsTradesActiveCommand
+    | OpendexApi.WsSubscribeBotsTradesCompletedCommand
+    | OpendexApi.WsSubscribeBotTradesActiveCommand
+    | OpendexApi.WsSubscribeBotTradesCompletedCommand
+    | OpendexApi.WsSubscribeBotsLogsCommand
+    | OpendexApi.WsSubscribeBotLogsCommand
+    | OpendexApi.WsSubscribeBotsBalanceChangesCommand
+    | OpendexApi.WsSubscribeBotBalanceChangesCommand
+    | OpendexApi.WsSubscribeTraderRankingCommand
+    | OpendexApi.WsSubscribeTraderOverviewCommand
+    | OpendexApi.WsSubscribeTradeQuoteCommand
+    | OpendexApi.WsSubscribeTraderSwapsCommand
+    | OpendexApi.WsSubscribeTraderTokenPnlCommand
+    | OpendexApi.WsSubscribeTraderTokenSwapsCommand
+    | OpendexApi.WsSubscribeTraderTokenPnlDetailCommand
+    | OpendexApi.WsSubscribeTwitterFeedCommand
+    | OpendexApi.WsSubscribeTwitterPersonalCommand
+    | OpendexApi.WsSubscribeWalletsFeedCommand
+    | OpendexApi.WsSubscribeWalletsPersonalCommand
+    | OpendexApi.WsSubscribeWalletsThesisCommand
+    | OpendexApi.WsSubscribeWalletsThesisPersonalCommand
+    | OpendexApi.WsSubscribeRingsFeedCommand
+    | OpendexApi.WsSubscribePegPricesCommand
+    | OpendexApi.WsSubscribeScannerStatsCommand
+    | OpendexApi.WsSubscribeFeeEstimateCommand
+    | OpendexApi.WsSubscribeTokenDevTokensCommand
+    | OpendexApi.WsSubscribeTokenSafetyCommand
+    | OpendexApi.WsSubscribeScannerTokensCommand
+    | OpendexApi.WsSubscribeScannerTrenchesCommand
+    | OpendexApi.WsSubscribeScannerLookupCommand
+    | OpendexApi.WsSubscribeTokenCandleDefaultCommand
+    | OpendexApi.WsSubscribeTokenCandleCommand
+    | OpendexApi.WsSubscribeTokenPriceCommand
+    | OpendexApi.WsSubscribeTokenStatsCommand
+    | OpendexApi.WsSubscribeTokenSwapsCommand
+    | OpendexApi.WsSubscribeTokenHoldersCommand
+    | OpendexApi.WsSubscribeTokenTopTradersCommand
+    | OpendexApi.WsSubscribeTokenMigrationCommand
+    | OpendexApi.WsSubscribeTokenChartMarkersCommand
+    | OpendexApi.WsSubscribeTokenFeedCommand
+    | OpendexApi.WsSubscribeTokenAllCommand
+    | OpendexApi.WsSubscribeWatchlistAllCommand
+    | OpendexApi.WsSubscribeWatchlistCallersCommand
+    | OpendexApi.WsSubscribeWatchlistCallersIdCommand
+    | OpendexApi.WsSubscribeWatchlistIntegrationsCommand
+    | OpendexApi.WsSubscribeWatchlistIntegrationsIdCommand
+    | OpendexApi.WsSubscribeWatchlistIntegrationsIdCallerCommand
+    | OpendexApi.WsSubscribeWatchlistListsCommand
+    | OpendexApi.WsSubscribeWatchlistListsIdCommand
+    | OpendexApi.WsSubscribeWatchlistWalletsCommand
+    | OpendexApi.WsSubscribeWatchlistWalletsIdCommand
+    | OpendexApi.WsSubscribeWatchlistTgCommand
+    | OpendexApi.WsSubscribeWatchlistTgFilterCommand;

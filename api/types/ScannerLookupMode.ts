@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Requests scanner items by one or more token or trading-pair addresses.
+ */
 export type ScannerLookupMode = {
+    /**
+     * Addresses to look up; each entry identifies a chain and a token or trading-pair address.
+     */
     lookup: OpendexApi.ScannerLookupKey[];
 };

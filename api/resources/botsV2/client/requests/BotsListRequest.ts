@@ -7,8 +7,24 @@ import type * as OpendexApi from "../../../../index.js";
  *     {}
  */
 export type BotsListRequest = {
+    /**
+     * Maximum bots in the page. Defaults to 20 and is capped at 100.
+     */
     limit?: number;
+    /**
+     * Cursor from a previous page. Omit it for the first page.
+     */
     cursor?: string;
+    /**
+     * Only return rows from this source family. Omit it to include every family.
+     */
     sourceType?: OpendexApi.CallerSource;
+    /**
+     * Only return bots on this chain. Omit it to include every chain.
+     */
     chain?: OpendexApi.Chain;
+    /**
+     * Only return active or paused bots. Omit it to include both statuses.
+     */
+    status?: OpendexApi.BotStatus;
 };

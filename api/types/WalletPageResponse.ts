@@ -2,23 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Paginated response with page metadata and wallet data when available.
+ */
 export type WalletPageResponse = {
     /**
-     * Fee rates for all supported chains.
+     * Pagination metadata and failure information for each source for the requested page.
      */
-    feeRates?: (OpendexApi.ChainFeeRateResponse[] | null) | undefined;
+    meta: OpendexApi.PageMeta;
     /**
-     * JWT token. Present only in the login (`POST`) response.
+     * JWT issued by wallet-connect sign-in. Omitted from `GET` wallet-page responses.
      */
     token?: (string | null) | undefined;
     /**
-     * Sum of `totalValueUsd` across all wallet slots.
+     * The user's wallets and their assets, or `null` when the source fails. An empty result means the user has no wallets.
      */
-    totalValueUsd: OpendexApi.StringEncodedDecimal;
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
-    /**
-     * Addresses eligible for commission withdrawal, with accrued balances.
-     * Merges current `FeeBalance` entries with legacy `Fee` aggregates.
-     */
-    withdrawDestinations: OpendexApi.WithdrawDestination[];
 };

@@ -2,30 +2,56 @@
 
 import type * as OpendexApi from "../../../index.js";
 
+/**
+ * What the bot follows: an integration, a caller, a Telegram chat, a list, or a wallet.
+ */
 export type CreateBotRequestSource =
+    | OpendexApi.CreateBotRequestSource.Integration
     | OpendexApi.CreateBotRequestSource.Caller
     | OpendexApi.CreateBotRequestSource.Tg
     | OpendexApi.CreateBotRequestSource.List
-    | OpendexApi.CreateBotRequestSource.Wallet;
+    | OpendexApi.CreateBotRequestSource.Wallet
+    /**
+     * `id` is the author's wallet address. */
+    | OpendexApi.CreateBotRequestSource.Thesis;
 
 export namespace CreateBotRequestSource {
+    export interface Integration {
+        type: "INTEGRATION";
+        /** Optional integration caller UUID. Omit it to follow all callers in the integration. */
+        callerId?: (string | null) | undefined;
+        /** UUID of the organization integration that the bot follows. */
+        integrationId: string;
+        /** Metadata predicates that calls from the integration must match. */
+        metaFilter: OpendexApi.CustomMetaPredicate[];
+    }
+
     export interface Caller {
         type: "CALLER";
+        /** Identifier of the caller source to follow. The source must belong to the authenticated user; an unknown or unauthorized identifier is rejected as not found. */
         id: string;
     }
 
     export interface Tg {
         type: "TG";
+        /** UUID of the owned Telegram source filter. Send the Telegram source identifier, not the Telegram chat ID; an invalid, unknown, or unauthorized ID is rejected as not found. */
         id: string;
     }
 
     export interface List {
         type: "LIST";
+        /** UUID identifying the saved list source to follow. The list must belong to the authenticated user; an invalid, missing, or inaccessible list causes creation to fail. A `LIST` source creates an autobuy bot. */
         id: string;
     }
 
     export interface Wallet {
         type: "WALLET";
+        /** UUID identifying the tracked wallet source; send the source ID, not the wallet address. The source must belong to the authenticated user, and its chain determines the required `chainConfigs` entry. */
+        id: string;
+    }
+
+    export interface Thesis {
+        type: "THESIS";
         id: string;
     }
 }

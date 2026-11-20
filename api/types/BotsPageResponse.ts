@@ -3,16 +3,43 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full bots page payload.
- *
- * Contains the user's bots, aggregate stats, source catalog, connected wallets,
- * and first-page active/completed bot-origin trades.
+ * Authenticated bots-page response containing the user's bots, statistics, source catalogs, wallets, active and completed trades, logs, balance changes, and failure metadata. Successful responses always include `sources` and `meta`; independently loaded sections may be `null` when their sub-request fails.
  */
 export type BotsPageResponse = {
+    /**
+     * Cursor-paginated active trades from the user's bots, or `null` when the sub-request fails. See `meta.sourceFailures`.
+     */
     activeTrades?: (OpendexApi.ActiveTradesResponse | null) | undefined;
+    /**
+     * Cursor-paginated balance changes for the user's bots, or `null` when the sub-request fails. See `meta.sourceFailures`.
+     */
+    balanceChanges?: (OpendexApi.BotBalanceChangesResponse | null) | undefined;
+    /**
+     * Cursor-paginated bots for the user, or `null` when the sub-request fails. See `meta.sourceFailures`.
+     */
     bots?: (OpendexApi.BotsResponse | null) | undefined;
+    /**
+     * Cursor-paginated completed trades from the user's bots, or `null` when the sub-request fails. See `meta.sourceFailures`.
+     */
     completedTrades?: (OpendexApi.CompletedTradesResponse | null) | undefined;
-    sources?: (OpendexApi.WatchlistSourcesResponse | null) | undefined;
+    /**
+     * Cursor-paginated logs for the user's bots, or `null` when the sub-request fails. See `meta.sourceFailures`.
+     */
+    logs?: (OpendexApi.BotLogsResponse | null) | undefined;
+    /**
+     * Sub-requests that failed, each with a reason and whether retrying may help. Pagination lives on the sections themselves.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * Source catalogs for `all`, `callers`, `tg`, `lists`, and `wallets`. Each loads on its own and is `null` when it fails.
+     */
+    sources: OpendexApi.WatchlistSourcesPageFamily;
+    /**
+     * Totals across the user's bots: profit, bought, sold, fees, wins, losses, and trade count. `null` when the sub-request fails.
+     */
     stats?: (OpendexApi.BotStats | null) | undefined;
+    /**
+     * The user's wallets and their assets, or `null` when the sub-request fails. See `meta.sourceFailures`.
+     */
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
 };

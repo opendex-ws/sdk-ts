@@ -2,22 +2,47 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A wallet asset holding that identifies the asset and reports its balance, USD price, and total USD value. Numeric fields provide number display values, while corresponding `*Str` fields provide exact decimal representations.
+ */
 export type WalletAsset = {
+    /**
+     * This asset is the chain's USD stablecoin, so it funds a `FIAT` buy.
+     * The mirror of `isNative`: a client can find the spendable USD balance
+     * without knowing the stablecoin's address. False on every chain that does
+     * not support USD funding.
+     */
+    isFiat: boolean;
+    /**
+     * Whether the asset is the chain's native currency rather than a token.
+     */
     isNative: boolean;
+    /**
+     * Price of one unit of the asset, in USD.
+     */
     priceUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `priceUsd`.
      */
     priceUsdStr: string;
+    /**
+     * Identity of the asset's token.
+     */
     token: OpendexApi.TokenIdentity;
+    /**
+     * Balance held, in whole tokens rather than raw base units.
+     */
     tokensBalance: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `tokensBalance`.
      */
     tokensBalanceStr: string;
+    /**
+     * Balance multiplied by price, in USD.
+     */
     valueUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `valueUsd`.
      */
     valueUsdStr: string;
 };

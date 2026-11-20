@@ -2,34 +2,53 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * OHLCV candles for the requested timeframe and mode, ordered from oldest to newest, with pagination and numeric-format metadata.
+ */
 export type CandlesResponse = {
+    /**
+     * OHLCV candles for the window, oldest first.
+     */
     candles: OpendexApi.CandleItem[];
+    /**
+     * Whether older candles exist before this window. Fetch them by sending `to` earlier than the oldest candle here. Always `false` when the request sets `from`.
+     */
     hasMore: boolean;
+    /**
+     * Whether the OHLC values are token price or market cap, both in USD. Defaults to `price`.
+     */
     mode: CandlesResponse.Mode;
+    /**
+     * Suggested display precision for the OHLC values, where `precision` is the number of decimal places and `minMove` the smallest step. In `marketCap` mode the values stay USD prices when no conversion is available.
+     */
     priceFormat: CandlesResponse.PriceFormat;
     /**
-     * Candle aggregation timeframe. Shared wire/DTO enum used across the API, SQL,
-     * and v2 DTO crates. Pure serde/strum type with no database coupling beyond the
-     * static `table_name` lookup.
+     * The aggregation interval represented by each returned candle.
      */
     timeframe: CandlesResponse.Timeframe;
 };
 
 export namespace CandlesResponse {
+    /** Whether the OHLC values are token price or market cap, both in USD. Defaults to `price`. */
     export const Mode = {
         Price: "price",
         MarketCap: "marketCap",
     } as const;
     export type Mode = (typeof Mode)[keyof typeof Mode];
+    /**
+     * Suggested display precision for the OHLC values, where `precision` is the number of decimal places and `minMove` the smallest step. In `marketCap` mode the values stay USD prices when no conversion is available.
+     */
     export type PriceFormat = {
+        /**
+         * Smallest display step, matching `precision`. Use it for formatting only, not for validation.
+         */
         minMove: number;
+        /**
+         * Suggested number of decimal places, taken from the latest close. `price` mode uses 4 to 12, `marketCap` mode 2 to 6.
+         */
         precision: number;
     };
-    /**
-     * Candle aggregation timeframe. Shared wire/DTO enum used across the API, SQL,
-     * and v2 DTO crates. Pure serde/strum type with no database coupling beyond the
-     * static `table_name` lookup.
-     */
+    /** The aggregation interval represented by each returned candle. */
     export const Timeframe = {
         OneS: "1s",
         FiveS: "5s",

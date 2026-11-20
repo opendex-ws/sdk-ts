@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Slippage tolerance: `AUTO` lets the server choose; numeric values are percentage points from `0` to `100` in steps of `0.001` (`3` means 3%).
+ */
 export type SlippageSetting = OpendexApi.SlippageAuto | OpendexApi.Percent;

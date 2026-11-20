@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A cursor-paginated collection of watchlist ranking items for the requested source category and timeframe. When `nextCursor` is present, use it to request the next page.
+ */
 export type WatchlistRankingResponse = OpendexApi.CursorPagination & {
+    /**
+     * Ranked sources, sorted by `rankBy` and `orderBy`.
+     */
     items: OpendexApi.WatchlistRankItem[];
 };

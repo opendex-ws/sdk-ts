@@ -11,7 +11,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type ScannerTopVolumeTokensRequest = {
     /**
-     * Activity time frame
+     * Window the traded volume is measured over.
      */
     timeframe: OpendexApi.TimeFrame;
     body: OpendexApi.ScannerTokensRequest;

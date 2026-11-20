@@ -46,6 +46,22 @@ export class ReferralV2Client {
     }
 
     /**
+     * Requires a bearer JWT. Requests withdrawal of the authenticated user's cashback on SOL or RH to an authorized wallet. On success, returns a signed coupon for separate on-chain redemption; it does not submit the transfer itself.
+     *
+     * ### Live updates
+     *
+     * Authenticate to automatically subscribe to `user:{userId}`. Authenticated clients may also subscribe to `referral:commissions_summary` and receive `REFERRAL_COMMISSIONS_SUMMARY` events with commission-summary data and live-window metadata. After a new cashback coupon is created and committed, the server may asynchronously publish `REWARDS_CLAIMED_CONFIRMED` on `user:{userId}` with `rewardType: CASHBACK`, chain, signature, coupon hash, amount, deadline, recipient address, token, and recovery ID. Reusing an unexpired active coupon does not emit this event. Use the subscription acknowledgement's `subId` to unsubscribe; subscriptions end when unsubscribed or when the WebSocket connection closes. These notifications are asynchronous and do not replace the HTTP response.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `referral_commissions_summary` (`referral:commissions_summary`)
+     *
+     * Related messages:
+     * - `REWARDS_CLAIMED_CONFIRMED`
+     * - `REFERRAL_COMMISSIONS_SUMMARY`
+     *
      * @param {OpendexApi.WithdrawRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -54,7 +70,7 @@ export class ReferralV2Client {
      * @example
      *     await client.referralV2.referralCashback({
      *         address: "So11111111111111111111111111111111111111112",
-     *         chain: "ETH"
+     *         chain: "SOL"
      *     })
      */
     public referralCashback(
@@ -72,9 +88,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -102,10 +116,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -119,6 +130,20 @@ export class ReferralV2Client {
     }
 
     /**
+     * Requires bearer authentication and returns the authenticated user's current referral code. The code is the user's username when one is set; otherwise, it is a short UUID-based code.
+     *
+     * ### Live updates
+     *
+     * Authenticated WebSocket clients can subscribe to `referral:code` (topic `referral:code`) to receive `REFERRAL_CODE` events. Each event's `data` contains the authenticated user's current referral code; delivery continues until unsubscribed or the connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `referral_code` (`referral:code`)
+     *
+     * Related messages:
+     * - `REFERRAL_CODE`
+     *
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
@@ -139,9 +164,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -166,10 +189,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -183,6 +203,8 @@ export class ReferralV2Client {
     }
 
     /**
+     * Returns the authenticated user's referral commission history for the current organization, ordered newest first.
+     *
      * @param {OpendexApi.ReferralGetCommissionsRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -211,9 +233,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -245,10 +265,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -262,6 +279,20 @@ export class ReferralV2Client {
     }
 
     /**
+     * Returns the authenticated user's referral commission summary across supported chains, including revenue totals, top referrals, fee rates, and withdrawable balances. Send a bearer token in the `Authorization` header; use `totalRevenueUsdStr` for the exact decimal value.
+     *
+     * ### Live updates
+     *
+     * With authenticated credentials, subscribe to `referral:commissions_summary` to receive `REFERRAL_COMMISSIONS_SUMMARY` events on the authenticated `user:{userId}` topic. Each event contains the commission summary in `data` and live-window metadata in `meta`. The subscription remains active until you unsubscribe with the acknowledgement's `subId` or close the connection.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `referral_commissions_summary` (`referral:commissions_summary`)
+     *
+     * Related messages:
+     * - `REFERRAL_COMMISSIONS_SUMMARY`
+     *
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
@@ -282,9 +313,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -309,10 +338,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -331,6 +357,20 @@ export class ReferralV2Client {
     }
 
     /**
+     * Returns the authenticated user's system fee rate, affiliate rate, cashback rate, and currently available cashback for the specified chain.
+     *
+     * ### Live updates
+     *
+     * This operation has a related authenticated live stream for commission summaries. Subscribe to `referral:commissions_summary`; messages use the `REFERRAL_COMMISSIONS_SUMMARY` event on the authenticated `user:{userId}` topic. Read the `CommissionSummaryResponse` from `data` and live-window metadata from `meta`. Use the subscription acknowledgement's `subId` to unsubscribe; the stream ends when unsubscribed or when the WebSocket connection closes. This stream is separate from the REST fee-rate response.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `referral_commissions_summary` (`referral:commissions_summary`)
+     *
+     * Related messages:
+     * - `REFERRAL_COMMISSIONS_SUMMARY`
+     *
      * @param {OpendexApi.ReferralGetFeeRateRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -338,7 +378,7 @@ export class ReferralV2Client {
      *
      * @example
      *     await client.referralV2.referralGetFeeRate({
-     *         chain: "ETH"
+     *         chain: "SOL"
      *     })
      */
     public referralGetFeeRate(
@@ -360,9 +400,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -391,10 +429,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -408,6 +443,8 @@ export class ReferralV2Client {
     }
 
     /**
+     * Requires bearer-token authentication. Returns the authenticated user's referrer, including the referrer's user ID, optional username, and wallet addresses by supported chain.
+     *
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.NotFoundError}
@@ -428,9 +465,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -455,10 +490,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -472,6 +504,22 @@ export class ReferralV2Client {
     }
 
     /**
+     * Sets or replaces the authenticated user's referrer using a username or short UUID resolved within the user's organization.
+     *
+     * ### Live updates
+     *
+     * Successful updates may produce authenticated WebSocket notifications. The authenticated `referral:code` topic emits `REFERRAL_CODE`; authentication automatically subscribes the client to `user:{userId}`, which receives `REFERRAL_CODE` and `USER_PROFILE` events. Frames carry payloads in `data`, the event name in `event`, and the topic in `topic`. Subscriptions remain active until unsubscribed or the connection closes; unsubscribe using the `subId` from the subscribe acknowledgement.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `referral_code` (`referral:code`)
+     * - `user` (`user:{userId}`)
+     *
+     * Related messages:
+     * - `REFERRAL_CODE`
+     * - `USER_PROFILE`
+     *
      * @param {OpendexApi.SetReferrerRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -498,9 +546,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -528,15 +574,9 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -550,6 +590,8 @@ export class ReferralV2Client {
     }
 
     /**
+     * Unauthenticated lookup of a user by username or short UUID. Username matching is case-insensitive. On success, returns the user's ID and username when set; an unmatched code returns 404.
+     *
      * @param {OpendexApi.ReferralResolveCodeRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -577,9 +619,7 @@ export class ReferralV2Client {
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -608,10 +648,7 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -625,6 +662,22 @@ export class ReferralV2Client {
     }
 
     /**
+     * Issues a signed coupon for withdrawing affiliate commission to a wallet the caller owns. Redeem the coupon on chain yourself: this endpoint does not submit or confirm any transaction. The amount is in the token's smallest unit and the coupon expires at its deadline.
+     *
+     * ### Live updates
+     *
+     * Authenticated clients can subscribe to `user:{userId}` and `referral:commissions_summary` for related live updates. The user topic requires the authenticated user’s UUID, and events for the commission-summary subscription are emitted on that authenticated user topic. Events may include `REWARDS_CLAIMED_CONFIRMED` and `REFERRAL_COMMISSIONS_SUMMARY`; each frame includes `topic`, `event`, and `data`, while commission-summary frames also include `meta` with `windowId` and `endCursor`. Subscriptions remain active until unsubscribed or the socket closes. These asynchronous events are separate from and do not replace the synchronous HTTP response or confirm on-chain withdrawal finalization.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user` (`user:{userId}`)
+     * - `referral_commissions_summary` (`referral:commissions_summary`)
+     *
+     * Related messages:
+     * - `REWARDS_CLAIMED_CONFIRMED`
+     * - `REFERRAL_COMMISSIONS_SUMMARY`
+     *
      * @param {OpendexApi.WithdrawRequest} request
      * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -633,7 +686,7 @@ export class ReferralV2Client {
      * @example
      *     await client.referralV2.referralWithdraw({
      *         address: "So11111111111111111111111111111111111111112",
-     *         chain: "ETH"
+     *         chain: "SOL"
      *     })
      */
     public referralWithdraw(
@@ -651,9 +704,7 @@ export class ReferralV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -681,8 +732,159 @@ export class ReferralV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/referral/withdraw");
+    }
+
+    /**
+     * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.referralV2.referralWithdrawalSummary()
+     */
+    public referralWithdrawalSummary(
+        requestOptions?: ReferralV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.AffiliateWithdrawalSummaryResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__referralWithdrawalSummary(requestOptions));
+    }
+
+    private async __referralWithdrawalSummary(
+        requestOptions?: ReferralV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.AffiliateWithdrawalSummaryResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/referral/withdrawal-summary",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.AffiliateWithdrawalSummaryResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/referral/withdrawal-summary",
+        );
+    }
+
+    /**
+     * @param {OpendexApi.ReferralCreateWithdrawalRequest} request
+     * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.referralV2.referralCreateWithdrawal({
+     *         "Idempotency-Key": "Idempotency-Key",
+     *         body: {}
+     *     })
+     */
+    public referralCreateWithdrawal(
+        request: OpendexApi.ReferralCreateWithdrawalRequest,
+        requestOptions?: ReferralV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.AffiliateWithdrawalResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__referralCreateWithdrawal(request, requestOptions));
+    }
+
+    private async __referralCreateWithdrawal(
+        request: OpendexApi.ReferralCreateWithdrawalRequest,
+        requestOptions?: ReferralV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.AffiliateWithdrawalResponse>> {
+        const { "Idempotency-Key": idempotencyKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Idempotency-Key": idempotencyKey,
+                "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/referral/withdrawals",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.AffiliateWithdrawalResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -694,6 +896,79 @@ export class ReferralV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/referral/withdraw");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/referral/withdrawals");
+    }
+
+    /**
+     * @param {OpendexApi.ReferralGetWithdrawalRequest} request
+     * @param {ReferralV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.referralV2.referralGetWithdrawal({
+     *         idempotencyKey: "idempotencyKey"
+     *     })
+     */
+    public referralGetWithdrawal(
+        request: OpendexApi.ReferralGetWithdrawalRequest,
+        requestOptions?: ReferralV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.AffiliateWithdrawalResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__referralGetWithdrawal(request, requestOptions));
+    }
+
+    private async __referralGetWithdrawal(
+        request: OpendexApi.ReferralGetWithdrawalRequest,
+        requestOptions?: ReferralV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.AffiliateWithdrawalResponse>> {
+        const { idempotencyKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/referral/withdrawals/${core.url.encodePathParam(idempotencyKey)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.AffiliateWithdrawalResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/referral/withdrawals/{idempotencyKey}",
+        );
     }
 }

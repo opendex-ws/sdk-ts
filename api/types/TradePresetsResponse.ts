@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * The authenticated user's saved trade presets in slots S1, S2, and S3. An unconfigured slot is `null`.
+ */
 export type TradePresetsResponse = {
-    S1?: OpendexApi.TradePreset | undefined;
-    S2?: OpendexApi.TradePreset | undefined;
-    S3?: OpendexApi.TradePreset | undefined;
+    /**
+     * Preset saved in slot `S1`, or `null` when the slot is empty.
+     */
+    S1: OpendexApi.TradePreset | null;
+    /**
+     * Preset saved in slot `S2`, or `null` when the slot is empty.
+     */
+    S2: OpendexApi.TradePreset | null;
+    /**
+     * Preset saved in slot `S3`, or `null` when the slot is empty.
+     */
+    S3: OpendexApi.TradePreset | null;
 };

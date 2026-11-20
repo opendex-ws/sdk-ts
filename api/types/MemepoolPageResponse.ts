@@ -3,10 +3,23 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * All three memepool (bonding-curve trenches) phases.
+ * A memepool page containing scanner results grouped into graduated, graduating, and new sections, with metadata about source failures.
  */
 export type MemepoolPageResponse = {
+    /**
+     * Tokens that have graduated, newest first. `null` when the phase fails.
+     */
     graduated?: (OpendexApi.ScannerListResponse | null) | undefined;
+    /**
+     * Tokens moving toward graduation, most progressed first. Tokens that already graduated are excluded. `null` when the phase fails.
+     */
     graduating?: (OpendexApi.ScannerListResponse | null) | undefined;
+    /**
+     * Page metadata, including failures reported by individual sources, to help assess whether the returned sections may be incomplete.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * Newly launched tokens from supported launchpads, newest first, whether or not they have graduated. `null` when the phase fails.
+     */
     "new"?: (OpendexApi.ScannerListResponse | null) | undefined;
 };

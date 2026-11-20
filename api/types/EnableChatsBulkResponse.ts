@@ -3,9 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from bulk-enabling TG chats: the updated inventory rows.
+ * Response containing the inventory rows for the chats processed by the bulk-enable operation.
  */
 export type EnableChatsBulkResponse = {
+    /**
+     * One row for each requested chat, after the chats are enabled.
+     */
     chats: EnableChatsBulkResponse.Chats.Item[];
 };
 
@@ -13,14 +16,41 @@ export namespace EnableChatsBulkResponse {
     export type Chats = Chats.Item[];
 
     export namespace Chats {
+        /**
+         * A Telegram chat the user has connected.
+         */
         export type Item = {
+            /**
+             * Telegram chat identifier.
+             */
             chatId: number;
+            /**
+             * Displayed name of the Telegram chat.
+             */
             chatName: string;
+            /**
+             * Telegram chat type: `GROUP`, `USER`, `BOT`, or `CHANNEL`.
+             */
             chatType: OpendexApi.TgChatType;
+            /**
+             * Active Telegram message-filter configuration for the chat, or `null` when the chat is disabled or has no active filter. An empty `senders` or `topics` list means that restriction is unrestricted.
+             */
             filter?: (OpendexApi.TgChatFilter | null) | undefined;
+            /**
+             * Whether the Telegram chat is currently enabled.
+             */
             isEnabled: boolean;
+            /**
+             * Whether the Telegram chat is a supergroup.
+             */
             isSuperGroup: boolean;
+            /**
+             * Whether asynchronous Telegram message-history processing is pending for the chat. Enabling a chat starts processing in the background, so the immediate response may report `false` before processing begins. The flag is cleared after processing succeeds or fails; `false` does not distinguish between those outcomes.
+             */
             pendingTask: boolean;
+            /**
+             * Opaque Telegram identifier for the chat’s current photo, or `null` when the chat has no photo identifier.
+             */
             photoId?: (string | null) | undefined;
         };
     }

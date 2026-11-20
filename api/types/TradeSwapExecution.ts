@@ -2,23 +2,44 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of a confirmed swap’s chain execution, including its transaction hash, trading platform, fees, and timestamps.
+ */
 export type TradeSwapExecution = OpendexApi.PlatformInfo & {
     /**
-     * Age in seconds at serialization time.
+     * Seconds elapsed since `timestamp` when the response was built.
      */
     ageSeconds: number;
+    /**
+     * Transaction fee paid for the swap, in native currency and USD.
+     */
     fees: TradeSwapExecution.Fees;
+    /**
+     * When the swap executed.
+     */
     timestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 string for `timestamp`.
      */
     timestampStr: string;
+    /**
+     * On-chain transaction hash for the swap.
+     */
     txHash: string;
 };
 
 export namespace TradeSwapExecution {
+    /**
+     * Transaction fee paid for the swap, in native currency and USD.
+     */
     export type Fees = {
+        /**
+         * Confirmed swap transaction fee in units of the chain’s native asset, represented with 12 decimal places.
+         */
         native: OpendexApi.DecimalNumber;
+        /**
+         * Network fee for the swap, in USD, converted at the price stored with the swap. A swap missing that price fails to load.
+         */
         usd: OpendexApi.DecimalNumber;
     };
 }

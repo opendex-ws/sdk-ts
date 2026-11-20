@@ -2,6 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A cursor-paginated list of completed trade records for the requested token and chain.
+ */
 export type TokenCompletedTradesResponse = OpendexApi.CursorPagination & {
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
+    /**
+     * Completed trades for this token, on this page.
+     */
     trades: OpendexApi.CompletedTrade[];
 };

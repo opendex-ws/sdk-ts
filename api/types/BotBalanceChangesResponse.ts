@@ -2,6 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A cursor-paginated response containing bot balance changes and cursors for navigating the returned result window.
+ */
 export type BotBalanceChangesResponse = OpendexApi.CursorPagination & {
+    /**
+     * Bot balance changes included in this response page or live-cursor window.
+     */
     balanceChanges: OpendexApi.BotBalanceChange[];
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
 };

@@ -2,9 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A paginated response containing profile records and pagination metadata.
+ */
 export type PaginatedProfileResponse = {
+    /**
+     * Profile records included in this page of results.
+     */
     data: OpendexApi.ProfileResponse[];
+    /**
+     * Whether more profiles exist after this page.
+     */
     hasMore: boolean;
+    /**
+     * Maximum profiles in the page. Defaults to 20 and is capped at 100.
+     */
     limit: number;
+    /**
+     * Zero-based index of this page. Defaults to 0.
+     */
     page: number;
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: (number | null) | undefined;
 };

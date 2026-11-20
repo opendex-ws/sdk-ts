@@ -2,24 +2,61 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * WebSocket detail for a successful `UPDATE_TARGET` action, containing the echoed request, resulting live target, and partial trade-settings diff.
+ */
 export type TargetUpdatedDetail = {
+    /**
+     * Identifies the action that produced this detail; always `UPDATE_TARGET`.
+     */
     action: TargetUpdatedDetail.Action;
+    /**
+     * Always an empty object. Updating a target does not change trade settings.
+     */
     appliedSettings: TargetUpdatedDetail.AppliedSettings;
+    /**
+     * Echo of the accepted target update. A stop-loss that omits `mode` is echoed as `NORMAL`.
+     */
     request: OpendexApi.UpdateTargetRequest;
+    /**
+     * The live target after the replacement.
+     */
     target: OpendexApi.TradeTarget;
 };
 
 export namespace TargetUpdatedDetail {
+    /** Identifies the action that produced this detail; always `UPDATE_TARGET`. */
     export const Action = {
         UpdateTarget: "UPDATE_TARGET",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
+    /**
+     * Always an empty object. Updating a target does not change trade settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV transaction routing is enabled in the settings diff. A present `false` disables it; omission means the diff contains no anti-MEV entry. Target updates currently publish an empty diff, so this property is omitted for this action.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-side gas setting in the settings diff. Values are `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a custom non-negative priority-fee budget in native-token units; omission means it was unchanged.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting in the settings diff. `AUTO` selects adaptive slippage; a numeric value is a percentage from 0 through 100 (`1` means 1%); omission means it was unchanged.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Sell-side gas setting in the settings diff. Values are `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a custom non-negative priority-fee budget in native-token units; omission means it was unchanged.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-side slippage setting in the settings diff. `AUTO` selects adaptive slippage; a numeric value is a percentage from 0 through 100 (`1` means 1%); omission means it was unchanged.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Configured sell-target rules in the partial settings diff. This is a list of `TradeTargetConfig` entries, not live target state; omission means the diff contains no target-list entry. Target updates currently publish an empty diff, so this property is omitted for this action.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

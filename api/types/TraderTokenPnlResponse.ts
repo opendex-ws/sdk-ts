@@ -2,7 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Paginated per-token PnL results for a trader, including the trader snapshot for the selected time range, the current page of token PnL entries, and opaque pagination cursors.
+ */
 export type TraderTokenPnlResponse = OpendexApi.TraderTokenPnlSnapshot &
     OpendexApi.CursorPagination & {
+        /**
+         * Token positions on this page.
+         */
         items: OpendexApi.TraderTokenPnlItem[];
     };

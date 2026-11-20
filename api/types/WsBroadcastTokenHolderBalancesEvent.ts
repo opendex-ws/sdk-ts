@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_HOLDER_BALANCES` events on the v2 WebSocket.
+ * Broadcast frame containing current holder-balance rows for a subscribed token. It identifies the holder topic, uses event `TOKEN_HOLDER_BALANCES`, and includes the token’s chain and address.
  */
 export type WsBroadcastTokenHolderBalancesEvent = {
+    /**
+     * Token-holder balance update for the token, containing a `holders` array of holder rows. Each row includes the holder wallet, token balance, USD balance, ownership percentage, optional label, and the block number associated with the balance.
+     */
     data: OpendexApi.TokenHolderBalanceUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies a holder-balance broadcast frame. Always `TOKEN_HOLDER_BALANCES`; use it to dispatch the frame and interpret `data` as a holder-balance update.
      */
     event: WsBroadcastTokenHolderBalancesEvent.Event;
+    /**
+     * Identifies the token whose holder balances are reported, including its chain (`chain`) and token contract or mint address (`address`).
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token holders topic emitted as `token:{chain}:{address}:holders`.
+     * Origin topic for this holder-balance broadcast, formatted as `token:{chain}:{address}:holders`, where `chain` and `address` identify the token. Frames may also be delivered to the token catch-all topic `token:{chain}:{address}`, so the frame’s topic may differ from that subscription string.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenHolderBalancesEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies a holder-balance broadcast frame. Always `TOKEN_HOLDER_BALANCES`; use it to dispatch the frame and interpret `data` as a holder-balance update. */
     export const Event = {
-        HolderBalances: "holder_balances",
+        TokenHolderBalances: "TOKEN_HOLDER_BALANCES",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

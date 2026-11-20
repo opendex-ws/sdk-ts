@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_FEED_UPDATE` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_FEED_UPDATE` event data.
  */
 export type WsTokenFeedUpdateEventMessage = {
     data: OpendexApi.WatchlistCallItem;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_FEED_UPDATE`.
      */
     event: WsTokenFeedUpdateEventMessage.Event;
     meta: OpendexApi.TokenWatchlistFeedMeta;
@@ -19,9 +19,9 @@ export type WsTokenFeedUpdateEventMessage = {
 };
 
 export namespace WsTokenFeedUpdateEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_FEED_UPDATE`. */
     export const Event = {
-        Update: "update",
+        TokenFeedUpdate: "TOKEN_FEED_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

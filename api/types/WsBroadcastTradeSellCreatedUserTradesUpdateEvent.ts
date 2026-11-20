@@ -3,58 +3,77 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * WebSocket broadcast frame notifying the authenticated user of a `SELL_CREATED` trade lifecycle event and an update to one active or completed trade-list scope.
  */
 export type WsBroadcastTradeSellCreatedUserTradesUpdateEvent = {
-    data: OpendexApi.UserTradesUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Updated trade-list payload for the sell-created operation. `trades` contains the current trades for the scope identified by `meta.tradeScope` and may be empty; `detail` identifies the sell operation.
+     */
+    data: WsBroadcastTradeSellCreatedUserTradesUpdateEvent.Data;
+    /**
+     * Wire event identifier for this list-refresh frame; always `USER_TRADES_UPDATE`.
      */
     event: WsBroadcastTradeSellCreatedUserTradesUpdateEvent.Event;
+    /**
+     * Metadata for this `SELL_CREATED` user-trades update, identifying the active or completed list scope, refreshed and removed trade IDs, and the server emission timestamp.
+     */
     meta: WsBroadcastTradeSellCreatedUserTradesUpdateEvent.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated user's trade-list stream topic, formatted as `trades:{userId}`, where `{userId}` is the authenticated user's UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSellCreatedUserTradesUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Updated trade-list payload for the sell-created operation. `trades` contains the current trades for the scope identified by `meta.tradeScope` and may be empty; `detail` identifies the sell operation.
+     */
+    export type Data = {
+        /**
+         * Details of the sell operation that triggered this update. `action` is `SELL`; `request.pct` is the requested nonnegative sell percentage in percentage points (`50` means 50%); and `swapIds` contains the associated swap IDs.
+         */
+        detail: OpendexApi.SellCreatedDetail;
+        /**
+         * Current trades in the list scope identified by `meta.tradeScope`. Each item is an active or completed trade.
+         */
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Wire event identifier for this list-refresh frame; always `USER_TRADES_UPDATE`. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for this `SELL_CREATED` user-trades update, identifying the active or completed list scope, refreshed and removed trade IDs, and the server emission timestamp.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose rows are included in `data.trades` for the `tradeScope` bucket. Refresh those records when processing the frame.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Timestamp for when the server emitted this WebSocket frame. `timestamp` is Unix epoch milliseconds, `timestampStr` is the same instant in ISO 8601 text, and `ageSeconds` is the non-negative elapsed age in whole seconds when the frame is emitted.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs to remove from the client-side list for the `tradeScope` bucket. Apply these removals even when `data.trades` has no replacement rows.
          */
         removedTradeIds: OpendexApi.TradeId[];
+        /**
+         * The trade-list scope represented by `data.trades`: `ACTIVE` for open or ongoing trades, or `COMPLETED` for finished trades.
+         */
         tradeScope: OpendexApi.TradeWsScope;
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Lifecycle discriminator for this list refresh; always `SELL_CREATED`, indicating that a sell trade was created.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Lifecycle discriminator for this list refresh; always `SELL_CREATED`, indicating that a sell trade was created. */
+        export const TradeUpdate = {
             SellCreated: "SELL_CREATED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

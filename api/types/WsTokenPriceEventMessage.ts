@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_PRICE` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_PRICE` event data.
  */
 export type WsTokenPriceEventMessage = {
     data: OpendexApi.TokenMarketLiveSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_PRICE`.
      */
     event: WsTokenPriceEventMessage.Event;
     meta: OpendexApi.TokenTopicMeta;
@@ -19,9 +19,9 @@ export type WsTokenPriceEventMessage = {
 };
 
 export namespace WsTokenPriceEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_PRICE`. */
     export const Event = {
-        Price: "price",
+        TokenPrice: "TOKEN_PRICE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

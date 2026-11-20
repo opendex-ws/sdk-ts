@@ -3,8 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from starting a Telegram login.
+ * Result of starting or continuing Telegram phone-number login. The `message` indicates whether a verification code was sent or the Telegram session was authenticated.
  */
 export type TgLoginStartResponse = {
+    /**
+     * `CODE_SENT` means a code was sent and login must continue; `LOGIN_SUCCESS` means the session is already authenticated.
+     */
     message: OpendexApi.TgLoginStatus;
 };

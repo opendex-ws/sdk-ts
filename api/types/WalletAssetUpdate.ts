@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Wallet asset data with the block height at which the balance was observed.
+ */
 export type WalletAssetUpdate = OpendexApi.WalletAsset & {
+    /**
+     * Chain block height the balance was read at, not a timestamp.
+     */
     blockNumber: number;
 };

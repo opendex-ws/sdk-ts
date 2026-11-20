@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * When to buy: `MARKET` right away, `DIP` after a fall of `dipPct`, or `LIMIT` at `priceUsd`. Defaults to `MARKET`.
+ */
 export type BuyCoreStrategy =
     | OpendexApi.BuyCoreStrategy.Market
     | OpendexApi.BuyCoreStrategy.Dip
@@ -14,11 +17,13 @@ export namespace BuyCoreStrategy {
 
     export interface Dip {
         type: "DIP";
+        /** Percentage decrease threshold for a DIP buy. For example, 12.5 means a 12.5% drop from the current price. The value must be greater than 0 and no greater than 100%, in increments of 0.001 percentage points. */
         dipPct: OpendexApi.ChangePercent;
     }
 
     export interface Limit {
         type: "LIMIT";
+        /** Target token price in US dollars for triggering a LIMIT buy. It must be greater than zero. */
         priceUsd: OpendexApi.PositiveDecimalNumber;
     }
 }

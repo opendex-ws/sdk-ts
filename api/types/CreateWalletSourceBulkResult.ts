@@ -2,16 +2,38 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Outcome for one submitted wallet in a bulk wallet-source request, correlated with the input by `inputIndex`.
+ */
 export type CreateWalletSourceBulkResult = {
+    /**
+     * Zero-based index of this wallet in the request.
+     */
     inputIndex: number;
-    normalizedWalletAddress?: string | undefined;
-    reason?: string | undefined;
+    /**
+     * Canonical address used to check for duplicates and existing sources. `null` when validation failed.
+     */
+    normalizedWalletAddress: string | null;
+    /**
+     * Why the input did not succeed: `INVALID_WALLET_ADDRESS`, `NAME_REQUIRED`, `DUPLICATE_INPUT`, or `CREATE_FAILED`. `null` for `CREATED` and `ALREADY_EXISTS`.
+     */
+    reason: string | null;
+    /**
+     * Outcome for this input: `CREATED`, `ALREADY_EXISTS` when the user already tracks it, `DUPLICATE_INPUT` for a repeat of an earlier item, `INVALID` for a bad address or blank name, or `FAILED`.
+     */
     status: CreateWalletSourceBulkResult.Status;
-    wallet?: OpendexApi.WalletSourceIdentity | undefined;
+    /**
+     * Identity of the created or already tracked source. `null` for every other status.
+     */
+    wallet: OpendexApi.WalletSourceIdentity | null;
+    /**
+     * Wallet address exactly as submitted.
+     */
     walletAddress: string;
 };
 
 export namespace CreateWalletSourceBulkResult {
+    /** Outcome for this input: `CREATED`, `ALREADY_EXISTS` when the user already tracks it, `DUPLICATE_INPUT` for a repeat of an earlier item, `INVALID` for a bad address or blank name, or `FAILED`. */
     export const Status = {
         Created: "CREATED",
         AlreadyExists: "ALREADY_EXISTS",

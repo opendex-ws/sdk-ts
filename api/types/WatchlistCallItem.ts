@@ -2,8 +2,32 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type WatchlistCallItem = {
-    callDetails: OpendexApi.WatchlistCallDetails;
+/**
+ * A watchlist call record identified by `id`, with its originating source in `caller` and associated token, market, status, timing, and performance data in `callDetails`.
+ */
+export type WatchlistCallItem = OpendexApi.WatchlistCallItemBase & {
+    /**
+     * Source that made the call. Use `type` to tell the source family.
+     */
     caller: OpendexApi.WatchlistCallSource;
+    /**
+     * Present for an INTEGRATION call. Contains `integrationId` plus the dynamic custom fields stored when the call was accepted. Values are strings, numeric values, booleans, or lists of strings or numbers. Optional keys can be absent. Active schema changes do not rewrite historical call metadata.
+     */
+    callerMeta?: WatchlistCallItem.CallerMeta | undefined;
+    /**
+     * Stable call identifier. INTEGRATION calls use the accepted call UUID. Other watchlist calls use `{sourceSegment}:{sourceId}:{chain}:{tokenAddress}:{callTimestampMicros}`.
+     */
     id: string;
 };
+
+export namespace WatchlistCallItem {
+    /**
+     * Present for an INTEGRATION call. Contains `integrationId` plus the dynamic custom fields stored when the call was accepted. Values are strings, numeric values, booleans, or lists of strings or numbers. Optional keys can be absent. Active schema changes do not rewrite historical call metadata.
+     */
+    export type CallerMeta = {
+        /**
+         * ID of the integration that accepted this call. Matches caller.integrationId.
+         */
+        integrationId: string;
+    };
+}

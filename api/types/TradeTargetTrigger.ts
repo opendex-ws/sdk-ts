@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Tagged trade-target trigger. Send exactly one variant selected by `type`: `MULTIPLIER` with `multiplier`, `PERCENT` with `changePct`, `PRICE` with positive `priceUsd`, or `MARKET_CAP_USD` with positive `marketCapUsd`.
+ */
 export type TradeTargetTrigger =
     | OpendexApi.TradeTargetTrigger.Multiplier
     | OpendexApi.TradeTargetTrigger.Percent
@@ -11,21 +14,25 @@ export type TradeTargetTrigger =
 export namespace TradeTargetTrigger {
     export interface Multiplier {
         type: "MULTIPLIER";
+        /** Entry-price multiplier for the `MULTIPLIER` trigger; `2` means 2× the entry price. For target settings, it must be greater than 1 for `TAKE_PROFIT` or greater than 0 and less than 1 for `STOP_LOSS`. */
         multiplier: OpendexApi.Multiplier;
     }
 
     export interface Percent {
         type: "PERCENT";
+        /** Positive percentage-point change for the `PERCENT` trigger; `30` means 30%. It represents an upward move for `TAKE_PROFIT` and a downward move for `STOP_LOSS`; for `STOP_LOSS`, it must be less than 100. */
         changePct: OpendexApi.ChangePercent;
     }
 
     export interface Price {
         type: "PRICE";
+        /** Strictly positive USD price at which the `PRICE` trigger activates. */
         priceUsd: OpendexApi.PositiveDecimalNumber;
     }
 
     export interface MarketCapUsd {
         type: "MARKET_CAP_USD";
+        /** Strictly positive USD market capitalization at which the `MARKET_CAP_USD` trigger activates. */
         marketCapUsd: OpendexApi.PositiveDecimalNumber;
     }
 }

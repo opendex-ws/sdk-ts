@@ -3,20 +3,43 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full token terminal page payload.
- *
- * Aggregates token info, live stats, recent trades, top traders, holder distribution,
- * 1s price candles, developer tokens, safety analysis, and caller signals. Each field
- * is independently fetched — a failure in one (e.g. holders DB timeout) returns `null`
- * for that field while the rest of the page data is still returned.
+ * Composite response for a terminal token page. Each data section contains a different kind of token information and may be `null`; meta is always present and reports recoverable source failures.
  */
 export type TerminalPageResponse = {
+    /**
+     * Cursor-paginated call history for the token, or `null` when the source fails.
+     */
     calls?: (OpendexApi.TokenCallsResponse | null) | undefined;
+    /**
+     * OHLCV candles for the requested window, or `null` when the source fails. A successful read with no data returns `candles: []`.
+     */
     candles?: (OpendexApi.CandlesResponse | null) | undefined;
+    /**
+     * Other tokens by the same developer, with statistics. `null` when the source fails or no developer data exists.
+     */
     devTokens?: (OpendexApi.DevTokensResponse | null) | undefined;
+    /**
+     * Cursor-paginated holder list, or `null` when the source fails.
+     */
     holders?: (OpendexApi.TokenHoldersResponse | null) | undefined;
+    /**
+     * Sections that failed to load, and whether retrying may help. Empty when everything loaded.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * Audit and holder-safety data for the token, or `null` when the source fails.
+     */
     safety?: (OpendexApi.TokenSafetyResponse | null) | undefined;
+    /**
+     * Cursor-paginated swap history, or `null` when the source fails. Defaults to the newest 50 swaps with outliers excluded.
+     */
+    swaps?: (OpendexApi.TokenSwapsResponse | null) | undefined;
+    /**
+     * Token market snapshot with metadata and the suggested auto-slippage, or `null` when the source fails.
+     */
     token?: (OpendexApi.TokenSnapshot | null) | undefined;
-    traders?: (OpendexApi.TokenTopTradersResponse | null) | undefined;
-    trades?: (OpendexApi.TokenTradesResponse | null) | undefined;
+    /**
+     * Top traders for the token, or `null` when the source fails.
+     */
+    topTraders?: (OpendexApi.TokenTopTradersResponse | null) | undefined;
 };

@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type TokenTopTradersResponse = OpendexApi.TokenTopTradersSnapshot & OpendexApi.CursorPagination;
+/**
+ * A ranked snapshot of up to 120 traders for the token, returned in the top-level `traders` array and ordered by USD PnL descending.
+ */
+export type TokenTopTradersResponse = OpendexApi.TokenTopTradersSnapshot;

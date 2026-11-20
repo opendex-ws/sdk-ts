@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Query parameters for batch lookup of token snapshots by chain-qualified token or pair address.
+ */
 export type TokenMultiQuery = {
+    /**
+     * Optional array of chain-and-address keys identifying the tokens to look up.
+     */
     lookup?: OpendexApi.TokenMultiLookupKey[] | undefined;
 };

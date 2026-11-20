@@ -3,15 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Aggregated commission summary with per-chain totals and top-earning referrals.
+ * Summary of referral commission activity, including revenue grouped by chain, referral fee rates, top referrals, total revenue in USD, and balances available for withdrawal.
  */
 export type CommissionSummaryResponse = {
     /**
-     * Commission totals broken down by blockchain network.
+     * Commission revenue for each chain.
      */
     byChain: OpendexApi.ChainCommissionSummary[];
     /**
-     * Top referred users ranked by revenue generated, up to 100 entries.
+     * Fee rates and available cashback for each supported chain.
+     */
+    feeRates: OpendexApi.ReferralChainFeeRate[];
+    /**
+     * Up to 100 referred users, one row per chain, highest revenue first.
      */
     topReferrals: OpendexApi.ReferralRevenue[];
+    /**
+     * Commission revenue across every chain, in USD.
+     */
+    totalRevenueUsd: number;
+    /**
+     * Exact decimal string for `totalRevenueUsd`.
+     */
+    totalRevenueUsdStr: string;
+    /**
+     * Affiliate commission ready to withdraw, per wallet and chain. The payout token is not included, so fetch its decimals before converting.
+     */
+    withdrawableBalances: OpendexApi.ReferralWithdrawableBalance[];
 };

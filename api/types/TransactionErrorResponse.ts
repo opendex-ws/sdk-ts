@@ -3,59 +3,59 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * A failed transaction error record.
+ * A record of a failed swap or automated-buy attempt, including when and where it failed, the token and trade context, and the reported error.
  */
 export type TransactionErrorResponse = {
     /**
-     * Name of the copy-trade caller that triggered the trade, if applicable.
+     * Name of the caller behind an auto-buy attempt. Copy-trade failures leave it out.
      */
     callerName?: (string | null) | undefined;
     /**
-     * Blockchain the transaction was on.
+     * Chain the failure happened on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Name of the copy-trade wallet used, if applicable.
+     * Name of the wallet behind a copy-trade attempt.
      */
     copyWalletName?: (string | null) | undefined;
     /**
-     * When the error occurred.
+     * When the failure happened.
      */
     createdAt: string;
     /**
-     * Error message describing the failure.
+     * Message explaining why the swap failed.
      */
     error: string;
     /**
-     * Whether the failed transaction was a buy or sell.
+     * Direction of the failed swap.
      */
     side: OpendexApi.SwapType;
     /**
-     * Source type of the intention (e.g. "AUTO_BUY", "COPY_TRADE").
+     * What triggered the failed attempt, such as `AUTOBUY` or `COPYTRADE`.
      */
     sourceType?: (string | null) | undefined;
     /**
-     * ID of the specific swap that failed.
+     * Identifier of the failed swap. `0` when the failure happened before a swap existed.
      */
     swapId: number;
     /**
-     * Contract address of the token involved.
+     * Address of the token involved.
      */
     tokenAddress: OpendexApi.Address;
     /**
-     * Human-readable token name.
+     * Name of the token involved.
      */
     tokenName?: (string | null) | undefined;
     /**
-     * Ticker symbol of the token.
+     * Ticker symbol of the token involved.
      */
     tokenSymbol?: (string | null) | undefined;
     /**
-     * ID of the parent trade.
+     * Identifier of the parent trade. `0` when the failure happened before a trade existed.
      */
     tradeId: number;
     /**
-     * On-chain transaction hash, if the transaction was submitted.
+     * On-chain transaction hash, once the swap was submitted. Auto-buy failures never have one.
      */
     transactionHash?: (string | null) | undefined;
 };

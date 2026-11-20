@@ -2,53 +2,56 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A token swap record with event-time swap details and the token’s current price and market capitalization in USD and the chain’s native or quote-token currency. It may also include current profit or loss for qualifying BUY swaps.
+ */
 export type TraderTokenSwapEntry = OpendexApi.TokenSwapRecord & {
     /**
-     * Native/quote-token value.
+     * Current market capitalization of the token.
      */
     currentMarketCapNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `currentMarketCapNative`.
      */
     currentMarketCapNativeStr: string;
     /**
-     * USD value.
+     * Current market capitalization of the token in US dollars.
      */
     currentMarketCapUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `currentMarketCapUsd`.
      */
     currentMarketCapUsdStr: string;
     /**
-     * Native/quote-token value.
+     * Current token price.
      */
     currentPriceNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `currentPriceNative`.
      */
     currentPriceNativeStr: string;
     /**
-     * USD value.
+     * Current token price in US dollars.
      */
     currentPriceUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `currentPriceUsd`.
      */
     currentPriceUsdStr: string;
     /**
-     * Native/quote-token value.
+     * Current profit or loss on a `BUY` swap. Omitted for sells and when the token has no positive price.
      */
     profitNative?: number | undefined;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `profitNative`.
      */
     profitNativeStr?: string | undefined;
     /**
-     * USD value.
+     * Current profit or loss on a `BUY` swap, in USD. Omitted for sells and when the token has no positive price.
      */
     profitUsd?: number | undefined;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `profitUsd`.
      */
     profitUsdStr?: string | undefined;
 };

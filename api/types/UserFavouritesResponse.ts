@@ -3,8 +3,15 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Cursor-paginated favourite token response.
+ * A cursor-paginated response containing the authenticated user's favourite tokens. Use the cursor fields as opaque values to navigate between pages.
  */
 export type UserFavouritesResponse = OpendexApi.CursorPagination & {
+    /**
+     * Favourite tokens on this page, ordered by token address.
+     */
     favourites: OpendexApi.UserFavouriteToken[];
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
 };

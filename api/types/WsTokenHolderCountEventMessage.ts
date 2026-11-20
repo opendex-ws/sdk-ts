@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_HOLDER_COUNT` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_HOLDER_COUNT` event data.
  */
 export type WsTokenHolderCountEventMessage = {
     data: OpendexApi.TokenHoldersSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_HOLDER_COUNT`.
      */
     event: WsTokenHolderCountEventMessage.Event;
     meta: OpendexApi.TokenTopicMeta;
@@ -19,9 +19,9 @@ export type WsTokenHolderCountEventMessage = {
 };
 
 export namespace WsTokenHolderCountEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_HOLDER_COUNT`. */
     export const Event = {
-        HolderCount: "holder_count",
+        TokenHolderCount: "TOKEN_HOLDER_COUNT",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

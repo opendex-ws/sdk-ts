@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Detailed PnL response for one trader and token over the selected time range, combining the trader snapshot with the token’s position and PnL metrics.
+ */
 export type TraderTokenPnlDetailResponse = OpendexApi.TraderTokenPnlSnapshot & {
+    /**
+     * PnL and position detail for the requested token.
+     */
     item: OpendexApi.TraderTokenPnlItem;
 };

@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies a token by its chain and contract or mint address.
+ */
 export type TokenMultiLookupKey = {
+    /**
+     * Contract or mint address of the token on the specified chain.
+     */
     address: OpendexApi.Address;
+    /**
+     * Chain for the token address. Accepted values are SOL and RH.
+     */
     chain: OpendexApi.Chain;
 };

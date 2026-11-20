@@ -2,7 +2,86 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type ScannerTrenchesSubscriptionParams = OpendexApi.TokenFilter & {
-    cursor: string;
+/**
+ * Parameters for a `scanner:trenches` subscription. Set `phase` to select the token lifecycle phase and its ordering; provide token filters as top-level fields. A supplied filter value overrides the corresponding phase preset, while an unset filter allows that preset to apply. `rankBy`, `orderBy`, and `timeFrame` are not accepted.
+ */
+export type ScannerTrenchesSubscriptionParams = {
+    /**
+     * Trading activity criteria, per time window. `graduating` adds one-hour minimums for the criteria you leave unset.
+     */
+    activity?: (OpendexApi.TokenActivityFilter | null) | undefined;
+    /**
+     * Inclusive range for the request-scoped call count. With source filters, this uses the deduplicated union of calls that match selected built-in and custom integration, caller, and metadata clauses.
+     */
+    callCount?: (ScannerTrenchesSubscriptionParams.CallCount | null) | undefined;
+    /**
+     * Last page of the window. Omit it for a live window on page 1; sending it alone gives a live window through that page.
+     */
+    endCursor?: (string | null) | undefined;
+    /**
+     * Holder count and holder-category share criteria.
+     */
+    holders?: (OpendexApi.TokenHolderFilter | null) | undefined;
+    /**
+     * Market cap, liquidity, and token age criteria. `graduating` and `graduated` cap age at 24 hours when you supply no age range at all.
+     */
+    market?: (OpendexApi.TokenMarketFilter | null) | undefined;
+    /**
+     * Bonding-curve phase to list. The phase fixes the ordering and supplies filter defaults, which your own filter values replace.
+     */
     phase: OpendexApi.TrenchesPhase;
+    /**
+     * Chain and platform criteria; `phase` owns the graduation state. Platforms fall back to the launchpad set when you supply none.
+     */
+    scope?: (OpendexApi.TokenFilterScope | null) | undefined;
+    /**
+     * Contract-safety criteria. Each field constrains results in one direction only and the opposite value is ignored, except `honeypot: true` and `proxy: true`, which are rejected.
+     */
+    security?: (OpendexApi.TokenSecurityFilter | null) | undefined;
+    /**
+     * Social-link criteria. Only `true` constrains results; `false` is ignored.
+     */
+    socials?: (OpendexApi.TokenSocialFilter | null) | undefined;
+    /**
+     * Caller, Telegram connection, Telegram sender, and wallet criteria. A token matches when any listed source called it.
+     */
+    sources?: (OpendexApi.TokenSourceFilter | null) | undefined;
+    /**
+     * First page of a fixed window. Omit it to start at page 1. It requires `endCursor` and may span at most 25 pages.
+     */
+    startCursor?: (string | null) | undefined;
+    /**
+     * Buy, sell, and transfer tax ranges. A token with no tax data never matches a supplied bound.
+     */
+    tax?: (OpendexApi.TokenTaxFilter | null) | undefined;
+    /**
+     * Theses posted about the token in the last 30 days. See `GET /v2/wallets/thesis`.
+     */
+    thesisCount?: (ScannerTrenchesSubscriptionParams.ThesisCount | null) | undefined;
+    /**
+     * Tweets that named the token. Counted over the 7 days before the scanner
+     * started plus every one since, so it is not an all-time total.
+     */
+    tweetCount?: (ScannerTrenchesSubscriptionParams.TweetCount | null) | undefined;
 };
+
+export namespace ScannerTrenchesSubscriptionParams {
+    export type CallCount = {
+        /**
+         * Inclusive upper bound. Omit it for no upper bound.
+         */
+        max?: number | undefined;
+        /**
+         * Inclusive lower bound. Omit it for no lower bound.
+         */
+        min?: number | undefined;
+    };
+    export type ThesisCount = {
+        max?: number | undefined;
+        min?: number | undefined;
+    };
+    export type TweetCount = {
+        max?: number | undefined;
+        min?: number | undefined;
+    };
+}

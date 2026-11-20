@@ -14,11 +14,13 @@ export namespace BotBuyCoreDiffStrategy {
 
     export interface Dip {
         type: "DIP";
+        /** Positive percentage-point decrease threshold for dip buying. For example, `12.5` means a 12.5% drop. Values must be greater than 0 and no greater than 100%, in increments of 0.001 percentage points. */
         dipPct: OpendexApi.ChangePercent;
     }
 
     export interface Limit {
         type: "LIMIT";
+        /** Strictly positive number for the LIMIT strategy's USD trigger price, with a public scale of up to 12 decimal places. */
         priceUsd: OpendexApi.PositiveDecimalNumber;
     }
 }

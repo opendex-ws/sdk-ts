@@ -5,7 +5,7 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         token: "So11111111111111111111111111111111111111112",
  *         body: {
  *             sellPct: 1.1,
@@ -19,11 +19,11 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type TradeAddTargetRequest = {
     /**
-     * Target blockchain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token contract address
+     * Address of the token to trade.
      */
     token: OpendexApi.Address;
     body: OpendexApi.TradeTargetConfig;

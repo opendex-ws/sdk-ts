@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Common metadata for trade WebSocket events. It identifies affected or removed trade IDs and records when the server emitted the event.
+ */
 export type TradeWsMetaFields = {
+    /**
+     * IDs of trades affected by this WebSocket event. The array may be empty when the event does not identify a specific affected trade.
+     */
     affectedTradeIds: number[];
+    /**
+     * Time when the server emitted the WebSocket event, including the Unix epoch milliseconds, its ISO 8601 representation, and the elapsed age in whole seconds. Age is never negative; future timestamps report 0.
+     */
     emittedAt: OpendexApi.ReadableTimestamp;
+    /**
+     * IDs of trades that clients should remove from the corresponding trade view because of this WebSocket event. The array may be empty.
+     */
     removedTradeIds: number[];
 };

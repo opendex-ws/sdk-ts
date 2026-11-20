@@ -5,12 +5,12 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH"
+ *         chain: "SOL"
  *     }
  */
 export type ReferralGetFeeRateRequest = {
     /**
-     * The blockchain network to query.
+     * Chain whose fee rates and cashback to return.
      */
     chain: OpendexApi.Chain;
 };

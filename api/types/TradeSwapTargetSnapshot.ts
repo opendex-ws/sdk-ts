@@ -2,20 +2,40 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Historical target configuration captured for a swap triggered by this target, including its UUID, kind, trigger condition, stop-loss mode when applicable, and the percentage of remaining tokens sold.
+ */
 export type TradeSwapTargetSnapshot = {
+    /**
+     * `TAKE_PROFIT` triggers when the price rises; `STOP_LOSS` when it falls.
+     */
     kind: TradeSwapTargetSnapshot.Kind;
+    /**
+     * `NORMAL` or `TRAILING`. Stop-loss only, and defaults to `NORMAL`.
+     */
     mode?: TradeSwapTargetSnapshot.Mode | undefined;
+    /**
+     * Share of the remaining tokens sold when the target fired.
+     */
     sellPct: number;
+    /**
+     * UUID of the target that fired.
+     */
     targetId: string;
+    /**
+     * Condition that fired the target.
+     */
     trigger: OpendexApi.TradeTargetTrigger;
 };
 
 export namespace TradeSwapTargetSnapshot {
+    /** `TAKE_PROFIT` triggers when the price rises; `STOP_LOSS` when it falls. */
     export const Kind = {
         TakeProfit: "TAKE_PROFIT",
         StopLoss: "STOP_LOSS",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];
+    /** `NORMAL` or `TRAILING`. Stop-loss only, and defaults to `NORMAL`. */
     export const Mode = {
         Normal: "NORMAL",
         Trailing: "TRAILING",

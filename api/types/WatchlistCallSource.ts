@@ -2,11 +2,17 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies what generated a watchlist call. Inspect `type` to determine whether the source is `INTEGRATION`, `CALLER`, `TG`, `LIST`, or `WALLET`.
+ */
 export type WatchlistCallSource =
+    | {
+          type: "INTEGRATION";
+      }
     | {
           id: string;
           name: string;
-          photoId?: string | undefined;
+          photoId: string | null;
           type: "CALLER";
       }
     | {
@@ -16,7 +22,7 @@ export type WatchlistCallSource =
           type: "LIST";
           id: string;
           name: string;
-          photoId?: string | undefined;
+          photoId: string | null;
       }
     | {
           type: "WALLET";

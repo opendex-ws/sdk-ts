@@ -8,7 +8,7 @@
  */
 export type DeleteWalletRequest = {
     /**
-     * Wallet source id
+     * Identifier of the tracked wallet to remove. It must be owned by you.
      */
     walletId: string;
 };

@@ -5,13 +5,22 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         walletAddress: "So11111111111111111111111111111111111111112",
  *         timeRange: "ONE_DAY"
  *     }
  */
 export type TradersOverviewRequest = {
+    /**
+     * Chain the wallet is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Address of the wallet.
+     */
     walletAddress: OpendexApi.Address;
+    /**
+     * Window the analytics are measured over.
+     */
     timeRange: OpendexApi.WalletTimeRange;
 };

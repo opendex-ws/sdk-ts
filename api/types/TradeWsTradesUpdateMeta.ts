@@ -2,60 +2,63 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Metadata for a WebSocket update to a user's active or completed trades. `tradeUpdate` identifies the event, `tradeScope` selects the affected list, and the metadata includes affected or removed trade IDs and the emission timestamp.
+ */
 export type TradeWsTradesUpdateMeta =
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "BUY_CREATED";
+          tradeUpdate: "BUY_CREATED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "SELL_CREATED";
+          tradeUpdate: "SELL_CREATED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "BUY_SUBMITTED";
+          tradeUpdate: "BUY_SUBMITTED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "SELL_SUBMITTED";
+          tradeUpdate: "SELL_SUBMITTED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "SWAP_CONFIRMED";
+          tradeUpdate: "SWAP_CONFIRMED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "PRICE_UPDATED";
+          tradeUpdate: "SWAP_FINALIZED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "TARGET_MET";
+          tradeUpdate: "PRICE_UPDATED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "SETTINGS_UPDATED";
+          tradeUpdate: "TARGET_MET";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "TARGET_ADDED";
+          tradeUpdate: "SETTINGS_UPDATED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "TARGET_UPDATED";
+          tradeUpdate: "TARGET_ADDED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "TARGET_REMOVED";
+          tradeUpdate: "TARGET_UPDATED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "SWAP_QUICK_CONFIRM";
+          tradeUpdate: "TARGET_REMOVED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "TRADE_ABORT_CONFIRMED";
+          tradeUpdate: "TRADE_ABORT_CONFIRMED";
       }
     | {
           tradeScope: OpendexApi.TradeWsScope;
-          tradeUpdateType: "TRADE_CANCEL_CONFIRMED";
+          tradeUpdate: "TRADE_CANCEL_CONFIRMED";
       };

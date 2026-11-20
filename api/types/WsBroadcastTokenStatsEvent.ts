@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_STATS` events on the v2 WebSocket.
+ * A `TOKEN_STATS` WebSocket broadcast frame containing the token’s current full snapshot and metadata identifying the token stream.
  */
 export type WsBroadcastTokenStatsEvent = {
+    /**
+     * Latest token snapshot for the `TOKEN_STATS` broadcast, including the token’s current market and status information.
+     */
     data: OpendexApi.TokenSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies this broadcast as a token statistics snapshot.
      */
     event: WsBroadcastTokenStatsEvent.Event;
+    /**
+     * Identifies the chain and token address associated with this `TOKEN_STATS` broadcast.
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token stats topic emitted as `token:{chain}:{address}:stats`.
+     * Identifies the token statistics stream as `token:{chain}:{address}:stats`. `{chain}` is a supported chain name, and `{address}` is the token address or, for a pair-pinned subscription, the pair address. Pair-pinned streams continue following the pair’s current pool.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenStatsEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies this broadcast as a token statistics snapshot. */
     export const Event = {
-        Stats: "stats",
+        TokenStats: "TOKEN_STATS",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

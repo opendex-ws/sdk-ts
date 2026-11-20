@@ -2,99 +2,176 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Common trade data identifying the token and chain, with timestamps, entry metrics, totals, fees, PnL, automation details, confirmed swaps, and met targets.
+ */
 export type TradeBase = {
+    /**
+     * The bots that opened this trade, if any.
+     */
     automation: OpendexApi.TradeAutomation;
+    /**
+     * Market capitalization implied by `avgEntryPrice`. Both values are 0 before any buy confirms.
+     */
     avgEntryMcap: TradeBase.AvgEntryMcap;
+    /**
+     * Average price paid per token across confirmed buys, excluding fees. Both values are 0 before any buy confirms.
+     */
     avgEntryPrice: TradeBase.AvgEntryPrice;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the pair used by the trade's earliest confirmed swap. Later swaps may use a different pair.
      */
-    bestPairAddress?: string | undefined;
+    bestPairAddress: string | null;
+    /**
+     * Chain the trade happened on.
+     */
     chain: TradeBase.Chain;
     /**
-     * Age in seconds at serialization time.
+     * Seconds elapsed since `createdAtTimestamp` when the response was built.
      */
     createdAtAgeSeconds: number;
+    /**
+     * Trade creation time as Unix epoch milliseconds.
+     */
     createdAtTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 string for `createdAtTimestamp`.
      */
     createdAtTimestampStr: string;
+    /**
+     * Identifier of the trade.
+     */
     id: number;
+    /**
+     * Targets that have already triggered, with the swaps they produced.
+     */
     metTargets: OpendexApi.TradeMetTarget[];
+    /**
+     * Profit and loss for the trade, counting tokens still held at their current value. Fees are not deducted; see `totalFees`.
+     */
     pnl: TradeBase.Pnl;
+    /**
+     * Confirmed swaps belonging to this trade.
+     */
     swaps: TradeBase.Swaps.Item[];
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the traded token.
      */
     tokenAddress: string;
+    /**
+     * Decimals the token uses on chain.
+     */
     tokenDecimals: number;
+    /**
+     * Name of the traded token.
+     */
     tokenName: string;
+    /**
+     * Ticker symbol of the traded token.
+     */
     tokenSymbol: string;
+    /**
+     * Tokens still held from confirmed swaps. Pending swaps do not count, and completed trades report 0.
+     */
     tokensRemaining: number;
+    /**
+     * Total spent on confirmed buys, excluding fees, in USD, native currency, and tokens.
+     */
     totalBought: TradeBase.TotalBought;
+    /**
+     * Fees paid across the trade's confirmed swaps.
+     */
     totalFees: TradeBase.TotalFees;
+    /**
+     * Total received from confirmed sells, excluding fees, in USD, native currency, and tokens.
+     */
     totalSold: TradeBase.TotalSold;
+    /**
+     * Total supply of the traded token.
+     */
     totalSupply: number;
     /**
-     * Age in seconds at serialization time.
+     * Seconds elapsed since `updatedAtTimestamp` when the response was built.
      */
     updatedAtAgeSeconds: number;
+    /**
+     * When the trade was last updated.
+     */
     updatedAtTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 string for `updatedAtTimestamp`.
      */
     updatedAtTimestampStr: string;
 };
 
 export namespace TradeBase {
+    /**
+     * Market capitalization implied by `avgEntryPrice`. Both values are 0 before any buy confirms.
+     */
     export type AvgEntryMcap = {
         /**
-         * Native/quote-token value.
+         * Average entry market capitalization in the chain's native currency.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal string representation of `avgEntryMcap.native` in the chain's native currency.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Average entry market capitalization in US dollars.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal string representation of `avgEntryMcap.usd` in US dollars.
          */
         usdStr: string;
     };
+    /**
+     * Average price paid per token across confirmed buys, excluding fees. Both values are 0 before any buy confirms.
+     */
     export type AvgEntryPrice = {
         /**
-         * Native/quote-token value.
+         * Average price paid per token in the chain's native currency.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal string representation of `avgEntryPrice.native` in the chain's native currency.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Average price paid per token in US dollars.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal string representation of `avgEntryPrice.usd` in US dollars.
          */
         usdStr: string;
     };
+    /** Chain the trade happened on. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    /**
+     * Profit and loss for the trade, counting tokens still held at their current value. Fees are not deducted; see `totalFees`.
+     */
     export type Pnl = {
+        /**
+         * Return as a multiple of the amount bought, before fees. `1` is break-even and `2` is double. `0` for a loss.
+         */
         multiplier: OpendexApi.Multiplier;
+        /**
+         * Profit or loss in native currency, before fees. Active trades count the tokens still held at their current value.
+         */
         native: OpendexApi.DecimalNumber;
+        /**
+         * Profit or loss as a percentage of the amount bought, before fees. `0` when nothing was bought, and never below `-100`.
+         */
         pct: OpendexApi.ChangePercent;
+        /**
+         * Profit or loss in USD, before fees. Active trades count the tokens still held at their current value.
+         */
         usd: OpendexApi.DecimalNumber;
     };
     export type Swaps = Swaps.Item[];
@@ -110,32 +187,59 @@ export namespace TradeBase {
               };
     }
 
+    /**
+     * Total spent on confirmed buys, excluding fees, in USD, native currency, and tokens.
+     */
     export type TotalBought = {
+        /**
+         * Total amount spent on confirmed BUY swaps in the chain’s native currency, excluding fees. The value can have up to 12 fractional digits.
+         */
         native: OpendexApi.DecimalNumber;
+        /**
+         * Cumulative quantity of tokens acquired in confirmed BUY swaps, expressed in whole-token units with a two-decimal scale.
+         */
         tokens: OpendexApi.DecimalNumber;
+        /**
+         * Cumulative USD value of confirmed BUY swaps, excluding transaction fees.
+         */
         usd: OpendexApi.DecimalNumber;
     };
+    /**
+     * Fees paid across the trade's confirmed swaps.
+     */
     export type TotalFees = {
         /**
-         * Native/quote-token value.
+         * Cumulative transaction fees for confirmed BUY and SELL swaps, denominated in the chain's native/quote-token currency.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal string representation of totalFees.native in the chain's native/quote-token currency.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Cumulative transaction fees for confirmed BUY and SELL swaps, expressed in USD.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal string representation of totalFees.usd in USD.
          */
         usdStr: string;
     };
+    /**
+     * Total received from confirmed sells, excluding fees, in USD, native currency, and tokens.
+     */
     export type TotalSold = {
+        /**
+         * Cumulative native/quote-token notional of confirmed SELL swaps, excluding transaction fees.
+         */
         native: OpendexApi.DecimalNumber;
+        /**
+         * Cumulative quantity of the traded token sold in confirmed SELL swaps, expressed in token units. Token quantities use the traded token's decimals.
+         */
         tokens: OpendexApi.DecimalNumber;
+        /**
+         * Cumulative USD notional of confirmed SELL swaps, excluding transaction fees.
+         */
         usd: OpendexApi.DecimalNumber;
     };
 }

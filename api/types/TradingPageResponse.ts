@@ -3,15 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full trading page payload.
- *
- * Contains active and completed positions, trading preset slots, user settings,
- * and connected wallets. All sub-queries run concurrently.
+ * Composite authenticated trading-page response containing active and completed trades, trade presets, user settings, wallets, and metadata for unavailable sources.
  */
 export type TradingPageResponse = {
+    /**
+     * The user's active trades, or `null` when the source fails.
+     */
     activeTrades?: (OpendexApi.ActiveTradesResponse | null) | undefined;
+    /**
+     * The user's completed trades, or `null` when the source fails.
+     */
     completedTrades?: (OpendexApi.CompletedTradesResponse | null) | undefined;
+    /**
+     * Sections that failed to load, each with a reason and whether retrying may help.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * The user's settings, or `null` when the source fails. Users with nothing saved get the defaults.
+     */
     settings?: (OpendexApi.SettingsResponse | null) | undefined;
+    /**
+     * The user's `S1`, `S2`, and `S3` trade presets, or `null` when the source fails. A `null` slot is unconfigured.
+     */
     tradePresets?: (OpendexApi.TradePresetsResponse | null) | undefined;
+    /**
+     * The user's wallets and their assets, or `null` when the source fails.
+     */
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
 };

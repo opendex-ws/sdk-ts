@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_MIGRATION` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_MIGRATION` event data.
  */
 export type WsTokenMigrationEventMessage = {
     data: OpendexApi.TokenMigrationUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_MIGRATION`.
      */
     event: WsTokenMigrationEventMessage.Event;
     meta: OpendexApi.TokenTopicMeta;
@@ -19,9 +19,9 @@ export type WsTokenMigrationEventMessage = {
 };
 
 export namespace WsTokenMigrationEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_MIGRATION`. */
     export const Event = {
-        Migration: "migration",
+        TokenMigration: "TOKEN_MIGRATION",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

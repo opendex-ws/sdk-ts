@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_CANDLE` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_CANDLE` event data.
  */
 export type WsTokenCandleEventMessage = {
     data: OpendexApi.TokenCandleUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_CANDLE`.
      */
     event: WsTokenCandleEventMessage.Event;
     meta: OpendexApi.TokenCandleMeta;
@@ -19,9 +19,9 @@ export type WsTokenCandleEventMessage = {
 };
 
 export namespace WsTokenCandleEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_CANDLE`. */
     export const Event = {
-        Candle: "candle",
+        TokenCandle: "TOKEN_CANDLE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

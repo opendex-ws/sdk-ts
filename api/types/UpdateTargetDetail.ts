@@ -2,19 +2,52 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details returned after updating a sell target. `request` contains the target ID and submitted replacement configuration, `target` contains the resulting live target, and `appliedSettings`, when present, contains the effective trade settings.
+ */
 export type UpdateTargetDetail = {
+    /**
+     * Always omitted. Updating a target does not change trade settings.
+     */
     appliedSettings?: UpdateTargetDetail.AppliedSettings | undefined;
+    /**
+     * Echo of the submitted target update.
+     */
     request: OpendexApi.UpdateTargetRequest;
+    /**
+     * The live target after the update, with `status` set to `LIVE`.
+     */
     target: OpendexApi.TradeTarget;
 };
 
 export namespace UpdateTargetDetail {
+    /**
+     * Always omitted. Updating a target does not change trade settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV transaction routing is enabled in the reported effective trade settings. `true` enables anti-MEV builder routing, and `false` uses mempool routing. The field is omitted when no settings diff is returned, including update-target responses because updating a target does not change trade settings.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-side gas setting in the effective trade-settings diff: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative custom native-token priority fee. This field is omitted when no buy-gas setting is present; `appliedSettings` is omitted because updating a target does not apply trade settings.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting: `AUTO` or a numeric percentage from 0% through 100%, in increments of 0.001 percentage point. This field is omitted from update-target responses because `appliedSettings` is omitted.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * When included in `appliedSettings`, the sell-side gas setting is `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative priority fee in the chain’s native token with up to 12 decimal places, including `0`. In update-target responses, `appliedSettings` is omitted; omission of `sellGas` in a returned settings object means no sell-gas value is supplied.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Effective sell-trade slippage setting. It is `"AUTO"` for automatic slippage or a non-negative percentage from 0 to 100, where `1` means 1%. The field is omitted when no effective settings are returned, including for target-only updates.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Sell-target configurations in the applied-settings diff, not live targets with IDs or statuses. Omitted or `null` means no target-setting change; an empty array clears all configured sell targets. This update-target response currently omits `appliedSettings`.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

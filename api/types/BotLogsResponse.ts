@@ -2,6 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Cursor-paginated response containing bot log entries and pagination fields.
+ */
 export type BotLogsResponse = OpendexApi.CursorPagination & {
+    /**
+     * Log entries on this page, newest first.
+     */
     logs: OpendexApi.BotLog[];
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
 };

@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A holder balance record with wallet address, token and USD balances, ownership percentage, an optional label, and the block height at which the balance was recorded.
+ */
 export type TokenHolderBalanceRow = OpendexApi.TokenHolder & {
+    /**
+     * Non-negative block height at which this holder balance was recorded; this value is not a timestamp.
+     */
     blockNumber: number;
 };

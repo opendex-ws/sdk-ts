@@ -5,5 +5,12 @@
  *     {}
  */
 export type GetWalletSourcesRequest = {
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 15 sources.
+     */
     cursor?: string;
+    /**
+     * Case-insensitive substring of the name to match. Omit it for no filter.
+     */
+    search?: string;
 };

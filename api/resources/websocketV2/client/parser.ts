@@ -4,6 +4,18 @@ import type * as OpendexApi from "../../../index.js";
 
 type JsonObject = Record<string, unknown>;
 
+type VisibleUserTradeUpdateData = {
+    detail: unknown;
+    trade: OpendexApi.TradeWsTrade;
+};
+type HiddenUserTradeUpdateData = {
+    detail: unknown;
+};
+type UserTradesUpdateData = {
+    detail: unknown;
+    trades: OpendexApi.TradeWsTrade[];
+};
+
 export type WebsocketV2EventType =
     | "PEG_PRICES"
     | "TOKEN_CANDLE"
@@ -19,14 +31,21 @@ export type WebsocketV2EventType =
     | "USER_TRADES_UPDATE"
     | "USER_TRADE_UPDATE_ERROR"
     | "USER_BALANCE"
+    | "USER_PNL"
+    | "USER_DEPOSIT"
+    | "USER_WITHDRAW"
+    | "VENUE_FUNDING_STATUS"
     | "USER_TG_QR_LOGIN"
     | "USER_TG_ACTION"
     | "WATCHLIST_CALL"
     | "TOKEN_FEED_CALL"
     | "SCANNER_TOKENS"
     | "SCANNER_UPDATE"
-    | "SCANNER_NEW_TOKEN"
-    | "SCANNER_REMOVE";
+    | "SCANNER_OVERVIEW"
+    | "TRADE_QUOTE"
+    | "RINGS_FEED_ROW"
+    | "LABELED_WALLET_SWAP"
+    | "THESIS";
 
 export type WebsocketV2TradeUpdateType =
     | "BUY_CREATED"
@@ -34,6 +53,7 @@ export type WebsocketV2TradeUpdateType =
     | "BUY_SUBMITTED"
     | "SELL_SUBMITTED"
     | "SWAP_CONFIRMED"
+    | "SWAP_FINALIZED"
     | "PRICE_UPDATED"
     | "TARGET_MET"
     | "SETTINGS_UPDATED"
@@ -102,62 +122,62 @@ export type ParsedTopicMessage<
 };
 
 export type PegPricesTopicMessage = ParsedTopicMessage<
-    "PEG_PRICES",
-    "peg_prices",
+          "PEG_PRICES",
+          "PEG_PRICES",
     OpendexApi.NativePricesResponse,
     OpendexApi.WsBroadcastPegPricesEvent
 >;
 export type TokenCandleTopicMessage = ParsedTopicMessage<
-    "TOKEN_CANDLE",
-    "candle",
+          "TOKEN_CANDLE",
+          "TOKEN_CANDLE",
     OpendexApi.TokenCandleUpdate,
     OpendexApi.WsBroadcastTokenCandleEvent
 >;
 export type TokenPriceTopicMessage = ParsedTopicMessage<
-    "TOKEN_PRICE",
-    "price",
+          "TOKEN_PRICE",
+          "TOKEN_PRICE",
     OpendexApi.TokenMarketLiveSnapshot,
     OpendexApi.WsBroadcastTokenPriceEvent
 >;
 export type TokenStatsTopicMessage = ParsedTopicMessage<
-    "TOKEN_STATS",
-    "stats",
+          "TOKEN_STATS",
+          "TOKEN_STATS",
     OpendexApi.TokenSnapshot,
     OpendexApi.WsBroadcastTokenStatsEvent
 >;
 export type TokenSwapsTopicMessage = ParsedTopicMessage<
-    "TOKEN_SWAPS",
-    "swaps",
-    OpendexApi.TokenTrade,
+          "TOKEN_SWAPS",
+          "TOKEN_SWAPS",
+    OpendexApi.TokenSwap[],
     OpendexApi.WsBroadcastTokenSwapsEvent
 >;
 export type TokenHolderCountTopicMessage = ParsedTopicMessage<
-    "TOKEN_HOLDER_COUNT",
-    "holder_count",
+          "TOKEN_HOLDER_COUNT",
+          "TOKEN_HOLDER_COUNT",
     OpendexApi.TokenHoldersSnapshot,
     OpendexApi.WsBroadcastTokenHolderCountEvent
 >;
 export type TokenHolderBalancesTopicMessage = ParsedTopicMessage<
-    "TOKEN_HOLDER_BALANCES",
-    "holder_balances",
+          "TOKEN_HOLDER_BALANCES",
+          "TOKEN_HOLDER_BALANCES",
     OpendexApi.TokenHolderBalanceUpdate,
     OpendexApi.WsBroadcastTokenHolderBalancesEvent
 >;
 export type TokenHoldersChangeTopicMessage = ParsedTopicMessage<
-    "TOKEN_HOLDERS_CHANGE",
-    "holders",
+          "TOKEN_HOLDERS_CHANGE",
+          "TOKEN_HOLDERS_CHANGE",
     OpendexApi.TokenHolderDistributionUpdate,
     OpendexApi.WsBroadcastTokenHoldersChangeEvent
 >;
 export type TokenTopTradersTopicMessage = ParsedTopicMessage<
-    "TOKEN_TOP_TRADERS",
-    "top_traders",
+          "TOKEN_TOP_TRADERS",
+          "TOKEN_TOP_TRADERS",
     OpendexApi.TokenTopTradersSnapshot,
     OpendexApi.WsBroadcastTokenTopTradersEvent
 >;
 export type TokenMigrationTopicMessage = ParsedTopicMessage<
-    "TOKEN_MIGRATION",
-    "migration",
+          "TOKEN_MIGRATION",
+          "TOKEN_MIGRATION",
     OpendexApi.TokenMigrationUpdate,
     OpendexApi.WsBroadcastTokenMigrationEvent
 >;
@@ -165,92 +185,99 @@ export type TokenMigrationTopicMessage = ParsedTopicMessage<
 export type UserTradeUpdateTopicMessage =
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeBuyCreatedUserTradeUpdateEvent,
           "BUY_CREATED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeSellCreatedUserTradeUpdateEvent,
           "SELL_CREATED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeBuySubmittedUserTradeUpdateEvent,
           "BUY_SUBMITTED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeSellSubmittedUserTradeUpdateEvent,
           "SELL_SUBMITTED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeSwapConfirmedUserTradeUpdateEvent,
           "SWAP_CONFIRMED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
+          OpendexApi.WsBroadcastTradeSwapFinalizedUserTradeUpdateEvent,
+          "SWAP_FINALIZED"
+      >
+    | ParsedTopicMessage<
+          "USER_TRADE_UPDATE",
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeTargetMetUserTradeUpdateEvent,
           "TARGET_MET"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent,
           "SETTINGS_UPDATED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeTargetAddedUserTradeUpdateEvent,
           "TARGET_ADDED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeTargetUpdatedUserTradeUpdateEvent,
           "TARGET_UPDATED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeTargetRemovedUserTradeUpdateEvent,
           "TARGET_REMOVED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.VisibleUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent,
           "TRADE_ABORT_CONFIRMED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.HiddenUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          HiddenUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeCancelConfirmedUserTradeUpdateEvent,
           "TRADE_CANCEL_CONFIRMED"
       >
     | ParsedTopicMessage<
           "USER_TRADE_UPDATE",
-          "trade_update",
-          OpendexApi.HiddenUserTradeUpdateData,
+          "USER_TRADE_UPDATE",
+          VisibleUserTradeUpdateData,
           OpendexApi.WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent,
           "SWAP_QUICK_CONFIRM"
       >;
@@ -258,156 +285,205 @@ export type UserTradeUpdateTopicMessage =
 export type UserTradesUpdateTopicMessage =
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeBuyCreatedUserTradesUpdateEvent,
           "BUY_CREATED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeSellCreatedUserTradesUpdateEvent,
           "SELL_CREATED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeBuySubmittedUserTradesUpdateEvent,
           "BUY_SUBMITTED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeSellSubmittedUserTradesUpdateEvent,
           "SELL_SUBMITTED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent,
           "SWAP_CONFIRMED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
+          OpendexApi.WsBroadcastTradeSwapFinalizedUserTradesUpdateEvent,
+          "SWAP_FINALIZED"
+      >
+    | ParsedTopicMessage<
+          "USER_TRADES_UPDATE",
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradePriceUpdatedUserTradesUpdateEvent,
           "PRICE_UPDATED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeTargetMetUserTradesUpdateEvent,
           "TARGET_MET"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeSettingsUpdatedUserTradesUpdateEvent,
           "SETTINGS_UPDATED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeTargetAddedUserTradesUpdateEvent,
           "TARGET_ADDED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent,
           "TARGET_UPDATED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeTargetRemovedUserTradesUpdateEvent,
           "TARGET_REMOVED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeAbortConfirmedUserTradesUpdateEvent,
           "TRADE_ABORT_CONFIRMED"
       >
     | ParsedTopicMessage<
           "USER_TRADES_UPDATE",
-          "trades_update",
-          OpendexApi.UserTradesUpdateData,
+          "USER_TRADES_UPDATE",
+          UserTradesUpdateData,
           OpendexApi.WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent,
           "TRADE_CANCEL_CONFIRMED"
       >;
 
 export type UserTradeUpdateErrorTopicMessage = ParsedTopicMessage<
-    "USER_TRADE_UPDATE_ERROR",
-    "trade_update",
+          "USER_TRADE_UPDATE_ERROR",
+          "USER_TRADE_UPDATE_ERROR",
     OpendexApi.UserTradeUpdateErrorData,
     OpendexApi.WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent,
     "TRADE_UPDATE_ERROR"
 >;
 export type UserBalanceTopicMessage = ParsedTopicMessage<
-    "USER_BALANCE",
-    "balance",
+          "USER_BALANCE",
+          "USER_BALANCE",
     OpendexApi.WsUserBalance,
     OpendexApi.WsBroadcastUserBalanceEvent
 >;
 export type UserTgQrLoginTopicMessage = ParsedTopicMessage<
-    "USER_TG_QR_LOGIN",
-    "tg_action",
+          "USER_TG_QR_LOGIN",
+          "USER_TG_QR_LOGIN",
     OpendexApi.QrLoginEventSerde,
     OpendexApi.WsBroadcastUserTgQrLoginEvent
 >;
 export type UserTgActionTopicMessage = ParsedTopicMessage<
-    "USER_TG_ACTION",
-    "tg_action",
+          "USER_TG_ACTION",
+          "USER_TG_ACTION",
     OpendexApi.WsTgAction,
     OpendexApi.WsBroadcastUserTgActionEvent
 >;
 export type WatchlistCallTopicMessage = ParsedTopicMessage<
-    "WATCHLIST_CALL",
-    "call",
+          "WATCHLIST_CALL",
+          "WATCHLIST_CALL",
     OpendexApi.WatchlistCallItem,
     OpendexApi.WsBroadcastWatchlistCallEvent
 >;
 export type TokenFeedCallTopicMessage = ParsedTopicMessage<
-    "TOKEN_FEED_CALL",
-    "call",
+          "TOKEN_FEED_CALL",
+          "TOKEN_FEED_CALL",
     OpendexApi.WatchlistCallItem,
     OpendexApi.WsBroadcastTokenFeedCallEvent
 >;
 export type ScannerTokensTopicMessage = ParsedTopicMessage<
-    "SCANNER_TOKENS",
-    "tokens",
+          "SCANNER_TOKENS",
+          "SCANNER_TOKENS",
     OpendexApi.ScannerTokensSnapshot,
     OpendexApi.WsBroadcastScannerTokensEvent
 >;
 export type ScannerUpdateTopicMessage = ParsedTopicMessage<
-    "SCANNER_UPDATE",
-    "update",
+          "SCANNER_UPDATE",
+          "SCANNER_UPDATE",
     OpendexApi.ScannerItemsUpdate,
     OpendexApi.WsBroadcastScannerUpdateEvent
 >;
-export type ScannerNewTokenTopicMessage = ParsedTopicMessage<
-    "SCANNER_NEW_TOKEN",
-    "new_token",
-    OpendexApi.ScannerNewTokensUpdate,
-    OpendexApi.WsBroadcastScannerNewTokenEvent
+export type ScannerOverviewTopicMessage = ParsedTopicMessage<
+          "SCANNER_OVERVIEW",
+          "SCANNER_OVERVIEW",
+    OpendexApi.MarketOverviewResponse,
+    OpendexApi.WsBroadcastScannerOverviewEvent
 >;
-export type ScannerRemoveTopicMessage = ParsedTopicMessage<
-    "SCANNER_REMOVE",
-    "remove",
-    OpendexApi.ScannerRemoveUpdate,
-    OpendexApi.WsBroadcastScannerRemoveEvent
+export type UserPnlTopicMessage = ParsedTopicMessage<
+          "USER_PNL",
+          "USER_PNL",
+    OpendexApi.UserPnlResponse,
+    OpendexApi.WsBroadcastUserPnlEvent
+>;
+export type UserDepositTopicMessage = ParsedTopicMessage<
+          "USER_DEPOSIT",
+          "USER_DEPOSIT",
+    OpendexApi.WsUserTransfer,
+    OpendexApi.WsBroadcastUserDepositEvent
+>;
+export type UserWithdrawTopicMessage = ParsedTopicMessage<
+          "USER_WITHDRAW",
+          "USER_WITHDRAW",
+    OpendexApi.WsUserTransfer,
+    OpendexApi.WsBroadcastUserWithdrawEvent
+>;
+export type VenueFundingStatusTopicMessage = ParsedTopicMessage<
+          "VENUE_FUNDING_STATUS",
+          "VENUE_FUNDING_STATUS",
+    OpendexApi.FundingStatus,
+    OpendexApi.WsBroadcastVenueFundingStatusEvent
+>;
+export type TradeQuoteTopicMessage = ParsedTopicMessage<
+          "TRADE_QUOTE",
+          "TRADE_QUOTE",
+    OpendexApi.TradeQuoteStreamFrame,
+    OpendexApi.WsBroadcastTradeQuoteEvent
+>;
+export type RingsFeedRowTopicMessage = ParsedTopicMessage<
+          "RINGS_FEED_ROW",
+          "RINGS_FEED_ROW",
+    OpendexApi.RingFeedRow,
+    OpendexApi.WsBroadcastRingsFeedRowEvent
+>;
+export type LabeledWalletSwapTopicMessage = ParsedTopicMessage<
+          "LABELED_WALLET_SWAP",
+          "LABELED_WALLET_SWAP",
+    OpendexApi.LabeledWalletSwap[],
+    OpendexApi.WsBroadcastLabeledWalletSwapEvent
+>;
+export type ThesisTopicMessage = ParsedTopicMessage<
+          "THESIS",
+          "THESIS",
+    OpendexApi.ThesisItem,
+    OpendexApi.WsBroadcastThesisEvent
 >;
 
 export type TopicMessage =
@@ -431,8 +507,15 @@ export type TopicMessage =
     | TokenFeedCallTopicMessage
     | ScannerTokensTopicMessage
     | ScannerUpdateTopicMessage
-    | ScannerNewTokenTopicMessage
-    | ScannerRemoveTopicMessage;
+    | ScannerOverviewTopicMessage
+    | UserPnlTopicMessage
+    | UserDepositTopicMessage
+    | UserWithdrawTopicMessage
+    | VenueFundingStatusTopicMessage
+    | TradeQuoteTopicMessage
+    | RingsFeedRowTopicMessage
+    | LabeledWalletSwapTopicMessage
+    | ThesisTopicMessage;
 
 type TokenMarketTopicMessage =
     | TokenPriceTopicMessage
@@ -452,13 +535,16 @@ type AuthenticatedUserTopicMessage =
     | UserTradeUpdateErrorTopicMessage
     | WatchlistCallTopicMessage
     | UserBalanceTopicMessage
+    | UserPnlTopicMessage
+    | UserDepositTopicMessage
+    | UserWithdrawTopicMessage
+    | VenueFundingStatusTopicMessage
     | UserTgQrLoginTopicMessage
     | UserTgActionTopicMessage;
 type ScannerTopicMessage =
     | ScannerTokensTopicMessage
     | ScannerUpdateTopicMessage
-    | ScannerNewTokenTopicMessage
-    | ScannerRemoveTopicMessage;
+    | ScannerOverviewTopicMessage;
 
 export type KnownTopicString =
     | "peg-prices"
@@ -468,6 +554,18 @@ export type KnownTopicString =
     | "scanner:tokens"
     | "scanner:trenches"
     | "scanner:lookup"
+    | "scanner:stats"
+    | `quote:${string}:${string}`
+    | "USER_PNL"
+    | `rings:feed${string}`
+    | `wallets:feed${string}`
+    | `wallets:personal${string}`
+    | `wallets:thesis${string}`
+    | `wallets:thesis:personal${string}`
+    | "watchlist:integrations"
+    | `watchlist:integrations:${string}`
+    | `watchlist:integrations:${string}:${string}`
+    | `watchlist:ranking:integrations:${string}`
     | `token:${string}:${string}:candle:${string}`
     | `token:${string}:${string}:candle:${string}:${string}`
     | `token:${string}:${string}:price`
@@ -502,11 +600,25 @@ export type MessageForTopic<TTopic> = TopicStringFor<TTopic> extends infer T
         ? PegPricesTopicMessage
         : T extends `user:${string}`
           ? AuthenticatedUserTopicMessage
-          : T extends "trades" | `trades:${string}` | "page:trading" | "page:autobots"
-            ? UserTradesUpdateTopicMessage
-            : T extends "scanner:tokens" | "scanner:trenches" | "scanner:lookup" | "page:scanner" | "page:memepool"
-              ? ScannerTopicMessage
-              : T extends `token:${string}:${string}:candle:${string}:${string}`
+          : T extends "USER_PNL"
+            ? UserPnlTopicMessage
+            : T extends "trades" | `trades:${string}` | "page:trading" | "page:autobots"
+              ? UserTradesUpdateTopicMessage
+              : T extends "scanner:tokens" | "scanner:trenches" | "scanner:lookup" | "page:scanner" | "page:memepool"
+                ? ScannerTopicMessage
+                : T extends "scanner:stats"
+                  ? ScannerOverviewTopicMessage
+                  : T extends `quote:${string}:${string}`
+                    ? TradeQuoteTopicMessage
+                    : T extends `rings:feed${string}`
+                      ? RingsFeedRowTopicMessage
+                      : T extends `wallets:thesis:personal${string}`
+                        ? ThesisTopicMessage
+                        : T extends `wallets:thesis${string}`
+                          ? ThesisTopicMessage
+                          : T extends `wallets:feed${string}` | `wallets:personal${string}`
+                            ? LabeledWalletSwapTopicMessage
+                            : T extends `token:${string}:${string}:candle:${string}:${string}`
                 ? TokenCandleTopicMessage
                 : T extends `token:${string}:${string}:candle:${string}`
                   ? TokenCandleTopicMessage
@@ -615,52 +727,61 @@ const parser = <TEventType extends WebsocketV2EventType, TEvent extends string, 
 };
 
 export const WEBSOCKET_V2_PARSER_REGISTRY = [
-    entry("PEG_PRICES", "peg_prices", "#/components/schemas/NativePricesResponse", "NativePricesResponse", "WsBroadcastPegPricesEvent", ["peg_prices"], isRecord),
-    entry("TOKEN_CANDLE", "candle", "#/components/schemas/TokenCandleUpdate", "TokenCandleUpdate", "WsBroadcastTokenCandleEvent", ["token_candle_default", "token_candle", "page_terminal"], isRecord),
-    entry("TOKEN_PRICE", "price", "#/components/schemas/TokenMarketLiveSnapshot", "TokenMarketLiveSnapshot", "WsBroadcastTokenPriceEvent", ["token_price", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_STATS", "stats", "#/components/schemas/TokenSnapshot", "TokenSnapshot", "WsBroadcastTokenStatsEvent", ["token_stats", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_SWAPS", "swaps", "#/components/schemas/TokenTrade", "TokenTrade", "WsBroadcastTokenSwapsEvent", ["token_swaps", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_HOLDER_COUNT", "holder_count", "#/components/schemas/TokenHoldersSnapshot", "TokenHoldersSnapshot", "WsBroadcastTokenHolderCountEvent", ["token_holders", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_HOLDER_BALANCES", "holder_balances", "#/components/schemas/TokenHolderBalanceUpdate", "TokenHolderBalanceUpdate", "WsBroadcastTokenHolderBalancesEvent", ["token_holders", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_HOLDERS_CHANGE", "holders", "#/components/schemas/TokenHolderDistributionUpdate", "TokenHolderDistributionUpdate", "WsBroadcastTokenHoldersChangeEvent", ["token_holders", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_TOP_TRADERS", "top_traders", "#/components/schemas/TokenTopTradersSnapshot", "TokenTopTradersSnapshot", "WsBroadcastTokenTopTradersEvent", ["token_top_traders", "token_all", "page_terminal"], isRecord),
-    entry("TOKEN_MIGRATION", "migration", "#/components/schemas/TokenMigrationUpdate", "TokenMigrationUpdate", "WsBroadcastTokenMigrationEvent", ["token_migration", "token_all", "page_terminal"], isRecord),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "BUY_CREATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeBuyCreatedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "BUY_CREATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeBuyCreatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "SELL_CREATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSellCreatedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "SELL_CREATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSellCreatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "BUY_SUBMITTED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeBuySubmittedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "BUY_SUBMITTED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeBuySubmittedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "SELL_SUBMITTED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSellSubmittedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "SELL_SUBMITTED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSellSubmittedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "SWAP_CONFIRMED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSwapConfirmedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "SWAP_CONFIRMED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "PRICE_UPDATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradePriceUpdatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "TARGET_MET", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetMetUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "TARGET_MET", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetMetUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "SETTINGS_UPDATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "SETTINGS_UPDATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSettingsUpdatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "TARGET_ADDED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetAddedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "TARGET_ADDED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetAddedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "TARGET_UPDATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetUpdatedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "TARGET_UPDATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "TARGET_REMOVED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetRemovedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "TARGET_REMOVED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetRemovedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "TRADE_ABORT_CONFIRMED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "TRADE_ABORT_CONFIRMED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeAbortConfirmedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "TRADE_CANCEL_CONFIRMED", "#/components/schemas/HiddenUserTradeUpdateData", "HiddenUserTradeUpdateData", "WsBroadcastTradeCancelConfirmedUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADES_UPDATE", "trades_update", "TRADE_CANCEL_CONFIRMED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
-    tradeEntry("USER_TRADE_UPDATE", "trade_update", "SWAP_QUICK_CONFIRM", "#/components/schemas/HiddenUserTradeUpdateData", "HiddenUserTradeUpdateData", "WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent", ["user"]),
-    tradeEntry("USER_TRADE_UPDATE_ERROR", "trade_update", "TRADE_UPDATE_ERROR", "#/components/schemas/UserTradeUpdateErrorData", "UserTradeUpdateErrorData", "WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent", ["user"]),
-    entry("USER_BALANCE", "balance", "#/components/schemas/WsUserBalance", "WsUserBalance", "WsBroadcastUserBalanceEvent", ["user"], isRecord),
-    entry("USER_TG_QR_LOGIN", "tg_action", "#/components/schemas/QrLoginEventSerde", "QrLoginEventSerde", "WsBroadcastUserTgQrLoginEvent", ["user"], isRecord, { eventTypePath: "$.eventType" }),
-    entry("USER_TG_ACTION", "tg_action", "#/components/schemas/WsTgAction", "WsTgAction", "WsBroadcastUserTgActionEvent", ["user"], isRecord, { eventTypePath: "$.eventType" }),
-    entry("WATCHLIST_CALL", "call", "#/components/schemas/WatchlistCallItem", "WatchlistCallItem", "WsBroadcastWatchlistCallEvent", ["user", "watchlist_all", "watchlist_callers", "watchlist_callers_id", "watchlist_lists", "watchlist_lists_id", "watchlist_wallets", "watchlist_wallets_id", "watchlist_tg", "watchlist_tg_filter", "page_watchlist"], isRecord),
-    entry("TOKEN_FEED_CALL", "call", "#/components/schemas/WatchlistCallItem", "WatchlistCallItem", "WsBroadcastTokenFeedCallEvent", ["token_feed"], isRecord),
-    entry("SCANNER_TOKENS", "tokens", "#/components/schemas/ScannerTokensSnapshot", "ScannerTokensSnapshot", "WsBroadcastScannerTokensEvent", ["scanner_tokens", "scanner_trenches", "scanner_lookup", "page_scanner", "page_memepool"], isRecord),
-    entry("SCANNER_UPDATE", "update", "#/components/schemas/ScannerItemsUpdate", "ScannerItemsUpdate", "WsBroadcastScannerUpdateEvent", ["scanner_tokens", "scanner_trenches", "scanner_lookup", "page_scanner", "page_memepool"], isRecord),
-    entry("SCANNER_NEW_TOKEN", "new_token", "#/components/schemas/ScannerNewTokensUpdate", "ScannerNewTokensUpdate", "WsBroadcastScannerNewTokenEvent", ["scanner_tokens", "scanner_trenches", "scanner_lookup", "page_scanner", "page_memepool"], isRecord),
-    entry("SCANNER_REMOVE", "remove", "#/components/schemas/ScannerRemoveUpdate", "ScannerRemoveUpdate", "WsBroadcastScannerRemoveEvent", ["scanner_tokens", "scanner_trenches", "scanner_lookup", "page_scanner", "page_memepool"], isRecord),
+    entry("PEG_PRICES", "PEG_PRICES", "#/components/schemas/NativePricesResponse", "NativePricesResponse", "WsBroadcastPegPricesEvent", ["peg_prices"], isRecord),
+    entry("TOKEN_CANDLE", "TOKEN_CANDLE", "#/components/schemas/TokenCandleUpdate", "TokenCandleUpdate", "WsBroadcastTokenCandleEvent", ["token_candle_default", "token_candle", "page_terminal"], isRecord),
+    entry("TOKEN_PRICE", "TOKEN_PRICE", "#/components/schemas/TokenMarketLiveSnapshot", "TokenMarketLiveSnapshot", "WsBroadcastTokenPriceEvent", ["token_price", "token_all", "page_terminal"], isRecord),
+    entry("TOKEN_STATS", "TOKEN_STATS", "#/components/schemas/TokenSnapshot", "TokenSnapshot", "WsBroadcastTokenStatsEvent", ["token_stats", "token_all", "page_terminal"], isRecord),
+    entry("TOKEN_SWAPS", "TOKEN_SWAPS", "#/components/schemas/TokenSwap", "TokenSwap[]", "WsBroadcastTokenSwapsEvent", ["token_swaps", "token_all", "page_terminal"], isArrayOfRecords),
+    entry("TOKEN_HOLDER_COUNT", "TOKEN_HOLDER_COUNT", "#/components/schemas/TokenHoldersSnapshot", "TokenHoldersSnapshot", "WsBroadcastTokenHolderCountEvent", ["token_holders", "token_all", "page_terminal"], isRecord),
+    entry("TOKEN_HOLDER_BALANCES", "TOKEN_HOLDER_BALANCES", "#/components/schemas/TokenHolderBalanceUpdate", "TokenHolderBalanceUpdate", "WsBroadcastTokenHolderBalancesEvent", ["token_holders", "token_all", "page_terminal"], isRecord),
+    entry("TOKEN_HOLDERS_CHANGE", "TOKEN_HOLDERS_CHANGE", "#/components/schemas/TokenHolderDistributionUpdate", "TokenHolderDistributionUpdate", "WsBroadcastTokenHoldersChangeEvent", ["token_holders", "token_all", "page_terminal"], isRecord),
+    entry("TOKEN_TOP_TRADERS", "TOKEN_TOP_TRADERS", "#/components/schemas/TokenTopTradersSnapshot", "TokenTopTradersSnapshot", "WsBroadcastTokenTopTradersEvent", ["token_top_traders", "token_all", "page_terminal"], isRecord),
+    entry("TOKEN_MIGRATION", "TOKEN_MIGRATION", "#/components/schemas/TokenMigrationUpdate", "TokenMigrationUpdate", "WsBroadcastTokenMigrationEvent", ["token_migration", "token_all", "page_terminal"], isRecord),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "BUY_CREATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeBuyCreatedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "BUY_CREATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeBuyCreatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "SELL_CREATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSellCreatedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "SELL_CREATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSellCreatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "BUY_SUBMITTED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeBuySubmittedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "BUY_SUBMITTED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeBuySubmittedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "SELL_SUBMITTED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSellSubmittedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "SELL_SUBMITTED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSellSubmittedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "SWAP_CONFIRMED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSwapConfirmedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "SWAP_FINALIZED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSwapFinalizedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "SWAP_CONFIRMED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "SWAP_FINALIZED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSwapFinalizedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "PRICE_UPDATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradePriceUpdatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "TARGET_MET", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetMetUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "TARGET_MET", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetMetUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "SETTINGS_UPDATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "SETTINGS_UPDATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeSettingsUpdatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "TARGET_ADDED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetAddedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "TARGET_ADDED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetAddedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "TARGET_UPDATED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetUpdatedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "TARGET_UPDATED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "TARGET_REMOVED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeTargetRemovedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "TARGET_REMOVED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeTargetRemovedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "TRADE_ABORT_CONFIRMED", "#/components/schemas/VisibleUserTradeUpdateData", "VisibleUserTradeUpdateData", "WsBroadcastTradeAbortConfirmedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "TRADE_ABORT_CONFIRMED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeAbortConfirmedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "TRADE_CANCEL_CONFIRMED", "#/components/schemas/HiddenUserTradeUpdateData", "HiddenUserTradeUpdateData", "WsBroadcastTradeCancelConfirmedUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADES_UPDATE", "USER_TRADES_UPDATE", "TRADE_CANCEL_CONFIRMED", "#/components/schemas/UserTradesUpdateData", "UserTradesUpdateData", "WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent", ["trades", "page_trading", "page_autobots"]),
+    tradeEntry("USER_TRADE_UPDATE", "USER_TRADE_UPDATE", "SWAP_QUICK_CONFIRM", "#/components/schemas/HiddenUserTradeUpdateData", "HiddenUserTradeUpdateData", "WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent", ["user"]),
+    tradeEntry("USER_TRADE_UPDATE_ERROR", "USER_TRADE_UPDATE_ERROR", "TRADE_UPDATE_ERROR", "#/components/schemas/UserTradeUpdateErrorData", "UserTradeUpdateErrorData", "WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent", ["user"]),
+    entry("USER_BALANCE", "USER_BALANCE", "#/components/schemas/WsUserBalance", "WsUserBalance", "WsBroadcastUserBalanceEvent", ["user"], isRecord),
+    entry("USER_TG_QR_LOGIN", "USER_TG_QR_LOGIN", "#/components/schemas/QrLoginEventSerde", "QrLoginEventSerde", "WsBroadcastUserTgQrLoginEvent", ["user"], isRecord, { eventTypePath: "$.eventType" }),
+    entry("USER_TG_ACTION", "USER_TG_ACTION", "#/components/schemas/WsTgAction", "WsTgAction", "WsBroadcastUserTgActionEvent", ["user"], isRecord, { eventTypePath: "$.eventType" }),
+    entry("WATCHLIST_CALL", "WATCHLIST_CALL", "#/components/schemas/WatchlistCallItem", "WatchlistCallItem", "WsBroadcastWatchlistCallEvent", ["user", "watchlist_all", "watchlist_callers", "watchlist_callers_id", "watchlist_lists", "watchlist_lists_id", "watchlist_wallets", "watchlist_wallets_id", "watchlist_tg", "watchlist_tg_filter", "page_watchlist"], isRecord),
+    entry("TOKEN_FEED_CALL", "TOKEN_FEED_CALL", "#/components/schemas/WatchlistCallItem", "WatchlistCallItem", "WsBroadcastTokenFeedCallEvent", ["token_feed"], isRecord),
+    entry("SCANNER_TOKENS", "SCANNER_TOKENS", "#/components/schemas/ScannerTokensSnapshot", "ScannerTokensSnapshot", "WsBroadcastScannerTokensEvent", ["scanner_tokens", "scanner_trenches", "scanner_lookup", "page_scanner", "page_memepool"], isRecord),
+    entry("SCANNER_UPDATE", "SCANNER_UPDATE", "#/components/schemas/ScannerItemsUpdate", "ScannerItemsUpdate", "WsBroadcastScannerUpdateEvent", ["scanner_tokens", "scanner_trenches", "scanner_lookup", "page_scanner", "page_memepool"], isRecord),
+    entry("SCANNER_OVERVIEW", "SCANNER_OVERVIEW", "#/components/schemas/MarketOverviewResponse", "MarketOverviewResponse", "WsBroadcastScannerOverviewEvent", ["scanner_stats"], isRecord),
+    entry("USER_PNL", "USER_PNL", "#/components/schemas/UserPnlResponse", "UserPnlResponse", "WsBroadcastUserPnlEvent", ["user_pnl"], isRecord),
+    entry("USER_DEPOSIT", "USER_DEPOSIT", "#/components/schemas/WsUserTransfer", "WsUserTransfer", "WsBroadcastUserDepositEvent", ["user"], isRecord),
+    entry("USER_WITHDRAW", "USER_WITHDRAW", "#/components/schemas/WsUserTransfer", "WsUserTransfer", "WsBroadcastUserWithdrawEvent", ["user"], isRecord),
+    entry("VENUE_FUNDING_STATUS", "VENUE_FUNDING_STATUS", "#/components/schemas/FundingStatus", "FundingStatus", "WsBroadcastVenueFundingStatusEvent", ["user"], isRecord),
+    entry("TRADE_QUOTE", "TRADE_QUOTE", "#/components/schemas/TradeQuoteStreamFrame", "TradeQuoteStreamFrame", "WsBroadcastTradeQuoteEvent", ["trade_quote"], isRecord),
+    entry("RINGS_FEED_ROW", "RINGS_FEED_ROW", "#/components/schemas/RingFeedRow", "RingFeedRow", "WsBroadcastRingsFeedRowEvent", ["rings_feed"], isRecord),
+    entry("LABELED_WALLET_SWAP", "LABELED_WALLET_SWAP", "#/components/schemas/LabeledWalletSwap", "LabeledWalletSwap[]", "WsBroadcastLabeledWalletSwapEvent", ["wallets_feed", "wallets_personal"], isArrayOfRecords),
+    entry("THESIS", "THESIS", "#/components/schemas/ThesisItem", "ThesisItem", "WsBroadcastThesisEvent", ["wallets_thesis", "wallets_thesis_personal"], isRecord),
 ] as const satisfies readonly ParserRegistryEntry[];
 
 export const WEBSOCKET_V2_PARSER_INVENTORY: readonly ParserInventoryEntry[] = WEBSOCKET_V2_PARSER_REGISTRY.map(
@@ -812,7 +933,7 @@ function entry(
 
 function tradeEntry(
     eventType: "USER_TRADE_UPDATE" | "USER_TRADES_UPDATE" | "USER_TRADE_UPDATE_ERROR",
-    event: "trade_update" | "trades_update",
+    event: "USER_TRADE_UPDATE" | "USER_TRADES_UPDATE" | "USER_TRADE_UPDATE_ERROR",
     tradeUpdateType: WebsocketV2TradeUpdateType,
     dataSchemaRef: string,
     payloadType: string,
@@ -844,6 +965,30 @@ function topicMatchesId(topic: string, topicId: string): boolean {
             return topic === "scanner:trenches";
         case "scanner_lookup":
             return topic === "scanner:lookup";
+        case "scanner_stats":
+            return topic === "scanner:stats";
+        case "user_pnl":
+            return topic === "USER_PNL";
+        case "trade_quote":
+            return /^quote:[^:]+:[^:]+$/.test(topic);
+        case "rings_feed":
+            return topic === "rings:feed" || topic.startsWith("rings:feed?");
+        case "wallets_feed":
+            return topic === "wallets:feed" || topic.startsWith("wallets:feed?");
+        case "wallets_personal":
+            return topic === "wallets:personal" || topic.startsWith("wallets:personal?");
+        case "wallets_thesis":
+            return topic === "wallets:thesis" || topic.startsWith("wallets:thesis?");
+        case "wallets_thesis_personal":
+            return topic === "wallets:thesis:personal" || topic.startsWith("wallets:thesis:personal?");
+        case "watchlist_integrations":
+            return topic === "watchlist:integrations";
+        case "watchlist_integrations_id":
+            return /^watchlist:integrations:[^:]+$/.test(topic);
+        case "watchlist_integrations_id_caller":
+            return /^watchlist:integrations:[^:]+:[^:]+$/.test(topic);
+        case "watchlist_ranking_integration":
+            return /^watchlist:ranking:integrations:[^:]+$/.test(topic);
         case "token_candle_default":
             return /^token:[^:]+:[^:]+:candle:[^:]+:price$/.test(topic);
         case "token_candle":
@@ -935,4 +1080,8 @@ function readStringPath(value: unknown, pathValue: string): string | undefined {
 
 function isRecord(value: unknown): value is JsonObject {
     return value != null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isArrayOfRecords(value: unknown): value is JsonObject[] {
+    return Array.isArray(value) && value.every(isRecord);
 }

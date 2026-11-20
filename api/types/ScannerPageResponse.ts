@@ -3,11 +3,27 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * All four scanner tab results (new, hot, volume, gainers) using default filters.
+ * Combined scanner response with independent results for the new, trending, `topVolume`, and `topGainers` categories. A category is `null` when its query fails; inspect meta.sourceFailures for the failure reason and retryability.
  */
 export type ScannerPageResponse = {
-    gainers?: (OpendexApi.ScannerListResponse | null) | undefined;
-    hot?: (OpendexApi.ScannerListResponse | null) | undefined;
+    /**
+     * Response metadata, including failures reported separately for individual scanner sources. Use it to distinguish source-specific failures from a successful response with missing category pages.
+     */
+    meta: OpendexApi.PageMeta;
+    /**
+     * New tab results, or `null` when the tab fails. Defaults to token age, newest first.
+     */
     "new"?: (OpendexApi.ScannerListResponse | null) | undefined;
-    volume?: (OpendexApi.ScannerListResponse | null) | undefined;
+    /**
+     * Top-gainers tab results, or `null` when the tab fails. Defaults to 24-hour price change, highest first.
+     */
+    topGainers?: (OpendexApi.ScannerListResponse | null) | undefined;
+    /**
+     * Top-volume tab results, or `null` when the tab fails. Defaults to 24-hour volume, highest first.
+     */
+    topVolume?: (OpendexApi.ScannerListResponse | null) | undefined;
+    /**
+     * Trending tab results, or `null` when the tab fails. Defaults to trending score over 24 hours, highest first.
+     */
+    trending?: (OpendexApi.ScannerListResponse | null) | undefined;
 };

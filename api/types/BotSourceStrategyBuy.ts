@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * How much to buy when the source wallet buys. `SOURCE_TRADE_PROPORTION` scales the source's native input; `WALLET_BALANCE_PERCENT` spends a share of the copying wallet's native balance.
+ */
 export type BotSourceStrategyBuy =
     | OpendexApi.BotSourceStrategyBuy.SourceTradeProportion
     | OpendexApi.BotSourceStrategyBuy.WalletBalancePercent;
@@ -9,11 +12,13 @@ export type BotSourceStrategyBuy =
 export namespace BotSourceStrategyBuy {
     export interface SourceTradeProportion {
         type: "SOURCE_TRADE_PROPORTION";
+        /** Multiplier applied to the source trade's native buy amount. `1` copies the full amount, `0.5` copies half, and `2` copies twice the amount. */
         proportion: OpendexApi.Multiplier;
     }
 
     export interface WalletBalancePercent {
         type: "WALLET_BALANCE_PERCENT";
+        /** Percentage of the copying wallet’s available native-currency balance used for each copied buy. Values range from 0 through 100, where `20` means 20%, and must use increments of 0.001 percentage points. */
         pct: OpendexApi.Percent;
     }
 }

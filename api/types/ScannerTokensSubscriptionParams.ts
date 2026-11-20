@@ -2,9 +2,98 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type ScannerTokensSubscriptionParams = OpendexApi.TokenFilter & {
-    cursor: string;
+/**
+ * Parameters for selecting, filtering, sorting, and paginating a scanner token subscription.
+ */
+export type ScannerTokensSubscriptionParams = {
+    /**
+     * Trading activity criteria, per time window.
+     */
+    activity?: (OpendexApi.TokenActivityFilter | null) | undefined;
+    /**
+     * Inclusive range for the request-scoped call count. With source filters, this uses the deduplicated union of calls that match selected built-in and custom integration, caller, and metadata clauses.
+     */
+    callCount?: (ScannerTokensSubscriptionParams.CallCount | null) | undefined;
+    /**
+     * Last page of the window. Omit it for a live window on page 1; sending it alone gives a live window through that page.
+     */
+    endCursor?: (string | null) | undefined;
+    /**
+     * Holder count and holder-category share criteria.
+     */
+    holders?: (OpendexApi.TokenHolderFilter | null) | undefined;
+    /**
+     * Market cap, liquidity, and token age criteria.
+     */
+    market?: (OpendexApi.TokenMarketFilter | null) | undefined;
+    /**
+     * Sort direction. Defaults to the view's direction, which is `desc` for every current view.
+     */
     orderBy?: (OpendexApi.OrderBy | null) | undefined;
+    /**
+     * Metric to rank results by. Defaults to the view's ranking, or `trending` without a view.
+     */
     rankBy?: (OpendexApi.RankBy | null) | undefined;
+    /**
+     * Chain, platform, and graduation criteria.
+     */
+    scope?: (OpendexApi.TokenFilterScope | null) | undefined;
+    /**
+     * Contract-safety criteria. Each field constrains results in one direction only and the opposite value is ignored, except `honeypot: true` and `proxy: true`, which are rejected.
+     */
+    security?: (OpendexApi.TokenSecurityFilter | null) | undefined;
+    /**
+     * Social-link criteria. Only `true` constrains results; `false` is ignored.
+     */
+    socials?: (OpendexApi.TokenSocialFilter | null) | undefined;
+    /**
+     * Caller, Telegram connection, Telegram sender, and wallet criteria. A token matches when any listed source called it.
+     */
+    sources?: (OpendexApi.TokenSourceFilter | null) | undefined;
+    /**
+     * First page of a fixed window. Omit it to start at page 1. It requires `endCursor` and may span at most 25 pages.
+     */
+    startCursor?: (string | null) | undefined;
+    /**
+     * Buy, sell, and transfer tax ranges. A token with no tax data never matches a supplied bound.
+     */
+    tax?: (OpendexApi.TokenTaxFilter | null) | undefined;
+    /**
+     * Theses posted about the token in the last 30 days. See `GET /v2/wallets/thesis`.
+     */
+    thesisCount?: (ScannerTokensSubscriptionParams.ThesisCount | null) | undefined;
+    /**
+     * Window the time-dependent metrics and ranking cover. Defaults to the view's window, or `24H`.
+     */
     timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
+    /**
+     * Tweets that named the token. Counted over the 7 days before the scanner
+     * started plus every one since, so it is not an all-time total.
+     */
+    tweetCount?: (ScannerTokensSubscriptionParams.TweetCount | null) | undefined;
+    /**
+     * Ranking preset for the subscription. Defaults to `trending`. Set `rankBy`, `orderBy`, or `timeFrame` to override part of it.
+     */
+    view?: (OpendexApi.ScannerView | null) | undefined;
 };
+
+export namespace ScannerTokensSubscriptionParams {
+    export type CallCount = {
+        /**
+         * Inclusive upper bound. Omit it for no upper bound.
+         */
+        max?: number | undefined;
+        /**
+         * Inclusive lower bound. Omit it for no lower bound.
+         */
+        min?: number | undefined;
+    };
+    export type ThesisCount = {
+        max?: number | undefined;
+        min?: number | undefined;
+    };
+    export type TweetCount = {
+        max?: number | undefined;
+        min?: number | undefined;
+    };
+}

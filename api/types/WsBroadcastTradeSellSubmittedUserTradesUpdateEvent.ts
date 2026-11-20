@@ -3,58 +3,77 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * Broadcast frame for an authenticated user's refreshed trade-list state after a sell swap is submitted.
  */
 export type WsBroadcastTradeSellSubmittedUserTradesUpdateEvent = {
-    data: OpendexApi.UserTradesUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Refreshed trade list and details for the submitted sell swap.
+     */
+    data: WsBroadcastTradeSellSubmittedUserTradesUpdateEvent.Data;
+    /**
+     * Fixed event name: `USER_TRADES_UPDATE`.
      */
     event: WsBroadcastTradeSellSubmittedUserTradesUpdateEvent.Event;
+    /**
+     * Metadata for this user trade-list refresh, including the `SELL_SUBMITTED` lifecycle update, refreshed and removed trade IDs, represented trade-list scope, and frame emission time.
+     */
     meta: WsBroadcastTradeSellSubmittedUserTradesUpdateEvent.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated user's trades-update topic in the form `trades:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSellSubmittedUserTradesUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Refreshed trade list and details for the submitted sell swap.
+     */
+    export type Data = {
+        /**
+         * Identifies the submitted swap by trade ID, `BUY` or `SELL` side, submission time, and optional transaction hash.
+         */
+        detail: OpendexApi.SwapSubmittedDetail;
+        /**
+         * Current trades in the active or completed scope identified by `meta.tradeScope`.
+         */
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Fixed event name: `USER_TRADES_UPDATE`. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for this user trade-list refresh, including the `SELL_SUBMITTED` lifecycle update, refreshed and removed trade IDs, represented trade-list scope, and frame emission time.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose rows are refreshed in the list scope represented by this frame.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time when the server emitted this frame. The timestamp is provided as Unix epoch milliseconds, ISO 8601 text, and age in seconds.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the list scope identified by `tradeScope`; remove these IDs from the corresponding client-side list.
          */
         removedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Scope represented by `data.trades`: `ACTIVE` for open or ongoing trades, or `COMPLETED` for finished trades.
+         */
         tradeScope: OpendexApi.TradeWsScope;
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Lifecycle represented by this frame: `SELL_SUBMITTED`.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Lifecycle represented by this frame: `SELL_SUBMITTED`. */
+        export const TradeUpdate = {
             SellSubmitted: "SELL_SUBMITTED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

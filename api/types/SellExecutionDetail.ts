@@ -2,4 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type SellExecutionDetail = OpendexApi.SellTradeRequest;
+/**
+ * Details of the sell request associated with this execution. The required `request` includes a non-negative `pct` value expressed in percentage units.
+ */
+export type SellExecutionDetail = {
+    /**
+     * The sell request this execution came from.
+     */
+    request: OpendexApi.SellTradeRequest;
+};

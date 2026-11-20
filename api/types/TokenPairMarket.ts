@@ -2,80 +2,202 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Market data for a token pair, including its chain, token identities, quoted prices, liquidity, 24-hour USD volume, pair-selection status, and age.
+ */
 export type TokenPairMarket = OpendexApi.PlatformInfo & {
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the pair's base token.
      */
     baseTokenAddress: string;
+    /**
+     * Decimals the base token uses on chain.
+     */
     baseTokenDecimals: number;
+    /**
+     * Human-readable name of the pair's base token.
+     */
     baseTokenName: string;
+    /**
+     * Ticker symbol of the pair's base token.
+     */
     baseTokenSymbol: string;
+    /**
+     * Independent catalog evidence for display, quote, simulation, and execution support. Each action still requires supported encoding, caller, data, limits, and successful full-route checks. UNKNOWN review alone does not prevent a supported action.
+     */
+    capability?: (TokenPairMarket.Capability | null) | undefined;
+    /**
+     * Chain containing the trading pair: SOL or RH.
+     */
     chain: TokenPairMarket.Chain;
     /**
-     * Age in seconds at serialization time.
+     * Version of the canonical metadata projection for this pool. Apply newer correction snapshots and replace explicit `null` fields to clear retracted facts.
+     */
+    correctionVersion?: (number | null) | undefined;
+    /**
+     * Non-negative age of the pair in whole seconds when the response is generated. A creation timestamp in the future is reported as `0`.
      */
     createdAtAgeSeconds: number;
+    /**
+     * Pair creation time as a Unix epoch milliseconds.
+     */
     createdAtTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * Pair creation time as an ISO 8601 timestamp string.
      */
     createdAtTimestampStr: string;
+    /**
+     * Physical protocol of the selected pool. This is independent of its current display venue and the token launch origin. A brand label does not select an execution codec or grant execution support.
+     */
+    executionProtocol?: (TokenPairMarket.ExecutionProtocol | null) | undefined;
+    /**
+     * Whether this is the pair the request resolved to, meaning the token's main pair or the one asked for. Results are ordered by liquidity, not by this flag.
+     */
     isBestPair: boolean;
     /**
-     * Native/quote-token value.
+     * Verified launch origin of the selected token. It can remain present when the token trades in a pool at another venue. Null means no canonical origin is available and clears a previous origin.
+     */
+    launchOrigin?: (TokenPairMarket.LaunchOrigin | null) | undefined;
+    /**
+     * Liquidity expressed in the chain’s native or the pair’s quote-token unit.
      */
     liquidityNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `liquidityNative`.
      */
     liquidityNativeStr: string;
     /**
-     * USD value.
+     * Current total liquidity in USD.
      */
     liquidityUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `liquidityUsd`.
      */
     liquidityUsdStr: string;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the trading pair.
      */
     pairAddress: string;
     /**
-     * Native/quote-token value.
+     * Review of the selected pool and its components, separate from the token audit and execution capability. Missing observation or review remains UNKNOWN. A review of one pool does not apply to another pool for the same token.
+     */
+    poolAssessment?: (TokenPairMarket.PoolAssessment | null) | undefined;
+    /**
+     * Current price of one base token in the pair's native or quote-token currency.
      */
     priceNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `priceNative`.
      */
     priceNativeStr: string;
     /**
-     * USD value.
+     * Current price of one base token in USD.
      */
     priceUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `priceUsd`.
      */
     priceUsdStr: string;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the pair's quote token.
      */
     quoteTokenAddress: string;
+    /**
+     * Decimals the quote token uses on chain.
+     */
     quoteTokenDecimals: number;
+    /**
+     * Ticker symbol of the token used to quote prices in this pair.
+     */
     quoteTokenSymbol: string;
+    /**
+     * Total trading volume for this pair over the last 24 hours, in USD.
+     */
     volume24hUsd: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `volume24hUsd`.
      */
     volume24hUsdStr: string;
 };
 
 export namespace TokenPairMarket {
+    /**
+     * Catalog evidence only. Each action still needs exact route validation.
+     */
+    export type Capability = {
+        disabled: boolean;
+        displayable: boolean;
+        executable: boolean;
+        observed: boolean;
+        quotable: boolean;
+        reason: string;
+        simulatable: boolean;
+    };
+    /** Chain containing the trading pair: SOL or RH. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    export const ExecutionProtocol = {
+        UniswapV2: "UNISWAP_V2",
+        UniswapV3: "UNISWAP_V3",
+        Raydium: "RAYDIUM",
+        RaydiumCp: "RAYDIUM_CP",
+        Pumpfun: "PUMPFUN",
+        Moonshot: "MOONSHOT",
+        MeteoraDyn: "METEORA_DYN",
+        MeteoraDlmm: "METEORA_DLMM",
+        RaydiumClmm: "RAYDIUM_CLMM",
+        Pumpswap: "PUMPSWAP",
+        RaydiumLaunch: "RAYDIUM_LAUNCH",
+        MeteoraBondingCurve: "METEORA_BONDING_CURVE",
+        MeteoraDynV2: "METEORA_DYN_V2",
+        Heaven: "HEAVEN",
+        Whirlpool: "WHIRLPOOL",
+        UniswapV4: "UNISWAP_V4",
+        Flap: "FLAP",
+        Pons: "PONS",
+        Manifest: "MANIFEST",
+        Byreal: "BYREAL",
+        MeteoraDlmmPro: "METEORA_DLMM_PRO",
+        Bisonfi: "BISONFI",
+        TesseraV: "TESSERA_V",
+        GoonfiV2: "GOONFI_V2",
+        Scorch: "SCORCH",
+        Humidifi: "HUMIDIFI",
+        Alphaq: "ALPHAQ",
+        SolfiV2: "SOLFI_V2",
+        Aquifer: "AQUIFER",
+        Zerofi: "ZEROFI",
+        Slipstream: "SLIPSTREAM",
+        MetricV1: "METRIC_V1",
+        Unknown: "UNKNOWN",
+    } as const;
+    export type ExecutionProtocol = (typeof ExecutionProtocol)[keyof typeof ExecutionProtocol];
+    export type LaunchOrigin = {
+        chainId: number;
+        launchMode: OpendexApi.LaunchMode;
+        platformType: OpendexApi.VenueLabel;
+        ruleVersion: number;
+        sourceAddress: OpendexApi.Address;
+        stamp: OpendexApi.EvidenceStamp;
+        tokenAddress: OpendexApi.Address;
+    };
+    /**
+     * Public assessment, including the absence of a pool observation. A missing
+     * review has no evidence stamp and cannot borrow a token's launch evidence.
+     */
+    export type PoolAssessment = {
+        component?: (OpendexApi.ComponentIdentity | null) | undefined;
+        hookPresence: OpendexApi.PoolHookPresence;
+        identityVerified: boolean;
+        pool: OpendexApi.PoolIdentity;
+        reason?: (OpendexApi.PoolReviewReason | null) | undefined;
+        reviewSource?: (string | null) | undefined;
+        reviewState: OpendexApi.PoolReviewState;
+        reviewVersion?: (number | null) | undefined;
+        reviewedIdentity?: (OpendexApi.ComponentIdentity | null) | undefined;
+        stamp?: (OpendexApi.EvidenceStamp | null) | undefined;
+    };
 }

@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Maps each supported native asset or network symbol to its current price in USD.
+ */
 export type NativePricesResponse = {
+    /**
+     * Maps `SOL` and `RH` to that native asset's current price in USD in numeric and exact-string forms.
+     */
     prices: Record<string, OpendexApi.NativePriceValue>;
 };

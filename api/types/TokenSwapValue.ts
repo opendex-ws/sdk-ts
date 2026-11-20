@@ -2,59 +2,68 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Token amount, swap-time token price, and swap-time market capitalization for the associated token, each expressed in USD and native or quote-token units. Numeric fields are convenient numeric values; corresponding `Str` fields preserve the exact decimal values.
+ */
 export type TokenSwapValue = {
     /**
-     * Native/quote-token value.
+     * Value of the swap, in native currency.
      */
     amountNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `amountNative`.
      */
     amountNativeStr: string;
+    /**
+     * Number of tokens exchanged.
+     */
     amountToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `amountToken`.
      */
     amountTokenStr: string;
     /**
-     * USD value.
+     * Value of the swap, in USD.
      */
     amountUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `amountUsd`.
      */
     amountUsdStr: string;
     /**
-     * Native/quote-token value.
+     * Market capitalization at the time of the swap.
      */
     marketCapNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `marketCapNative`.
      */
     marketCapNativeStr: string;
     /**
-     * USD value.
+     * Market capitalization at the time of the swap, in USD, not now.
      */
     marketCapUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `marketCapUsd`.
      */
     marketCapUsdStr: string;
     /**
-     * Native/quote-token value.
+     * Price per token at the time of the swap.
      */
     priceNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `priceNative`.
      */
     priceNativeStr: string;
     /**
-     * USD value.
+     * Price per token at the time of the swap, in USD.
      */
     priceUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `priceUsd`.
      */
     priceUsdStr: string;
+    /**
+     * Identity and total supply of the swapped token.
+     */
     token: OpendexApi.TokenSwapTokenDetail;
 };

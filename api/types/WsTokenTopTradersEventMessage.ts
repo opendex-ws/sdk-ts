@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_TOP_TRADERS` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_TOP_TRADERS` event data.
  */
 export type WsTokenTopTradersEventMessage = {
     data: OpendexApi.TokenTopTradersSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_TOP_TRADERS`.
      */
     event: WsTokenTopTradersEventMessage.Event;
     meta: OpendexApi.TokenTopicMeta;
@@ -19,9 +19,9 @@ export type WsTokenTopTradersEventMessage = {
 };
 
 export namespace WsTokenTopTradersEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_TOP_TRADERS`. */
     export const Event = {
-        TopTraders: "top_traders",
+        TokenTopTraders: "TOKEN_TOP_TRADERS",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

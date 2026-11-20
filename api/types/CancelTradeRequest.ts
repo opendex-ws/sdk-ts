@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type CancelTradeRequest =
-    | OpendexApi.CancelPendingRequest
-    | OpendexApi.CancelTrackingRequest
-    | OpendexApi.CancelAllRequest;
+/**
+ * Cancel request, addressed by id. Send exactly one of `swapId` (cancel one pending swap) or `tradeId` (abort all pending swaps, then remove the trade from the engine).
+ */
+export type CancelTradeRequest = OpendexApi.CancelPendingRequest | OpendexApi.CancelAllRequest;

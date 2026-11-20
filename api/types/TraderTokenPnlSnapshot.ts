@@ -2,36 +2,56 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Snapshot of a trader wallet’s token profit-and-loss data for a selected chain and time range, including the wallet address, cumulative PnL sparkline, and available wallet balances.
+ */
 export type TraderTokenPnlSnapshot = {
+    /**
+     * Chain used for this snapshot.
+     */
     chain: TraderTokenPnlSnapshot.Chain;
+    /**
+     * Human labels attached to this wallet (empty when unlabeled).
+     */
+    labels?: OpendexApi.WalletLabelInfo[] | undefined;
+    /**
+     * Daily cumulative PnL in USD over the selected range.
+     */
+    pnlSparkline: OpendexApi.TraderPnlSparkline;
+    /**
+     * Token-PnL history period represented by this snapshot.
+     */
     timeRange: TraderTokenPnlSnapshot.TimeRange;
+    /**
+     * Address of the wallet.
+     */
     walletAddress: OpendexApi.Address;
     /**
-     * Native/quote-token value.
+     * Wallet balance in the chain's native asset. Omitted, along with the other balance fields, when the balance cannot be read.
      */
     walletBalanceNative?: number | undefined;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `walletBalanceNative`.
      */
     walletBalanceNativeStr?: string | undefined;
     /**
-     * USD value.
+     * Wallet balance converted to USD. Reports 0 when no native price is available.
      */
     walletBalanceUsd?: number | undefined;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `walletBalanceUsd`.
      */
     walletBalanceUsdStr?: string | undefined;
 };
 
 export namespace TraderTokenPnlSnapshot {
+    /** Chain used for this snapshot. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    /** Token-PnL history period represented by this snapshot. */
     export const TimeRange = {
         OneHour: "ONE_HOUR",
         OneDay: "ONE_DAY",

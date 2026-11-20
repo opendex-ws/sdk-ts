@@ -5,13 +5,22 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         name: "name",
  *         walletAddress: "walletAddress"
  *     }
  */
 export type CreateWalletSourceRequest = {
+    /**
+     * Chain associated with the wallet address.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Display name for the wallet source. It cannot be blank.
+     */
     name: string;
+    /**
+     * Address of the wallet to track. It must be valid for `chain`. EVM addresses are returned in checksum form.
+     */
     walletAddress: string;
 };

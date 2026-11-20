@@ -6,7 +6,7 @@
  */
 export type UserSearchRequest = {
     /**
-     * Username substring to search for. If omitted, returns top users by wagered amount.
+     * Username substring to search for, where `%` and `_` act as wildcards. Omit it to list the top profiles by amount wagered instead.
      */
     query?: string;
 };

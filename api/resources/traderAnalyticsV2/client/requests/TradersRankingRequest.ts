@@ -5,22 +5,65 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         timeRange: "ONE_DAY"
  *     }
  */
 export type TradersRankingRequest = {
+    /**
+     * Chain to rank traders on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Window the ranking is measured over.
+     */
     timeRange: OpendexApi.WalletTimeRange;
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 30 traders and the size cannot be changed.
+     */
     cursor?: string;
+    /**
+     * Inclusive minimum profit or loss in USD. Omit it for no minimum.
+     */
     pnlUsdMin?: number;
+    /**
+     * Inclusive maximum profit or loss in USD. Omit it for no maximum.
+     */
     pnlUsdMax?: number;
+    /**
+     * Inclusive minimum win rate. Omit it for no minimum.
+     */
     winRatePctMin?: number;
+    /**
+     * Inclusive maximum win rate. Omit it for no maximum.
+     */
     winRatePctMax?: number;
+    /**
+     * Inclusive minimum number of buys. Omit it for no minimum.
+     */
     buyCountMin?: number;
+    /**
+     * Inclusive maximum number of buys. Omit it for no maximum.
+     */
     buyCountMax?: number;
+    /**
+     * Inclusive minimum number of sells. Omit it for no minimum.
+     */
     sellCountMin?: number;
+    /**
+     * Inclusive maximum number of sells. Omit it for no maximum.
+     */
     sellCountMax?: number;
+    /**
+     * Inclusive minimum whole minutes since the trader's last swap. Omit it for no minimum.
+     */
     latestSwapAgeMinutesMin?: number;
+    /**
+     * Inclusive maximum whole minutes since the trader's last swap. Omit it for no maximum.
+     */
     latestSwapAgeMinutesMax?: number;
+    /**
+     * Platforms to include (`FOMO`, `PUMPFUN`, `KOL`), comma separated. Omit it or leave it empty for the global ranking. Labeled-wallet identity is returned on every ranking row, not only when this filter is set.
+     */
+    sources?: string | string[];
 };

@@ -3,33 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TG_ACTION` events on the v2 WebSocket.
+ * Asynchronous `USER_TG_ACTION` WebSocket frame sent to the authenticated user's topic when a recognized Telegram chat action occurs.
  */
 export type WsBroadcastUserTgActionEvent = {
+    /**
+     * Selected Telegram chat-action payload exposed directly in `data`; use `meta.action` to determine whether it contains joined-chat, left-chat, or chat-title-edited fields.
+     */
     data: OpendexApi.WsTgAction;
     /**
-     * Wire event name for this broadcast frame.
+     * Constant event name: `USER_TG_ACTION`.
      */
     event: WsBroadcastUserTgActionEvent.Event;
     /**
-     * Event type discriminator for broadcast frames that share the same wire `event`.
+     * Metadata identifying the Telegram action kind associated with this WebSocket frame.
      */
-    eventType: WsBroadcastUserTgActionEvent.EventType;
+    meta: OpendexApi.TgActionMeta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user topic receiving this broadcast, formatted as `user:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastUserTgActionEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Constant event name: `USER_TG_ACTION`. */
     export const Event = {
-        TgAction: "tg_action",
-    } as const;
-    export type Event = (typeof Event)[keyof typeof Event];
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
-    export const EventType = {
         UserTgAction: "USER_TG_ACTION",
     } as const;
-    export type EventType = (typeof EventType)[keyof typeof EventType];
+    export type Event = (typeof Event)[keyof typeof Event];
 }

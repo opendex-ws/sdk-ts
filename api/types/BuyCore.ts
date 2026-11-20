@@ -2,7 +2,37 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Settings for a buy order: the amount to spend and the condition under which the purchase executes.
+ */
 export type BuyCore = {
+    /**
+     * Amount to spend, in native currency or USD depending on `type`. Must be above zero.
+     */
     amount: OpendexApi.BuyCoreAmount;
+    /**
+     * What the user pays with. Independent of `amount`, which only says how
+     * big the trade is: `amount = USD` still means "size this at $25", and it
+     * can be funded with either currency.
+     * Optional and defaults to `NATIVE`, so existing clients are unaffected.
+     */
+    buyWith?: BuyCore.BuyWith | undefined;
+    /**
+     * When to buy: `MARKET` right away, `DIP` after a fall of `dipPct`, or `LIMIT` at `priceUsd`. Defaults to `MARKET`.
+     */
     strategy: OpendexApi.BuyCoreStrategy;
 };
+
+export namespace BuyCore {
+    /**
+     * What the user pays with. Independent of `amount`, which only says how
+     * big the trade is: `amount = USD` still means "size this at $25", and it
+     * can be funded with either currency.
+     * Optional and defaults to `NATIVE`, so existing clients are unaffected.
+     */
+    export const BuyWith = {
+        Native: "NATIVE",
+        Fiat: "FIAT",
+    } as const;
+    export type BuyWith = (typeof BuyWith)[keyof typeof BuyWith];
+}

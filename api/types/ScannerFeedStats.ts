@@ -2,12 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Aggregate statistics for transactions included in a scanner feed, including total volume, transaction count, and fee totals.
+ */
 export type ScannerFeedStats = {
-    fees: OpendexApi.TokenMarketFeeTotals;
+    /**
+     * Fees paid over the selected timeframe, broken down by kind.
+     */
+    fees: OpendexApi.ScannerFeedFeeTotals;
+    /**
+     * Number of trades over the selected timeframe.
+     */
     transactions: number;
+    /**
+     * Total volume in USD over the selected timeframe.
+     */
     volume: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `volume`.
      */
     volumeStr: string;
 };

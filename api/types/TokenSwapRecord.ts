@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A token swap record with swap details, the transaction hash, and a fee breakdown.
+ */
 export type TokenSwapRecord = OpendexApi.TokenSwapEntry & {
+    /**
+     * Gas, MEV, platform, and creator fees for this swap, plus cashback, in USD and native currency.
+     */
     fees: OpendexApi.TokenSwapFees;
+    /**
+     * on-chain transaction hash identifying the transaction that contains this token swap.
+     */
     txHash: string;
 };

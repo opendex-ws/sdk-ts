@@ -11,11 +11,23 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type BotsGetCompletedTradesRequest = {
     /**
-     * Bot id
+     * Identifier of the bot.
      */
     id: string;
+    /**
+     * Maximum trades in the page. Defaults to 20 and is capped at 100.
+     */
     limit?: number;
+    /**
+     * Cursor from a previous page. Omit it for the first page.
+     */
     cursor?: string;
+    /**
+     * Only return trades on this token. Omit it to include every token.
+     */
     token?: OpendexApi.Address;
+    /**
+     * Only return trades on this chain. Omit it to include every chain.
+     */
     chain?: OpendexApi.Chain;
 };

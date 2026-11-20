@@ -2,33 +2,72 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Rolling market statistics for a timeframe, including price change, USD trading volumes, activity counts, distinct trader count, and fee totals.
+ */
 export type TokenMarketTimeframeStats = {
+    /**
+     * Buy volume in USD over the window.
+     */
     buyVolume: number;
+    /**
+     * Buy share of volume over the window, from 0 to 100.
+     */
     buyVolumePct: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `buyVolume`.
      */
     buyVolumeStr: string;
+    /**
+     * Number of buys over the window.
+     */
     buys: number;
+    /**
+     * Fees paid over the window, broken down by kind.
+     */
     fees: OpendexApi.TokenMarketFeeTotals;
+    /**
+     * Buy volume minus sell volume over the window, in USD.
+     */
     netVolume: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `netVolume`.
      */
     netVolumeStr: string;
+    /**
+     * Change in token price over the window.
+     */
     priceChangePct: number;
+    /**
+     * Sell volume in USD over the window.
+     */
     sellVolume: number;
+    /**
+     * Sell share of volume over the window, from 0 to 100.
+     */
     sellVolumePct: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `sellVolume`.
      */
     sellVolumeStr: string;
+    /**
+     * Number of sells over the window.
+     */
     sells: number;
+    /**
+     * Number of distinct wallets that traded over the window.
+     */
     traders: number;
+    /**
+     * Buys plus sells over the window.
+     */
     transactions: number;
+    /**
+     * Total volume in USD over the window.
+     */
     volume: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `volume`.
      */
     volumeStr: string;
 };

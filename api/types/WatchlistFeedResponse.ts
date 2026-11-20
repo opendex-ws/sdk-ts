@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A page of watchlist call items with server-provided opaque cursors for navigating to adjacent pages. Reuse cursors exactly as returned when requesting another page.
+ */
 export type WatchlistFeedResponse = OpendexApi.CursorPagination & {
+    /**
+     * Watchlist call items included in this page.
+     */
     items: OpendexApi.WatchlistCallItem[];
 };

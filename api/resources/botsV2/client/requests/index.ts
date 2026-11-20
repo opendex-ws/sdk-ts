@@ -10,6 +10,6 @@ export type { BotsGetLogsRequest } from "./BotsGetLogsRequest.js";
 export type { BotsGetRequest } from "./BotsGetRequest.js";
 export type { BotsGetStatsRequest } from "./BotsGetStatsRequest.js";
 export type { BotsListRequest } from "./BotsListRequest.js";
-export type { BotsStatusRequest } from "./BotsStatusRequest.js";
-export type { BotsUpdateRequest } from "./BotsUpdateRequest.js";
 export type { CreateBotRequest } from "./CreateBotRequest.js";
+export type { UpdateBotRequest } from "./UpdateBotRequest.js";
+export { UpdateBotStatusRequest } from "./UpdateBotStatusRequest.js";

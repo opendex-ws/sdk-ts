@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_FEED_UPDATE` events on the v2 WebSocket.
+ * A WebSocket broadcast frame containing the latest watchlist call item for a subscribed token feed.
  */
 export type WsBroadcastTokenFeedUpdateEvent = {
+    /**
+     * The complete watchlist call item affected by this update. Use its `id` to replace the stored item; this is not a partial patch.
+     */
     data: OpendexApi.WatchlistCallItem;
     /**
-     * Wire event name for this broadcast frame.
+     * The fixed event name `TOKEN_FEED_UPDATE` for an updated item on a token-scoped watchlist feed.
      */
     event: WsBroadcastTokenFeedUpdateEvent.Event;
+    /**
+     * Identifies the token and source context for this token-scoped watchlist-feed update, including the chain, token address, source type, and optional source identifier.
+     */
     meta: OpendexApi.TokenWatchlistFeedMeta;
     /**
-     * Token-scoped watchlist feed topic emitted as `token:{chain}:{address}:feed`.
+     * The subscribed token-feed topic in the form `token:{chain}:{address}:feed`, identifying the chain and token address for this update.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenFeedUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /** The fixed event name `TOKEN_FEED_UPDATE` for an updated item on a token-scoped watchlist feed. */
     export const Event = {
-        Update: "update",
+        TokenFeedUpdate: "TOKEN_FEED_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

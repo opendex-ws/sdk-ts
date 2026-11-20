@@ -2,16 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A ranked token call in a watchlist summary, identifying the token, its non-negative performance multiplier, and when it was called.
+ */
 export type WatchlistRankTopCall = {
     /**
-     * Age in seconds at serialization time.
+     * How long ago the call was made.
      */
     calledAtAgeSeconds: number;
+    /**
+     * Unix epoch timestamp of the call, in milliseconds.
+     */
     calledAtTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 representation of the call timestamp, corresponding to `calledAtTimestamp`.
      */
     calledAtTimestampStr: string;
+    /**
+     * Return multiplier for the call. A negative return is invalid and reports 1 instead.
+     */
     multiplier: number;
+    /**
+     * The token's address, chain, and symbol.
+     */
     token: OpendexApi.WatchlistRankTokenIdentity;
 };

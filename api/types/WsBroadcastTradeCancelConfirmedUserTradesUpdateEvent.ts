@@ -3,58 +3,77 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * Authenticated asynchronous WebSocket broadcast on the user’s `trades:{userId}` topic after a trade cancellation is confirmed. The `USER_TRADES_UPDATE` frame includes cancellation details, refreshed trades, and metadata identifying the affected trade-list scope and IDs.
  */
 export type WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent = {
-    data: OpendexApi.UserTradesUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload containing the complete refreshed trade-list snapshot for the scope identified by meta.tradeScope, along with cancellation details.
+     */
+    data: WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent.Data;
+    /**
+     * Always `USER_TRADES_UPDATE`, identifying this frame as a user trade-list update.
      */
     event: WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent.Event;
+    /**
+     * Metadata identifying the TRADE_CANCEL_CONFIRMED update, the affected and removed trade IDs, the emission time, and whether the snapshot represents active or completed trades.
+     */
     meta: WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated user-trades topic in the form `trades:{userId}`, where `{userId}` is the subscribed user’s identifier.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeCancelConfirmedUserTradesUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload containing the complete refreshed trade-list snapshot for the scope identified by meta.tradeScope, along with cancellation details.
+     */
+    export type Data = {
+        /**
+         * Cancellation outcome, including the action, associated swap IDs, and whether trade tracking stopped. For this event, the action is CANCEL or ABORT_ALL, and `trackingStopped` is `true`.
+         */
+        detail: OpendexApi.TradeAbortCancelDetail;
+        /**
+         * Complete refreshed list of the user's active or completed trades, according to meta.tradeScope, after the cancellation is confirmed. Trades removed from the represented list are reported separately in meta.removedTradeIds.
+         */
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Always `USER_TRADES_UPDATE`, identifying this frame as a user trade-list update. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata identifying the TRADE_CANCEL_CONFIRMED update, the affected and removed trade IDs, the emission time, and whether the snapshot represents active or completed trades.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose records are refreshed in this frame for the indicated trade-list scope. Use these IDs to apply entries from `data.trades`.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time when the update metadata was created, provided as a ReadableTimestamp with Unix milliseconds, an ISO 8601 string, and age in seconds.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the list scope identified by `meta.tradeScope`. Remove these entries when reconciling the user’s trade list.
          */
         removedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Identifies the represented user trade-list snapshot: ACTIVE for active trades or COMPLETED for completed trades.
+         */
         tradeScope: OpendexApi.TradeWsScope;
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Always `TRADE_CANCEL_CONFIRMED`, identifying the trade lifecycle update represented by this frame.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Always `TRADE_CANCEL_CONFIRMED`, identifying the trade lifecycle update represented by this frame. */
+        export const TradeUpdate = {
             TradeCancelConfirmed: "TRADE_CANCEL_CONFIRMED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

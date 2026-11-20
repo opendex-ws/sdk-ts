@@ -2,45 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type WatchlistRankItem = {
-    averageMultiplier: number;
-    highestMultiplier: number;
+/**
+ * Performance summary for one watchlist source over a ranking timeframe.
+ */
+export type WatchlistRankItem = OpendexApi.WatchlistRankItemBase & {
+    automation: OpendexApi.TradeAutomation;
     /**
-     * Age in seconds at serialization time.
+     * Identity of the ranked source. Use `type` to tell the source family.
      */
-    latestCallAgeSeconds: number;
-    latestCallTimestamp: number;
-    /**
-     * ISO 8601 timestamp string.
-     */
-    latestCallTimestampStr: string;
-    losses: number;
-    multiplierBuckets: WatchlistRankItem.MultiplierBuckets.Item[];
-    performanceScore: number;
     source: OpendexApi.WatchlistSourceIdentity;
-    timeframe: WatchlistRankItem.Timeframe;
-    topCall?: OpendexApi.WatchlistRankTopCall | undefined;
-    topCalls: OpendexApi.WatchlistRankTopCall[];
-    totalCalls: number;
-    winRatePct: number;
-    wins: number;
 };
-
-export namespace WatchlistRankItem {
-    export type MultiplierBuckets = MultiplierBuckets.Item[];
-
-    export namespace MultiplierBuckets {
-        export type Item = {
-            count: number;
-            tier: string;
-        };
-    }
-
-    export const Timeframe = {
-        OneD: "1d",
-        ThreeD: "3d",
-        SevenD: "7d",
-        ThirtyD: "30d",
-    } as const;
-    export type Timeframe = (typeof Timeframe)[keyof typeof Timeframe];
-}

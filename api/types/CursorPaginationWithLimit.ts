@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Pagination parameters with a non-negative limit on the number of items in a page.
+ */
 export type CursorPaginationWithLimit = OpendexApi.CursorPagination & {
+    /**
+     * Maximum items in the page. Defaults to 50 and is capped at 100.
+     */
     limit: number;
 };

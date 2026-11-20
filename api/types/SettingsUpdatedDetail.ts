@@ -2,23 +2,57 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details for a successfully processed settings update. It identifies the `UPDATE_SETTINGS` action, echoes the submitted request, and reports any settings changes in `appliedSettings`.
+ */
 export type SettingsUpdatedDetail = {
+    /**
+     * Identifies the settings-update operation.
+     */
     action: SettingsUpdatedDetail.Action;
+    /**
+     * Always an empty object. Read `trade.settings` for the resulting settings.
+     */
     appliedSettings: SettingsUpdatedDetail.AppliedSettings;
+    /**
+     * The complete `UpdateSettingsRequest` submitted for this settings update, including the requested `TradeSettings` values.
+     */
     request: OpendexApi.UpdateSettingsRequest;
 };
 
 export namespace SettingsUpdatedDetail {
+    /** Identifies the settings-update operation. */
     export const Action = {
         UpdateSettings: "UPDATE_SETTINGS",
     } as const;
     export type Action = (typeof Action)[keyof typeof Action];
+    /**
+     * Always an empty object. Read `trade.settings` for the resulting settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV protection is enabled in the settings applied by the server.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-transaction gas setting reported as changed by the update. It is `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative custom priority fee in the chain’s native currency.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-transaction slippage setting reported as changed by the update. It is `AUTO` or a percentage from 0 through 100, where `1` means 1%.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Sell-transaction gas setting reported as changed by the update. It is `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative custom priority fee in the chain’s native currency.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-transaction slippage setting reported as changed by the update. It is `AUTO` or a percentage from 0 through 100, where `1` means 1%.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Trade target configurations reported as changed by the update. Each item defines a take-profit or stop-loss target; an included empty array clears the configured targets.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

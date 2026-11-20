@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies a caller source by its ID and display name, with an optional photo ID. `photoId` is `null` when no photo is available.
+ */
 export type CallerSourceIdentity = OpendexApi.WatchlistSourceBase;

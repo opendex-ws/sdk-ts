@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Custom priority fee in the chain's native-token units: non-negative, at most 12 decimal places, no enforced maximum. It sets the priority fee or tip, not a cap on the transaction's total fee.
+ */
 export type NativePriorityFee = OpendexApi.DecimalNumber;

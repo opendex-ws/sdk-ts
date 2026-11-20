@@ -3,7 +3,7 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Telegram QR login progress event discriminated by `eventType`.
+ * Telegram QR-login event identified by `eventType`; use its variant-specific fields to track the login session.
  */
 export type QrLoginEventSerde =
     | OpendexApi.QrLoginEventSerde.NewQr

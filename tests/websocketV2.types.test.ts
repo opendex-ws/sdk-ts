@@ -46,6 +46,23 @@ type _UnknownTopicFallsBackToBroadUnion = Assert<
         IsAssignable<TopicMessage, MessageForTopic<`custom:${string}`>>
 >;
 type _PegPricesNarrowsByTopic = Assert<IsAssignable<MessageForTopic<"peg-prices">["eventType"], "PEG_PRICES">>;
+type _ScannerStatsNarrowsToOverview = Assert<
+    IsAssignable<MessageForTopic<"scanner:stats">["eventType"], "SCANNER_OVERVIEW">
+>;
+type _UserPnlNarrowsByTopic = Assert<IsAssignable<MessageForTopic<"USER_PNL">["eventType"], "USER_PNL">>;
+type _TradeQuoteNarrowsByTopic = Assert<
+    IsAssignable<MessageForTopic<"quote:SOL:abc">["eventType"], "TRADE_QUOTE">
+>;
+type _RingsFeedNarrowsByTopic = Assert<
+    IsAssignable<MessageForTopic<"rings:feed">["eventType"], "RINGS_FEED_ROW">
+>;
+type _WalletFeedNarrowsByTopic = Assert<
+    IsAssignable<MessageForTopic<"wallets:feed">["eventType"], "LABELED_WALLET_SWAP">
+>;
+type _ThesisNarrowsByTopic = Assert<IsAssignable<MessageForTopic<"wallets:thesis">["eventType"], "THESIS">>;
+type _UserTopicIncludesTransferEvents = Assert<
+    IsAssignable<"USER_DEPOSIT" | "USER_WITHDRAW" | "USER_PNL", MessageForTopic<`user:${string}`>["eventType"]>
+>;
 type _WatchlistWalletsNarrowsByTopic = Assert<
     IsAssignable<MessageForTopic<"watchlist:wallets">["eventType"], "WATCHLIST_CALL">
 >;

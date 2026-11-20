@@ -5,17 +5,38 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address",
  *         timeframe: "1s"
  *     }
  */
 export type TokenCandlesRequest = {
+    /**
+     * Chain the token is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Token or pair address. A pair address pins the candles to that pair and follows it after migration, stitching in the pre-migration history.
+     */
     address: string;
+    /**
+     * Interval each candle covers.
+     */
     timeframe: OpendexApi.CandleFrame;
+    /**
+     * Whether the candle values are token price or market cap. Defaults to `price`.
+     */
     mode?: OpendexApi.CandleMode;
+    /**
+     * Inclusive start of the window, as Unix epoch seconds.
+     */
     from?: number;
+    /**
+     * Inclusive end of the window, as Unix epoch seconds. Defaults to now.
+     */
     to?: number;
+    /**
+     * Maximum candles to return. Defaults to 300 and is capped at 5000. It cannot be combined with both `from` and `to`.
+     */
     count?: number;
 };

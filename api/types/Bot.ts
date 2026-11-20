@@ -2,19 +2,41 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A bot with its current status, monitored source, per-chain configuration, performance statistics, and creation time.
+ */
 export type Bot = {
+    /**
+     * Bot configuration for each chain it trades on. A wallet-source bot has only its source wallet's chain.
+     */
     chainConfigs: Record<string, OpendexApi.BotChainConfig>;
+    /**
+     * When the bot was created.
+     */
     createdAt: OpendexApi.ReadableTimestamp;
+    /**
+     * Unique UUID identifying the bot.
+     */
     id: string;
-    source: OpendexApi.WatchlistSourceIdentity;
+    /**
+     * Start of the lifetime-spend window. Present only when a lifetime
+     * budget is configured; defaults to the bot's creation time until reset.
+     */
+    lifetimeSince?: OpendexApi.ReadableTimestamp | undefined;
+    /**
+     * The bot's configured execution limits. Omitted when no limit is set.
+     */
+    limits?: OpendexApi.BotLimits | undefined;
+    /**
+     * What the bot follows: a caller, a Telegram chat, a list, or a wallet.
+     */
+    source: OpendexApi.BotSourceIdentity;
+    /**
+     * Trading performance of this bot.
+     */
     stats: OpendexApi.BotStats;
-    status: Bot.Status;
+    /**
+     * Current bot state: `ACTIVE` when running or `PAUSED` when paused.
+     */
+    status: OpendexApi.BotStatus;
 };
-
-export namespace Bot {
-    export const Status = {
-        Active: "ACTIVE",
-        Paused: "PAUSED",
-    } as const;
-    export type Status = (typeof Status)[keyof typeof Status];
-}

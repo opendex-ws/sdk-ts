@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `PEG_PRICES` events on the v2 WebSocket.
+ * WebSocket message carrying `PEG_PRICES` event data.
  */
 export type WsPegPricesEventMessage = {
     data: OpendexApi.NativePricesResponse;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `PEG_PRICES`.
      */
     event: WsPegPricesEventMessage.Event;
     /**
@@ -18,9 +18,9 @@ export type WsPegPricesEventMessage = {
 };
 
 export namespace WsPegPricesEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `PEG_PRICES`. */
     export const Event = {
-        PegPrices: "peg_prices",
+        PegPrices: "PEG_PRICES",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     /** Peg-price broadcast topic. */

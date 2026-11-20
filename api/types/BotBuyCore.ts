@@ -2,7 +2,29 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Defines the amount and execution strategy for a bot buy.
+ */
 export type BotBuyCore = {
+    /**
+     * Fixed amount to spend on each buy. Non-wallet bots require it; wallet bots need exactly one of it and `sourceStrategy.buy`.
+     */
     amount?: OpendexApi.BotBuyCoreAmount | undefined;
+    /**
+     * What the bot funds its buys with. Optional and defaults to `NATIVE`.
+     */
+    buyWith?: BotBuyCore.BuyWith | undefined;
+    /**
+     * When to buy: `MARKET` right away, `DIP` after a fall of `dipPct`, or `LIMIT` at `priceUsd`. Defaults to `MARKET`.
+     */
     strategy: OpendexApi.BotBuyCoreStrategy;
 };
+
+export namespace BotBuyCore {
+    /** What the bot funds its buys with. Optional and defaults to `NATIVE`. */
+    export const BuyWith = {
+        Native: "NATIVE",
+        Fiat: "FIAT",
+    } as const;
+    export type BuyWith = (typeof BuyWith)[keyof typeof BuyWith];
+}

@@ -2,9 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Combines independent token activity criteria for the last 5 minutes, 1 hour, 6 hours, and 24 hours. Omitted or `null` periods impose no constraints.
+ */
 export type TokenActivityFilter = {
+    /**
+     * Activity criteria for the last 5 minutes. Every populated window applies.
+     */
     fiveMin?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
+    /**
+     * Activity criteria for the last hour. Every populated window applies.
+     */
     oneHour?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
+    /**
+     * Activity criteria for the last 6 hours. Every populated window applies.
+     */
     sixHours?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
+    /**
+     * Activity criteria for the last 24 hours. Every populated window applies.
+     */
     twentyFourHours?: (OpendexApi.TokenActivityWindowFilter | null) | undefined;
 };

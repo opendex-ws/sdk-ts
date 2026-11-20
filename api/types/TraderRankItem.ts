@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A ranked trader overview with statistics for the selected time range and an aggregate of the trader’s baseline trading activity.
+ */
 export type TraderRankItem = OpendexApi.TraderOverview & {
+    /**
+     * The trader's 90-day statistics, whatever `timeRange` is set to. `stats` holds the same figures for the selected range.
+     */
     totalStats: OpendexApi.TraderPnlStats;
 };

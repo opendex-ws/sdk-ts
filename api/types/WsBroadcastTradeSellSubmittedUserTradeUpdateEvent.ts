@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Authenticated asynchronous WebSocket broadcast on the user's `user:{userId}` topic when a sell swap is submitted. Submission does not indicate on-chain confirmation or finality.
  */
 export type WsBroadcastTradeSellSubmittedUserTradeUpdateEvent = {
-    data: OpendexApi.VisibleUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload containing the trade affected by the submitted swap and the swap submission details.
+     */
+    data: WsBroadcastTradeSellSubmittedUserTradeUpdateEvent.Data;
+    /**
+     * Top-level event name for this user trade update: always `USER_TRADE_UPDATE`.
      */
     event: WsBroadcastTradeSellSubmittedUserTradeUpdateEvent.Event;
+    /**
+     * Metadata identifying the `SELL_SUBMITTED` lifecycle update, the trade IDs refreshed by the update, the trade IDs removed from the represented view, and when the frame was emitted.
+     */
     meta: WsBroadcastTradeSellSubmittedUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user topic for this broadcast, formatted as `user:{userId}`.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSellSubmittedUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload containing the trade affected by the submitted swap and the swap submission details.
+     */
+    export type Data = {
+        /**
+         * Identifies the submitted swap, including its ID, `BUY` or `SELL` side, submission time, and an optional transaction hash.
+         */
+        detail: OpendexApi.SwapSubmittedDetail;
+        /**
+         * Trade snapshot included with this visible `SELL_SUBMITTED` update. It may represent an active or completed trade when the update is emitted.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Top-level event name for this user trade update: always `USER_TRADE_UPDATE`. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata identifying the `SELL_SUBMITTED` lifecycle update, the trade IDs refreshed by the update, the trade IDs removed from the represented view, and when the frame was emitted.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * IDs of trade records refreshed by this frame.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Timestamp for when the server produced this WebSocket frame. `timestamp` is Unix epoch milliseconds, `timestampStr` is ISO 8601 text, and `ageSeconds` is the nonnegative elapsed age in whole seconds when the frame is produced.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * IDs of trades removed from the represented list scope by this update.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Lifecycle represented by this frame: `SELL_SUBMITTED`, indicating that a sell swap was submitted but not necessarily confirmed or finalized.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Lifecycle represented by this frame: `SELL_SUBMITTED`, indicating that a sell swap was submitted but not necessarily confirmed or finalized. */
+        export const TradeUpdate = {
             SellSubmitted: "SELL_SUBMITTED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

@@ -3,10 +3,16 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Async broadcast frame emitted after subscribing to v2 WebSocket topics.
+ * A live WebSocket message received after subscribing to a v2 topic. Use `event` to identify the payload type and `topic` to identify the subscription that produced the message.
  */
 export type WsBroadcastEvent =
     | OpendexApi.WsBroadcastPegPricesEvent
+    | OpendexApi.WsBroadcastScannerOverviewEvent
+    | OpendexApi.WsBroadcastFeeEstimateEvent
+    | OpendexApi.WsBroadcastTwitterEventEvent
+    | OpendexApi.WsBroadcastLabeledWalletSwapEvent
+    | OpendexApi.WsBroadcastThesisEvent
+    | OpendexApi.WsBroadcastRingsFeedRowEvent
     | OpendexApi.WsBroadcastTokenCandleEvent
     | OpendexApi.WsBroadcastTokenPriceEvent
     | OpendexApi.WsBroadcastTokenStatsEvent
@@ -14,8 +20,36 @@ export type WsBroadcastEvent =
     | OpendexApi.WsBroadcastTokenHolderCountEvent
     | OpendexApi.WsBroadcastTokenHolderBalancesEvent
     | OpendexApi.WsBroadcastTokenHoldersChangeEvent
+    | OpendexApi.WsBroadcastTokenHoldersEvent
     | OpendexApi.WsBroadcastTokenTopTradersEvent
     | OpendexApi.WsBroadcastTokenMigrationEvent
+    | OpendexApi.WsBroadcastChartMarkersEvent
+    | OpendexApi.WsBroadcastTokenDevTokensEvent
+    | OpendexApi.WsBroadcastTokenSafetyEvent
+    | OpendexApi.WsBroadcastTraderRankingEvent
+    | OpendexApi.WsBroadcastTraderOverviewEvent
+    | OpendexApi.WsBroadcastUserPnlEvent
+    | OpendexApi.WsBroadcastTradeQuoteEvent
+    | OpendexApi.WsBroadcastTraderSwapsEvent
+    | OpendexApi.WsBroadcastTraderTokenPnlEvent
+    | OpendexApi.WsBroadcastTraderTokenSwapsEvent
+    | OpendexApi.WsBroadcastTraderTokenPnlDetailEvent
+    | OpendexApi.WsBroadcastBotsLogsEvent
+    | OpendexApi.WsBroadcastBotsBalanceChangesEvent
+    | OpendexApi.WsBroadcastBotsEvent
+    | OpendexApi.WsBroadcastBotsStatsEvent
+    | OpendexApi.WsBroadcastBotsTradesEvent
+    | OpendexApi.WsBroadcastTradePresetsEvent
+    | OpendexApi.WsBroadcastUserSettingsEvent
+    | OpendexApi.WsBroadcastUserProfileEvent
+    | OpendexApi.WsBroadcastUserFavouritesEvent
+    | OpendexApi.WsBroadcastReferralCodeEvent
+    | OpendexApi.WsBroadcastReferralCommissionsSummaryEvent
+    | OpendexApi.WsBroadcastRewardsClaimedConfirmedEvent
+    | OpendexApi.WsBroadcastUserTgStatusEvent
+    | OpendexApi.WsBroadcastWatchlistTgChatsEvent
+    | OpendexApi.WsBroadcastWatchlistTgChatSendersEvent
+    | OpendexApi.WsBroadcastWatchlistTgChatTopicsEvent
     | OpendexApi.WsBroadcastTradeBuyCreatedUserTradeUpdateEvent
     | OpendexApi.WsBroadcastTradeBuyCreatedUserTradesUpdateEvent
     | OpendexApi.WsBroadcastTradeSellCreatedUserTradeUpdateEvent
@@ -26,6 +60,8 @@ export type WsBroadcastEvent =
     | OpendexApi.WsBroadcastTradeSellSubmittedUserTradesUpdateEvent
     | OpendexApi.WsBroadcastTradeSwapConfirmedUserTradeUpdateEvent
     | OpendexApi.WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent
+    | OpendexApi.WsBroadcastTradeSwapFinalizedUserTradeUpdateEvent
+    | OpendexApi.WsBroadcastTradeSwapFinalizedUserTradesUpdateEvent
     | OpendexApi.WsBroadcastTradePriceUpdatedUserTradesUpdateEvent
     | OpendexApi.WsBroadcastTradeTargetMetUserTradeUpdateEvent
     | OpendexApi.WsBroadcastTradeTargetMetUserTradesUpdateEvent
@@ -44,13 +80,21 @@ export type WsBroadcastEvent =
     | OpendexApi.WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent
     | OpendexApi.WsBroadcastTradeUpdateErrorUserTradeUpdateErrorEvent
     | OpendexApi.WsBroadcastUserBalanceEvent
+    | OpendexApi.WsBroadcastUserDepositEvent
+    | OpendexApi.WsBroadcastUserWithdrawEvent
+    | OpendexApi.WsBroadcastVenueFundingStatusEvent
+    | OpendexApi.WsBroadcastUserTradesEvent
     | OpendexApi.WsBroadcastUserTgQrLoginEvent
     | OpendexApi.WsBroadcastUserTgActionEvent
     | OpendexApi.WsBroadcastWatchlistCallEvent
     | OpendexApi.WsBroadcastWatchlistUpdateEvent
+    | OpendexApi.WsBroadcastWatchlistFeedEvent
+    | OpendexApi.WsBroadcastWatchlistSourcesEvent
+    | OpendexApi.WsBroadcastWatchlistRankingEvent
     | OpendexApi.WsBroadcastTokenFeedCallEvent
     | OpendexApi.WsBroadcastTokenFeedUpdateEvent
+    | OpendexApi.WsBroadcastTokenFeedEvent
     | OpendexApi.WsBroadcastScannerTokensEvent
     | OpendexApi.WsBroadcastScannerUpdateEvent
-    | OpendexApi.WsBroadcastScannerNewTokenEvent
-    | OpendexApi.WsBroadcastScannerRemoveEvent;
+    | OpendexApi.WsBroadcastCustomSignalWatchlistFeedEvent
+    | OpendexApi.WsBroadcastCustomSignalWatchlistRankingEvent;

@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies a scanner lookup by selecting a chain and a token or trading-pair address.
+ */
 export type ScannerLookupKey = {
+    /**
+     * Chain associated with the lookup address, such as SOL or RH.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * address of the token or trading pair to look up on the selected chain. Use a base58 Solana address for SOL, or a lowercase `0x`-prefixed 40-hex-character address for RH. An unmatched address produces no lookup item.
+     */
     tokenOrPairAddress: OpendexApi.Address;
 };

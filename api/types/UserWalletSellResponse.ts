@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Successful result of selling a token from the authenticated user’s managed wallet. It contains the SELL execution, associated swap IDs, and the sell request details.
+ */
 export type UserWalletSellResponse = OpendexApi.SellExecution;

@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A saved buy preset containing a buy amount, buy strategy, and execution settings for preset-based buys. The preset’s execution settings are used instead of global or default trade settings.
+ */
 export type TradePreset = OpendexApi.BuyCore & {
+    /**
+     * Gas, slippage, anti-MEV, and target settings used by buys with this preset. They replace the defaults outright rather than merging with them.
+     */
     settings: OpendexApi.TradeSettings;
 };

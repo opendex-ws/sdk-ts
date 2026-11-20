@@ -7,10 +7,13 @@ import type * as OpendexApi from "../../../../index.js";
  *     {
  *         lookup: [{
  *                 address: "So11111111111111111111111111111111111111112",
- *                 chain: "ETH"
+ *                 chain: "SOL"
  *             }]
  *     }
  */
 export type TokenMultiRequest = {
+    /**
+     * Repeat this parameter to look up exact tokens or pairs, as `lookup=CHAIN:ADDRESS`. Up to 20 are allowed. Lookups that resolve to nothing are left out.
+     */
     lookup?: OpendexApi.TokenMultiLookupKey | OpendexApi.TokenMultiLookupKey[];
 };

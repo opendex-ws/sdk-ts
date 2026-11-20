@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Asynchronous authenticated WebSocket broadcast on the `user:{userId}` topic after trade settings are updated. The frame contains the refreshed trade, the submitted settings, the settings applied by the server, and update metadata.
  */
 export type WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent = {
-    data: OpendexApi.VisibleUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload for a `SETTINGS_UPDATED` user-trade frame, containing the affected active or completed trade and details of the settings update. The details include the `UPDATE_SETTINGS` action, the submitted settings request, and the settings reported as applied; the applied-settings diff may be empty.
+     */
+    data: WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent.Data;
+    /**
+     * Event type. Always `USER_TRADE_UPDATE`.
      */
     event: WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent.Event;
+    /**
+     * Metadata for the `SETTINGS_UPDATED` trade lifecycle, including the emission timestamp and IDs for refreshed or removed trades. `tradeUpdate` is `SETTINGS_UPDATED`; `affectedTradeIds` lists refreshed trades, while `removedTradeIds` lists trades removed from the represented list scope.
+     */
     meta: WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user topic for the frame, formatted as `user:{userId}`, where `userId` is the user's UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSettingsUpdatedUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload for a `SETTINGS_UPDATED` user-trade frame, containing the affected active or completed trade and details of the settings update. The details include the `UPDATE_SETTINGS` action, the submitted settings request, and the settings reported as applied; the applied-settings diff may be empty.
+     */
+    export type Data = {
+        /**
+         * Details of the settings update, including the `UPDATE_SETTINGS` action, the submitted request, and the settings reported as applied.
+         */
+        detail: OpendexApi.SettingsUpdatedDetail;
+        /**
+         * Trade snapshot associated with the settings update, representing the trade in its current active or completed state.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Event type. Always `USER_TRADE_UPDATE`. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for the `SETTINGS_UPDATED` trade lifecycle, including the emission timestamp and IDs for refreshed or removed trades. `tradeUpdate` is `SETTINGS_UPDATED`; `affectedTradeIds` lists refreshed trades, while `removedTradeIds` lists trades removed from the represented list scope.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * IDs of trades whose records were refreshed and included in this update.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Server emission timestamp for this frame. It includes Unix epoch milliseconds, an ISO 8601 timestamp string, and the elapsed age in seconds.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * IDs of trades removed from the trade-list scope represented by this update.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Lifecycle represented by this broadcast; always `SETTINGS_UPDATED` for a trade-settings update.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Lifecycle represented by this broadcast; always `SETTINGS_UPDATED` for a trade-settings update. */
+        export const TradeUpdate = {
             SettingsUpdated: "SETTINGS_UPDATED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

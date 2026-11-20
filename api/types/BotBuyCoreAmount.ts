@@ -2,16 +2,21 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Fixed amount to spend on each buy. Non-wallet bots require it; wallet bots need exactly one of it and `sourceStrategy.buy`.
+ */
 export type BotBuyCoreAmount = OpendexApi.BotBuyCoreAmount.Native | OpendexApi.BotBuyCoreAmount.Usd;
 
 export namespace BotBuyCoreAmount {
     export interface Native {
         type: "NATIVE";
+        /** Positive amount of the selected chain's native asset, expressed in native-asset units. It must be a finite number greater than zero; input precision is not limited to 9 fractional digits, while returned numeric values use a 9-decimal display scale. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 
     export interface Usd {
         type: "USD";
+        /** Positive purchase amount in US dollars. It must be a finite number greater than zero; input precision is not limited to 4 fractional digits, while returned numeric values use a 4-decimal display scale. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 }

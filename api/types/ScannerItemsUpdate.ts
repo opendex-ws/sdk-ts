@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Payload of a `SCANNER_UPDATE` WebSocket event containing complete scanner-item rows for pairs updated in the subscribed window.
+ */
 export type ScannerItemsUpdate = {
+    /**
+     * Complete scanner rows for the pairs that changed, not partial patches.
+     */
     tokens: OpendexApi.ScannerItem[];
 };

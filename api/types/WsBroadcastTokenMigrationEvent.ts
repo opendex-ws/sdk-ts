@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_MIGRATION` events on the v2 WebSocket.
+ * WebSocket frame announcing a token migration. It identifies the token topic and event type and provides a full snapshot of the destination pair with migration details.
  */
 export type WsBroadcastTokenMigrationEvent = {
+    /**
+     * Full token snapshot for the migrated-to pair, together with migration details identifying the chain, token, source pair, destination pair, and destination platform.
+     */
     data: OpendexApi.TokenMigrationUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type for this frame; always `TOKEN_MIGRATION`.
      */
     event: WsBroadcastTokenMigrationEvent.Event;
+    /**
+     * Chain and token address identifying the token associated with this migration broadcast.
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token migration topic emitted as `token:{chain}:{address}:migration`.
+     * Token migration stream topic formatted as `token:{chain}:{address}:migration`. `{chain}` is `SOL` or `RH`; `{address}` is the canonical token address. Subscribe to this exact topic to receive `TOKEN_MIGRATION` frames.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenMigrationEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Event type for this frame; always `TOKEN_MIGRATION`. */
     export const Event = {
-        Migration: "migration",
+        TokenMigration: "TOKEN_MIGRATION",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

@@ -2,14 +2,30 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of a confirmed token swap, including its identifier and direction, with optional historical target and transaction-hash details.
+ */
 export type SwapConfirmedDetail = {
+    /**
+     * Direction of the confirmed swap: `BUY` means the token was bought, and `SELL` means it was sold.
+     */
     side: SwapConfirmedDetail.Side;
+    /**
+     * Identifier of the swap represented by the `SWAP_CONFIRMED` event.
+     */
     swapId: number;
+    /**
+     * The target that triggered this swap, when one did.
+     */
     target?: OpendexApi.TradeSwapTargetSnapshot | undefined;
+    /**
+     * on-chain transaction hash for the confirmed swap. Omitted when no transaction hash is available.
+     */
     txHash?: string | undefined;
 };
 
 export namespace SwapConfirmedDetail {
+    /** Direction of the confirmed swap: `BUY` means the token was bought, and `SELL` means it was sold. */
     export const Side = {
         Buy: "BUY",
         Sell: "SELL",

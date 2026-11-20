@@ -8,7 +8,7 @@
  */
 export type UserFollowRequest = {
     /**
-     * User ID to follow
+     * Identifier of the user to follow. Following yourself is rejected.
      */
     userId: string;
 };

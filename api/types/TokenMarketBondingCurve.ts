@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Describes the token’s bonding-curve migration state. The state is either Migrating or Migrated; both include `progressPct`, while Migrated also includes the pair, platform, and migration-time fields.
+ */
 export type TokenMarketBondingCurve =
     | OpendexApi.TokenMarketBondingCurve.Migrated
     | OpendexApi.TokenMarketBondingCurve.Migrating;
@@ -9,27 +12,31 @@ export type TokenMarketBondingCurve =
 export namespace TokenMarketBondingCurve {
     export interface Migrated {
         state: "Migrated";
-        /** Age in seconds at serialization time. */
+        /** Seconds elapsed since the migration when the response was built. */
         migratedAtAgeSeconds: number;
+        /** When the token migrated, as Unix epoch milliseconds. */
         migratedAtTimestamp: number;
-        /** ISO 8601 timestamp string. */
+        /** When the token migrated, as an ISO 8601 timestamp string. */
         migratedAtTimestampStr: string;
-        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        /** Address of the pair the token migrated from. */
         migratedFromPairAddress: string;
-        /** Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars). */
+        /** Address of the platform the token migrated from. */
         migratedFromPlatformAddress: string;
+        /** Display name of the platform the token migrated from. */
         migratedFromPlatformName: string;
+        /** Platform the token migrated from. */
         migratedFromPlatformType: TokenMarketBondingCurveMigrated.MigratedFromPlatformType;
+        /** How far the token has moved along its bonding curve. */
         progressPct: number;
     }
 
     export namespace TokenMarketBondingCurveMigrated {
+        /** Platform the token migrated from. */
         export const MigratedFromPlatformType = {
             UniswapV2: "UNISWAP_V2",
             UniswapV3: "UNISWAP_V3",
             Raydium: "RAYDIUM",
             RaydiumCp: "RAYDIUM_CP",
-            AerodromeV2: "AERODROME_V2",
             Pumpfun: "PUMPFUN",
             Moonshot: "MOONSHOT",
             MeteoraDyn: "METEORA_DYN",
@@ -40,17 +47,47 @@ export namespace TokenMarketBondingCurve {
             MeteoraBondingCurve: "METEORA_BONDING_CURVE",
             MeteoraDynV2: "METEORA_DYN_V2",
             Heaven: "HEAVEN",
-            FourmemeV2: "FOURMEME_V2",
+            Whirlpool: "WHIRLPOOL",
+            UniswapV4: "UNISWAP_V4",
+            Flap: "FLAP",
+            Pons: "PONS",
+            Manifest: "MANIFEST",
+            Byreal: "BYREAL",
+            MeteoraDlmmPro: "METEORA_DLMM_PRO",
+            Bisonfi: "BISONFI",
+            TesseraV: "TESSERA_V",
+            GoonfiV2: "GOONFI_V2",
+            Scorch: "SCORCH",
+            Humidifi: "HUMIDIFI",
+            Alphaq: "ALPHAQ",
+            SolfiV2: "SOLFI_V2",
+            Aquifer: "AQUIFER",
+            Zerofi: "ZEROFI",
             LetsBonk: "LETS_BONK",
             Believe: "BELIEVE",
             Bags: "BAGS",
             Printr: "PRINTR",
+            Stonkfun: "STONKFUN",
+            Otcdesks: "OTCDESKS",
+            Purps: "PURPS",
+            Embercurve: "EMBERCURVE",
+            Long: "LONG",
+            Bankr: "BANKR",
+            Flywheel: "FLYWHEEL",
+            AeroSlipstream: "AERO_SLIPSTREAM",
+            RamsesCl: "RAMSES_CL",
+            SushiswapV3: "SUSHISWAP_V3",
+            UpSlipstream: "UP_SLIPSTREAM",
+            Slipstream: "SLIPSTREAM",
+            MetricV1: "METRIC_V1",
+            Unknown: "UNKNOWN",
         } as const;
         export type MigratedFromPlatformType = (typeof MigratedFromPlatformType)[keyof typeof MigratedFromPlatformType];
     }
 
     export interface Migrating {
         state: "Migrating";
+        /** How far the token has moved along its bonding curve. */
         progressPct: number;
     }
 }

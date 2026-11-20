@@ -2,49 +2,68 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A completed trade with its final status, average closing price, average closing market capitalization, and common trade details.
+ */
 export type CompletedTrade = OpendexApi.TradeBase & {
+    /**
+     * Market capitalization implied by `avgClosingPrice`.
+     */
     avgClosingMcap: CompletedTrade.AvgClosingMcap;
+    /**
+     * Average price received per token across sells.
+     */
     avgClosingPrice: CompletedTrade.AvgClosingPrice;
+    /**
+     * Trade completion status. Always returns `COMPLETED`.
+     */
     status: CompletedTrade.Status;
 };
 
 export namespace CompletedTrade {
+    /**
+     * Market capitalization implied by `avgClosingPrice`.
+     */
     export type AvgClosingMcap = {
         /**
-         * Native/quote-token value.
+         * Average closing market capitalization in the chain’s native or quote-token denomination.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal text for the average closing market capitalization in the chain’s native or quote-token denomination.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Average closing market capitalization in US dollars.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal text for the average closing market capitalization in US dollars.
          */
         usdStr: string;
     };
+    /**
+     * Average price received per token across sells.
+     */
     export type AvgClosingPrice = {
         /**
-         * Native/quote-token value.
+         * Average closing token price in the chain’s native or quote-token denomination per token.
          */
         native: number;
         /**
-         * Exact string representation of the native/quote-token value.
+         * Exact decimal text for the average closing token price in the chain’s native or quote-token denomination per token.
          */
         nativeStr: string;
         /**
-         * USD value.
+         * Average closing token price in US dollars per token.
          */
         usd: number;
         /**
-         * Exact string representation of the USD value.
+         * Exact decimal text for the average closing token price in US dollars per token.
          */
         usdStr: string;
     };
+    /** Trade completion status. Always returns `COMPLETED`. */
     export const Status = {
         Completed: "COMPLETED",
     } as const;

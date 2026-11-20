@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Payload for a USER_TRADE_UPDATE_ERROR WebSocket event describing why a trade update failed.
+ */
 export type UserTradeUpdateErrorData = {
+    /**
+     * What went wrong, and which side and swaps it affected.
+     */
     detail: OpendexApi.TradeUpdateErrorDetail;
 };

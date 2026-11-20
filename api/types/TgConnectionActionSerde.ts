@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Telegram connection action details for a user joining a chat, leaving a chat, or editing a chat title.
+ */
 export type TgConnectionActionSerde = {
+    /**
+     * Telegram connection action details, or `null` when no action is available. When present, exactly one of `userJoinedChat`, `userLeftChat`, or `chatTitleWasEdited` is populated. A user-joined-chat action without chat data converts to `null`, and actions with `null` data are not published as `USER_TG_ACTION` events. Published `USER_TG_ACTION` frames expose the selected action data directly and identify its variant in `meta.action`.
+     */
     action?: (OpendexApi.TgConnectionActionDataSerde | null) | undefined;
 };

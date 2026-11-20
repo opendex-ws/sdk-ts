@@ -2,19 +2,52 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details returned after processing an add-target request, including the request, the resulting trade target, and any trade settings applied.
+ */
 export type AddTargetDetail = {
+    /**
+     * Always omitted. Adding a target does not change trade settings.
+     */
     appliedSettings?: AddTargetDetail.AppliedSettings | undefined;
+    /**
+     * The add-target request processed to produce this response.
+     */
     request: OpendexApi.AddTargetRequest;
+    /**
+     * The new target, with its server-assigned ID and `status` set to `LIVE`. A stop-loss that omits `mode` becomes `NORMAL`.
+     */
     target: OpendexApi.TradeTarget;
 };
 
 export namespace AddTargetDetail {
+    /**
+     * Always omitted. Adding a target does not change trade settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether anti-MEV transaction handling is enabled for the trade.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Gas setting applied to buy transactions: `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative decimal priority fee in the chain’s native token. This field is omitted from add-target responses.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting: `AUTO` or a non-negative percentage-point value, where `12` means 12%. This field is omitted from add-target responses because `appliedSettings` is omitted.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Gas setting for sell transactions: `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative priority fee in the chain’s native token. This field is omitted from add-target responses because `appliedSettings` is omitted.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-side slippage setting: `AUTO` or a non-negative percentage-point value (`12` means 12%). This field is omitted from add-target responses because `appliedSettings` is omitted.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Trade target configurations in a settings diff. Each item is a TAKE_PROFIT or STOP_LOSS rule without a live target identifier or status. This field is omitted from add-target responses because `appliedSettings` is omitted.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

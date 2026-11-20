@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies what caused a watchlist list event. Use `type` to select the variant: `TOKEN_CALL` includes `source` and `triggerId`; `PAIR_UPDATE` identifies a trading-pair update and omits both fields.
+ */
 export type WatchlistListTrigger =
     | OpendexApi.WatchlistListTrigger.TokenCall
     | OpendexApi.WatchlistListTrigger.PairUpdate;
@@ -9,12 +12,15 @@ export type WatchlistListTrigger =
 export namespace WatchlistListTrigger {
     export interface TokenCall {
         type: "TOKEN_CALL";
+        /** Identifies the source that produced the `TOKEN_CALL` event. */
         source: OpendexApi.WatchlistListTriggerSource;
+        /** UUID identifying the token-call trigger that caused the list match. */
         triggerId: string;
     }
 
     export interface PairUpdate {
         type: "PAIR_UPDATE";
+        /** Not included for the `PAIR_UPDATE` variant. */
         triggerId?: string | undefined;
     }
 }

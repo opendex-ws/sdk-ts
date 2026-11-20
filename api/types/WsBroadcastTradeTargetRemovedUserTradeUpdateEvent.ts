@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Broadcast frame on the authenticated user WebSocket topic reporting that a trade target was removed.
  */
 export type WsBroadcastTradeTargetRemovedUserTradeUpdateEvent = {
-    data: OpendexApi.VisibleUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload for a `TARGET_REMOVED` user trade update, containing the refreshed trade and details of the removed target.
+     */
+    data: WsBroadcastTradeTargetRemovedUserTradeUpdateEvent.Data;
+    /**
+     * Always `USER_TRADE_UPDATE` for this user trade-update frame. Use `meta.tradeUpdate` (`TARGET_REMOVED`) to identify the target-removal lifecycle.
      */
     event: WsBroadcastTradeTargetRemovedUserTradeUpdateEvent.Event;
+    /**
+     * Metadata for this `TARGET_REMOVED` update, including trade IDs refreshed by the frame, trade IDs removed from the subscribed list scope, and the emission timestamp.
+     */
     meta: WsBroadcastTradeTargetRemovedUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Private authenticated-user WebSocket topic for this frame, formatted as `user:{userId}`, where `userId` is the authenticated user’s UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeTargetRemovedUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload for a `TARGET_REMOVED` user trade update, containing the refreshed trade and details of the removed target.
+     */
+    export type Data = {
+        /**
+         * Details of the removed target, including the removal action, identifying request, and settings applied afterward.
+         */
+        detail: OpendexApi.TargetRemovedDetail;
+        /**
+         * Trade affected by the target removal.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Always `USER_TRADE_UPDATE` for this user trade-update frame. Use `meta.tradeUpdate` (`TARGET_REMOVED`) to identify the target-removal lifecycle. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for this `TARGET_REMOVED` update, including trade IDs refreshed by the frame, trade IDs removed from the subscribed list scope, and the emission timestamp.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose current visible records are included or refreshed by this update. Use them to invalidate or reconcile cached records; removed trades are listed separately in `removedTradeIds`.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * UTC time when the trade update metadata was created. `timestamp` is the Unix epoch milliseconds, `timestampStr` is its ISO 8601 representation, and `ageSeconds` is the non-negative age in whole seconds calculated when the frame is serialized.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs no longer represented in the client’s trade-list scope after this update. Remove them from the relevant list; the array is empty when no trade is removed.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Always `TARGET_REMOVED`, indicating that a trade target was removed. The accompanying `data.detail` contains the removal action, request, and applied settings.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Always `TARGET_REMOVED`, indicating that a trade target was removed. The accompanying `data.detail` contains the removal action, request, and applied settings. */
+        export const TradeUpdate = {
             TargetRemoved: "TARGET_REMOVED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

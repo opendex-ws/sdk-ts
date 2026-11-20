@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Token-market activity summary with aggregate totals and rolling statistics for the `5m`, `1h`, `6h`, and `24h` windows.
+ */
 export type TokenMarketStats = {
+    /**
+     * Statistics for the last 5 minutes, 1 hour, 6 hours, and 24 hours, keyed `5m`, `1h`, `6h`, and `24h`.
+     */
     timeframes: OpendexApi.TokenMarketStatsTimeframes;
+    /**
+     * Volume and trade counts over the last 24 hours.
+     */
     total: OpendexApi.TokenMarketStatsTotal;
 };

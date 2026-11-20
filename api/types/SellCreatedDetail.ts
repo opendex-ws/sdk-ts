@@ -2,13 +2,26 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details for a newly created sell operation, including its fixed `SELL` action, echoed request, and associated swap identifiers.
+ */
 export type SellCreatedDetail = {
+    /**
+     * Identifies this detail as a sell operation; always `SELL`.
+     */
     action: SellCreatedDetail.Action;
+    /**
+     * Echo of the sell request, including the requested `pct`.
+     */
     request: OpendexApi.SellTradeRequest;
+    /**
+     * Swaps created for this sell. Use them to follow the later swap updates.
+     */
     swapIds: number[];
 };
 
 export namespace SellCreatedDetail {
+    /** Identifies this detail as a sell operation; always `SELL`. */
     export const Action = {
         Sell: "SELL",
     } as const;

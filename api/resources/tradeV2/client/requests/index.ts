@@ -7,7 +7,9 @@ export type { TradeGetTokenActiveRequest } from "./TradeGetTokenActiveRequest.js
 export type { TradeListActiveRequest } from "./TradeListActiveRequest.js";
 export type { TradeListCompletedRequest } from "./TradeListCompletedRequest.js";
 export type { TradeListTokenCompletedRequest } from "./TradeListTokenCompletedRequest.js";
+export type { TradeQuoteRequest } from "./TradeQuoteRequest.js";
 export type { TradeRemoveTargetRequest } from "./TradeRemoveTargetRequest.js";
+export type { TradeUpdatePendingBuyTriggerRequest } from "./TradeUpdatePendingBuyTriggerRequest.js";
 export type { TradeUpdatePresetRequest } from "./TradeUpdatePresetRequest.js";
 export type { TradeUpdateSettingsRequest } from "./TradeUpdateSettingsRequest.js";
 export type { TradeUpdateTargetRequest } from "./TradeUpdateTargetRequest.js";

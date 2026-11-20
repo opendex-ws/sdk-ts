@@ -6,7 +6,7 @@ import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
-import type * as OpendexApi from "../../../index.js";
+import * as OpendexApi from "../../../index.js";
 
 export declare namespace ScannerV2Client {
     export type Options = BaseClientOptions;
@@ -15,34 +15,7 @@ export declare namespace ScannerV2Client {
 }
 
 /**
- * Token scanner — discover and filter tokens across all supported chains with real-time market data.
- *
- * ## Main Endpoint
- * `POST /v2/scanner/tokens` accepts a `ScannerTokensRequest` body with `tokenFilter` and cursor pagination. The same body shape is used by the accepted scanner category routes.
- *
- * ## Category Routes
- * Pre-configured filter presets for common use cases:
- * - **New** (`POST /v2/scanner/tokens/new`): Recently launched tokens
- * - **Trending** (`POST /v2/scanner/tokens/trending/{timeframe}`): Tokens with high buy pressure
- * - **Top volume** (`POST /v2/scanner/tokens/top-volume/{timeframe}`): Tokens ranked by trading volume
- * - **Top gainers** (`POST /v2/scanner/tokens/top-gainers/{timeframe}`): Tokens with largest price increases
- * - **Trenches** (`POST /v2/scanner/trenches/new`, `/v2/scanner/trenches/graduating`, `/v2/scanner/trenches/graduated`): Memepool/bonding-curve tokens by lifecycle phase
- *
- * ## Search
- * `GET /v2/scanner/tokens/search` provides text search by name, symbol, or address and bounded lookup by chain/address.
- *
- * ## Real-time Updates
- * For live scanner updates, subscribe to the `scanner` topic on the v2 WebSocket with your filter params. You'll receive `tokens` events (full filtered list updates) and `new_token` events (new matches).
- *
- * ## Token Filter
- * All `TokenFilter` fields are optional. Supports chain, market cap (`marketCapUsd`), liquidity (`liquidityUsd`), age (`ageHours`), security flags, tax limits (`buyTaxPct`, `sellTaxPct`, `transferTaxPct`), activity thresholds (`volumeUsd`, `priceChangePct`) across 5m/1h/6h/24h windows, social presence, holder metrics (`holderCount`, `sniperPct`, `bundlerPct`, `insiderPct`, `traderPct`, `top10Pct`, `devPct`), and source filters (`callers`, `tgConnections`, `tgSenders`, `wallets`).
- *
- * ## Pagination
- * Uses cursor pagination through the request body. Responses include the shared cursor pagination envelope.
- *
- * ## Types
- * - **Percentage**: Plain JSON number where `1.0` = 1% and `100.0` = 100%. Scanner filter percent fields serialize with two decimal places and do not use nested value objects or `*Str` companion fields.
- * - **Address**: Blockchain address string. Format varies by chain (e.g. base58 for Solana, hex `0x...` for EVM chains).
+ * Token discovery, filtering, search, and bonding-curve lifecycle views. Scanner list endpoints use opaque cursor pagination and accept optional market, activity, holder, security, social, tax, source, and chain filters. For live lists, subscribe to `scanner:tokens`, `scanner:trenches`, or `scanner:lookup`. `SCANNER_TOKENS` carries the initial snapshot and full replacements; `SCANNER_UPDATE` carries updates for rows already represented by the subscribed window.
  */
 export class ScannerV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<ScannerV2Client.Options>;
@@ -52,7 +25,260 @@ export class ScannerV2Client {
     }
 
     /**
+     * Returns one current catalog view with asset identity, an avatar image ID, the
+     * preferred variant, and every available variant. Statistics and market data are not included.
+     * Results keep catalog order and are not
+     * paginated. Send the returned ETag in `If-None-Match` to avoid downloading an unchanged view.
+     * Only `SOL` (Solana) is supported. Chain names are case-sensitive; other values return 404.
+     *
+     * @param {OpendexApi.AllRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.scannerV2.all({
+     *         chainName: "SOL"
+     *     })
+     */
+    public all(
+        request: OpendexApi.AllRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ScannerCollectionsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__all(request, requestOptions));
+    }
+
+    private async __all(
+        request: OpendexApi.AllRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerCollectionsResponse>> {
+        const { chainName, "If-None-Match": ifNoneMatch } = request;
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "If-None-Match": ifNoneMatch ?? undefined,
+                "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/scanner/collections/${core.url.encodePathParam(chainName)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.ScannerCollectionsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/scanner/collections/{chainName}",
+        );
+    }
+
+    /**
+     * Returns the same asset shape as the complete catalog, filtered to the selected collection.
+     * Results keep catalog order and are not paginated. Send the returned ETag in `If-None-Match`
+     * to avoid downloading an unchanged category view.
+     * Only `SOL` (Solana) is supported. Chain names are case-sensitive; other values return 404.
+     *
+     * @param {OpendexApi.ByCategoryRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.scannerV2.byCategory({
+     *         chainName: "SOL",
+     *         category: "crypto"
+     *     })
+     */
+    public byCategory(
+        request: OpendexApi.ByCategoryRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ScannerCollectionsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__byCategory(request, requestOptions));
+    }
+
+    private async __byCategory(
+        request: OpendexApi.ByCategoryRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ScannerCollectionsResponse>> {
+        const { chainName, category, "If-None-Match": ifNoneMatch } = request;
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "If-None-Match": ifNoneMatch ?? undefined,
+                "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/scanner/collections/${core.url.encodePathParam(chainName)}/${core.url.encodePathParam(category)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.ScannerCollectionsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/scanner/collections/{chainName}/{category}",
+        );
+    }
+
+    /**
+     * Returns market totals and breakdowns by chain, launchpad, DEX, and trading platform
+     * for 5m, 1h, 6h, and 24h. Percentage changes compare the preceding equal period.
+     * Returns 503 while the required history is unavailable.
+     *
      * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `scanner_stats` (`scanner:stats`)
+     *
+     * Related messages:
+     * - `SCANNER_OVERVIEW`
+     *
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.scannerV2.stats()
+     */
+    public stats(
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.MarketOverviewResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__stats(requestOptions));
+    }
+
+    private async __stats(
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.MarketOverviewResponse>> {
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/scanner/stats",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.MarketOverviewResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/scanner/stats");
+    }
+
+    /**
+     * Lists scanner tokens matching the supplied filters. Authentication is optional. Results include token data, scanner statistics, and opaque cursor-pagination fields; send `nextCursor` unchanged as `cursor` with the same effective filters and sorting settings to request the next page.
+     *
+     * ### Live updates
+     *
+     * Subscribe to the `scanner:tokens` topic with optional scanner filters to receive `SCANNER_TOKENS` snapshots and `SCANNER_UPDATE` token-list updates. Frames use the subscribed topic and place the payload in `data`; use `meta.windowId` to distinguish concurrent subscriptions. The stream continues until you unsubscribe with the acknowledgement `subId` or close the WebSocket.
      *
      * WebSocket relation: `related`.
      *
@@ -62,11 +288,12 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTokens({})
@@ -83,9 +310,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -113,11 +338,24 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new OpendexApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/scanner/tokens");
             },
@@ -143,7 +381,11 @@ export class ScannerV2Client {
     }
 
     /**
+     * Returns recently launched tokens matching the supplied filters. Send a required JSON object with optional controls. By default, results are ranked by age in descending order over a 24H activity window; explicit `rankBy` and `orderBy` values take precedence. Use `nextCursor` as `cursor` to fetch the next page. Anonymous access is supported, and a bearer token may also be provided.
+     *
      * ### Live updates
+     *
+     * Related live updates are available on the `scanner:tokens` WebSocket topic. Subscribe with parameters derived from this request to receive `SCANNER_TOKENS` full snapshots and `SCANNER_UPDATE` messages containing token updates until you unsubscribe or close the connection. Use the subscription acknowledgement's `subId` to unsubscribe and `meta.windowId` to distinguish concurrent subscriptions.
      *
      * WebSocket relation: `related`.
      *
@@ -153,11 +395,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerNewTokens({})
@@ -174,9 +416,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -204,11 +444,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -239,10 +487,12 @@ export class ScannerV2Client {
     }
 
     /**
-     * Searches scanner tokens by text/address query or performs exact lookup mode using repeatable `lookup=CHAIN:ADDRESS` keys. `query` and `lookup` are mutually exclusive. Lookup mode returns at most 50 requested keys and is not cursor-paginated; query mode uses the canonical cursor fields.
+     * Searches scanner tokens by trimmed text or performs exact token or pair lookups with repeatable `lookup=CHAIN:ADDRESS` values. Authentication is optional. Query and lookup modes are mutually exclusive; lookup accepts up to 50 values and is not paginated, while text search uses cursor pagination.
      *
      * @param {OpendexApi.ScannerTokensSearchRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
      *     await client.scannerV2.scannerTokensSearch()
@@ -267,9 +517,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -298,11 +546,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new OpendexApi.BadRequestError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -333,7 +589,11 @@ export class ScannerV2Client {
     }
 
     /**
+     * Returns tokens ranked by descending price gain over the path `timeframe` (`5M`, `1H`, `6H`, or `24H`). Send the required `ScannerTokensRequest` body to apply optional filters, sorting, view selection, and cursor pagination. Authentication is optional.
+     *
      * ### Live updates
+     *
+     * Subscribe to the `scanner:tokens` topic with scanner filter and selection parameters for live updates. Receive `SCANNER_TOKENS` snapshot events and `SCANNER_UPDATE` events, with each payload in `data`, until you unsubscribe or the WebSocket closes. Use the subscription ID from the acknowledgement to unsubscribe, and `meta.windowId` to distinguish concurrent subscriptions.
      *
      * WebSocket relation: `related`.
      *
@@ -343,11 +603,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTopGainersTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTopGainersTokens({
@@ -368,9 +628,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -398,11 +656,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -433,7 +699,11 @@ export class ScannerV2Client {
     }
 
     /**
+     * Returns tokens ranked by traded volume for the selected timeframe. The required JSON body may include filters, pagination, and sorting controls; `{}` is valid. Authentication is optional.
+     *
      * ### Live updates
+     *
+     * Subscribe to the `scanner:tokens` WebSocket topic for live results matching this request. You may provide token filters, cursor parameters, and view settings. Without `endCursor`, the subscription tracks live page one; `startCursor` requires `endCursor` and selects a fixed cursor range. The stream emits `SCANNER_TOKENS` snapshots and `SCANNER_UPDATE` token updates until you unsubscribe or close the WebSocket. Use the subscription acknowledgement's `subId` to unsubscribe and `meta.windowId` to identify concurrent subscriptions.
      *
      * WebSocket relation: `related`.
      *
@@ -443,11 +713,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTopVolumeTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTopVolumeTokens({
@@ -468,9 +738,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -498,11 +766,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -533,7 +809,11 @@ export class ScannerV2Client {
     }
 
     /**
+     * Returns filtered tokens for the requested activity window, normally ranked to surface high buy pressure and positive price movement. Send a JSON `ScannerTokensRequest` with optional token filters, pagination, view, ranking, and ordering controls. Authentication is optional.
+     *
      * ### Live updates
+     *
+     * Subscribe to the `scanner:tokens` topic with `ScannerTokensSubscriptionParams` to receive live results. The stream sends `SCANNER_TOKENS` full snapshots followed by `SCANNER_UPDATE` frames containing the current token list, and remains active until unsubscribe or WebSocket close. Use the subscribe acknowledgement's `subId` to unsubscribe. Concurrent subscriptions are distinguished by `meta.windowId` from the subscribe acknowledgement.
      *
      * WebSocket relation: `related`.
      *
@@ -543,11 +823,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTrendingTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTrendingTokens({
@@ -568,9 +848,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -598,11 +876,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -633,43 +919,121 @@ export class ScannerV2Client {
     }
 
     /**
-     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Accepts the same `ScannerTokensRequest` body transport as the scanner token feeds, including `tokenFilter` and `cursor`. Phase-owned fields override the request where required.
-     *
-     * **Platform defaults (all phases, overridable):** if `tokenFilter.scope.platforms` is omitted, the scanner uses `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `FOURMEME_V2`, `LETS_BONK`, `BELIEVE`, and `BAGS`.
-     *
-     * ***
-     *
-     * **`new`** — Newly created bonding-curve tokens.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `age` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | ignored | yes |
-     *
-     * ***
-     *
-     * **`graduating`** — Tokens approaching graduation.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `migration` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | `ignoreGraduated` | yes |
-     * | `tokenFilter.market.ageHours.max` | `24` | no |
-     * | `tokenFilter.activity.1h.transactions.min` | `1` | no |
-     * | `tokenFilter.activity.1h.buys.min` | `1` | no |
-     * | `tokenFilter.activity.oneHour.volumeUsd.min` | `10` | no |
-     *
-     * ***
-     *
-     * **`graduated`** — Recently graduated tokens (must have migrated from a bonding curve).
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `age` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | `onlyGraduated` | yes |
-     * | `tokenFilter.market.ageHours.max` | `24` | no |
+     * Returns scanner tokens matching the request filters for the activity window selected by `timeframe`. Authentication is optional.
      *
      * ### Live updates
+     *
+     * Subscribe to the WebSocket topic `scanner:tokens` with scanner subscription parameters for live results. Read `SCANNER_TOKENS` snapshots and `SCANNER_UPDATE` updates from each message's `data` field. The subscription remains active until unsubscribed or the connection closes; use the acknowledgement's `subId` to unsubscribe and `meta.windowId` to distinguish concurrent subscriptions.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `scanner_tokens` (`scanner:tokens`)
+     *
+     * Related messages:
+     * - `SCANNER_TOKENS`
+     * - `SCANNER_UPDATE`
+     *
+     * @param {OpendexApi.ScannerTokensByTimeframeRequest} request
+     * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.scannerV2.scannerTokensByTimeframe({
+     *         timeframe: "5M",
+     *         body: {}
+     *     })
+     */
+    public async scannerTokensByTimeframe(
+        request: OpendexApi.ScannerTokensByTimeframeRequest,
+        requestOptions?: ScannerV2Client.RequestOptions,
+    ): Promise<core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: OpendexApi.ScannerTokensByTimeframeRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.ScannerListResponse>> => {
+                const { timeframe, body: _body } = request;
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+                    requestOptions?.headers,
+                );
+                const _response = await core.fetcher({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)),
+                        `v2/scanner/tokens/${core.url.encodePathParam(timeframe)}`,
+                    ),
+                    method: "POST",
+                    headers: _headers,
+                    contentType: "application/json",
+                    queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+                    requestType: "json",
+                    body: _body,
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as OpendexApi.ScannerListResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "POST",
+                    "/v2/scanner/tokens/{timeframe}",
+                );
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<OpendexApi.ScannerItem, OpendexApi.ScannerListResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.tokens ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+            hasPreviousPage: (response) =>
+                response?.prevCursor != null &&
+                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
+            loadPreviousPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
+            },
+        });
+    }
+
+    /**
+     * Returns a snapshot of recently graduated bonding-curve tokens. Send optional filters and a cursor in a `ScannerTokensRequest`; results are ordered newest first and limited to graduated tokens.
+     *
+     * ### Live updates
+     *
+     * For live updates, subscribe to the `scanner:trenches` WebSocket topic with `phase: "graduated"`, supported cursor bounds, and supported token-filter values. Handle `SCANNER_TOKENS` snapshot events and `SCANNER_UPDATE` token-list updates; read each payload from `data`. The subscription remains active until you unsubscribe or close the connection. Use the `subId` from the subscribe acknowledgment to unsubscribe, and use `meta.windowId` to distinguish concurrent subscriptions.
      *
      * WebSocket relation: `related`.
      *
@@ -679,11 +1043,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTrenchesGraduated({})
@@ -700,9 +1064,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -730,11 +1092,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -765,41 +1135,11 @@ export class ScannerV2Client {
     }
 
     /**
-     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Accepts the same `ScannerTokensRequest` body transport as the scanner token feeds, including `tokenFilter` and `cursor`. Phase-owned fields override the request where required.
-     *
-     * **Platform defaults (all phases, overridable):** if `tokenFilter.scope.platforms` is omitted, the scanner uses `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `FOURMEME_V2`, `LETS_BONK`, `BELIEVE`, and `BAGS`.
-     *
-     * ***
-     *
-     * **`new`** — Newly created bonding-curve tokens.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `age` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | ignored | yes |
-     *
-     * **`graduating`** — Bonding-curve tokens approaching graduation.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `migration` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | `ignoreGraduated` | yes |
-     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
-     * | `tokenFilter.activity.oneHour.transactions.min` | `1` | default if absent |
-     * | `tokenFilter.activity.oneHour.buys.min` | `1` | default if absent |
-     * | `tokenFilter.activity.oneHour.volumeUsd.min` | `10` | default if absent |
-     *
-     * **`graduated`** — Recently graduated (migrated) bonding-curve tokens.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `age` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | `onlyGraduated` | yes |
-     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
-     *
-     * Cursor pagination is scoped to the resolved scanner filter. Reuse the returned `cursor` with the same route and body shape to fetch the next page.
+     * Lists supported-launchpad tokens that remain on a bonding curve and are approaching graduation. This read-only endpoint accepts anonymous or bearer-authenticated requests. Send a JSON `ScannerTokensRequest`; omitted or `null` fields use server defaults. The graduating phase ranks results by migration in descending order and excludes graduated tokens. The response includes matching tokens, scanner statistics, and opaque cursor-pagination fields.
      *
      * ### Live updates
+     *
+     * Subscribe to the `scanner:trenches` WebSocket topic with `phase` set to `graduating` and optional flattened token filters. The subscription remains active until unsubscribed or the connection closes. `SCANNER_TOKENS` frames contain snapshots in `data`, while `SCANNER_UPDATE` frames contain item updates in `data`. Use `topic` and `meta.windowId` to associate frames with the subscription, and unsubscribe with the acknowledgement's `subId`.
      *
      * WebSocket relation: `related`.
      *
@@ -809,11 +1149,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTrenchesGraduating({})
@@ -830,9 +1170,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -860,11 +1198,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,
@@ -895,41 +1241,11 @@ export class ScannerV2Client {
     }
 
     /**
-     * Returns bonding-curve (meme) tokens filtered by lifecycle phase. Accepts the same `ScannerTokensRequest` body transport as the scanner token feeds, including `tokenFilter` and `cursor`. Phase-owned fields override the request where required.
-     *
-     * **Platform defaults (all phases, overridable):** if `tokenFilter.scope.platforms` is omitted, the scanner uses `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `FOURMEME_V2`, `LETS_BONK`, `BELIEVE`, and `BAGS`.
-     *
-     * ***
-     *
-     * **`new`** — Newly created bonding-curve tokens.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `age` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | ignored | yes |
-     *
-     * **`graduating`** — Bonding-curve tokens approaching graduation.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `migration` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | `ignoreGraduated` | yes |
-     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
-     * | `tokenFilter.activity.oneHour.transactions.min` | `1` | default if absent |
-     * | `tokenFilter.activity.oneHour.buys.min` | `1` | default if absent |
-     * | `tokenFilter.activity.oneHour.volumeUsd.min` | `10` | default if absent |
-     *
-     * **`graduated`** — Recently graduated (migrated) bonding-curve tokens.
-     * | Field | Value | Forced? |
-     * |---|---|---|
-     * | `rankBy` | `age` | yes |
-     * | `orderBy` | `desc` | yes |
-     * | `tokenFilter.scope.graduation` | `onlyGraduated` | yes |
-     * | `tokenFilter.market.ageHours.max` | `24` | default if absent |
-     *
-     * Cursor pagination is scoped to the resolved scanner filter. Reuse the returned `cursor` with the same route and body shape to fetch the next page.
+     * Lists newly created bonding-curve tokens. Send scanner filters and an optional pagination cursor in the request body. This route always orders results by age descending and ignores `tokenFilter.scope.graduation`. If `tokenFilter.scope.platforms` is omitted or `null`, it defaults to `PUMPFUN`, `MOONSHOT`, `RAYDIUM_LAUNCH`, `METEORA_BONDING_CURVE`, `LETS_BONK`, `BELIEVE`, and `BAGS`; an explicitly empty list is preserved.
      *
      * ### Live updates
+     *
+     * Live updates are available on the `scanner:trenches` WebSocket topic. Subscribe with `phase: "new"` and the flattened token-filter parameters; the server applies this phase's ordering and graduation behavior. Receive `SCANNER_TOKENS` events containing full snapshots and `SCANNER_UPDATE` events containing updated scanner items. The stream continues until you unsubscribe or close the connection; unsubscribe using the `subId` from the subscription acknowledgement.
      *
      * WebSocket relation: `related`.
      *
@@ -939,11 +1255,11 @@ export class ScannerV2Client {
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
      * @param {OpendexApi.ScannerTokensRequest} request
      * @param {ScannerV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.scannerV2.scannerTrenchesNew({})
@@ -960,9 +1276,7 @@ export class ScannerV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -990,11 +1304,19 @@ export class ScannerV2Client {
                     };
                 }
                 if (_response.error.reason === "status-code") {
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
+                    switch (_response.error.statusCode) {
+                        case 503:
+                            throw new OpendexApi.ServiceUnavailableError(
+                                _response.error.body as unknown,
+                                _response.rawResponse,
+                            );
+                        default:
+                            throw new errors.OpendexApiError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
                 }
                 return handleNonStatusCodeError(
                     _response.error,

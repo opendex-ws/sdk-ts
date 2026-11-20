@@ -8,7 +8,7 @@
  */
 export type SetReferrerRequest = {
     /**
-     * The referrer's referral code (username or short UUID).
+     * Referral code of the user to become your referrer, either a short UUID or a username. They must be in your organization and cannot be you.
      */
     code: string;
 };

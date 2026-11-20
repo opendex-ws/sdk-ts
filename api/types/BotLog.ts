@@ -2,23 +2,58 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A bot event record containing its category, outcome, message, and creation time. Chain, token, and `tradeId` identify related chain activity when applicable.
+ */
 export type BotLog = {
+    /**
+     * UUID of the bot that generated this log entry.
+     */
     botId: string;
+    /**
+     * What the entry is about: `CONFIG` for a configuration change, `SOURCE_EVENT` for a matched source event, `EXECUTION` for a trade, `SYSTEM` for a failure.
+     */
     category: OpendexApi.BotLogCategory;
+    /**
+     * Chain the event happened on. Omitted when it has none, such as a configuration change.
+     */
     chain?: BotLog.Chain | undefined;
+    /**
+     * When the entry was recorded.
+     */
     createdAt: OpendexApi.ReadableTimestamp;
+    /**
+     * Opaque identifier of the log entry. Treat it as text.
+     */
     id: string;
+    /**
+     * Human-readable description of the event. Display it, but branch on `category` and `status` instead.
+     */
     message: string;
+    /**
+     * Current custom-integration source identity for custom signal events.
+     * Legacy log families omit this field.
+     */
+    source?: OpendexApi.BotSourceIdentity | undefined;
+    /**
+     * Whether the event succeeded or failed.
+     */
     status: OpendexApi.BotLogStatus;
+    /**
+     * Address of the token the event concerns. Omitted when it concerns none.
+     */
+    token?: string | undefined;
+    /**
+     * Trade the entry relates to, when there is one.
+     */
     tradeId?: number | undefined;
 };
 
 export namespace BotLog {
+    /** Chain the event happened on. Omitted when it has none, such as a configuration change. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

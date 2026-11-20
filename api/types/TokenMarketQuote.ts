@@ -2,75 +2,96 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Current and baseline token valuation and liquidity, fully diluted value, total supply, and base- and quote-token reserves. USD and quote-token amounts are provided as numeric values with exact decimal string companions.
+ */
 export type TokenMarketQuote = OpendexApi.TokenMarketValuation & {
+    /**
+     * Fully diluted valuation in USD, meaning total supply priced at the current price.
+     */
     fullyDilutedValue: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `fullyDilutedValue`.
      */
     fullyDilutedValueStr: string;
+    /**
+     * Change in liquidity since `liquidityInitialUsd`. Reports 0 when there is no usable baseline, which is not the same as no change.
+     */
     liquidityChangePct: number;
     /**
-     * Native/quote-token value.
+     * Initial baseline liquidity in the pair’s quote token, expressed in display units.
      */
     liquidityInitialNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `liquidityInitialNative`.
      */
     liquidityInitialNativeStr: string;
     /**
-     * USD value.
+     * Initial baseline liquidity in USD.
      */
     liquidityInitialUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `liquidityInitialUsd`.
      */
     liquidityInitialUsdStr: string;
     /**
-     * Native/quote-token value.
+     * Current liquidity in the pair’s quote token, expressed in display units.
      */
     liquidityNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `liquidityNative`.
      */
     liquidityNativeStr: string;
     /**
-     * USD value.
+     * Current liquidity in USD.
      */
     liquidityUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `liquidityUsd`.
      */
     liquidityUsdStr: string;
+    /**
+     * Change in market cap since `marketCapInitialUsd`. Reports 0 when there is no usable baseline, which is not the same as no change.
+     */
     marketCapChangePct: number;
     /**
-     * Native/quote-token value.
+     * Initial market capitalization.
      */
     marketCapInitialNative: number;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `marketCapInitialNative`.
      */
     marketCapInitialNativeStr: string;
     /**
-     * USD value.
+     * Initial market capitalization in USD, used as the baseline for market-cap change.
      */
     marketCapInitialUsd: number;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `marketCapInitialUsd`.
      */
     marketCapInitialUsdStr: string;
+    /**
+     * Quote-token reserve held in the pool.
+     */
     pooledQuoteToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `pooledQuoteToken`.
      */
     pooledQuoteTokenStr: string;
+    /**
+     * Base-token reserve held in the pool.
+     */
     pooledToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `pooledToken`.
      */
     pooledTokenStr: string;
+    /**
+     * Total supply of the base token. Use `totalSupplyStr` for large supplies, which lose precision as a number.
+     */
     totalSupply: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `totalSupply`.
      */
     totalSupplyStr: string;
 };

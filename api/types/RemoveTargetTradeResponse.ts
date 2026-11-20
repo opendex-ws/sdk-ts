@@ -2,18 +2,31 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response to a request to remove a trade target. It includes the operation result and the active trade state after the request.
+ */
 export type RemoveTargetTradeResponse = {
     execution: RemoveTargetTradeResponse.Execution;
+    /**
+     * The active trade after the target-removal operation.
+     */
     trade: OpendexApi.ActiveTrade;
 };
 
 export namespace RemoveTargetTradeResponse {
     export type Execution = {
+        /**
+         * Identifies the operation as target removal; always `REMOVE_TARGET` in this response.
+         */
         action: Execution.Action;
+        /**
+         * Details of the target-removal request, including its request identifier and any settings applied to the trade.
+         */
         detail: OpendexApi.RemoveTargetDetail;
     };
 
     export namespace Execution {
+        /** Identifies the operation as target removal; always `REMOVE_TARGET` in this response. */
         export const Action = {
             RemoveTarget: "REMOVE_TARGET",
         } as const;

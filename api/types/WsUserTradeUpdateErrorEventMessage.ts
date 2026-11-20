@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE_ERROR` events on the v2 WebSocket.
+ * WebSocket message carrying `USER_TRADE_UPDATE_ERROR` event data.
  */
 export type WsUserTradeUpdateErrorEventMessage = {
     data: OpendexApi.UserTradeUpdateErrorData;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `USER_TRADE_UPDATE_ERROR`.
      */
     event: WsUserTradeUpdateErrorEventMessage.Event;
     meta: WsUserTradeUpdateErrorEventMessage.Meta;
@@ -19,9 +19,9 @@ export type WsUserTradeUpdateErrorEventMessage = {
 };
 
 export namespace WsUserTradeUpdateErrorEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `USER_TRADE_UPDATE_ERROR`. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdateError: "USER_TRADE_UPDATE_ERROR",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     export type Meta = {
@@ -31,29 +31,20 @@ export namespace WsUserTradeUpdateErrorEventMessage {
         affectedTradeIds: OpendexApi.TradeId[];
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
          * Trade IDs removed from the represented list scope.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
          * Concrete Trading lifecycle represented by this broadcast frame.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdateError: "USER_TRADE_UPDATE_ERROR",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
         /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        export const TradeUpdate = {
             TradeUpdateError: "TRADE_UPDATE_ERROR",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

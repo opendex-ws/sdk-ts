@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Configuration for a sell target, including the condition that triggers it and the percentage of remaining tokens to sell.
+ */
 export type TradeTargetCommon = {
+    /**
+     * Share of the remaining tokens to sell when the target fires, above 0 and up to 100.
+     */
     sellPct: number;
+    /**
+     * Condition that fires the target. A multiplier or percent change must point the way `kind` implies.
+     */
     trigger: OpendexApi.TradeTargetTrigger;
 };

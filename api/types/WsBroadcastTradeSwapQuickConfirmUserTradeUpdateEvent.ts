@@ -3,57 +3,73 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * Broadcast frame sent on an authenticated user WebSocket topic when a trade receives a Solana swap quick-confirmation update.
  */
 export type WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent = {
-    data: OpendexApi.HiddenUserTradeUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload for a `USER_TRADE_UPDATE` frame with `tradeUpdate` set to `SWAP_QUICK_CONFIRM`. Includes the affected active or completed trade and its Solana swap quick-confirmation details.
+     */
+    data: WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent.Data;
+    /**
+     * Always `USER_TRADE_UPDATE` for this broadcast frame.
      */
     event: WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent.Event;
+    /**
+     * Metadata for a `SWAP_QUICK_CONFIRM` user-trade update. `affectedTradeIds` identifies the trade in `data.trade`, `removedTradeIds` is empty, and `emittedAt` is the frame emission timestamp. Refresh the affected trade rather than removing it.
+     */
     meta: WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent.Meta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user WebSocket topic for the recipient, formatted as `user:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSwapQuickConfirmUserTradeUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload for a `USER_TRADE_UPDATE` frame with `tradeUpdate` set to `SWAP_QUICK_CONFIRM`. Includes the affected active or completed trade and its Solana swap quick-confirmation details.
+     */
+    export type Data = {
+        /**
+         * Solana swap quick-confirmation details. For `BUY`, `spent` is in SOL and `received` is in token units; for `SELL`, `spent` is in token units and `received` is in SOL. The fee is in SOL, token amounts use the token mint's decimal scale, and `messageType` is `SWAP_QUICK_CONFIRM`.
+         */
+        detail: OpendexApi.SolSwapQuickConfirmDetail;
+        /**
+         * The affected active or completed trade for this Solana swap quick-confirmation update.
+         */
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Always `USER_TRADE_UPDATE` for this broadcast frame. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for a `SWAP_QUICK_CONFIRM` user-trade update. `affectedTradeIds` identifies the trade in `data.trade`, `removedTradeIds` is empty, and `emittedAt` is the frame emission timestamp. Refresh the affected trade rather than removing it.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * IDs of trades refreshed by this frame. For this update, the list contains the quick-confirmed trade ID.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time when the WebSocket frame was emitted, provided as age in seconds, a Unix epoch milliseconds, and an ISO 8601 timestamp string.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * IDs of trades removed from the represented list scope. This quick-confirmation update emits an empty list.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Always `SWAP_QUICK_CONFIRM`, identifying a Solana swap quick-confirmation update.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Always `SWAP_QUICK_CONFIRM`, identifying a Solana swap quick-confirmation update. */
+        export const TradeUpdate = {
             SwapQuickConfirm: "SWAP_QUICK_CONFIRM",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

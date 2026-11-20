@@ -8,7 +8,7 @@
  */
 export type BotsGetRequest = {
     /**
-     * Bot id
+     * Identifier of the bot.
      */
     id: string;
 };

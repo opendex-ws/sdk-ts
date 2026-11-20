@@ -11,7 +11,7 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type ScannerTrendingTokensRequest = {
     /**
-     * Activity time frame
+     * Window the trending ranking is measured over.
      */
     timeframe: OpendexApi.TimeFrame;
     body: OpendexApi.ScannerTokensRequest;

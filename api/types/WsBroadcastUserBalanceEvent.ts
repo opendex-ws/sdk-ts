@@ -3,24 +3,27 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_BALANCE` events on the v2 WebSocket.
+ * Asynchronous WebSocket frame carrying an authenticated user's wallet balances on the user's private `user:{userId}` topic.
  */
 export type WsBroadcastUserBalanceEvent = {
+    /**
+     * The authenticated user's current wallet list and the balance update that triggered this frame, including the affected wallet, chain, updated assets, and their block numbers.
+     */
     data: OpendexApi.WsUserBalance;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies this frame as a `USER_BALANCE` wallet balance event.
      */
     event: WsBroadcastUserBalanceEvent.Event;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Private WebSocket topic for the authenticated user, formatted as `user:{userId}`, where `userId` is the user's UUID. Clients may use this topic only for the corresponding authorized user.
      */
     topic: string;
 };
 
 export namespace WsBroadcastUserBalanceEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies this frame as a `USER_BALANCE` wallet balance event. */
     export const Event = {
-        Balance: "balance",
+        UserBalance: "USER_BALANCE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

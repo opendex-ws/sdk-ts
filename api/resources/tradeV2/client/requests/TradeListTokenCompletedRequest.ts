@@ -5,25 +5,21 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         token: "So11111111111111111111111111111111111111112"
  *     }
  */
 export type TradeListTokenCompletedRequest = {
     /**
-     * Target blockchain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token contract address
+     * Address of the token to trade.
      */
     token: OpendexApi.Address;
     /**
-     * Maximum number of items per page. Defaults to `20`, clamped to `100`.
-     */
-    limit?: number;
-    /**
-     * Opaque cursor returned by a previous response.
+     * Cursor from a previous page. Omit it for the first page.
      */
     cursor?: string;
 };

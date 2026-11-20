@@ -3,8 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from completing a Telegram login.
+ * Response reporting the outcome of the Telegram login flow.
  */
 export type TgLoginCompleteResponse = {
+    /**
+     * Telegram login status: `CODE_SENT` means Telegram sent a verification code; `LOGIN_SUCCESS` means the user was successfully authenticated.
+     */
     message: OpendexApi.TgLoginStatus;
 };

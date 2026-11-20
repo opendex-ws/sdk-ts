@@ -2,9 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Configuration for one bot on one chain, including its wallet address, buy and trade settings, and optional source-trade rules.
+ */
 export type BotChainConfig = {
+    /**
+     * Buy sizing and entry strategy. Non-wallet bots must set `amount`; wallet bots need exactly one of `amount` and `sourceStrategy.buy`.
+     */
     buy: OpendexApi.BotBuyCore;
+    /**
+     * How the bot sizes its trades from the source wallet's own trades. Wallet-source bots only.
+     */
     sourceStrategy?: OpendexApi.BotSourceStrategy | undefined;
+    /**
+     * Gas, slippage, anti-MEV, and sell target settings for this chain.
+     */
     trade: OpendexApi.TradeSettings;
+    /**
+     * Trading slot the bot executes from. It must be a slot the authenticated user is authorized for.
+     */
     walletAddress: OpendexApi.Address;
 };

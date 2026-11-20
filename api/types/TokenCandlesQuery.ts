@@ -2,10 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Filters token candle results. `timeframe` is required and selects the aggregation interval; `mode` selects price or market-capitalization candles. `count` and the `from`/`to` range are optional.
+ */
 export type TokenCandlesQuery = {
+    /**
+     * How many candles to return. Defaults to 300 and is capped at 5000. It cannot join both `from` and `to`.
+     */
     count?: (number | null) | undefined;
+    /**
+     * Oldest candle-open time to return, as Unix epoch seconds. It cannot join both `to` and `count`.
+     */
     from?: (number | null) | undefined;
+    /**
+     * Whether candle values are token price or market capitalization. Defaults to `price`.
+     */
     mode?: (OpendexApi.CandleMode | null) | undefined;
+    /**
+     * Required candle aggregation interval.
+     */
     timeframe: OpendexApi.CandleFrame;
+    /**
+     * Newest candle-open time to return, as Unix epoch seconds. It cannot join both `from` and `count`.
+     */
     to?: (number | null) | undefined;
 };

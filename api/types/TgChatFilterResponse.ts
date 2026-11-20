@@ -3,8 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from `GET /manage/tg/chats/{chatId}/filter`.
+ * Response containing a Telegram chat’s current or updated message-filter configuration.
  */
 export type TgChatFilterResponse = {
+    /**
+     * Message-filter configuration for the chat.
+     */
     filter: OpendexApi.TgChatFilter;
 };

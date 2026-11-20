@@ -5,21 +5,22 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         token: "So11111111111111111111111111111111111111112",
- *         body: {
- *             pct: 1.1
- *         }
+ *         pct: 1.1
  *     }
  */
 export type UserWalletSellRequest = {
     /**
-     * Target blockchain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token contract address or native sentinel
+     * Address of the token to sell.
      */
     token: OpendexApi.Address;
-    body: OpendexApi.SellTradeRequest;
+    /**
+     * Share of the wallet's token balance to sell, from 0 to 100.
+     */
+    pct: number;
 };

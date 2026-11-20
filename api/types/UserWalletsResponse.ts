@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Complete current snapshot of the user's application-managed wallets, connected external wallets, and their combined asset value in USD. Wallet asset lists omit zero balances.
+ */
 export type UserWalletsResponse = {
+    /**
+     * Wallets the application manages for the user, keyed by chain.
+     */
     appWallets: Record<string, OpendexApi.ManagedWallet>;
+    /**
+     * External wallets the user has connected.
+     */
     connectedWallets: OpendexApi.ConnectedWallet[];
+    /**
+     * Combined value of every wallet's assets, in USD.
+     */
     totalAssetsUsd: number;
 };

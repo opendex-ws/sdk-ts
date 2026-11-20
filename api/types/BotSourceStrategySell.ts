@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * How much to sell when the source wallet sells. `SOURCE_TRADE_PROPORTION` scales the source's sell and is capped by the bot's position; `BOT_POSITION_PERCENT` sells a share of that position.
+ */
 export type BotSourceStrategySell =
     | OpendexApi.BotSourceStrategySell.SourceTradeProportion
     | OpendexApi.BotSourceStrategySell.BotPositionPercent;
@@ -9,11 +12,13 @@ export type BotSourceStrategySell =
 export namespace BotSourceStrategySell {
     export interface SourceTradeProportion {
         type: "SOURCE_TRADE_PROPORTION";
+        /** Multiplier applied to the source trade's sell amount. `1` copies the full amount, `0.5` copies half, and `2` copies twice the amount. The result is capped by the bot's remaining position. */
         proportion: OpendexApi.Multiplier;
     }
 
     export interface BotPositionPercent {
         type: "BOT_POSITION_PERCENT";
+        /** Percentage of the bot’s remaining position to sell. Values range from 0 through 100, where `20` means 20%, and must use increments of 0.001 percentage points. A value of `0` submits no swap and is reported as fully sold. */
         pct: OpendexApi.Percent;
     }
 }

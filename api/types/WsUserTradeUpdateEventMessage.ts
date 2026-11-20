@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADE_UPDATE` events on the v2 WebSocket.
+ * WebSocket message carrying `USER_TRADE_UPDATE` event data.
  */
 export type WsUserTradeUpdateEventMessage = {
-    data: OpendexApi.HiddenUserTradeUpdateData;
+    data: WsUserTradeUpdateEventMessage.Data;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `USER_TRADE_UPDATE`.
      */
     event: WsUserTradeUpdateEventMessage.Event;
     meta: WsUserTradeUpdateEventMessage.Meta;
@@ -19,9 +19,13 @@ export type WsUserTradeUpdateEventMessage = {
 };
 
 export namespace WsUserTradeUpdateEventMessage {
-    /** Wire event name for this broadcast frame. */
+    export type Data = {
+        detail: OpendexApi.SolSwapQuickConfirmDetail;
+        trade: OpendexApi.TradeWsTrade;
+    };
+    /** Event type. Always `USER_TRADE_UPDATE`. */
     export const Event = {
-        TradeUpdate: "trade_update",
+        UserTradeUpdate: "USER_TRADE_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     export type Meta = {
@@ -31,29 +35,20 @@ export namespace WsUserTradeUpdateEventMessage {
         affectedTradeIds: OpendexApi.TradeId[];
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
          * Trade IDs removed from the represented list scope.
          */
         removedTradeIds: OpendexApi.TradeId[];
         /**
          * Concrete Trading lifecycle represented by this broadcast frame.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradeUpdate: "USER_TRADE_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
         /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        export const TradeUpdate = {
             SwapQuickConfirm: "SWAP_QUICK_CONFIRM",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

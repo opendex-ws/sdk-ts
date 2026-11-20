@@ -2,19 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type UserTradesUpdateMeta = {
-    tradeScope?: OpendexApi.TradeWsScope | undefined;
-    tradeUpdateType?: UserTradesUpdateMeta.TradeUpdateType | undefined;
-    eventType: UserTradesUpdateMeta.EventType;
-};
-
-export namespace UserTradesUpdateMeta {
-    export const TradeUpdateType = {
-        TradeCancelConfirmed: "TRADE_CANCEL_CONFIRMED",
-    } as const;
-    export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
-    export const EventType = {
-        UserTradesUpdate: "USER_TRADES_UPDATE",
-    } as const;
-    export type EventType = (typeof EventType)[keyof typeof EventType];
-}
+/**
+ * Metadata for a user trade-list WebSocket update. It identifies the lifecycle event, affected trade-list scope, updated and removed trade IDs, and when the update was emitted.
+ */
+export type UserTradesUpdateMeta = OpendexApi.TradeWsTradesUpdateMeta;

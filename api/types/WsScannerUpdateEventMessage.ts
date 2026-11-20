@@ -3,25 +3,25 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `SCANNER_UPDATE` events on the v2 WebSocket.
+ * WebSocket message carrying `SCANNER_UPDATE` event data.
  */
 export type WsScannerUpdateEventMessage = {
     data: OpendexApi.ScannerItemsUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `SCANNER_UPDATE`.
      */
     event: WsScannerUpdateEventMessage.Event;
     meta: OpendexApi.ScannerWsMeta;
     /**
-     * Canonical scanner websocket topic.
+     * Scanner WebSocket topic. Frames are emitted on the bare subscribed topic; concurrent scanner subscriptions are discriminated by `meta.windowId` from the subscribe ack.
      */
     topic: string;
 };
 
 export namespace WsScannerUpdateEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `SCANNER_UPDATE`. */
     export const Event = {
-        Update: "update",
+        ScannerUpdate: "SCANNER_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

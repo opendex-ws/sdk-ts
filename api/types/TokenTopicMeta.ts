@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies the chain and address scope of a token-related WebSocket event.
+ */
 export type TokenTopicMeta = {
+    /**
+     * Address of the token.
+     */
     address: OpendexApi.Address;
+    /**
+     * Chain for the address. Interpret the accompanying address according to this network.
+     */
     chain: OpendexApi.Chain;
 };

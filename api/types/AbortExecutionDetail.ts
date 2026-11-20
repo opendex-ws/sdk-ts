@@ -2,7 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Parameters identifying a pending cancellation request: the targeted swap.
+ */
 export type AbortExecutionDetail = {
-    mode: OpendexApi.PendingCancelMode;
-    swapId?: (OpendexApi.SwapId | null) | undefined;
+    /**
+     * Echo of the accepted cancellation request. It does not confirm that cancellation finished.
+     */
+    request: AbortExecutionDetail.Request;
 };
+
+export namespace AbortExecutionDetail {
+    /**
+     * Echo of the accepted cancellation request. It does not confirm that cancellation finished.
+     */
+    export type Request = {
+        /**
+         * Integer identifier of the cancellable pending or submitted swap targeted by the request. An identifier that is not cancellable for the trade is rejected.
+         */
+        swapId: OpendexApi.SwapId;
+    };
+}

@@ -15,36 +15,7 @@ export declare namespace TokenV2Client {
 }
 
 /**
- * Token terminal — detailed information, analytics, and market data for individual tokens.
- *
- * ## Endpoints
- * - **Token info** (`GET /{chain}/{address}`): Core token data including name, symbol, socials, pair info, current price, and timeframe stats.
- * - **Stats** (`GET /{chain}/{address}/stats`): Detailed trading statistics (buys, sells, volume, makers) across 5m/1h/6h/24h windows.
- * - **Pairs** (`GET /{chain}/{address}/pairs`): All liquidity pairs for the token with reserves and pricing.
- * - **Trades** (`GET /{chain}/{address}/trades`): Recent swap transactions with USD values and direction.
- * - **Traders** (`GET /{chain}/{address}/traders`): Top traders by PNL with buy/sell counts and realized profit.
- * - **Holders** (`GET /{chain}/{address}/holders`): Top holder wallets with balances, classifications (dev, sniper, insider, etc.), and historical chart data.
- * - **Candles** (`GET /{chain}/{address}/candles`): OHLCV candlestick data for charting.
- * - **Dev tokens** (`GET /{chain}/{address}/dev-tokens`): Other tokens created by the same developer wallet.
- * - **Safety** (`GET /{chain}/{address}/safety`): Contract security analysis (renounced, verified, honeypot, taxes, LP lock).
- * - **Calls** (`GET /{chain}/{address}/calls`): All caller activity for this token (built-in callers, user lists, Telegram connections, copytrade wallets). Returns only built-in callers when unauthenticated.
- * - **Multi-token** (`POST /multi`): Batch lookup for multiple tokens by chain+address.
- *
- * ## Real-time Data
- * Subscribe to token topics on the v2 WebSocket for live updates:
- * - `token:{chain}:{address}` — catch-all, receives all events below
- * - `token:{chain}:{address}:price` — price/marketCap/liquidity/volume (1/s)
- * - `token:{chain}:{address}:swaps` — individual swap transactions
- * - `token:{chain}:{address}:holders` — top-10 and team/insider holder changes
- * - `token:{chain}:{address}:top_traders` — top 50 traders
- * - `token:{chain}:{address}:migration` — PumpFun migration events
- * - `token:{chain}:{address}:stats` — per-timeframe buys/sells/volume/diff (every 5s)
- * - `token:{chain}:{address}:candle:{timeframe}:{mode}` — OHLCV candles (requires explicit subscription, not included in catch-all)
- *
- * Available candle timeframes: `1s`, `5s`, `15s`, `30s`, `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `6h`, `12h`, `24h`. Candle `mode` is `price` or `marketCap`. REST candles use `timeframe` and `mode` query parameters with the same values.
- *
- * ## Address Format
- * The `{address}` path parameter accepts a token address or pair address. Format depends on chain: base58 for Solana, hex `0x...` for EVM chains (Ethereum, Base, BSC).
+ * Public token and pair data, including market overview, all-time-high data, candles, swaps, holders, developer tokens, safety, pairs, top traders, and token-call activity. The `chain` and `address` path parameters identify the requested asset; a token address resolves to its selected pair, while a pair address keeps pair-scoped data and follows supported migrations.
  */
 export class TokenV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<TokenV2Client.Options>;
@@ -54,7 +25,7 @@ export class TokenV2Client {
     }
 
     /**
-     * Proxied token image with CDN fallback chain. Responses are cached for 10 minutes.
+     * Fetch the image for a token or pair address through the image proxy. Pair addresses are resolved to their associated token before image lookup.
      *
      * @throws {@link OpendexApi.NotFoundError}
      */
@@ -72,9 +43,7 @@ export class TokenV2Client {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher<core.BinaryResponse>({
@@ -100,10 +69,7 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -122,9 +88,11 @@ export class TokenV2Client {
     }
 
     /**
+     * Batch-resolves token or pair addresses across SOL and RH. Submit zero or more repeated `lookup=CHAIN:ADDRESS` query values; authentication is optional.
+     *
      * ### Live updates
      *
-     * Each resolved token should use per-token live topics; no batch websocket topic exists.
+     * This endpoint has no batch WebSocket topic. Subscribe separately for each resolved token using `token:{chain}:{address}:price`, `token:{chain}:{address}:stats`, `token:{chain}:{address}:holders`, or `token:{chain}:{address}:migration`; subscriptions remain active until you unsubscribe or the connection closes. Use the `subId` from the subscription acknowledgement to unsubscribe.
      *
      * WebSocket relation: `related`.
      *
@@ -149,7 +117,7 @@ export class TokenV2Client {
      *     await client.tokenV2.tokenMulti({
      *         lookup: [{
      *                 address: "So11111111111111111111111111111111111111112",
-     *                 chain: "ETH"
+     *                 chain: "SOL"
      *             }]
      *     })
      */
@@ -172,9 +140,7 @@ export class TokenV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -203,10 +169,7 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -220,9 +183,11 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns the latest available USD prices for supported native tokens. The `prices` object is keyed by `SOL` and `RH`; chains without an available price are omitted.
+     *
      * ### Live updates
      *
-     * REST and websocket native-price updates share NativePricesResponse.
+     * To receive live native-token price updates, subscribe to the v2 WebSocket topic `peg-prices`. Each update is a `PEG_PRICES` broadcast with `{ "topic": "peg-prices", "event": "PEG_PRICES", "data": <NativePricesResponse> }`; `data` has the same shape as the REST response. Updates continue until you unsubscribe or close the connection; use the subscription acknowledgement's `subId` to unsubscribe.
      *
      * WebSocket relation: `related`.
      *
@@ -248,9 +213,7 @@ export class TokenV2Client {
     ): Promise<core.WithRawResponse<OpendexApi.NativePricesResponse>> {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -284,9 +247,11 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns an overview of the specified token or trading pair on the selected chain. A token address resolves to its primary pair; a pair address preserves pair-scoped data and follows migration to the live pool. Related WebSocket topics provide supported price, statistics, holder-count, and migration updates.
+     *
      * ### Live updates
      *
-     * Covers price, market cap, liquidity, stats, holder count, and migration. ATH, favourite status, socials, taxes, and safety-like fields are not live.
+     * After subscription, the server streams supported updates until you unsubscribe or close the WebSocket. `token:{chain}:{address}:price` emits `TOKEN_PRICE` updates for price, market cap, and liquidity; `...:stats` emits `TOKEN_STATS`; `...:holders` emits `TOKEN_HOLDER_COUNT`; and `...:migration` emits `TOKEN_MIGRATION`. ATH, favourite status, socials, taxes, and safety-like fields are not live on these topics.
      *
      * WebSocket relation: `related`.
      *
@@ -309,7 +274,7 @@ export class TokenV2Client {
      *
      * @example
      *     await client.tokenV2.tokenOverview({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
@@ -329,9 +294,7 @@ export class TokenV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -356,10 +319,7 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -373,14 +333,17 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns a point-in-time snapshot of all-time-high market data for the resolved token or pair over the requested time window. Pass `since` as a Unix epoch timestamp in seconds; response timestamps use Unix epoch milliseconds and include ISO 8601 string companions such as `2026-07-27T18:42:15.123Z`.
+     *
      * @param {OpendexApi.TokenAthRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.BadRequestError}
      * @throws {@link OpendexApi.NotFoundError}
      *
      * @example
      *     await client.tokenV2.tokenAth({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
@@ -401,9 +364,7 @@ export class TokenV2Client {
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -431,11 +392,10 @@ export class TokenV2Client {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -454,9 +414,11 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns up to 20 caller-activity records for the specified token or pair, in newest-first order. Unauthenticated responses include built-in callers only; authenticated responses may also include callers from the user's lists, Telegram connections, and copytrade wallets.
+     *
      * ### Live updates
      *
-     * Token-scoped call feed stream.
+     * Streams `TOKEN_FEED_CALL` frames on `token:{chain}:{address}:feed`. Each frame contains `topic`, `event`, `data`, and `meta`, with `data` as a `WatchlistCallItem`. Subscribe with the same `chain` and `address` as the REST request and unsubscribe using the subscription acknowledgment's `subId`; the stream remains active until unsubscribed or the WebSocket closes.
      *
      * WebSocket relation: `related`.
      *
@@ -471,7 +433,7 @@ export class TokenV2Client {
      *
      * @example
      *     await client.tokenV2.tokenCalls({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
@@ -491,9 +453,7 @@ export class TokenV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -557,7 +517,11 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns OHLCV candles for a token or pair. The `timeframe` selects aggregation, and `mode` selects price or market-cap values. A token address resolves to the token’s primary pair; a pair address follows migration to the live pool with pre-migration history included.
+     *
      * ### Live updates
+     *
+     * Subscribe to `token:{chain}:{address}:candle:{timeframe}:price` for default price updates, or to `token:{chain}:{address}:candle:{timeframe}:{mode}` for `price` or `marketCap` updates. Each update is a `TOKEN_CANDLE` message containing candle data under `data`; the stream ends when unsubscribed or when the WebSocket closes. These topics are separate from the token catch-all subscription.
      *
      * WebSocket relation: `related`.
      *
@@ -571,11 +535,13 @@ export class TokenV2Client {
      * @param {OpendexApi.TokenCandlesRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.BadRequestError}
      * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.tokenV2.tokenCandles({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address",
      *         timeframe: "1s"
      *     })
@@ -601,9 +567,7 @@ export class TokenV2Client {
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -631,9 +595,13 @@ export class TokenV2Client {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -654,6 +622,105 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns the points worth marking on a token's price chart, meaning swaps by tracked wallets and by the caller, calls on the token, and its migration off the bonding curve. Bound the window with `from` and `to` to match the visible chart range.
+     *
+     * ### Live updates
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `token_chart_markers` (`token:{chain}:{address}:chart_markers`)
+     *
+     * Related messages:
+     * - `CHART_MARKERS`
+     *
+     * @param {OpendexApi.TokenChartMarkersRequest} request
+     * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @example
+     *     await client.tokenV2.tokenChartMarkers({
+     *         chain: "SOL",
+     *         address: "address"
+     *     })
+     */
+    public tokenChartMarkers(
+        request: OpendexApi.TokenChartMarkersRequest,
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TokenChartMarkersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tokenChartMarkers(request, requestOptions));
+    }
+
+    private async __tokenChartMarkers(
+        request: OpendexApi.TokenChartMarkersRequest,
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TokenChartMarkersResponse>> {
+        const { chain, address, from: from_, to, minUsd, maxUsd, curated } = request;
+        const _queryParams: Record<string, unknown> = {
+            from: from_,
+            to,
+            minUsd,
+            maxUsd,
+            curated,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/chart-markers`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TokenChartMarkersResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/token/{chain}/{address}/chart-markers",
+        );
+    }
+
+    /**
+     * Returns a cursor-paginated page of eligible same-chain tokens created by the developer associated with the supplied token or pair address. The response includes the developer address, token records, aggregate statistics, and pagination cursors, or JSON `null` when no usable developer history is available.
+     *
+     * ### Live updates
+     *
+     * Subscribe to token:{chain}:{address}:dev_tokens to receive TOKEN_DEV_TOKENS full-state frames. Each frame contains topic, event, data, and meta; data is the current developer-token page or JSON `null`. Subscription windows support `endCursor` and `startCursor`, and frames continue until unsubscribe or WebSocket close; use the subscription acknowledgement's `subId` to unsubscribe.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `token_dev_tokens` (`token:{chain}:{address}:dev_tokens`)
+     *
+     * Related messages:
+     * - `TOKEN_DEV_TOKENS`
+     *
      * @param {OpendexApi.TokenDevTokensRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -661,27 +728,28 @@ export class TokenV2Client {
      *
      * @example
      *     await client.tokenV2.tokenDevTokens({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
     public tokenDevTokens(
         request: OpendexApi.TokenDevTokensRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.DevTokensResponse> {
+    ): core.HttpResponsePromise<OpendexApi.Option | null> {
         return core.HttpResponsePromise.fromPromise(this.__tokenDevTokens(request, requestOptions));
     }
 
     private async __tokenDevTokens(
         request: OpendexApi.TokenDevTokensRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.DevTokensResponse>> {
-        const { chain, address } = request;
+    ): Promise<core.WithRawResponse<OpendexApi.Option | null>> {
+        const { chain, address, cursor } = request;
+        const _queryParams: Record<string, unknown> = {
+            cursor,
+        };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -692,7 +760,11 @@ export class TokenV2Client {
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -700,16 +772,13 @@ export class TokenV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.DevTokensResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.Option | null, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -728,7 +797,11 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns token holder records, holder counts, distribution data, and cursor-pagination fields.
+     *
      * ### Live updates
+     *
+     * Subscribe to `token:{chain}:{address}:holders` for live holder updates. Messages may be `TOKEN_HOLDER_COUNT`, `TOKEN_HOLDER_BALANCES`, `TOKEN_HOLDERS_CHANGE`, or `TOKEN_HOLDERS`; unsubscribe with the subscription acknowledgement's `subId`, or close the WebSocket.
      *
      * WebSocket relation: `related`.
      *
@@ -739,6 +812,7 @@ export class TokenV2Client {
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_HOLDER_BALANCES`
      * - `TOKEN_HOLDERS_CHANGE`
+     * - `TOKEN_HOLDERS`
      *
      * @param {OpendexApi.TokenHoldersRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -747,7 +821,7 @@ export class TokenV2Client {
      *
      * @example
      *     await client.tokenV2.tokenHolders({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
@@ -765,9 +839,7 @@ export class TokenV2Client {
                 };
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -798,10 +870,7 @@ export class TokenV2Client {
                 if (_response.error.reason === "status-code") {
                     switch (_response.error.statusCode) {
                         case 404:
-                            throw new OpendexApi.NotFoundError(
-                                _response.error.body as OpendexApi.ErrorResponse,
-                                _response.rawResponse,
-                            );
+                            throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                         default:
                             throw new errors.OpendexApiError({
                                 statusCode: _response.error.statusCode,
@@ -839,6 +908,8 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns the non-paginated liquidity-pair market data for the token identified by `address` on `chain`. A token address resolves through its primary pair; a pair address follows migration to the live pool and returns the associated token's pools.
+     *
      * @param {OpendexApi.TokenPairsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -846,7 +917,7 @@ export class TokenV2Client {
      *
      * @example
      *     await client.tokenV2.tokenPairs({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
@@ -864,9 +935,7 @@ export class TokenV2Client {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -891,10 +960,7 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -913,6 +979,20 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns the current contract-security audit and holder statistics for the specified token or liquidity-pair address on the selected chain.
+     *
+     * ### Live updates
+     *
+     * Subscribe to `token:{chain}:{address}:safety` with the request's `chain` and `address` to receive `TOKEN_SAFETY` broadcasts. Each broadcast contains the current safety response in `data`; the subscription continues until unsubscribed or the WebSocket closes. Use the subscription acknowledgement's `subId` to unsubscribe.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `token_safety` (`token:{chain}:{address}:safety`)
+     *
+     * Related messages:
+     * - `TOKEN_SAFETY`
+     *
      * @param {OpendexApi.TokenSafetyRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -920,7 +1000,7 @@ export class TokenV2Client {
      *
      * @example
      *     await client.tokenV2.tokenSafety({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address"
      *     })
      */
@@ -938,9 +1018,7 @@ export class TokenV2Client {
         const { chain, address } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -965,10 +1043,7 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -987,52 +1062,73 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns recent swaps for the requested token or pair on the specified chain. Results are cursor-paginated in the `swaps` array.
+     *
      * ### Live updates
+     *
+     * Subscribe to `token:{chain}:{address}:swaps` for live swap events. A token address follows its canonical pair; a pair address pins delivery to that pair and follows migration. Each broadcast has event `TOKEN_SWAPS`, the topic in `topic`, one `TokenSwap` in `data`, and chain and address metadata in `meta`. Optional filters are `side` (`BUY` or `SELL`), inclusive USD bounds (`minUsd` and `maxUsd`), `walletAddress`, and `includeOutlier`; supplied filters are combined. Filtered subscriptions exclude outliers unless `includeOutlier=true`, while subscriptions without parameters are unfiltered. The subscription remains active until unsubscribed or the connection closes; use the acknowledgment's `subId` to unsubscribe.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `token_top_traders` (`token:{chain}:{address}:top_traders`)
+     * - `token_swaps` (`token:{chain}:{address}:swaps`)
      *
      * Related messages:
-     * - `TOKEN_TOP_TRADERS`
+     * - `TOKEN_SWAPS`
      *
-     * @param {OpendexApi.TokenTopTradersRequest} request
+     * @param {OpendexApi.TokenSwapsRequest} request
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.tokenV2.tokenTopTraders({
-     *         chain: "ETH",
-     *         address: "address"
+     *     await client.tokenV2.tokenSwaps({
+     *         chain: "SOL",
+     *         address: "address",
+     *         walletAddress: "So11111111111111111111111111111111111111112"
      *     })
      */
-    public async tokenTopTraders(
-        request: OpendexApi.TokenTopTradersRequest,
+    public async tokenSwaps(
+        request: OpendexApi.TokenSwapsRequest,
         requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TokenTopTrader, OpendexApi.TokenTopTradersResponse>> {
+    ): Promise<core.Page<OpendexApi.TokenSwap, OpendexApi.TokenSwapsResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (
-                request: OpendexApi.TokenTopTradersRequest,
-            ): Promise<core.WithRawResponse<OpendexApi.TokenTopTradersResponse>> => {
-                const { chain, address, range, cursor } = request;
-                const _queryParams: Record<string, unknown> = {
-                    range,
+                request: OpendexApi.TokenSwapsRequest,
+            ): Promise<core.WithRawResponse<OpendexApi.TokenSwapsResponse>> => {
+                const {
+                    chain,
+                    address,
+                    limit,
                     cursor,
+                    side,
+                    minUsd,
+                    maxUsd,
+                    walletAddress,
+                    includeOutlier,
+                    from: from_,
+                } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    side: side != null ? side : undefined,
+                    minUsd,
+                    maxUsd,
+                    walletAddress,
+                    includeOutlier,
+                    from: from_,
                 };
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)),
-                        `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/top-traders`,
+                        `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/swaps`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1049,15 +1145,17 @@ export class TokenV2Client {
                 });
                 if (_response.ok) {
                     return {
-                        data: _response.body as OpendexApi.TokenTopTradersResponse,
+                        data: _response.body as OpendexApi.TokenSwapsResponse,
                         rawResponse: _response.rawResponse,
                     };
                 }
                 if (_response.error.reason === "status-code") {
                     switch (_response.error.statusCode) {
                         case 404:
-                            throw new OpendexApi.NotFoundError(
-                                _response.error.body as OpendexApi.ErrorResponse,
+                            throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                        case 422:
+                            throw new OpendexApi.UnprocessableEntityError(
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         default:
@@ -1072,18 +1170,18 @@ export class TokenV2Client {
                     _response.error,
                     _response.rawResponse,
                     "GET",
-                    "/v2/token/{chain}/{address}/top-traders",
+                    "/v2/token/{chain}/{address}/swaps",
                 );
             },
         );
         const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TokenTopTrader, OpendexApi.TokenTopTradersResponse>({
+        return new core.Page<OpendexApi.TokenSwap, OpendexApi.TokenSwapsResponse>({
             response: dataWithRawResponse.data,
             rawResponse: dataWithRawResponse.rawResponse,
             hasNextPage: (response) =>
                 response?.nextCursor != null &&
                 !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
-            getItems: (response) => response?.traders ?? [],
+            getItems: (response) => response?.swaps ?? [],
             loadPage: (response) => {
                 return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
             },
@@ -1097,7 +1195,94 @@ export class TokenV2Client {
     }
 
     /**
+     * Returns a ranked 90-day snapshot of up to 120 top traders for the requested token or trading pair. A pair address keeps results scoped to that pair, including after migration to its live pool; a token address resolves to its best pair. The response contains a complete `traders` array.
+     *
      * ### Live updates
+     *
+     * Subscribe to `token:{chain}:{address}:top_traders` for live full top-trader snapshots. The initial snapshot is sent after subscription acknowledgement. Each broadcast uses event `TOKEN_TOP_TRADERS` and includes `topic`, `event`, `data`, and `meta`; subsequent events replace the complete snapshot and may reorder, remove, or add traders. The topic accepts no query or pagination parameters. Streaming continues until you unsubscribe or the WebSocket closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `token_top_traders` (`token:{chain}:{address}:top_traders`)
+     *
+     * Related messages:
+     * - `TOKEN_TOP_TRADERS`
+     *
+     * @param {OpendexApi.TokenTopTradersRequest} request
+     * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.NotFoundError}
+     *
+     * @example
+     *     await client.tokenV2.tokenTopTraders({
+     *         chain: "SOL",
+     *         address: "address"
+     *     })
+     */
+    public tokenTopTraders(
+        request: OpendexApi.TokenTopTradersRequest,
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TokenTopTradersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tokenTopTraders(request, requestOptions));
+    }
+
+    private async __tokenTopTraders(
+        request: OpendexApi.TokenTopTradersRequest,
+        requestOptions?: TokenV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TokenTopTradersResponse>> {
+        const { chain, address } = request;
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/top-traders`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TokenTopTradersResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/token/{chain}/{address}/top-traders",
+        );
+    }
+
+    /**
+     * One wallet's top-trader statistics for the token: rank, amounts traded, remaining balance, PnL, and how long it has held.
+     *
+     * ### Live updates
+     *
+     * Subscribe to `token:{chain}:{address}:top_traders` to receive `TOKEN_TOP_TRADERS` snapshot messages under `data`. The stream is scoped to the token or pair identified by `chain` and `address`; `{wallet}` does not filter it. It remains active until you unsubscribe or the WebSocket connection closes.
      *
      * WebSocket relation: `related`.
      *
@@ -1111,10 +1296,11 @@ export class TokenV2Client {
      * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
      *
      * @example
      *     await client.tokenV2.tokenTopTraderDetail({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         address: "address",
      *         wallet: "So11111111111111111111111111111111111111112"
      *     })
@@ -1130,16 +1316,10 @@ export class TokenV2Client {
         request: OpendexApi.TokenTopTraderDetailRequest,
         requestOptions?: TokenV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.TokenTopTrader>> {
-        const { chain, address, wallet, range, cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            range,
-            cursor,
-        };
+        const { chain, address, wallet } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1150,11 +1330,7 @@ export class TokenV2Client {
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1168,8 +1344,10 @@ export class TokenV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -1187,121 +1365,5 @@ export class TokenV2Client {
             "GET",
             "/v2/token/{chain}/{address}/top-traders/{wallet}",
         );
-    }
-
-    /**
-     * ### Live updates
-     *
-     * WebSocket relation: `related`.
-     *
-     * Related topics:
-     * - `token_swaps` (`token:{chain}:{address}:swaps`)
-     *
-     * Related messages:
-     * - `TOKEN_SWAPS`
-     *
-     * @param {OpendexApi.TokenTradesRequest} request
-     * @param {TokenV2Client.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link OpendexApi.NotFoundError}
-     *
-     * @example
-     *     await client.tokenV2.tokenTrades({
-     *         chain: "ETH",
-     *         address: "address",
-     *         walletAddress: "So11111111111111111111111111111111111111112"
-     *     })
-     */
-    public async tokenTrades(
-        request: OpendexApi.TokenTradesRequest,
-        requestOptions?: TokenV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TokenTrade, OpendexApi.TokenTradesResponse>> {
-        const list = core.HttpResponsePromise.interceptFunction(
-            async (
-                request: OpendexApi.TokenTradesRequest,
-            ): Promise<core.WithRawResponse<OpendexApi.TokenTradesResponse>> => {
-                const { chain, address, limit, cursor, side, minUsd, maxUsd, walletAddress, includeOutlier } = request;
-                const _queryParams: Record<string, unknown> = {
-                    limit,
-                    cursor,
-                    side: side != null ? side : undefined,
-                    minUsd,
-                    maxUsd,
-                    walletAddress,
-                    includeOutlier,
-                };
-                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-                    this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
-                    requestOptions?.headers,
-                );
-                const _response = await core.fetcher({
-                    url: core.url.join(
-                        (await core.Supplier.get(this._options.baseUrl)) ??
-                            (await core.Supplier.get(this._options.environment)),
-                        `v2/token/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}/trades`,
-                    ),
-                    method: "GET",
-                    headers: _headers,
-                    queryString: core.url
-                        .queryBuilder()
-                        .addMany(_queryParams)
-                        .mergeAdditional(requestOptions?.queryParams)
-                        .build(),
-                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-                    abortSignal: requestOptions?.abortSignal,
-                    fetchFn: this._options?.fetch,
-                    logging: this._options.logging,
-                });
-                if (_response.ok) {
-                    return {
-                        data: _response.body as OpendexApi.TokenTradesResponse,
-                        rawResponse: _response.rawResponse,
-                    };
-                }
-                if (_response.error.reason === "status-code") {
-                    switch (_response.error.statusCode) {
-                        case 404:
-                            throw new OpendexApi.NotFoundError(
-                                _response.error.body as OpendexApi.ErrorResponse,
-                                _response.rawResponse,
-                            );
-                        default:
-                            throw new errors.OpendexApiError({
-                                statusCode: _response.error.statusCode,
-                                body: _response.error.body,
-                                rawResponse: _response.rawResponse,
-                            });
-                    }
-                }
-                return handleNonStatusCodeError(
-                    _response.error,
-                    _response.rawResponse,
-                    "GET",
-                    "/v2/token/{chain}/{address}/trades",
-                );
-            },
-        );
-        const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TokenTrade, OpendexApi.TokenTradesResponse>({
-            response: dataWithRawResponse.data,
-            rawResponse: dataWithRawResponse.rawResponse,
-            hasNextPage: (response) =>
-                response?.nextCursor != null &&
-                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
-            getItems: (response) => response?.trades ?? [],
-            loadPage: (response) => {
-                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
-            },
-            hasPreviousPage: (response) =>
-                response?.prevCursor != null &&
-                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
-            loadPreviousPage: (response) => {
-                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
-            },
-        });
     }
 }

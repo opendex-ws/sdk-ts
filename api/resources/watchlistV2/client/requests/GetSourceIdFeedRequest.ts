@@ -6,66 +6,52 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {
  *         source: "source",
- *         id: "id",
- *         minPrice: "1234567890.123456789",
- *         maxPrice: "1234567890.123456789",
- *         minMultiplier: "1234567890.123456789",
- *         maxMultiplier: "1234567890.123456789",
- *         minMarketcap: "1234567890.123456789",
- *         maxMarketcap: "1234567890.123456789"
+ *         id: "id"
  *     }
  */
 export type GetSourceIdFeedRequest = {
     /**
-     * Source family: callers, tg, lists, wallets
+     * Family the source belongs to. `callers` is public; `tg`, `lists`, and `wallets` need a token and must be owned by you.
      */
     source: string;
     /**
-     * Source id (caller id, TG filter UUID, wallet-source UUID)
+     * Identifier of the source, which is a caller ID for `callers` and a UUID otherwise.
      */
     id: string;
     /**
-     * Filter by a specific caller identifier.
-     */
-    callerId?: string;
-    /**
-     * Minimum current token price in USD.
-     */
-    minPrice?: OpendexApi.StringEncodedDecimal;
-    /**
-     * Maximum current token price in USD.
-     */
-    maxPrice?: OpendexApi.StringEncodedDecimal;
-    /**
-     * Minimum ATH market-cap multiplier relative to initial market cap.
-     */
-    minMultiplier?: OpendexApi.StringEncodedDecimal;
-    /**
-     * Maximum ATH market-cap multiplier relative to initial market cap.
-     */
-    maxMultiplier?: OpendexApi.StringEncodedDecimal;
-    /**
-     * Minimum market cap in USD.
-     */
-    minMarketcap?: OpendexApi.StringEncodedDecimal;
-    /**
-     * Maximum market cap in USD.
-     */
-    maxMarketcap?: OpendexApi.StringEncodedDecimal;
-    /**
-     * Filter by supported chain names.
-     */
-    chains?: OpendexApi.Chain | OpendexApi.Chain[];
-    /**
-     * Maximum number of results to return.
-     */
-    limit?: number;
-    /**
-     * Opaque cursor for pagination.
+     * Cursor from a previous page. Omit it for the first page. It is tied to the filters it was issued with.
      */
     cursor?: string;
     /**
-     * Filter by swap direction (buy or sell).
+     * Inclusive minimum current token price in USD. Omit it for no minimum.
+     */
+    minPrice?: string;
+    /**
+     * Inclusive maximum current token price in USD. Omit it for no maximum.
+     */
+    maxPrice?: string;
+    /**
+     * Inclusive minimum multiplier of the token's high since the call. Omit it for no minimum.
+     */
+    minMultiplier?: string;
+    /**
+     * Inclusive maximum multiplier of the token's high since the call. Omit it for no maximum.
+     */
+    maxMultiplier?: string;
+    /**
+     * Inclusive minimum current token market cap in USD. Omit it for no minimum.
+     */
+    minMarketcap?: string;
+    /**
+     * Inclusive maximum current token market cap in USD. Omit it for no maximum.
+     */
+    maxMarketcap?: string;
+    /**
+     * Only return calls on these chains. Omit it to include every chain.
+     */
+    chains?: OpendexApi.GetSourceIdFeedRequestChainsItem | OpendexApi.GetSourceIdFeedRequestChainsItem[];
+    /**
+     * Only return calls in this direction. Omit it to include both.
      */
     swapType?: OpendexApi.SwapType;
 };

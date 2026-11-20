@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_CANDLE` events on the v2 WebSocket.
+ * WebSocket broadcast frame for token candle updates.
  */
 export type WsBroadcastTokenCandleEvent = {
+    /**
+     * Token candle data for the subscribed token and pair, timeframe, and mode (`price` or `marketCap`), including OHLCV candle records, a `hasMore` indicator, and the `priceFormat` display hint.
+     */
     data: OpendexApi.TokenCandleUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Always `TOKEN_CANDLE` for this broadcast frame.
      */
     event: WsBroadcastTokenCandleEvent.Event;
+    /**
+     * Metadata identifying the canonical chain, token address, pair address, timeframe, and mode (`price` or `marketCap`) for the candle data. Use these values to associate the frame with the correct subscription and candle series.
+     */
     meta: OpendexApi.TokenCandleMeta;
     /**
-     * Token candle topic emitted as `token:{chain}:{address}:candle:{timeframe}:{mode}`.
+     * Canonical token-candle topic in the form `token:{chain}:{address}:candle:{timeframe}:{mode}`, where mode is `price` or `marketCap`.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenCandleEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Always `TOKEN_CANDLE` for this broadcast frame. */
     export const Event = {
-        Candle: "candle",
+        TokenCandle: "TOKEN_CANDLE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

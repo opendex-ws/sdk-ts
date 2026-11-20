@@ -2,7 +2,13 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A confirmed swap execution record with swap identity, wallet and pair addresses, transaction and venue details, timestamp, confirmed fees, and executed value metrics.
+ */
 export type ExecutedTradeSwapRow = OpendexApi.TradeSwapBase &
     OpendexApi.TradeSwapExecution & {
+        /**
+         * Amount, token quantity, price, and market capitalization for the swap.
+         */
         value: OpendexApi.TradeSwapValue;
     };

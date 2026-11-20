@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Wallet source to create in a bulk request. Provide a valid `walletAddress` for the selected chain, use SOL and RH for chain, and provide a name containing at least one non-whitespace character.
+ */
 export type CreateWalletSourceBulkItem = {
+    /**
+     * Chain associated with the wallet address. Accepted values are SOL and RH.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Display name for the wallet source. It cannot be blank.
+     */
     name: string;
+    /**
+     * Address of the wallet to track. It must be valid for `chain`, or the result is `INVALID`. EVM addresses are checksummed.
+     */
     walletAddress: string;
 };

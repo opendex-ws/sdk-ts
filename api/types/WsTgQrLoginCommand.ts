@@ -3,7 +3,7 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Telegram QR login command discriminated by `action`.
+ * WebSocket Telegram QR login command. The `action` selects the operation: `start` begins a session, `complete` submits the Telegram cloud password, and `cancel` stops the session.
  */
 export type WsTgQrLoginCommand =
     | OpendexApi.WsTgQrLoginCommand.Start

@@ -3,6 +3,6 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Any server-to-client frame on the v2 WebSocket: direct control replies or async broadcast events.
+ * A server-to-client message on the v2 WebSocket. It is either a direct control response or an asynchronous broadcast event, which may arrive without a new client request.
  */
 export type WsServerMessage = OpendexApi.WsServerControlMessage | OpendexApi.WsBroadcastEvent;

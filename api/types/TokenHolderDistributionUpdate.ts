@@ -2,18 +2,34 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Update for one token holder-distribution category, including its token balance and refreshed holder-distribution and holder-count summaries.
+ */
 export type TokenHolderDistributionUpdate = {
+    /**
+     * Holder-distribution category affected by this update: `TOP10`, `SNIPER`, `BUNDLER`, `DEV`, `INSIDER`, or `TRADER`.
+     */
     bucket: TokenHolderDistributionUpdate.Bucket;
+    /**
+     * Token balance for the affected distribution category.
+     */
     bucketBalanceToken: number;
     /**
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `bucketBalanceToken`.
      */
     bucketBalanceTokenStr: string;
+    /**
+     * Full holder distribution after this update.
+     */
     distribution: OpendexApi.TokenHolderDistribution;
+    /**
+     * Updated holder counts and the share of supply each group holds.
+     */
     holders: OpendexApi.TokenMarketHolderInfo;
 };
 
 export namespace TokenHolderDistributionUpdate {
+    /** Holder-distribution category affected by this update: `TOP10`, `SNIPER`, `BUNDLER`, `DEV`, `INSIDER`, or `TRADER`. */
     export const Bucket = {
         Top10: "TOP10",
         Sniper: "SNIPER",

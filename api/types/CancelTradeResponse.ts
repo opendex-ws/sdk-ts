@@ -2,7 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
-export type CancelTradeResponse =
-    | OpendexApi.AbortTradeResponse
-    | OpendexApi.CancelTrackingTradeResponse
-    | OpendexApi.AbortAllTradeResponse;
+/**
+ * Response for a trade-cancellation request. The shape follows the request form: `swapId` returns the trade with an `ABORT` execution; `tradeId` returns an `ABORT_ALL` execution.
+ */
+export type CancelTradeResponse = OpendexApi.AbortTradeResponse | OpendexApi.AbortAllTradeResponse;

@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Request to completely replace the configuration of an existing live trade target. `targetId` identifies the target, and `target` supplies its replacement configuration.
+ */
 export type UpdateTargetRequest = {
+    /**
+     * Replacement configuration for the target. It replaces the whole target rather than patching it.
+     */
     target: OpendexApi.TradeTargetConfig;
+    /**
+     * Target to replace. It must be live on the trade for this chain and token, or the request returns 404.
+     */
     targetId: string;
 };

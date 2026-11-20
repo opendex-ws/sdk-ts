@@ -8,7 +8,7 @@
  */
 export type ReferralResolveCodeRequest = {
     /**
-     * The referral code to resolve (username or short UUID).
+     * Username or short UUID to resolve. A short UUID resolves as a user ID, anything else as a case-insensitive username.
      */
     code: string;
 };

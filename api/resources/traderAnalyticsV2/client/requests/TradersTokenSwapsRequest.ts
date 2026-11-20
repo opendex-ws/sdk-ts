@@ -5,14 +5,26 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         walletAddress: "So11111111111111111111111111111111111111112",
  *         tokenAddress: "So11111111111111111111111111111111111111112"
  *     }
  */
 export type TradersTokenSwapsRequest = {
+    /**
+     * Chain the wallet is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Address of the wallet.
+     */
     walletAddress: OpendexApi.Address;
+    /**
+     * Only return swaps on this token.
+     */
     tokenAddress: OpendexApi.Address;
+    /**
+     * Cursor from a previous page. Omit it for the first page. Each page holds 20 swaps.
+     */
     cursor?: string;
 };

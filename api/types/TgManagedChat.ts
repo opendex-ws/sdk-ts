@@ -2,13 +2,40 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A Telegram chat managed by the authenticated user, including synchronized metadata, watchlist status, its active filter, and whether filter processing is pending.
+ */
 export type TgManagedChat = {
+    /**
+     * Telegram chat ID. Reuse it as the `chatId` path parameter.
+     */
     chatId: number;
+    /**
+     * The current Telegram display name synchronized for this chat.
+     */
     chatName: string;
+    /**
+     * Telegram chat category: `GROUP`, `USER`, `BOT`, or `CHANNEL`. Supergroups use `GROUP` and are identified separately by `isSuperGroup`.
+     */
     chatType: OpendexApi.TgChatType;
+    /**
+     * Active message filter for the chat, or `null` when the chat is disabled or has none.
+     */
     filter?: (OpendexApi.TgChatFilter | null) | undefined;
+    /**
+     * Whether the chat feeds the watchlist. New chats start disabled.
+     */
     isEnabled: boolean;
+    /**
+     * Whether Telegram reports the chat as a supergroup. Supergroups still use `GROUP` for `chatType`.
+     */
     isSuperGroup: boolean;
+    /**
+     * Whether background work is still running after the chat was enabled or its filter changed.
+     */
     pendingTask: boolean;
+    /**
+     * Telegram's opaque identifier for the chat avatar photo, or `null` when no photo identifier is available.
+     */
     photoId?: (string | null) | undefined;
 };

@@ -7,11 +7,13 @@ export type BotBuyCoreDiffAmount = OpendexApi.BotBuyCoreDiffAmount.Native | Open
 export namespace BotBuyCoreDiffAmount {
     export interface Native {
         type: "NATIVE";
+        /** Strictly positive number for a buy amount in the selected chain's native currency, with a public scale of up to 9 decimal places. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 
     export interface Usd {
         type: "USD";
+        /** Strictly positive number for a buy amount in US dollars, with a public scale of up to 4 decimal places. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 }

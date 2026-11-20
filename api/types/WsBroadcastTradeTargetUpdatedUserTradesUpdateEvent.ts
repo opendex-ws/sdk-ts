@@ -3,58 +3,77 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * Broadcast frame sent on the authenticated user trades WebSocket topic when a trade target is updated.
  */
 export type WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent = {
-    data: OpendexApi.UserTradesUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Contains the visible trade rows affected by the target update and details of the requested and applied target change. The rows cover only the affected active or completed scope identified by `meta.tradeScope`, not the complete list; reconcile them using the affected and removed trade IDs in `meta`.
+     */
+    data: WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent.Data;
+    /**
+     * Event type. Always `USER_TRADES_UPDATE`.
      */
     event: WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent.Event;
+    /**
+     * Identifies the `TARGET_UPDATED` lifecycle, the affected and removed trade IDs, the emission timestamp, and whether the frame represents the ACTIVE or COMPLETED trade-list scope.
+     */
     meta: WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated user trades topic in the form `trades:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeTargetUpdatedUserTradesUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Contains the visible trade rows affected by the target update and details of the requested and applied target change. The rows cover only the affected active or completed scope identified by `meta.tradeScope`, not the complete list; reconcile them using the affected and removed trade IDs in `meta`.
+     */
+    export type Data = {
+        /**
+         * Details the target update, including the action, request, applied settings, and resulting target.
+         */
+        detail: OpendexApi.TargetUpdatedDetail;
+        /**
+         * Visible trade rows affected by the target update within the trade-list scope identified by `meta.tradeScope`. This refresh includes affected rows only, not a complete global trade list; active and completed rows are published separately when applicable, and hidden or no-longer-tracked trades are excluded.
+         */
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Event type. Always `USER_TRADES_UPDATE`. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Identifies the `TARGET_UPDATED` lifecycle, the affected and removed trade IDs, the emission timestamp, and whether the frame represents the ACTIVE or COMPLETED trade-list scope.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose records are refreshed in this frame.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time associated with this broadcast frame. The `timestamp` field is a Unix epoch milliseconds, `timestampStr` is the ISO 8601 representation, and `ageSeconds` is the non-negative elapsed age in whole seconds at message emission. For future timestamps, `ageSeconds` is 0.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the active or completed collection represented by this frame.
          */
         removedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Identifies which user trade-list bucket this frame updates: ACTIVE or COMPLETED. Each frame updates exactly one bucket.
+         */
         tradeScope: OpendexApi.TradeWsScope;
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Lifecycle update represented by this frame; always `TARGET_UPDATED`.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Lifecycle update represented by this frame; always `TARGET_UPDATED`. */
+        export const TradeUpdate = {
             TargetUpdated: "TARGET_UPDATED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

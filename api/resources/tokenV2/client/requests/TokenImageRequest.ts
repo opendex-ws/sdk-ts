@@ -5,17 +5,17 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address"
  *     }
  */
 export type TokenImageRequest = {
     /**
-     * Chain name
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token contract address
+     * Token or pair address. A pair address resolves to its token.
      */
     address: OpendexApi.Address;
 };

@@ -2,16 +2,21 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Purchase amount tagged by `type`: `NATIVE` for a strictly positive amount in the selected chain’s native currency, or `USD` for a strictly positive amount in US dollars. The `value` is interpreted in the unit selected by `type`.
+ */
 export type BuyAmount = OpendexApi.BuyAmount.Native | OpendexApi.BuyAmount.Usd;
 
 export namespace BuyAmount {
     export interface Native {
         type: "NATIVE";
+        /** Positive purchase amount in the selected chain’s native currency. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 
     export interface Usd {
         type: "USD";
+        /** Positive purchase amount in US dollars. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 }

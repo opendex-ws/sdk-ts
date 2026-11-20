@@ -2,20 +2,30 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A completed token-swap event, including the traded token, supply, swap amount, token quantity, token price, market capitalization at the time of the swap, direction, and timestamp.
+ */
 export type TokenSwapEntry = OpendexApi.TokenSwapValue & {
     /**
-     * Age in seconds at serialization time.
+     * Seconds elapsed since `timestamp` when the response was built.
      */
     ageSeconds: number;
+    /**
+     * Whether the wallet bought or sold the token.
+     */
     side: TokenSwapEntry.Side;
+    /**
+     * When the swap happened.
+     */
     timestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * ISO 8601 string for `timestamp`.
      */
     timestampStr: string;
 };
 
 export namespace TokenSwapEntry {
+    /** Whether the wallet bought or sold the token. */
     export const Side = {
         Buy: "BUY",
         Sell: "SELL",

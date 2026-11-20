@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Request body for buying the route's token with a saved trade preset. The selected preset supplies omitted buy values and settings; `amount` and `strategy` can override its values.
+ */
 export type PresetBuyTradeRequest = OpendexApi.BuyCorePartial & {
+    /**
+     * Pair to trade on. Omit it and the server picks the best pair for the token.
+     */
     pairAddress?: (OpendexApi.Address | null) | undefined;
+    /**
+     * Preset slot to buy with. The slot must already be configured.
+     */
     preset: OpendexApi.TradePresetSlot;
 };

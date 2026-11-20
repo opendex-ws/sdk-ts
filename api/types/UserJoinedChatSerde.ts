@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Payload describing a user joining a chat, including the user's phone number and the details of the joined chat.
+ */
 export type UserJoinedChatSerde = {
+    /**
+     * Details of the chat that the user joined, including its identifier, name, type, username, and group or forum flags.
+     */
     chat: OpendexApi.DialogChatSerde;
+    /**
+     * Phone number of the Telegram account that joined the chat. Returned unchanged as `phoneNumber` in the WebSocket payload.
+     */
     phoneNumber: string;
 };

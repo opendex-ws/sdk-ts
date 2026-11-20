@@ -2,18 +2,29 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies the wallet and supported chain for a `USER_BALANCE` WebSocket update and provides the changed asset balances.
+ */
 export type UserWalletBalanceUpdate = {
+    /**
+     * Changed asset balances, including zero-balance removal signals, with their block heights.
+     */
     assets: OpendexApi.WalletAssetUpdate[];
+    /**
+     * Chain the wallet is on.
+     */
     chain: UserWalletBalanceUpdate.Chain;
+    /**
+     * Address of the wallet whose balances changed.
+     */
     walletAddress: OpendexApi.Address;
 };
 
 export namespace UserWalletBalanceUpdate {
+    /** Chain the wallet is on. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

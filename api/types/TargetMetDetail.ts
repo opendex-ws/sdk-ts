@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of a trade target that was met, including the target and identifiers of its related swaps.
+ */
 export type TargetMetDetail = {
+    /**
+     * Swaps the met target created. Repeats what `target` already carries.
+     */
     swapIds: number[];
+    /**
+     * The trade target that was met, including the time it was met and related swap identifiers.
+     */
     target: OpendexApi.TradeMetTarget;
 };

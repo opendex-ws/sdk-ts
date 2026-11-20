@@ -2,18 +2,48 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of the buy request used for an execution and the settings applied to it.
+ */
 export type BuyExecutionDetail = {
+    /**
+     * Settings used for this buy. Omitted only when an inline buy supplied none and the defaults applied.
+     */
     appliedSettings?: BuyExecutionDetail.AppliedSettings | undefined;
+    /**
+     * The buy intent submitted for this execution, including the purchase amount, strategy, and optional pair address.
+     */
     request: OpendexApi.BuyIntent;
 };
 
 export namespace BuyExecutionDetail {
+    /**
+     * Settings used for this buy. Omitted only when an inline buy supplied none and the defaults applied.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Whether buy and sell execution use builder transport instead of mempool transport. `true` selects builder transport; `false` selects mempool transport. Omitted only when `appliedSettings` is omitted; never `null`.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Buy-side gas preference: `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative custom priority fee in the chain's native-currency units; `0` is valid. A custom value sets the priority fee, not a total transaction-fee limit. Omitted only when `appliedSettings` is omitted; never `null`.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Buy-side slippage setting: `AUTO` for automatic handling, or a numeric percentage from 0 through 100 inclusive; `3` means 3%. Omitted only when `appliedSettings` is omitted; never `null`.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Gas preference for sell transactions associated with this trade: `AUTO`, `LOW`, `MEDIUM`, or `HIGH`, or a non-negative custom priority fee in the chain's native-currency units; `0` is valid. Omitted only when `appliedSettings` is omitted; never `null`. The setting is retained for subsequent sells.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Sell-side slippage setting for transactions associated with this trade: `AUTO` for automatic handling, or a numeric percentage from 0 through 100 inclusive; `3` means 3%. Omitted only when `appliedSettings` is omitted; never `null`.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Automatic-sell target configurations supplied for this buy. Entries use kind `TAKE_PROFIT` or `STOP_LOSS` and triggers `MULTIPLIER`, `PERCENT`, `PRICE`, or `MARKET_CAP_USD`. `sellPct` must be greater than 0 and at most 100%; take-profit multipliers must be greater than 1; stop-loss multipliers must be greater than 0 and less than 1. Stop-loss mode is `NORMAL` or `TRAILING` and defaults to `NORMAL` when omitted. This is a configuration list, not the live target list. When `appliedSettings` is present, the field is included and may be empty; otherwise it is omitted and never `null`. On DCA buys, existing live targets are preserved and matching submitted targets are not added.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

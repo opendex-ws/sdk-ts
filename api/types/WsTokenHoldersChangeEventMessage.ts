@@ -3,15 +3,15 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_HOLDERS_CHANGE` events on the v2 WebSocket.
+ * WebSocket message carrying `TOKEN_HOLDERS_CHANGE` event data.
  */
 export type WsTokenHoldersChangeEventMessage = {
     data: OpendexApi.TokenHolderDistributionUpdate;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_HOLDERS_CHANGE`.
      */
     event: WsTokenHoldersChangeEventMessage.Event;
-    meta: OpendexApi.TokenEventMeta;
+    meta: OpendexApi.TokenTopicMeta;
     /**
      * Token holders topic emitted as `token:{chain}:{address}:holders`.
      */
@@ -19,9 +19,9 @@ export type WsTokenHoldersChangeEventMessage = {
 };
 
 export namespace WsTokenHoldersChangeEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_HOLDERS_CHANGE`. */
     export const Event = {
-        Holders: "holders",
+        TokenHoldersChange: "TOKEN_HOLDERS_CHANGE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

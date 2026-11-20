@@ -3,58 +3,77 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * WebSocket frame notifying the authenticated user that a buy swap was submitted and providing refreshed trade-list data.
  */
 export type WsBroadcastTradeBuySubmittedUserTradesUpdateEvent = {
-    data: OpendexApi.UserTradesUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload with refreshed trade rows and details of the submitted buy swap for one `ACTIVE` or `COMPLETED` trade-list scope.
+     */
+    data: WsBroadcastTradeBuySubmittedUserTradesUpdateEvent.Data;
+    /**
+     * Always `USER_TRADES_UPDATE` for this broadcast frame, identifying a scoped user trade-list refresh.
      */
     event: WsBroadcastTradeBuySubmittedUserTradesUpdateEvent.Event;
+    /**
+     * Metadata identifying the `BUY_SUBMITTED` update, its emission time, refreshed and removed trade IDs, and the affected `ACTIVE` or `COMPLETED` list scope.
+     */
     meta: WsBroadcastTradeBuySubmittedUserTradesUpdateEvent.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated user-trades topic in the form `trades:{userId}`, where `userId` is the user's UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeBuySubmittedUserTradesUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload with refreshed trade rows and details of the submitted buy swap for one `ACTIVE` or `COMPLETED` trade-list scope.
+     */
+    export type Data = {
+        /**
+         * Details of the submitted buy swap, including its swap ID, `BUY` side, submission timestamp, and an optional transaction hash.
+         */
+        detail: OpendexApi.SwapSubmittedDetail;
+        /**
+         * Refreshed visible trade rows for the single list bucket identified by `meta.tradeScope`. The array may be empty and does not represent the complete user trade list.
+         */
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Always `USER_TRADES_UPDATE` for this broadcast frame, identifying a scoped user trade-list refresh. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata identifying the `BUY_SUBMITTED` update, its emission time, refreshed and removed trade IDs, and the affected `ACTIVE` or `COMPLETED` list scope.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose visible rows are refreshed by this frame within the represented scope.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Timestamp indicating when the server emitted this WebSocket update.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the user-trade list bucket identified by `tradeScope`. The array is empty when no rows were removed.
          */
         removedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Identifies the single user trade-list bucket affected by this update: `ACTIVE` or `COMPLETED`. Apply `data.trades` and `removedTradeIds` only to that bucket.
+         */
         tradeScope: OpendexApi.TradeWsScope;
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Always `BUY_SUBMITTED`, indicating that the associated buy swap has been submitted.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Always `BUY_SUBMITTED`, indicating that the associated buy swap has been submitted. */
+        export const TradeUpdate = {
             BuySubmitted: "BUY_SUBMITTED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

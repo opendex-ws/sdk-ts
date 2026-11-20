@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Request body for adding a take-profit or stop-loss target to an existing trade.
+ */
 export type AddTargetRequest = {
+    /**
+     * Take-profit or stop-loss target to add.
+     */
     target: OpendexApi.TradeTargetConfig;
 };

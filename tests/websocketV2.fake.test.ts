@@ -71,7 +71,7 @@ function createHarness(): { fake: FakeReconnectingWebSocket; socket: WebsocketV2
 }
 
 function createClient(): OpendexApiClient {
-    return new OpendexApiClient({ environment: "http://localhost", internalReqKey: "test-internal-key", auth: false });
+    return new OpendexApiClient({ environment: "http://localhost", apiKey: "test-api-key", auth: false });
 }
 
 function sentFrame(fake: FakeReconnectingWebSocket, index = fake.sent.length - 1): Record<string, unknown> {
@@ -114,6 +114,22 @@ function representativeTopic(entry: ParserInventoryEntry): string {
             return "scanner:trenches";
         case "scanner_lookup":
             return "scanner:lookup";
+        case "scanner_stats":
+            return "scanner:stats";
+        case "user_pnl":
+            return "USER_PNL";
+        case "trade_quote":
+            return "quote:SOL:abc";
+        case "rings_feed":
+            return "rings:feed";
+        case "wallets_feed":
+            return "wallets:feed";
+        case "wallets_personal":
+            return "wallets:personal";
+        case "wallets_thesis":
+            return "wallets:thesis";
+        case "wallets_thesis_personal":
+            return "wallets:thesis:personal";
         case "token_candle_default":
             return "token:SOL:abc:candle:1m:price";
         case "token_candle":
@@ -150,7 +166,9 @@ function representativeTopic(entry: ParserInventoryEntry): string {
 }
 
 function representativeFrame(entry: ParserInventoryEntry): Record<string, unknown> {
-    const data = { id: `${entry.eventType.toLowerCase()}-payload` };
+    const data = entry.payloadType.endsWith("[]")
+        ? [{ id: `${entry.eventType.toLowerCase()}-payload` }]
+        : { id: `${entry.eventType.toLowerCase()}-payload` };
     const frame: Record<string, unknown> = {
         topic: representativeTopic(entry),
         event: entry.event,
@@ -264,8 +282,8 @@ test("sg-6x6z: data frames route to matching topic handlers and skip unrelated t
         delivered.push(message);
     });
 
-    fake.emitJson({ topic: "token:sol:abc:price", event: "price", data: { price: "1.23" } });
-    fake.emitJson({ topic: "peg-prices", event: "peg_prices", data: { sol: "150.00" } });
+    fake.emitJson({ topic: "token:sol:abc:price", event: "TOKEN_PRICE", data: { price: "1.23" } });
+    fake.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: { sol: "150.00" } });
 
     assert.equal(delivered.length, 1);
     assert.equal((delivered[0] as { kind: string }).kind, "topic");
@@ -281,7 +299,7 @@ test("sg-aovl sg-9md4: parser inventory covers every x-websocket-v2 event family
     const parserInventory = WEBSOCKET_V2_PARSER_INVENTORY.map(inventoryForAssertion);
 
     assert.deepEqual(parserInventory, registryInventory);
-    assert.equal(parserInventory.length, 46);
+    assert.equal(parserInventory.length, 55);
     assert.ok(
         parserInventory.some(
             (entry) =>
@@ -319,7 +337,7 @@ test("sg-aovl: ambiguous broadcast families use metadata and topic routing", () 
     const trade = parseWebsocketV2Frame(
         JSON.stringify({
             topic: "user:user-1",
-            event: "trade_update",
+            event: "USER_TRADE_UPDATE",
             meta: { eventType: "USER_TRADE_UPDATE", tradeUpdateType: "BUY_CREATED" },
             data: { id: "trade" },
         }),
@@ -331,7 +349,7 @@ test("sg-aovl: ambiguous broadcast families use metadata and topic routing", () 
     const tokenFeed = parseWebsocketV2Frame(
         JSON.stringify({
             topic: "token:SOL:abc:feed",
-            event: "call",
+            event: "TOKEN_FEED_CALL",
             data: { id: "token-feed-call" },
         }),
     );
@@ -341,7 +359,7 @@ test("sg-aovl: ambiguous broadcast families use metadata and topic routing", () 
     const tgAction = parseWebsocketV2Frame(
         JSON.stringify({
             topic: "user:user-1",
-            event: "tg_action",
+            event: "USER_TG_ACTION",
             eventType: "USER_TG_ACTION",
             data: { id: "tg-action" },
         }),
@@ -352,7 +370,7 @@ test("sg-aovl: ambiguous broadcast families use metadata and topic routing", () 
     const missingTradeDiscriminator = parseWebsocketV2Frame(
         JSON.stringify({
             topic: "user:user-1",
-            event: "trade_update",
+            event: "USER_TRADE_UPDATE",
             meta: { eventType: "USER_TRADE_UPDATE" },
             data: { id: "trade" },
         }),
@@ -373,7 +391,7 @@ test("sg-svhh sg-aovl: malformed and unknown frames emit diagnostics without kil
     fake.emitJson({ type: "mystery_control" });
     fake.emitJson({ topic: "peg-prices", event: "mystery", data: {} });
     fake.emitJson({ type: "subscribed", topic: "peg-prices", subId: "sub-without-pending", requestId: "not-pending" });
-    fake.emitJson({ topic: "peg-prices", event: "peg_prices", data: null });
+    fake.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: null });
 
     assert.deepEqual(
         diagnostics.map((diagnostic) => diagnostic.code),
@@ -404,7 +422,7 @@ test("sg-svhh sg-aovl: malformed and unknown frames emit diagnostics without kil
         delivered.push(message);
     });
 
-    fake.emitJson({ topic: "peg-prices", event: "peg_prices", data: { sol: "151.00" } });
+    fake.emitJson({ topic: "peg-prices", event: "PEG_PRICES", data: { sol: "151.00" } });
     assert.equal(delivered.length, 1);
 });
 
@@ -485,9 +503,9 @@ test("sg-vkcr: duplicate topic-plus-params subscriptions share one backend subsc
     const secondMessages: unknown[] = [];
     first.onMessage((message) => firstMessages.push(message));
     second.onMessage((message) => secondMessages.push(message));
-    fake.emitJson({ topic: "scanner:resolved", event: "tokens", data: { items: [] } });
-    assert.deepEqual(firstMessages, [{ topic: "scanner:resolved", event: "tokens", data: { items: [] } }]);
-    assert.deepEqual(secondMessages, [{ topic: "scanner:resolved", event: "tokens", data: { items: [] } }]);
+    fake.emitJson({ topic: "scanner:resolved", event: "SCANNER_TOKENS", data: { items: [] } });
+    assert.deepEqual(firstMessages, [{ topic: "scanner:resolved", event: "SCANNER_TOKENS", data: { items: [] } }]);
+    assert.deepEqual(secondMessages, [{ topic: "scanner:resolved", event: "SCANNER_TOKENS", data: { items: [] } }]);
 
     await first.unsubscribe({ timeoutMs: 100 });
     assert.equal(fake.sent.length, 1);

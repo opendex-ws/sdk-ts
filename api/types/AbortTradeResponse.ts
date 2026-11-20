@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response returned when a pending trade-abort request is accepted. It includes an active-trade snapshot and an execution record for the asynchronous abort.
+ */
 export type AbortTradeResponse = {
+    /**
+     * Acknowledges that the abort was accepted, not that it finished. `swapIds` lists the swaps selected for cancellation.
+     */
     execution: OpendexApi.AbortExecution;
+    /**
+     * The trade as it stood before the abort was processed. Watch later trade updates for the result.
+     */
     trade: OpendexApi.ActiveTrade;
 };

@@ -2,33 +2,47 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Token associated with a developer address, including its chain, creation time, migration status, current market valuation, and all-time-high market data.
+ */
 export type DevTokenItem = OpendexApi.TokenMigrationSummary &
     OpendexApi.TokenMarketValuation &
     OpendexApi.TokenMarketAth & {
+        /**
+         * Chain on which the token exists. One of SOL or RH.
+         */
         chain: DevTokenItem.Chain;
         /**
-         * Age in seconds at serialization time.
+         * Elapsed age of the token creation time, in whole seconds, measured when the response is serialized. It may differ between otherwise identical responses.
          */
         createdAtAgeSeconds: number;
+        /**
+         * Token creation time as Unix epoch milliseconds.
+         */
         createdAtTimestamp: number;
         /**
-         * ISO 8601 timestamp string.
+         * Token creation time as an ISO 8601 timestamp string, including its UTC offset.
          */
         createdAtTimestampStr: string;
         /**
-         * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+         * Address of the token.
          */
         tokenAddress: string;
+        /**
+         * Human-readable name of the token.
+         */
         tokenName: string;
+        /**
+         * Short ticker symbol identifying the token.
+         */
         tokenSymbol: string;
     };
 
 export namespace DevTokenItem {
+    /** Chain on which the token exists. One of SOL or RH. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Independent source-based buy and sell sizing rules for a wallet-source bot.
+ */
 export type BotSourceStrategy = {
+    /**
+     * How much to buy when the source wallet buys. `SOURCE_TRADE_PROPORTION` scales the source's native input; `WALLET_BALANCE_PERCENT` spends a share of the copying wallet's native balance.
+     */
     buy?: OpendexApi.BotSourceStrategyBuy | undefined;
+    /**
+     * How much to sell when the source wallet sells. `SOURCE_TRADE_PROPORTION` scales the source's sell and is capped by the bot's position; `BOT_POSITION_PERCENT` sells a share of that position.
+     */
     sell?: OpendexApi.BotSourceStrategySell | undefined;
 };

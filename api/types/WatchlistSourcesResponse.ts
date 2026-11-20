@@ -2,6 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Paginated catalog response containing watchlist source records and opaque cursor fields.
+ */
 export type WatchlistSourcesResponse = OpendexApi.CursorPagination & {
+    /**
+     * Sources on this page. Each carries the details of its own family.
+     */
     sources: OpendexApi.WatchlistSourceItem[];
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
 };

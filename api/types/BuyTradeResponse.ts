@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response returned when a buy is accepted, containing the refreshed active trade and buy execution details.
+ */
 export type BuyTradeResponse = {
+    /**
+     * What the buy did, including the swap identifiers it created.
+     */
     execution: OpendexApi.BuyExecution;
+    /**
+     * The trade after the buy request, including its status, settings, targets, pending swaps, and current valuation.
+     */
     trade: OpendexApi.ActiveTrade;
 };

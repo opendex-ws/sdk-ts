@@ -5,17 +5,32 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         address: "So11111111111111111111111111111111111111112",
- *         signature: "signature"
+ *         address: "So11111111111111111111111111111111111111112"
  *     }
  */
 export type WalletConnectRequest = {
     /**
-     * Base58-encoded Solana public key.
+     * Selects the authentication step and defaults to `false`. Set it to `true` to request a Solana wallet-signing challenge with an address-only body; sign the returned `message` and submit that exact message, its `challengeId`, and the signature in a subsequent request with this parameter omitted or set to `false` to receive a JWT token.
+     */
+    requestChallenge?: boolean;
+    /**
+     * wallet address to connect.
      */
     address: OpendexApi.Address;
     /**
-     * Base58-encoded detached signature of the challenge message.
+     * Challenge identifier returned by managed authentication. Submit it unchanged with the matching `message`, address, and signature. It must be valid, unexpired, and unused; a consumed identifier cannot be reused. Omitted or `null` values become empty and fail managed login. This field is ignored when requesting a challenge and is not used by legacy authentication; legacy challenge responses omit it.
      */
-    signature: string;
+    challengeId?: string | null;
+    /**
+     * Identifier of the wallet extension passed to the authentication provider during signed login. It is ignored for challenge requests; in the legacy Solana login flow, `null` or omission is passed as an empty string.
+     */
+    extensionId?: string | null;
+    /**
+     * Challenge message to sign and return unchanged for managed signed login. Omitted or `null` values become empty and fail verification because the message must match the issued challenge. This field is ignored when requesting a challenge and is not used by legacy authentication.
+     */
+    message?: string | null;
+    /**
+     * Wallet signature used for signed login. It is ignored when requesting a challenge; otherwise, it must be non-`null` or the request fails with a bad-request error. For managed authentication, it must verify the submitted `message` for the specified address and matching `challengeId`; legacy authentication defines its accepted signature encoding and validation.
+     */
+    signature?: string | null;
 };

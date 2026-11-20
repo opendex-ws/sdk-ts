@@ -3,21 +3,19 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * A favourited token with enriched market data.
+ * A saved favourite token identified by its chain-specific identity, with current price and market capitalization in USD and chain-native or quote-token units, plus 24-hour trading volume in USD.
  */
 export type UserFavouriteToken = OpendexApi.TokenMarketValuation & {
     /**
-     * Required token identity.
+     * Identity of the favourited token.
      */
     token: OpendexApi.TokenIdentity;
     /**
-     * 24-hour volume in USD.
+     * Trading volume over the last 24 hours, in USD. Reports 0 when the token has no pair.
      */
     volume24hUsd: number;
     /**
-     * 24-hour volume in USD.
-     *
-     * Exact string representation of this decimal field.
+     * Exact decimal string for `volume24hUsd`.
      */
     volume24hUsdStr: string;
 };

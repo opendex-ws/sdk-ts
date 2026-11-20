@@ -3,33 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TG_QR_LOGIN` events on the v2 WebSocket.
+ * Authenticated-user WebSocket frame reporting Telegram QR-login progress. The fixed `event` value is `USER_TG_QR_LOGIN`; use `meta.qrStatus` to interpret the `data` payload.
  */
 export type WsBroadcastUserTgQrLoginEvent = {
+    /**
+     * Telegram QR-login progress payload. Use `meta.qrStatus`, not a field inside this object, to distinguish a new QR code, successful login, required password, invalid password, or error.
+     */
     data: OpendexApi.QrLoginEventSerde;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies this frame as a Telegram QR-login update.
      */
     event: WsBroadcastUserTgQrLoginEvent.Event;
     /**
-     * Event type discriminator for broadcast frames that share the same wire `event`.
+     * Metadata containing the current Telegram QR-login status in `qrStatus`.
      */
-    eventType: WsBroadcastUserTgQrLoginEvent.EventType;
+    meta: OpendexApi.QrLoginMeta;
     /**
-     * Authenticated user topic emitted as `user:{userId}`.
+     * Authenticated user topic for this frame, formatted as `user:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastUserTgQrLoginEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies this frame as a Telegram QR-login update. */
     export const Event = {
-        TgAction: "tg_action",
-    } as const;
-    export type Event = (typeof Event)[keyof typeof Event];
-    /** Event type discriminator for broadcast frames that share the same wire `event`. */
-    export const EventType = {
         UserTgQrLogin: "USER_TG_QR_LOGIN",
     } as const;
-    export type EventType = (typeof EventType)[keyof typeof EventType];
+    export type Event = (typeof Event)[keyof typeof Event];
 }

@@ -3,25 +3,35 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full user/account page payload.
- *
- * Aggregates the user's profile, wallets, favourited tokens, trading preset slots,
- * settings, referral code, commission summary, fee rates for all supported chains,
- * Telegram login status, and Telegram chat list. All sub-queries run concurrently.
+ * Aggregated page data for the authenticated user. Each section is loaded independently and may be `null` if its source fails; use meta.sourceFailures to identify unavailable sections.
  */
 export type UserPageResponse = {
+    /**
+     * Referral commission totals per chain and overall, or `null` when the source fails. Chains with nothing earned report zero.
+     */
     commissionsSummary?: (OpendexApi.CommissionSummaryResponse | null) | undefined;
+    /**
+     * The user's first page of favourite tokens, or `null` when the source fails.
+     */
     favourites?: (OpendexApi.UserFavouritesResponse | null) | undefined;
     /**
-     * Fee rates for all supported chains (ETH, SOL, BASE, BSC). Each entry includes
-     * system fee rate, affiliate rate, cashback rate, and available cashback balance.
+     * Metadata for the page response, including failures reported separately for individual data sources.
      */
-    feeRates?: (OpendexApi.ChainFeeRateResponse[] | null) | undefined;
+    meta: OpendexApi.PageMeta;
+    /**
+     * The user's profile, or `null` when the source fails.
+     */
     profile?: (OpendexApi.ProfileResponse | null) | undefined;
+    /**
+     * The user's referral code, which is their username when they have one. `null` when the source fails.
+     */
     referralCode?: (OpendexApi.ReferralCodeResponse | null) | undefined;
+    /**
+     * The user's settings, or `null` when the source fails. Users with nothing saved get the defaults.
+     */
     settings?: (OpendexApi.SettingsResponse | null) | undefined;
-    telegramChats?: (OpendexApi.TelegramChatsResponse | null) | undefined;
-    telegramStatus?: (OpendexApi.LoginStatusResponse | null) | undefined;
-    tradePresets?: (OpendexApi.TradePresetsResponse | null) | undefined;
+    /**
+     * The user's wallets and their assets, or `null` when the source fails.
+     */
     wallets?: (OpendexApi.UserWalletsResponse | null) | undefined;
 };

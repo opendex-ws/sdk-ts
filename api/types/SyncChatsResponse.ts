@@ -3,10 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from `POST /manage/tg/chats/sync`. Carries only the chats that were
- * newly discovered during the sync, not the full inventory.
+ * Response from `POST /manage/tg/chats/sync` containing only chats newly discovered during synchronization, not the complete chat inventory.
  */
 export type SyncChatsResponse = {
+    /**
+     * Chats newly found by the sync, not the whole inventory.
+     */
     chats: SyncChatsResponse.Chats.Item[];
 };
 
@@ -14,14 +16,41 @@ export namespace SyncChatsResponse {
     export type Chats = Chats.Item[];
 
     export namespace Chats {
+        /**
+         * A Telegram chat the user has connected.
+         */
         export type Item = {
+            /**
+             * Telegram’s 64-bit identifier for the chat. Use this value when referring to the chat in Telegram operations.
+             */
             chatId: number;
+            /**
+             * Display name of the Telegram chat.
+             */
             chatName: string;
+            /**
+             * Telegram chat type: `GROUP`, `USER`, `BOT`, or `CHANNEL`.
+             */
             chatType: OpendexApi.TgChatType;
+            /**
+             * Chat message-filter configuration. This field is `null` for chats returned by sync because they are newly discovered and not yet enabled or tracked. When populated elsewhere, it contains the chat’s filter identifier and message restrictions.
+             */
             filter?: (OpendexApi.TgChatFilter | null) | undefined;
+            /**
+             * Whether the chat is enabled as a Telegram watchlist source. Newly discovered chats returned by sync are always `false` and must be enabled separately before watchlist processing uses them.
+             */
             isEnabled: boolean;
+            /**
+             * Whether the Telegram chat is a supergroup.
+             */
             isSuperGroup: boolean;
+            /**
+             * Whether background Telegram chat processing is pending. Newly discovered chats returned by sync always have `false`; in managed-chat responses, `true` indicates that processing is in progress and returns to `false` when processing finishes or fails.
+             */
             pendingTask: boolean;
+            /**
+             * Opaque Telegram photo identifier for the chat, or `null` when no photo identifier is available. This is not an image URL.
+             */
             photoId?: (string | null) | undefined;
         };
     }

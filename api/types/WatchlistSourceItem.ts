@@ -2,29 +2,45 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A watchlist source returned by source or list endpoints. The `type` value identifies the source variant: `INTEGRATION`, `CALLER`, `TG`, `LIST`, `WALLET`, or `THESIS`; some variants include source-specific identity or `sourceDetails`.
+ */
 export type WatchlistSourceItem =
     | {
+          type: "INTEGRATION";
+          automation: OpendexApi.TradeAutomation;
+      }
+    | {
+          automation: OpendexApi.TradeAutomation;
           id: string;
           name: string;
-          photoId?: string | undefined;
+          photoId: string | null;
           type: "CALLER";
       }
     | {
           type: "TG";
+          automation: OpendexApi.TradeAutomation;
           sourceDetails: {
               chatType: OpendexApi.TgChatType;
               filter: OpendexApi.TgChatFilter;
           };
       }
     | {
+          automation: OpendexApi.TradeAutomation;
           id: string;
           name: string;
-          photoId?: string | undefined;
+          photoId: string | null;
           sourceDetails: {
+              sources?: (OpendexApi.TokenSourceFilterRead | null) | undefined;
               tokenFilter: OpendexApi.TokenFilter;
           };
           type: "LIST";
       }
     | {
           type: "WALLET";
+          automation: OpendexApi.TradeAutomation;
+      }
+    | {
+          type: "THESIS";
+          automation: OpendexApi.TradeAutomation;
       };

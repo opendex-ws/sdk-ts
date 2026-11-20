@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of a supported Telegram connection event. For a supported event, exactly one event field is populated and the others are `null`.
+ */
 export type TgConnectionActionDataSerde = {
+    /**
+     * Details of a Telegram chat-title edit, including the account phone number, chat ID, and new title. `null` when this object does not represent a chat-title edit.
+     */
     chatTitleWasEdited?: (OpendexApi.ChatTitleWasEditedSerde | null) | undefined;
+    /**
+     * Details of a Telegram account joining a chat, including the account phone number and chat details. `null` when this object does not represent a user-joined-chat event.
+     */
     userJoinedChat?: (OpendexApi.UserJoinedChatSerde | null) | undefined;
+    /**
+     * Details of a Telegram account leaving a chat, including the account phone number and chat ID. `null` when this object does not represent a user-left-chat event.
+     */
     userLeftChat?: (OpendexApi.UserLeftChatSerde | null) | undefined;
 };

@@ -2,14 +2,30 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of a swap-submission update, including the swap ID, direction, submission time, and optional on-chain transaction hash.
+ */
 export type SwapSubmittedDetail = {
+    /**
+     * The swap direction: `BUY` buys the token, and `SELL` sells the token.
+     */
     side: SwapSubmittedDetail.Side;
+    /**
+     * When the swap was submitted.
+     */
     submittedAt: OpendexApi.ReadableTimestamp;
+    /**
+     * Identifier of the submitted swap. Falls back to the trade's first pending swap on the same side.
+     */
     swapId: number;
+    /**
+     * On-chain transaction hash for the swap. Omitted when it is not known, including for target-triggered sells.
+     */
     txHash?: string | undefined;
 };
 
 export namespace SwapSubmittedDetail {
+    /** The swap direction: `BUY` buys the token, and `SELL` sells the token. */
     export const Side = {
         Buy: "BUY",
         Sell: "SELL",

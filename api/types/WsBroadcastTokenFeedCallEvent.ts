@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_FEED_CALL` events on the v2 WebSocket.
+ * Broadcast frame for a token-scoped watchlist call on the v2 WebSocket. It includes the `TOKEN_FEED_CALL` event name, the subscribed token-feed topic, the call item, and metadata identifying the source and canonical token.
  */
 export type WsBroadcastTokenFeedCallEvent = {
+    /**
+     * Watchlist call record for this token feed event, including its identifier, caller information, and call details.
+     */
     data: OpendexApi.WatchlistCallItem;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `TOKEN_FEED_CALL`.
      */
     event: WsBroadcastTokenFeedCallEvent.Event;
+    /**
+     * Identifies the token and feed context for this event, including the chain (`SOL` and `RH`) and token address.
+     */
     meta: OpendexApi.TokenWatchlistFeedMeta;
     /**
-     * Token-scoped watchlist feed topic emitted as `token:{chain}:{address}:feed`.
+     * Token-scoped feed topic for this frame, formatted as `token:{chain}:{address}:feed`, where `{chain}` identifies the chain and `{address}` identifies the token represented by `data`.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenFeedCallEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `TOKEN_FEED_CALL`. */
     export const Event = {
-        Call: "call",
+        TokenFeedCall: "TOKEN_FEED_CALL",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response containing market data for one or more token trading pairs.
+ */
 export type TokenPairsResponse = {
+    /**
+     * Trading-pair market records with prices, liquidity, volume, platform, and creation-time information.
+     */
     pairs: OpendexApi.TokenPairMarket[];
 };

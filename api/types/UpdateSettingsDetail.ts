@@ -2,18 +2,48 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Details of a trade-settings update, including the submitted request and any settings changes applied to the trade.
+ */
 export type UpdateSettingsDetail = {
+    /**
+     * Always omitted. Read `trade.settings` for the resulting settings.
+     */
     appliedSettings?: UpdateSettingsDetail.AppliedSettings | undefined;
+    /**
+     * The full `UpdateSettingsRequest` submitted by the client, containing the trade settings to apply.
+     */
     request: OpendexApi.UpdateSettingsRequest;
 };
 
 export namespace UpdateSettingsDetail {
+    /**
+     * Always omitted. Read `trade.settings` for the resulting settings.
+     */
     export type AppliedSettings = {
-        antiMev?: (boolean | null) | undefined;
-        buyGas?: (OpendexApi.GasSetting | null) | undefined;
-        buySlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        sellGas?: (OpendexApi.GasSetting | null) | undefined;
-        sellSlippagePct?: (OpendexApi.SlippageSetting | null) | undefined;
-        targets?: (OpendexApi.TradeTargetConfig[] | null) | undefined;
+        /**
+         * Changed anti-MEV setting: `true` enables anti-MEV protection and `false` disables it. Omission means this setting was not changed; it does not indicate a default.
+         */
+        antiMev?: boolean | undefined;
+        /**
+         * Changed gas setting for buy transactions: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative number representing the native-token priority-fee/tip budget. Omission means buy gas was not changed.
+         */
+        buyGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Changed buy slippage tolerance. Use `AUTO` for adaptive slippage or a number from 0 through 100 in percent units (`1` means 1%). Omission means buy slippage was not changed.
+         */
+        buySlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Changed gas setting for sell transactions: `AUTO`, `LOW`, `MEDIUM`, `HIGH`, or a non-negative number representing the native-token priority-fee/tip budget. Omission means sell gas was not changed.
+         */
+        sellGas?: OpendexApi.GasSetting | undefined;
+        /**
+         * Changed sell slippage tolerance. Use `AUTO` for adaptive slippage or a number from 0 through 100 in percent units (`1` means 1%). Omission means sell slippage was not changed.
+         */
+        sellSlippagePct?: OpendexApi.SlippageSetting | undefined;
+        /**
+         * Changed configured trade-target list. When present, this is the new list of `TradeTargetConfig` entries; an empty list removes all configured targets, while omission means targets were not changed.
+         */
+        targets?: OpendexApi.TradeTargetConfig[] | undefined;
     };
 }

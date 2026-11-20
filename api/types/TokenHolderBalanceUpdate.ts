@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * WebSocket update containing the token’s holder balance rows. Each row includes the holder record and the block height at which the balance was observed.
+ */
 export type TokenHolderBalanceUpdate = {
+    /**
+     * Holder balance rows included in a `TOKEN_HOLDER_BALANCES` WebSocket update.
+     */
     holders: OpendexApi.TokenHolderBalanceRow[];
 };

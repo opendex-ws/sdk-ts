@@ -8,7 +8,7 @@
  */
 export type SetUsernameRequest = {
     /**
-     * Desired username. Must be 4-32 ASCII characters with no whitespace.
+     * Username to assign. 4 to 32 ASCII characters, no whitespace, unique within the organization.
      */
     username: string;
 };

@@ -8,9 +8,15 @@
  */
 export type BotsGetLogsRequest = {
     /**
-     * Bot id
+     * Identifier of the bot.
      */
     id: string;
+    /**
+     * Maximum log entries in the page. Defaults to 20 and is capped at 100.
+     */
     limit?: number;
+    /**
+     * Cursor from a previous page. Omit it for the first page.
+     */
     cursor?: string;
 };

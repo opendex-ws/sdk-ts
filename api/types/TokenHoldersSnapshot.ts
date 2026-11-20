@@ -2,9 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Point-in-time snapshot of token holders, holder counts, and aggregate holder-category distribution.
+ */
 export type TokenHoldersSnapshot = {
+    /**
+     * Share of supply held by each holder category.
+     */
     distribution: OpendexApi.TokenHolderDistribution;
+    /**
+     * Number of wallets holding the token.
+     */
     holderCount: number;
+    /**
+     * One record per holder, with balance, USD value, share of supply, and category.
+     */
     holders: OpendexApi.TokenHolder[];
+    /**
+     * Number of wallets that have ever held the token, including those that no longer do.
+     */
     uniqueHolderCount: number;
 };

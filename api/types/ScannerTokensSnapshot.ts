@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Snapshot of scanner token records and aggregate activity statistics for the selected query or view.
+ */
 export type ScannerTokensSnapshot = {
+    /**
+     * Volume, trade count, and fees across every matching token, not just this page.
+     */
     stats: OpendexApi.ScannerFeedStats;
+    /**
+     * Scanner rows for the requested page.
+     */
     tokens: OpendexApi.ScannerItem[];
 };

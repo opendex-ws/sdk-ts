@@ -7,6 +7,12 @@ import type * as OpendexApi from "../../../../index.js";
  *     {}
  */
 export type BotsGetStatsRequest = {
+    /**
+     * Only return rows from this source family. Omit it to include every family.
+     */
     sourceType?: OpendexApi.CallerSource;
+    /**
+     * Only count bots on this chain. Omit it to include every chain.
+     */
     chain?: OpendexApi.Chain;
 };

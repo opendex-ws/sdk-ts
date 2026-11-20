@@ -3,8 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Full list of senders for a chat (live relay enumeration; not paginated).
+ * Response containing the sender entries returned for the requested chat or enabled Telegram chats.
  */
 export type TgSendersResponse = {
+    /**
+     * Senders for the request. Neither form is paginated; the account-wide form returns distinct senders and can be filtered by name.
+     */
     senders: OpendexApi.TgSenderEntry[];
 };

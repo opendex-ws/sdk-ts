@@ -3,12 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `WATCHLIST_UPDATE` events on the v2 WebSocket.
+ * WebSocket message carrying `WATCHLIST_UPDATE` event data.
  */
 export type WsWatchlistUpdateEventMessage = {
     data: OpendexApi.WatchlistCallItem;
     /**
-     * Wire event name for this broadcast frame.
+     * Event type. Always `WATCHLIST_UPDATE`.
      */
     event: WsWatchlistUpdateEventMessage.Event;
     meta: OpendexApi.WatchlistCallMeta;
@@ -19,9 +19,9 @@ export type WsWatchlistUpdateEventMessage = {
 };
 
 export namespace WsWatchlistUpdateEventMessage {
-    /** Wire event name for this broadcast frame. */
+    /** Event type. Always `WATCHLIST_UPDATE`. */
     export const Event = {
-        Update: "update",
+        WatchlistUpdate: "WATCHLIST_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     /**

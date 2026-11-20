@@ -5,11 +5,21 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address"
  *     }
  */
 export type TokenDevTokensRequest = {
+    /**
+     * Chain the token is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Token or pair address. A pair address resolves to its token before the developer wallet is looked up.
+     */
     address: string;
+    /**
+     * Cursor from a previous page. Omit it for the first page.
+     */
+    cursor?: string;
 };

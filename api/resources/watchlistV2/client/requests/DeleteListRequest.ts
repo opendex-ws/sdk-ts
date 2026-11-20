@@ -8,7 +8,7 @@
  */
 export type DeleteListRequest = {
     /**
-     * Saved list id (UserList.id)
+     * Identifier of the saved list to delete. It must be active and owned by you.
      */
     listId: string;
 };

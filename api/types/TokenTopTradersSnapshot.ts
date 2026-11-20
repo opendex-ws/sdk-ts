@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A non-paginated snapshot of up to 120 traders for a token, based on trading activity during the preceding 90 days and ordered by descending USD PnL.
+ */
 export type TokenTopTradersSnapshot = {
+    /**
+     * Up to 120 traders from the last 90 days, best PnL first.
+     */
     traders: OpendexApi.TokenTopTrader[];
 };

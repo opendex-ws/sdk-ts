@@ -2,18 +2,31 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response returned after a target is added to an active trade. It includes the refreshed trade and execution details for the `ADD_TARGET` action.
+ */
 export type AddTargetTradeResponse = {
     execution: AddTargetTradeResponse.Execution;
+    /**
+     * The trade after the target was added.
+     */
     trade: OpendexApi.ActiveTrade;
 };
 
 export namespace AddTargetTradeResponse {
     export type Execution = {
+        /**
+         * Identifies the executed action; this response always returns `ADD_TARGET`.
+         */
         action: Execution.Action;
+        /**
+         * Details of the target added by the action, including the processed request, resulting target, and applied settings.
+         */
         detail: OpendexApi.AddTargetDetail;
     };
 
     export namespace Execution {
+        /** Identifies the executed action; this response always returns `ADD_TARGET`. */
         export const Action = {
             AddTarget: "ADD_TARGET",
         } as const;

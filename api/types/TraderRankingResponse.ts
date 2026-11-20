@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Cursor-paginated trader ranking results. The response contains up to 30 ranking entries and opaque cursors for navigating adjacent pages.
+ */
 export type TraderRankingResponse = OpendexApi.CursorPagination & {
+    /**
+     * Ranked traders on this page.
+     */
     items: OpendexApi.TraderRankItem[];
 };

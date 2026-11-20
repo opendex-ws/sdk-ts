@@ -2,42 +2,61 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Common trader snapshot identifying a wallet and its chain, with latest-swap timing and optional current wallet balances.
+ */
 export type TraderSnapshotBase = {
+    /**
+     * Chain the trader's wallet is on.
+     */
     chain: TraderSnapshotBase.Chain;
     /**
-     * Age in seconds at serialization time.
+     * Wallet that funded this one, when it can be attributed. Solana only.
+     */
+    fundingSource: OpendexApi.FundingSourcePreview | null;
+    /**
+     * Human labels attached to this wallet (empty when unlabeled).
+     */
+    labels?: OpendexApi.WalletLabelInfo[] | undefined;
+    /**
+     * Seconds since `latestSwapTimestamp` when the response was built.
      */
     latestSwapAgeSeconds: number;
+    /**
+     * Latest swap time as Unix epoch milliseconds.
+     */
     latestSwapTimestamp: number;
     /**
-     * ISO 8601 timestamp string.
+     * Latest swap time as an ISO 8601 timestamp string.
      */
     latestSwapTimestampStr: string;
+    /**
+     * Address of the trader's wallet.
+     */
     walletAddress: OpendexApi.Address;
     /**
-     * Native/quote-token value.
+     * Wallet balance in the chain's native currency. Omitted, along with the other balance fields, when the balance cannot be read.
      */
     walletBalanceNative?: number | undefined;
     /**
-     * Exact string representation of the native/quote-token value.
+     * Exact decimal string for `walletBalanceNative`.
      */
     walletBalanceNativeStr?: string | undefined;
     /**
-     * USD value.
+     * Wallet balance converted to USD. Reports 0 when no native price is available.
      */
     walletBalanceUsd?: number | undefined;
     /**
-     * Exact string representation of the USD value.
+     * Exact decimal string for `walletBalanceUsd`.
      */
     walletBalanceUsdStr?: string | undefined;
 };
 
 export namespace TraderSnapshotBase {
+    /** Chain the trader's wallet is on. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

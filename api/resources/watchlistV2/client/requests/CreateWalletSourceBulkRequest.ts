@@ -6,12 +6,15 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {
  *         wallets: [{
- *                 chain: "ETH",
+ *                 chain: "SOL",
  *                 name: "name",
  *                 walletAddress: "walletAddress"
  *             }]
  *     }
  */
 export type CreateWalletSourceBulkRequest = {
+    /**
+     * Wallet sources to create, at most 50. Match outcomes to inputs by `inputIndex`.
+     */
     wallets: OpendexApi.CreateWalletSourceBulkItem[];
 };

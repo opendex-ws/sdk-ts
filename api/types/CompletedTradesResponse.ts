@@ -2,6 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Cursor-paginated page of completed trade records. The trades array may be empty when no matching completed trades are available.
+ */
 export type CompletedTradesResponse = OpendexApi.CursorPagination & {
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: number | undefined;
+    /**
+     * Completed trade records returned for the current page.
+     */
     trades: OpendexApi.CompletedTrade[];
 };

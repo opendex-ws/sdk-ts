@@ -2,7 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Requests cancellation of one pending or submitted swap, identified by `swapId`. The owning trade is resolved from the swap, so the request stays unambiguous when a token carries several active trades.
+ */
 export type CancelPendingRequest = {
-    mode: OpendexApi.PendingCancelMode;
-    swapId?: (OpendexApi.SwapId | null) | undefined;
+    /**
+     * The pending or submitted swap to cancel. The owning trade keeps tracking.
+     */
+    swapId: OpendexApi.SwapId;
 };

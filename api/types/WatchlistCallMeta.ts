@@ -2,11 +2,18 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Metadata for a watchlist call or update event, including its event type, source family, optional source identifier, and subscription scope.
+ */
 export type WatchlistCallMeta = OpendexApi.WatchlistCallMetaBase & {
+    /**
+     * Subscription scope represented by this event: `all` for all watchlist sources, `family` for one source family, or `source` for one specific source.
+     */
     scope: WatchlistCallMeta.Scope;
 };
 
 export namespace WatchlistCallMeta {
+    /** Subscription scope represented by this event: `all` for all watchlist sources, `family` for one source family, or `source` for one specific source. */
     export const Scope = {
         All: "all",
         Family: "family",

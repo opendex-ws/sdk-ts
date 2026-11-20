@@ -2,9 +2,32 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Optional controls for selecting, ranking, filtering, sorting, and paginating scanner token results.
+ */
 export type ScannerTokensRequest = {
+    /**
+     * Cursor from an earlier response. Omit it for the first page; reuse it with the same route and filters.
+     */
     cursor?: (string | null) | undefined;
+    /**
+     * Sort direction for the ranking. Defaults to `desc`, and the trenches routes always use `desc`.
+     */
     orderBy?: (OpendexApi.OrderBy | null) | undefined;
+    /**
+     * Attribute to rank results by. Defaults to the view's ranking, or `trending` without a view. The `price*` rankings use their own named window and ignore `timeFrame`.
+     */
     rankBy?: (OpendexApi.RankBy | null) | undefined;
+    /**
+     * Window the scanner metrics cover. Defaults to `24H`. A route that names a timeframe in its path overrides it.
+     */
+    timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
+    /**
+     * Criteria the tokens must meet. Omit it to filter nothing.
+     */
     tokenFilter?: (OpendexApi.TokenFilter | null) | undefined;
+    /**
+     * Page preset that picks a ranking, order, and timeframe. Defaults to `trending`. Set `rankBy`, `orderBy`, or `timeFrame` to override part of it.
+     */
+    view?: (OpendexApi.ScannerView | null) | undefined;
 };

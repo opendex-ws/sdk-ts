@@ -2,19 +2,33 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A connected chain wallet, including its network, address, reported assets, and total asset value in USD.
+ */
 export type ConnectedWallet = {
+    /**
+     * Address of the connected wallet.
+     */
     address: OpendexApi.Address;
+    /**
+     * Complete current asset holdings with positive balances. Assets with zero balances are omitted.
+     */
     assets: OpendexApi.WalletAsset[];
+    /**
+     * Chain the wallet is on.
+     */
     chain: ConnectedWallet.Chain;
+    /**
+     * Combined value of the wallet's assets, in USD.
+     */
     totalValueUsd: number;
 };
 
 export namespace ConnectedWallet {
+    /** Chain the wallet is on. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
 }

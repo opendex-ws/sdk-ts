@@ -2,50 +2,71 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Live update containing the current aggregated candle for a token pair, along with its chain, addresses, timeframe, measurement mode, pagination flag, and display-format metadata.
+ */
 export type TokenCandleUpdate = {
+    /**
+     * Candle records, each with OHLC values, USD volume, and the candle-open time.
+     */
     candles: OpendexApi.CandleItem[];
+    /**
+     * Chain containing the token and pair.
+     */
     chain: TokenCandleUpdate.Chain;
+    /**
+     * Always `false` on live updates, which carry only the current candle.
+     */
     hasMore: boolean;
+    /**
+     * Measurement represented by each candle: `price` for token price values or `marketCap` for token market-capitalization values.
+     */
     mode: TokenCandleUpdate.Mode;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the pair the candles cover.
      */
     pairAddress: string;
+    /**
+     * Suggested display precision for the candle values, where `precision` is the decimal places and `minMove` the smallest step.
+     */
     priceFormat: TokenCandleUpdate.PriceFormat;
     /**
-     * Candle aggregation timeframe. Shared wire/DTO enum used across the API, SQL,
-     * and v2 DTO crates. Pure serde/strum type with no database coupling beyond the
-     * static `table_name` lookup.
+     * Length of each candle aggregation interval. Each candle's `time` is the Unix timestamp in seconds at the opening of its interval.
      */
     timeframe: TokenCandleUpdate.Timeframe;
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Address of the token the candles cover.
      */
     tokenAddress: string;
 };
 
 export namespace TokenCandleUpdate {
+    /** Chain containing the token and pair. */
     export const Chain = {
-        Eth: "ETH",
         Sol: "SOL",
-        Base: "BASE",
-        Bsc: "BSC",
+        Rh: "RH",
     } as const;
     export type Chain = (typeof Chain)[keyof typeof Chain];
+    /** Measurement represented by each candle: `price` for token price values or `marketCap` for token market-capitalization values. */
     export const Mode = {
         Price: "price",
         MarketCap: "marketCap",
     } as const;
     export type Mode = (typeof Mode)[keyof typeof Mode];
+    /**
+     * Suggested display precision for the candle values, where `precision` is the decimal places and `minMove` the smallest step.
+     */
     export type PriceFormat = {
+        /**
+         * Smallest display increment for the candle's price or market-capitalization values, expressed in the same units. REST responses with no candles use `0.01`.
+         */
         minMove: number;
+        /**
+         * Suggested number of decimal places, taken from the latest close. `price` mode uses 4 to 12, `marketCap` mode 2 to 6.
+         */
         precision: number;
     };
-    /**
-     * Candle aggregation timeframe. Shared wire/DTO enum used across the API, SQL,
-     * and v2 DTO crates. Pure serde/strum type with no database coupling beyond the
-     * static `table_name` lookup.
-     */
+    /** Length of each candle aggregation interval. Each candle's `time` is the Unix timestamp in seconds at the opening of its interval. */
     export const Timeframe = {
         OneS: "1s",
         FiveS: "5s",

@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Response containing token snapshots for a multi-token lookup.
+ */
 export type TokenMultiResponse = {
+    /**
+     * Token snapshots returned by the lookup.
+     */
     tokens: OpendexApi.TokenSnapshot[];
 };

@@ -3,10 +3,12 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Direct server-to-client WebSocket control message discriminated by `type`.
+ * A direct server-to-client WebSocket control message. Use `type` to identify subscription, source-update, unsubscription, authentication, unauthentication, error, or application `pong` responses.
  */
 export type WsServerControlMessage =
     | OpendexApi.WsServerControlMessage.Subscribed
+    | OpendexApi.WsServerControlMessage.SourceUpdated
+    | OpendexApi.WsServerControlMessage.ParamsUpdated
     | OpendexApi.WsServerControlMessage.Unsubscribed
     | OpendexApi.WsServerControlMessage.AuthSuccess
     | OpendexApi.WsServerControlMessage.AuthError
@@ -17,6 +19,14 @@ export type WsServerControlMessage =
 export namespace WsServerControlMessage {
     export interface Subscribed extends OpendexApi.WsSubscribedControl {
         type: "subscribed";
+    }
+
+    export interface SourceUpdated extends OpendexApi.WsSourceUpdatedControl {
+        type: "source_updated";
+    }
+
+    export interface ParamsUpdated extends OpendexApi.WsParamsUpdatedControl {
+        type: "params_updated";
     }
 
     export interface Unsubscribed extends OpendexApi.WsUnsubscribedControl {

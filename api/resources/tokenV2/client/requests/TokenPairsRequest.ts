@@ -5,11 +5,17 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address"
  *     }
  */
 export type TokenPairsRequest = {
+    /**
+     * Chain the token is on.
+     */
     chain: OpendexApi.Chain;
+    /**
+     * Token or pair address. A pair address follows migration to the live pool and returns the pools for that pair's token.
+     */
     address: string;
 };

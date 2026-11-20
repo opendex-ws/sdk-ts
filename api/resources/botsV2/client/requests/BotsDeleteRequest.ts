@@ -8,7 +8,7 @@
  */
 export type BotsDeleteRequest = {
     /**
-     * Bot id
+     * Identifier of the bot to delete.
      */
     id: string;
 };

@@ -2,7 +2,14 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A token snapshot together with the data points used to display its sparkline.
+ */
 export type ScannerItem = OpendexApi.TokenSnapshotBase & {
+    devAddress: OpendexApi.Address | null;
+    /**
+     * Up to 20 price samples in USD over the last 24 hours, oldest first. Outlier swaps are left out.
+     */
     sparkline: ScannerItem.Sparkline.Item[];
 };
 
@@ -11,9 +18,12 @@ export namespace ScannerItem {
 
     export namespace Sparkline {
         export type Item = {
+            /**
+             * Price of the token in USD at this point.
+             */
             value: number;
             /**
-             * Exact string representation of this decimal field.
+             * Exact decimal string for `value`.
              */
             valueStr: string;
         };

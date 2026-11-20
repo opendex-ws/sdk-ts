@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies the source of a watchlist by its ID and display name, with an optional photo ID.
+ */
 export type ListSourceIdentity = OpendexApi.WatchlistSourceBase;

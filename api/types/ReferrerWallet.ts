@@ -3,15 +3,15 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * A wallet address belonging to a referrer on a specific chain.
+ * A referrer's wallet address paired with the chain on which it is used.
  */
 export type ReferrerWallet = {
     /**
-     * The wallet address on the given chain.
+     * Address of the referrer's wallet.
      */
     address: OpendexApi.Address;
     /**
-     * The blockchain network this wallet belongs to.
+     * Chain the wallet is on.
      */
     chain: OpendexApi.Chain;
 };

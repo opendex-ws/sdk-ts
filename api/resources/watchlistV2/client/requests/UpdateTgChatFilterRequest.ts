@@ -10,15 +10,39 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type UpdateTgChatFilterRequest = {
     /**
-     * Telegram chat id
+     * Telegram chat ID, which may be negative. It must be a chat you manage.
      */
     chatId: number;
+    /**
+     * Whether administrator messages skip the sender and users checks. They still face the bot, reply, and forwarded checks.
+     */
     admin?: boolean | null;
+    /**
+     * Whether bot messages pass. This decides them alone, before the sender, users, pinned, and administrator checks.
+     */
     bot?: boolean | null;
+    /**
+     * Whether forwarded messages pass. Set `false` and they are rejected before every other check.
+     */
     forwarded?: boolean | null;
+    /**
+     * Whether pinned messages skip the sender and users checks. They still face the bot, reply, and forwarded checks.
+     */
     pinned?: boolean | null;
+    /**
+     * Whether reply messages pass. Set `false` and they are rejected before every other check.
+     */
     reply?: boolean | null;
+    /**
+     * Replaces the sender restriction. An empty array clears it, so `users` decides instead.
+     */
     senders?: OpendexApi.TgSenderEntry[] | null;
+    /**
+     * Replaces the topic restriction. An empty array clears it. A message with no topic ID always passes.
+     */
     topics?: OpendexApi.TgTopicEntry[] | null;
+    /**
+     * Whether ordinary user messages pass. Used only while no sender list is configured.
+     */
     users?: boolean | null;
 };

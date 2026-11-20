@@ -2,16 +2,21 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Amount to spend, in native currency or USD depending on `type`. Must be above zero.
+ */
 export type BuyCoreAmount = OpendexApi.BuyCoreAmount.Native | OpendexApi.BuyCoreAmount.Usd;
 
 export namespace BuyCoreAmount {
     export interface Native {
         type: "NATIVE";
+        /** Amount to spend in the selected chain's native currency. It must be greater than zero. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 
     export interface Usd {
         type: "USD";
+        /** Amount to spend in US dollars. It must be greater than zero. */
         value: OpendexApi.PositiveDecimalNumber;
     }
 }

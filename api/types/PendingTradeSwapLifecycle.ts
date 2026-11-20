@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Lifecycle state of a pending trade swap. The response shape depends on status: PENDING includes the creation time, while SUBMITTED also includes the submission time and may include a transaction hash.
+ */
 export type PendingTradeSwapLifecycle =
     | OpendexApi.PendingTradeSwapLifecycle.Pending
     | OpendexApi.PendingTradeSwapLifecycle.Submitted;
@@ -9,13 +12,17 @@ export type PendingTradeSwapLifecycle =
 export namespace PendingTradeSwapLifecycle {
     export interface Pending {
         status: "PENDING";
+        /** Time when the pending swap was created, before it is submitted. */
         createdAt: OpendexApi.ReadableTimestamp;
     }
 
     export interface Submitted {
         status: "SUBMITTED";
+        /** Time when the swap was created. This remains the creation timestamp after the swap reaches SUBMITTED status. */
         createdAt: OpendexApi.ReadableTimestamp;
+        /** Time when the pending trade swap was submitted. */
         submittedAt: OpendexApi.ReadableTimestamp;
+        /** on-chain transaction hash for the submitted swap, when available. The field is omitted when no hash is available. */
         txHash?: string | undefined;
     }
 }

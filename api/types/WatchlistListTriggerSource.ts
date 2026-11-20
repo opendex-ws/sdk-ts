@@ -2,11 +2,17 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies the source of a TOKEN_CALL event. The `type` value identifies a caller from a custom integration (`INTEGRATION`), a built-in caller (`CALLER`), Telegram (`TG`), or a wallet (`WALLET`).
+ */
 export type WatchlistListTriggerSource =
+    | {
+          type: "INTEGRATION";
+      }
     | {
           id: string;
           name: string;
-          photoId?: string | undefined;
+          photoId: string | null;
           type: "CALLER";
       }
     | {
@@ -33,4 +39,7 @@ export type WatchlistListTriggerSource =
           timestamp: number;
           timestampStr: string;
           token: OpendexApi.TokenSwapTokenDetail;
+      }
+    | {
+          type: "THESIS";
       };

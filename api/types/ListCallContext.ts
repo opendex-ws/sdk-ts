@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Context for the event that triggered a `LIST` watchlist call.
+ */
 export type ListCallContext = {
+    /**
+     * What made the list fire: a `TOKEN_CALL` from one of its sources, or a `PAIR_UPDATE`.
+     */
     trigger: OpendexApi.WatchlistListTrigger;
 };

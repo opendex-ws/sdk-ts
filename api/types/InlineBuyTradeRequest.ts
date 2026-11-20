@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Inline token-buy request combining buy intent fields with optional complete trade settings. Submitting it initiates a buy using an active execution slot authorized for the authenticated user on the selected chain.
+ */
 export type InlineBuyTradeRequest = OpendexApi.BuyIntent & {
+    /**
+     * Settings for this buy. Omit it for `AUTO` gas on both sides, 12% slippage on both sides, no anti-MEV, and no targets.
+     */
     settings?: OpendexApi.TradeSettings | undefined;
 };

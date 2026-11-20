@@ -2,9 +2,24 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Recorded value and market data for a confirmed executed swap, including the exchanged token quantity, token price, and market capitalization in the chain’s native currency and USD.
+ */
 export type TradeSwapValue = {
+    /**
+     * Value of the swap, in native currency and USD.
+     */
     amount: OpendexApi.TradeSwapAmount;
+    /**
+     * Number of tokens exchanged. Rounded to two decimals, so finer amounts lose precision.
+     */
     amountToken: number;
+    /**
+     * Market capitalization at the price the swap executed at.
+     */
     marketCap: OpendexApi.TradeSwapMarketCap;
+    /**
+     * Price the swap executed at, in native currency and USD.
+     */
     price: OpendexApi.TradeSwapPrice;
 };

@@ -2,8 +2,20 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Request to create a saved scanner list with its display name, token-filter criteria, and optional image.
+ */
 export type CreateListSourceRequest = {
+    /**
+     * Base64 image for the list, optionally with a data-URI prefix. JPEG, PNG, WebP, or GIF, at most 5 MB and 256x256 pixels. On create, omission or `null` means no image. On update, omission preserves the current image, `null` removes it, and new data replaces it.
+     */
+    imageData?: (string | null) | undefined;
+    /**
+     * Name of the saved scanner list.
+     */
     name: string;
-    photoId?: (string | null) | undefined;
+    /**
+     * Token criteria saved with the list, in the same shape returned on read.
+     */
     tokenFilter: OpendexApi.TokenFilter;
 };

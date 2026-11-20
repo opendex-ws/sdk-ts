@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Payload containing a token snapshot and the details of its migration to a new trading pair or platform.
+ */
 export type TokenMigrationUpdate = {
+    /**
+     * Details of the token migration, including the chain, token, previous pair addresses, destination pair, and platform type.
+     */
     delta: OpendexApi.TokenMigrationDelta;
+    /**
+     * Snapshot of the token associated with the migration.
+     */
     token: OpendexApi.TokenSnapshot;
 };

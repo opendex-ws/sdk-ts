@@ -5,18 +5,21 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         address: "address"
  *     }
  */
 export type TokenAthRequest = {
     /**
-     * Blockchain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token address
+     * Token or pair address. A token address resolves to its best pair; a pair address stays pinned to that pair through migration.
      */
     address: string;
+    /**
+     * Start of the window, as Unix epoch seconds. Defaults to the creation time of the resolved token or pair.
+     */
     since?: number;
 };

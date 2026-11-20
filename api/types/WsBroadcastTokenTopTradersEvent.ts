@@ -3,25 +3,31 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `TOKEN_TOP_TRADERS` events on the v2 WebSocket.
+ * WebSocket broadcast frame containing the current complete top-traders snapshot for a token. It is sent to subscribers of the token’s top-traders topic, not returned by HTTP.
  */
 export type WsBroadcastTokenTopTradersEvent = {
+    /**
+     * Current snapshot of the token’s top traders.
+     */
     data: OpendexApi.TokenTopTradersSnapshot;
     /**
-     * Wire event name for this broadcast frame.
+     * Identifies this frame as a token top-traders update.
      */
     event: WsBroadcastTokenTopTradersEvent.Event;
+    /**
+     * Identifies the chain and token address to which this top-traders snapshot applies.
+     */
     meta: OpendexApi.TokenTopicMeta;
     /**
-     * Token top-traders topic emitted as `token:{chain}:{address}:top_traders`.
+     * Identifies the token top-traders subscription topic in the form `token:{chain}:{address}:top_traders`.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTokenTopTradersEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Identifies this frame as a token top-traders update. */
     export const Event = {
-        TopTraders: "top_traders",
+        TokenTopTraders: "TOKEN_TOP_TRADERS",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }

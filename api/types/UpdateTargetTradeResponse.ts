@@ -2,18 +2,31 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Successful response after updating a sell target. `trade` contains the refreshed active-trade state, and `execution` records the `UPDATE_TARGET` action and its details.
+ */
 export type UpdateTargetTradeResponse = {
     execution: UpdateTargetTradeResponse.Execution;
+    /**
+     * Refreshed active-trade state after the sell-target update.
+     */
     trade: OpendexApi.ActiveTrade;
 };
 
 export namespace UpdateTargetTradeResponse {
     export type Execution = {
+        /**
+         * Identifies the execution record as an `UPDATE_TARGET` action.
+         */
         action: Execution.Action;
+        /**
+         * Details of the target update, including the target ID and replacement configuration submitted with the request and the resulting live target.
+         */
         detail: OpendexApi.UpdateTargetDetail;
     };
 
     export namespace Execution {
+        /** Identifies the execution record as an `UPDATE_TARGET` action. */
         export const Action = {
             UpdateTarget: "UPDATE_TARGET",
         } as const;

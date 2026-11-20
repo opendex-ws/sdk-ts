@@ -2,4 +2,7 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Gas setting as one of the AUTO, LOW, MEDIUM, or HIGH presets, or a non-negative custom priority-fee amount in native-token units.
+ */
 export type GasSetting = OpendexApi.GasPreset | OpendexApi.NativePriorityFee;

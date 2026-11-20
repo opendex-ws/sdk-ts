@@ -3,29 +3,35 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `WATCHLIST_UPDATE` events on the v2 WebSocket.
+ * Server-to-client WebSocket frame for a `WATCHLIST_UPDATE` event. `topic` identifies the global, source-family, or source-specific subscription; `data` contains the complete updated watchlist call item; and `meta` describes the event, source, and scope.
  */
 export type WsBroadcastWatchlistUpdateEvent = {
+    /**
+     * Complete updated watchlist call item carried by this frame. Use its stable `id` to replace the corresponding local item rather than merging it as a patch.
+     */
     data: OpendexApi.WatchlistCallItem;
     /**
-     * Wire event name for this broadcast frame.
+     * Fixed event name `WATCHLIST_UPDATE`, identifying this frame as a watchlist item update.
      */
     event: WsBroadcastWatchlistUpdateEvent.Event;
+    /**
+     * Metadata for the update, including the `UPDATE` event kind, affected source family, optional source identifier, and subscription scope: `all`, `family`, or `source`.
+     */
     meta: OpendexApi.WatchlistCallMeta;
     /**
-     * Watchlist topic on the emitted broadcast frame.
+     * Topic that carried the update: `watchlist:all`, a family topic, or a source-specific topic for a caller, TG filter, list, or wallet.
      */
     topic: WsBroadcastWatchlistUpdateEvent.Topic;
 };
 
 export namespace WsBroadcastWatchlistUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /** Fixed event name `WATCHLIST_UPDATE`, identifying this frame as a watchlist item update. */
     export const Event = {
-        Update: "update",
+        WatchlistUpdate: "WATCHLIST_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
     /**
-     * Watchlist topic on the emitted broadcast frame.
+     * Topic that carried the update: `watchlist:all`, a family topic, or a source-specific topic for a caller, TG filter, list, or wallet.
      */
     export type Topic =
         /**

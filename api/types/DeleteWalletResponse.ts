@@ -3,6 +3,6 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from deleting a wallet source.
+ * Identifies the wallet source that was successfully removed, including its ID, name, optional photo ID, wallet address, and chain.
  */
 export type DeleteWalletResponse = OpendexApi.WalletSourceIdentity;

@@ -6,15 +6,15 @@
  */
 export type UserGetTransactionErrorsRequest = {
     /**
-     * Zero-based page number. Defaults to 0.
+     * Zero-based page index. Defaults to 0.
      */
     page?: number;
     /**
-     * Maximum number of results per page. Defaults to 20, capped at 100.
+     * Maximum errors in the page. Defaults to 20 and is capped at 100.
      */
     limit?: number;
     /**
-     * Filter by a specific bot (auto-buy or copy-trade) ID.
+     * Accepted but ignored. It does not narrow the results.
      */
     botId?: string;
 };

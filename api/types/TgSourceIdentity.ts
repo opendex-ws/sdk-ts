@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Identifies a Telegram watchlist source. `id` is the Telegram filter UUID, and `filterId` repeats the same UUID as a string. `chatId` identifies the associated Telegram chat, `name` identifies the chat, and `photoId` may be `null`.
+ */
 export type TgSourceIdentity = OpendexApi.WatchlistSourceBase & {
+    /**
+     * Telegram chat the source reads.
+     */
     chatId: number;
+    /**
+     * Telegram filter UUID. Same value as `id`, and the key used in `watchlist:tg:{filterId}` topics.
+     */
     filterId: string;
 };

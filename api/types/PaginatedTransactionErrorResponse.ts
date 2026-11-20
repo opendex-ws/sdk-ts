@@ -2,9 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A page of failed transaction error records, including its zero-based page number, effective page-size limit, and whether more records are available.
+ */
 export type PaginatedTransactionErrorResponse = {
+    /**
+     * Error records for this page, newest first.
+     */
     data: OpendexApi.TransactionErrorResponse[];
+    /**
+     * Whether more records exist after this page.
+     */
     hasMore: boolean;
+    /**
+     * Maximum records in the page. Defaults to 20 and is capped at 100.
+     */
     limit: number;
+    /**
+     * Zero-based index of this page. Defaults to 0.
+     */
     page: number;
+    /**
+     * Total number of items across every page for the same filters.
+     */
+    totalCount?: (number | null) | undefined;
 };

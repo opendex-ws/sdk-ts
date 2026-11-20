@@ -3,12 +3,22 @@
 import type * as OpendexApi from "../index.js";
 
 export type SellExecution = {
+    /**
+     * Identifies this execution as a sell operation; the value is always `SELL`.
+     */
     action: SellExecution.Action;
+    /**
+     * The sell request details associated with this execution.
+     */
     detail: OpendexApi.SellExecutionDetail;
+    /**
+     * Identifiers of the swaps included in this sell execution.
+     */
     swapIds: OpendexApi.SwapId[];
 };
 
 export namespace SellExecution {
+    /** Identifies this execution as a sell operation; the value is always `SELL`. */
     export const Action = {
         Sell: "SELL",
     } as const;

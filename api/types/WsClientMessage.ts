@@ -3,12 +3,14 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Client-to-server WebSocket control message discriminated by `type`.
+ * Client-to-server WebSocket control message. Set `type` to `auth`, `unauth`, `subscribe`, `unsubscribe`, `update_source`, `tg_qr_login`, or `ping`; the selected command determines the required payload fields.
  */
 export type WsClientMessage =
     | OpendexApi.WsAuthCommand
     | OpendexApi.WsUnauthCommand
     | OpendexApi.WsSubscribeCommand
     | OpendexApi.WsUnsubscribeCommand
+    | OpendexApi.WsUpdateSourceCommand
+    | OpendexApi.WsUpdateParamsCommand
     | OpendexApi.WsTgQrLoginCommand
     | OpendexApi.WsPingCommand;

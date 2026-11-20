@@ -3,35 +3,35 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * A signed withdrawal coupon that can be redeemed on-chain.
+ * Signed withdrawal coupon data for a withdrawal redeemed separately on-chain.
  */
 export type V2WithdrawResponse = {
     /**
-     * The recipient wallet address.
+     * Address of the wallet that receives the withdrawal.
      */
     address: OpendexApi.Address;
     /**
-     * The withdrawal amount in the token's smallest unit.
+     * Withdrawal amount in the token's smallest units. Convert it with the token's decimals.
      */
-    amount: OpendexApi.StringEncodedDecimal;
+    amount: OpendexApi.DecimalNumber;
     /**
-     * The hash of the coupon body used for on-chain verification.
+     * 32-byte hash of the coupon body, as an array of bytes.
      */
     couponHash: number[];
     /**
-     * Unix timestamp (seconds) after which the coupon expires.
+     * Unix seconds after which the coupon expires.
      */
     deadline: number;
     /**
-     * The ECDSA recovery ID for the signature.
+     * Recovery ID for the signature. `0` can also mean a reused coupon stored none.
      */
     recoveryId: number;
     /**
-     * The cryptographic signature authorizing the withdrawal.
+     * Signature authorizing the withdrawal, as an array of bytes. 65 bytes on EVM, 64 on Solana.
      */
     signature: number[];
     /**
-     * The token contract address for the withdrawal.
+     * Address of the token the coupon authorizes transferring.
      */
     token: OpendexApi.Address;
 };

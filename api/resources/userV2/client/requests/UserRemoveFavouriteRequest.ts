@@ -5,17 +5,17 @@ import type * as OpendexApi from "../../../../index.js";
 /**
  * @example
  *     {
- *         chain: "ETH",
+ *         chain: "SOL",
  *         tokenAddress: "tokenAddress"
  *     }
  */
 export type UserRemoveFavouriteRequest = {
     /**
-     * Chain
+     * Chain the token is on.
      */
     chain: OpendexApi.Chain;
     /**
-     * Token address
+     * Address of the token to remove from favourites.
      */
     tokenAddress: string;
 };

@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Launchpad metadata for bonding-curve migration status and, when applicable, Pump.fun classifications and cashback.
+ */
 export type TokenMarketLaunchPad = {
+    /**
+     * How far the token has moved along its bonding curve, and where it migrated to once complete.
+     */
     bondingCurve: OpendexApi.TokenMarketBondingCurve;
-    pumpfun?: OpendexApi.TokenMarketPumpfun | undefined;
+    /**
+     * Pump.fun metadata, covering Mayhem and Agent status and the cashback rate. `null` when the token is neither and earns no cashback.
+     */
+    pumpfun: OpendexApi.TokenMarketPumpfun | null;
 };

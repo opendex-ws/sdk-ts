@@ -2,19 +2,28 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Optional parameters for scanner token or pair text searches and direct address lookups, including chain and metrics-timeframe filters and an opaque pagination cursor.
+ */
 export type ScannerSearchQueryParams = {
+    /**
+     * Optional chain restriction for text searches. Accepted values are `SOL` and `RH`; `null` means no chain restriction. Ignored for lookup requests, which use the chain in each lookup key.
+     */
     chain?: (OpendexApi.Chain | null) | undefined;
     /**
-     * Opaque cursor from a prior response.
+     * Opaque continuation cursor from a prior text-search response. Omit it for the first page; use the returned cursor with the same search parameters to request another page. Cursors are not used for direct lookup results.
      */
     cursor?: (string | null) | undefined;
     /**
-     * Repeatable compact lookup keys, formatted as `CHAIN:ADDRESS`.
+     * Repeatable direct-lookup keys in `CHAIN:ADDRESS` format, using `SOL` and `RH`; send no more than 50 keys. Do not combine `lookup` with a non-empty `query`. Invalid formats or unsupported chains, and more than 50 keys, return HTTP 400. Lookup mode ignores `chain` and `timeFrame`, always uses `24H` metrics, returns results in one response, and does not paginate or provide a next cursor.
      */
     lookup?: string[] | undefined;
     /**
-     * Token name, symbol, token address, or pair address query.
+     * Optional token name, symbol, token address, or pair address text query. Leading and trailing whitespace is removed; a missing or whitespace-only value with no `lookup` keys returns an empty page, and a non-empty value cannot be combined with `lookup`.
      */
     query?: (string | null) | undefined;
+    /**
+     * Time frame for metrics in text-search results. Accepted values are `5M`, `1H`, `6H`, and `24H`; omitted or `null` defaults to `24H`. Ignored for lookup requests, which always use `24H`.
+     */
     timeFrame?: (OpendexApi.TimeFrame | null) | undefined;
 };

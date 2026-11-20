@@ -8,23 +8,23 @@ import type * as OpendexApi from "../../../../index.js";
  */
 export type ScannerTokensSearchRequest = {
     /**
-     * Token name, symbol, token address, or pair address query.
+     * Token name, symbol, token address, or pair address to search for. A blank value does not start a text search.
      */
     query?: string;
     /**
-     * Optional chain restriction for text search.
+     * Only return text-search results on this chain. It does not affect `lookup`.
      */
     chain?: OpendexApi.Chain;
     /**
-     * Time frame for query result metrics. Defaults to `24H`.
+     * Window the returned metrics are measured over. Defaults to `24H`. `lookup` always uses `24H`.
      */
     timeFrame?: OpendexApi.TimeFrame;
     /**
-     * Opaque cursor from a prior response.
+     * Cursor from a previous page. Omit it for the first page. `lookup` is not paginated.
      */
     cursor?: string;
     /**
-     * Repeatable compact lookup keys, formatted as `CHAIN:ADDRESS`.
+     * Repeat this parameter to look up exact tokens or pairs, as `lookup=CHAIN:ADDRESS`. Up to 50 are allowed, and it cannot be combined with `query`.
      */
     lookup?: string | string[];
 };

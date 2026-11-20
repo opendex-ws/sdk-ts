@@ -2,6 +2,9 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * When to buy: `MARKET` right away, `DIP` after a fall of `dipPct`, or `LIMIT` at `priceUsd`. Defaults to `MARKET`.
+ */
 export type BotBuyCoreStrategy =
     | OpendexApi.BotBuyCoreStrategy.Market
     | OpendexApi.BotBuyCoreStrategy.Dip
@@ -14,11 +17,13 @@ export namespace BotBuyCoreStrategy {
 
     export interface Dip {
         type: "DIP";
+        /** Percentage-point price decrease required by `DIP`; for example, `12.5` means a 12.5% drop from the current price. The value must be greater than 0 and no greater than 100%, in increments no finer than 0.001 percentage points. */
         dipPct: OpendexApi.ChangePercent;
     }
 
     export interface Limit {
         type: "LIMIT";
+        /** USD price target for a `LIMIT` strategy. The value must be a finite number greater than zero. Input may include more than 12 fractional digits; returned numeric values use 12 decimal places. */
         priceUsd: OpendexApi.PositiveDecimalNumber;
     }
 }

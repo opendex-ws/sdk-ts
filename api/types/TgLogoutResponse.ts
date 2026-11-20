@@ -3,8 +3,11 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Response from logging out of Telegram.
+ * Response containing the result of ending the user's server-managed Telegram session.
  */
 export type TgLogoutResponse = {
+    /**
+     * `LOGOUT_SUCCESS` means a session was ended; `NOT_LOGGED_IN` means there was none.
+     */
     message: OpendexApi.TgLogoutStatus;
 };

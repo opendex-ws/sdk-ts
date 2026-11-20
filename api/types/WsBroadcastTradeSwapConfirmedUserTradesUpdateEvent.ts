@@ -3,58 +3,77 @@
 import type * as OpendexApi from "../index.js";
 
 /**
- * Broadcast frame for `USER_TRADES_UPDATE` events on the v2 WebSocket.
+ * User-scoped WebSocket frame reporting a confirmed swap and refreshed trades for one trade-list scope.
  */
 export type WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent = {
-    data: OpendexApi.UserTradesUpdateData;
     /**
-     * Wire event name for this broadcast frame.
+     * Payload containing the refreshed trade list and details of the confirmed swap. The list scope is specified by `meta.tradeScope`.
+     */
+    data: WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent.Data;
+    /**
+     * Identifies this frame as a user-trades list update.
      */
     event: WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent.Event;
+    /**
+     * Metadata for this swap-confirmed trade-list update, identifying the list scope, lifecycle, affected and removed trade IDs, and emission time.
+     */
     meta: WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent.Meta;
     /**
-     * Authenticated user trades topic emitted as `trades:{userId}`.
+     * Authenticated user-trades topic in the form `trades:{userId}`, where `userId` is a UUID.
      */
     topic: string;
 };
 
 export namespace WsBroadcastTradeSwapConfirmedUserTradesUpdateEvent {
-    /** Wire event name for this broadcast frame. */
+    /**
+     * Payload containing the refreshed trade list and details of the confirmed swap. The list scope is specified by `meta.tradeScope`.
+     */
+    export type Data = {
+        /**
+         * Details of the confirmed swap, including its trade ID, `BUY` or `SELL` side, and any available transaction hash or target snapshot.
+         */
+        detail: OpendexApi.SwapConfirmedDetail;
+        /**
+         * Current visible trades in the `ACTIVE` or `COMPLETED` list identified by `meta.tradeScope`. When a trade moves from active to completed, separate updates are produced for the affected scopes.
+         */
+        trades: OpendexApi.TradeWsTrade[];
+    };
+    /** Identifies this frame as a user-trades list update. */
     export const Event = {
-        TradesUpdate: "trades_update",
+        UserTradesUpdate: "USER_TRADES_UPDATE",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
+    /**
+     * Metadata for this swap-confirmed trade-list update, identifying the list scope, lifecycle, affected and removed trade IDs, and emission time.
+     */
     export type Meta = {
         /**
-         * Trade IDs refreshed by this frame.
+         * Trade IDs whose records were refreshed by this frame. The array may be empty.
          */
         affectedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Time at which the server emitted this frame. The value includes Unix epoch milliseconds, an ISO 8601 string, and non-negative elapsed whole seconds since the timestamp; the age is clamped at zero for future timestamps.
+         */
         emittedAt: OpendexApi.ReadableTimestamp;
         /**
-         * Trading websocket meta event type.
-         */
-        eventType: Meta.EventType;
-        /**
-         * Trade IDs removed from the represented list scope.
+         * Trade IDs removed from the list identified by `tradeScope`. The array may be empty.
          */
         removedTradeIds: OpendexApi.TradeId[];
+        /**
+         * Scope of the trades in `data.trades`: `ACTIVE` for open or ongoing trades, or `COMPLETED` for finished trades.
+         */
         tradeScope: OpendexApi.TradeWsScope;
         /**
-         * Concrete Trading lifecycle represented by this broadcast frame.
+         * Identifies the trading lifecycle represented by this frame. Its value is `SWAP_CONFIRMED`.
          */
-        tradeUpdateType: Meta.TradeUpdateType;
+        tradeUpdate: Meta.TradeUpdate;
     };
 
     export namespace Meta {
-        /** Trading websocket meta event type. */
-        export const EventType = {
-            UserTradesUpdate: "USER_TRADES_UPDATE",
-        } as const;
-        export type EventType = (typeof EventType)[keyof typeof EventType];
-        /** Concrete Trading lifecycle represented by this broadcast frame. */
-        export const TradeUpdateType = {
+        /** Identifies the trading lifecycle represented by this frame. Its value is `SWAP_CONFIRMED`. */
+        export const TradeUpdate = {
             SwapConfirmed: "SWAP_CONFIRMED",
         } as const;
-        export type TradeUpdateType = (typeof TradeUpdateType)[keyof typeof TradeUpdateType];
+        export type TradeUpdate = (typeof TradeUpdate)[keyof typeof TradeUpdate];
     }
 }

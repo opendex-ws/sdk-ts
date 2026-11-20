@@ -51,6 +51,20 @@ export class UserV2Client {
     }
 
     /**
+     * Returns up to 50 tokens favourited by the authenticated user, with opaque cursor pagination.
+     *
+     * ### Live updates
+     *
+     * Subscribe as an authenticated user to `user:favourites` to receive an initial `USER_FAVOURITES` snapshot and refreshed snapshots when favourites are added or removed. You may optionally provide live cursor `endCursor` or `startCursor` parameters. The subscription lasts until you unsubscribe or the connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_favourites` (`user:favourites`)
+     *
+     * Related messages:
+     * - `USER_FAVOURITES`
+     *
      * @param {OpendexApi.UserGetFavouritesRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -75,9 +89,7 @@ export class UserV2Client {
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -109,7 +121,7 @@ export class UserV2Client {
                     switch (_response.error.statusCode) {
                         case 401:
                             throw new OpendexApi.UnauthorizedError(
-                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         default:
@@ -144,6 +156,20 @@ export class UserV2Client {
     }
 
     /**
+     * Requires authentication. Adds the specified token to the authenticated user's favourites. Provide its contract address and chain. Returns 204 No Content on success.
+     *
+     * ### Live updates
+     *
+     * Authenticated clients can subscribe to the user:favourites topic to receive USER_FAVOURITES events containing the current favourites response. A newly added favourite may trigger an update; the stream remains active until unsubscribed or the WebSocket connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_favourites` (`user:favourites`)
+     *
+     * Related messages:
+     * - `USER_FAVOURITES`
+     *
      * @param {OpendexApi.AddFavouriteRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -151,7 +177,7 @@ export class UserV2Client {
      *
      * @example
      *     await client.userV2.userAddFavourite({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         tokenAddress: "So11111111111111111111111111111111111111112"
      *     })
      */
@@ -170,9 +196,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -200,10 +224,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -217,6 +238,20 @@ export class UserV2Client {
     }
 
     /**
+     * Requires bearer authentication. Removes the authenticated user's favourite for the specified token and chain. Returns no response body on success.
+     *
+     * ### Live updates
+     *
+     * After a successful removal, authenticated subscribers to `user:favourites` may receive a `USER_FAVOURITES` event containing the user's refreshed favourites list. Unsubscribe when these updates are no longer needed.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_favourites` (`user:favourites`)
+     *
+     * Related messages:
+     * - `USER_FAVOURITES`
+     *
      * @param {OpendexApi.UserRemoveFavouriteRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -224,7 +259,7 @@ export class UserV2Client {
      *
      * @example
      *     await client.userV2.userRemoveFavourite({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         tokenAddress: "tokenAddress"
      *     })
      */
@@ -244,9 +279,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -271,10 +304,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -293,6 +323,8 @@ export class UserV2Client {
     }
 
     /**
+     * Returns a paginated list of profiles that follow the authenticated user. Send a bearer token to authenticate; `page` is zero-based, and `hasMore` indicates whether another page is available.
+     *
      * @param {OpendexApi.UserGetFollowersRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -321,9 +353,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -352,10 +382,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -369,6 +396,8 @@ export class UserV2Client {
     }
 
     /**
+     * Returns a paginated list of profiles followed by the authenticated user.
+     *
      * @param {OpendexApi.UserGetFollowingRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -397,9 +426,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -428,10 +455,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -447,15 +471,109 @@ export class UserV2Client {
     /**
      * ### Live updates
      *
-     * Trade-derived stats can change after trade updates, but no profile payload exists.
+     * REST and USER_PNL return the same private full-state P&L data for the selected range.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trades`
+     * - `user_pnl` (`USER_PNL`)
      *
      * Related messages:
-     * - `USER_TRADES_UPDATE`
+     * - `USER_PNL`
+     *
+     * @param {OpendexApi.UserGetPnlRequest} request
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.userV2.userGetPnl({
+     *         range: "24h"
+     *     })
+     */
+    public userGetPnl(
+        request: OpendexApi.UserGetPnlRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.UserPnlResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__userGetPnl(request, requestOptions));
+    }
+
+    private async __userGetPnl(
+        request: OpendexApi.UserGetPnlRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.UserPnlResponse>> {
+        const { range } = request;
+        const _queryParams: Record<string, unknown> = {
+            range,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/user/pnl",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.UserPnlResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/user/pnl");
+    }
+
+    /**
+     * Returns the authenticated user's profile state, social counts, and trading performance statistics.
+     *
+     * ### Live updates
+     *
+     * Authenticated WebSocket subscriptions provide live updates related to this profile. Subscribe to `user:profile` for `USER_PROFILE` events with a `ProfileResponse` in `data`, or to `trades:completed` for `USER_TRADES` events with live completed-trade data. The `trades:completed` subscription accepts optional `from` cursor-window parameters. Each subscription remains active until you unsubscribe using the subscription acknowledgement's `subId` or the WebSocket connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trades_completed` (`trades:completed`)
+     * - `user_profile` (`user:profile`)
+     *
+     * Related messages:
+     * - `USER_TRADES`
+     * - `USER_PROFILE`
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -477,9 +595,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -504,10 +620,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -521,6 +634,20 @@ export class UserV2Client {
     }
 
     /**
+     * Uploads or replaces the caller's profile picture. Send `imageData` as base64 JPEG, PNG, WebP, or GIF, optionally with a `data:image/...;base64,` prefix. The decoded image must be no larger than 5 MiB and 256x256. Returns the stored key.
+     *
+     * ### Live updates
+     *
+     * After a successful upload, an authenticated client subscribed to the `user:profile` topic can receive a `USER_PROFILE` event on its `user:{userId}` topic. The event data is the updated `ProfileResponse`; the subscription remains active until unsubscribed or the WebSocket connection closes. Event delivery is not guaranteed by the HTTP success response.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_profile` (`user:profile`)
+     *
+     * Related messages:
+     * - `USER_PROFILE`
+     *
      * @param {OpendexApi.ProfilePictureRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -546,9 +673,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -576,10 +701,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -593,6 +715,8 @@ export class UserV2Client {
     }
 
     /**
+     * Requires bearer authentication and searches active, non-anonymous user profiles within the authenticated organization. Omit `query` or send an empty string to return up to 10 profiles ranked by total wagered amount in USD; a non-empty value returns up to 50 matching profiles.
+     *
      * @param {OpendexApi.UserSearchRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -620,9 +744,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -651,10 +773,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -668,6 +787,20 @@ export class UserV2Client {
     }
 
     /**
+     * Returns the authenticated user's public settings, including fee display, fiat-currency display, and anonymous-profile preferences, along with creation and last-update timestamps. Requires a bearer token.
+     *
+     * ### Live updates
+     *
+     * Authenticated live updates are available on the user:settings topic. Subscribe to receive USER_SETTINGS events whose data field is a SettingsResponse snapshot. The emitted topic is scoped as user:{userId}; the stream continues until you unsubscribe or the WebSocket connection closes, and the subscription requires authentication.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_settings` (`user:settings`)
+     *
+     * Related messages:
+     * - `USER_SETTINGS`
+     *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
@@ -688,9 +821,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -715,10 +846,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -732,7 +860,21 @@ export class UserV2Client {
     }
 
     /**
-     * @param {OpendexApi.UpdateSettingsRequest} request
+     * Requires bearer authentication. Updates the authenticated user's settings from the `settings` object and returns the saved settings.
+     *
+     * ### Live updates
+     *
+     * Authenticated clients subscribed to `user:settings` may receive successful settings changes as `USER_SETTINGS` broadcasts on their `user:{userId}` topic. Each frame contains `topic`, `event`, `data`, and `meta`; `event` is `USER_SETTINGS` and `data` is a `SettingsResponse`. The subscription remains active until the client unsubscribes or closes the connection; use the acknowledgement's `subId` to unsubscribe.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_settings` (`user:settings`)
+     *
+     * Related messages:
+     * - `USER_SETTINGS`
+     *
+     * @param {OpendexApi.UpdateUserSettingsRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.BadRequestError}
@@ -741,40 +883,26 @@ export class UserV2Client {
      * @example
      *     await client.userV2.userUpdateSettings({
      *         settings: {
-     *             antiMev: true,
-     *             buyGas: "AUTO",
-     *             buySlippagePct: "AUTO",
-     *             sellGas: "AUTO",
-     *             sellSlippagePct: "AUTO",
-     *             targets: [{
-     *                     sellPct: 1.1,
-     *                     trigger: {
-     *                         type: "MULTIPLIER",
-     *                         multiplier: 1.1
-     *                     },
-     *                     kind: "TAKE_PROFIT"
-     *                 }]
+     *             anonymous: true
      *         }
      *     })
      */
     public userUpdateSettings(
-        request: OpendexApi.UpdateSettingsRequest,
+        request: OpendexApi.UpdateUserSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.SettingsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__userUpdateSettings(request, requestOptions));
     }
 
     private async __userUpdateSettings(
-        request: OpendexApi.UpdateSettingsRequest,
+        request: OpendexApi.UpdateUserSettingsRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.SettingsResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -802,13 +930,10 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new OpendexApi.UnprocessableEntityError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -824,17 +949,19 @@ export class UserV2Client {
     }
 
     /**
+     * Requires bearer authentication. Returns a snapshot of your aggregated trade statistics grouped by chain (`SOL` and `RH`) and up to 50 of your most recent confirmed swaps.
+     *
      * ### Live updates
      *
-     * Trade-derived stats can change after trade updates, but no stats payload exists.
+     * This REST endpoint does not stream `UserStats`. To receive live completed-trade data, subscribe to the authenticated `trades:completed` topic (`trades:completed:{userId}`), which sends `USER_TRADES` messages containing completed-trade data and live-window metadata. The subscription remains active until you unsubscribe or close the WebSocket connection; use the subscription acknowledgment's `subId` to unsubscribe.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trades`
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -854,9 +981,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -881,10 +1006,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -898,7 +1020,11 @@ export class UserV2Client {
     }
 
     /**
+     * Returns paginated failed transaction errors for the authenticated user and organization, optionally filtered by an owned auto-buy or copy-trade bot.
+     *
      * ### Live updates
+     *
+     * After authenticated subscription to the user:{userId} topic, streams USER_TRADE_UPDATE_ERROR events scoped to the authenticated user and organization until unsubscribed or the WebSocket connection closes. Unsubscribe with the `subId` returned in the subscription acknowledgment.
      *
      * WebSocket relation: `related`.
      *
@@ -912,6 +1038,8 @@ export class UserV2Client {
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.ConflictError}
      *
      * @example
      *     await client.userV2.userGetTransactionErrors()
@@ -937,9 +1065,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -971,10 +1097,11 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -988,6 +1115,20 @@ export class UserV2Client {
     }
 
     /**
+     * Requires bearer authentication. Sets the authenticated user's username once. The username must be 4–32 ASCII characters with no whitespace.
+     *
+     * ### Live updates
+     *
+     * After the username is committed, an authenticated client subscribed to `user:profile` may receive a `USER_PROFILE` event on the `user:{userId}` topic. The event's `data` contains the updated `ProfileResponse`. Publication or delivery is not required for the HTTP request to succeed, and the subscription remains active until unsubscribed or the WebSocket closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_profile` (`user:profile`)
+     *
+     * Related messages:
+     * - `USER_PROFILE`
+     *
      * @param {OpendexApi.SetUsernameRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1015,9 +1156,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1045,18 +1184,12 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 403:
-                    throw new OpendexApi.ForbiddenError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
-                    throw new OpendexApi.ConflictError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new OpendexApi.UnprocessableEntityError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -1072,7 +1205,11 @@ export class UserV2Client {
     }
 
     /**
+     * Requires a Bearer JWT. Returns the authenticated user's application-managed wallets grouped by supported chain (`SOL` and `RH`), connected wallets, and the combined USD value of all returned assets.
+     *
      * ### Live updates
+     *
+     * After authenticating the WebSocket connection, subscribe to the private `user:{userId}` topic to receive `USER_BALANCE`, `USER_DEPOSIT`, and `USER_WITHDRAW` events containing updated wallet and transfer data in `data`. Use the subscription acknowledgement's `subId` to unsubscribe. The subscription remains active until you unsubscribe or close the connection.
      *
      * WebSocket relation: `related`.
      *
@@ -1081,6 +1218,8 @@ export class UserV2Client {
      *
      * Related messages:
      * - `USER_BALANCE`
+     * - `USER_DEPOSIT`
+     * - `USER_WITHDRAW`
      *
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1102,9 +1241,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1129,10 +1266,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1146,33 +1280,425 @@ export class UserV2Client {
     }
 
     /**
+     * Validates an unsigned transaction for the authenticated user's managed wallet, rejects contracts or Solana programs that are not on the organization's allowlist, signs the managed-wallet slot, broadcasts the transaction, and returns its network signature and submission status.
+     *
+     * @param {OpendexApi.ContractCallRequest} request
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.ForbiddenError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.userV2.callManagedWalletContract({
+     *         chain: "SOL",
+     *         unsignedTransaction: "unsignedTransaction"
+     *     })
+     */
+    public callManagedWalletContract(
+        request: OpendexApi.ContractCallRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ContractCallResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__callManagedWalletContract(request, requestOptions));
+    }
+
+    private async __callManagedWalletContract(
+        request: OpendexApi.ContractCallRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ContractCallResponse>> {
+        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "Idempotency-Key": idempotencyKey ?? undefined,
+                "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/user/wallets/contract-call",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.ContractCallResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new OpendexApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/user/wallets/contract-call",
+        );
+    }
+
+    /**
+     * Moves the exact signed amount from the user's Solana managed wallet in one call. The organization signs UTF-8 lines joined by `\n`, with no trailing newline: `waas-org-signature-v2`, `org <org_id>`, `user <user_id>`, `wallet <wallet>`, `chain solana`, `to <to>`, `mint <mint>`, `amount <amount>`, optional `max_fee_usdc <value>` when `maxFeeUsdc` is present, `id <id>`, and `ts <ts>`. The signature expires when `ts + 120 < now` or `ts > now + 30`. `maxFeeUsdc` is the maximum sponsor fee in atomic USDC units and is part of the signed text when present. `dryRun` builds the transfer without signing, sending, or reserving `id`. A successful `id` is single use per organization and transfer content; retry the same transfer with the same `id` to receive its stored result, and use a new `id` for another transfer. `REQUEST_FAILED` means the transaction cannot land on chain any more, so a new `id` is safe. A success answer with `status` `pending` means the outcome is not known yet: check the returned `signature` on chain before you send the same transfer under a new `id`.
+     *
+     * Errors: HTTP 403 returns `ORG_SIGNATURE_INVALID`, `ORG_SIGNATURE_KEY_UNKNOWN`, `ORG_SIGNATURE_EXPIRED`, `ORG_SIGNATURE_INTENT_MISMATCH`, or `ORG_PAUSED`; HTTP 409 returns `REQUEST_ID_REUSED`, `REQUEST_IN_PROGRESS`, or `REQUEST_FAILED`; HTTP 422 returns `FEE_ABOVE_MAXIMUM`; HTTP 503 returns `SIGNER_NOT_READY`.
+     *
+     * @param {OpendexApi.ManagedTransferRequest} request
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.ForbiddenError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.userV2.managedTransfer({
+     *         "x-opendex-managed-capability": "x-opendex-managed-capability",
+     *         amount: "amount",
+     *         id: "id",
+     *         mint: "mint",
+     *         to: "to"
+     *     })
+     */
+    public managedTransfer(
+        request: OpendexApi.ManagedTransferRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.ManagedTransferResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__managedTransfer(request, requestOptions));
+    }
+
+    private async __managedTransfer(
+        request: OpendexApi.ManagedTransferRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.ManagedTransferResponse>> {
+        const { "x-opendex-managed-capability": opendexManagedCapability, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "x-opendex-managed-capability": opendexManagedCapability,
+                "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/user/wallets/managed-transfer",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.ManagedTransferResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new OpendexApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/user/wallets/managed-transfer",
+        );
+    }
+
+    /**
+     * Requires Bearer authentication. Validates a native or token withdrawal on SOL or RH and returns a prepared transaction. The transaction is not broadcast, and the wallet balance is unchanged. New integrations use POST /v2/user/wallets/managed-transfer (one call, org signature v2).
+     *
+     * @param {OpendexApi.WalletWithdrawRequest} request
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.ForbiddenError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.NotImplementedError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.userV2.prepareWalletWithdrawal({
+     *         amount: 1.1,
+     *         chain: "SOL",
+     *         destinationAddress: "destinationAddress",
+     *         withdrawNative: true
+     *     })
+     */
+    public prepareWalletWithdrawal(
+        request: OpendexApi.WalletWithdrawRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WalletWithdrawResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__prepareWalletWithdrawal(request, requestOptions));
+    }
+
+    private async __prepareWalletWithdrawal(
+        request: OpendexApi.WalletWithdrawRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WalletWithdrawResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/user/wallets/withdraw",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.WalletWithdrawResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new OpendexApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 501:
+                    throw new OpendexApi.NotImplementedError(
+                        _response.error.body as OpendexApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/user/wallets/withdraw");
+    }
+
+    /**
+     * Validates, signs when required, and broadcasts a prepared withdrawal on SOL or RH. Inspect `status` because a successful submission can still be `pending`. New integrations use POST /v2/user/wallets/managed-transfer (one call, org signature v2).
+     *
+     * @param {OpendexApi.WalletWithdrawConfirmRequest} request
+     * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.ForbiddenError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.userV2.confirmWalletWithdrawal({
+     *         transactionToSign: "transactionToSign"
+     *     })
+     */
+    public confirmWalletWithdrawal(
+        request: OpendexApi.WalletWithdrawConfirmRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.WalletWithdrawConfirmResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__confirmWalletWithdrawal(request, requestOptions));
+    }
+
+    private async __confirmWalletWithdrawal(
+        request: OpendexApi.WalletWithdrawConfirmRequest,
+        requestOptions?: UserV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.WalletWithdrawConfirmResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/user/wallets/withdraw/confirm",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.WalletWithdrawConfirmResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new OpendexApi.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/user/wallets/withdraw/confirm",
+        );
+    }
+
+    /**
+     * Sells the requested percentage of the token’s current on-chain balance from the authenticated user’s managed wallet and waits for on-chain confirmation.
+     *
      * ### Live updates
+     *
+     * An authenticated WebSocket subscription can provide related trade updates on the user’s topic and active or completed trade topics, including `USER_TRADE_UPDATE`, `USER_TRADE_UPDATE_ERROR`, and `USER_TRADES`. Updates continue until you unsubscribe or close the connection; unsubscribe with the ID returned in the subscription acknowledgment.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.UserWalletSellRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.BadRequestError}
      * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.BadGatewayError}
      * @throws {@link OpendexApi.GatewayTimeoutError}
      *
      * @example
      *     await client.userV2.userWalletSell({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
-     *         body: {
-     *             pct: 1.1
-     *         }
+     *         pct: 1.1
      *     })
      */
     public userWalletSell(
@@ -1186,14 +1712,12 @@ export class UserV2Client {
         request: OpendexApi.UserWalletSellRequest,
         requestOptions?: UserV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.UserWalletSellResponse>> {
-        const { chain, token, body: _body } = request;
+        const { chain, token, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1221,20 +1745,18 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 502:
+                    throw new OpendexApi.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 case 504:
-                    throw new OpendexApi.GatewayTimeoutError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.GatewayTimeoutError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1253,17 +1775,19 @@ export class UserV2Client {
     }
 
     /**
+     * Returns another user's public profile by UUID or username. Requires a bearer token.
+     *
      * ### Live updates
      *
-     * Public profile trade stats can change, but no public profile stream exists.
+     * Authenticated WebSocket clients can subscribe to `trades:completed` and receive `USER_TRADES` updates until unsubscribed or the connection closes. The topic is resolved for the authenticated user's completed trades, not for the profile identified by `idOrUsername`; no unauthenticated public profile stream exists.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trades`
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.UserGetProfileByIdRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -1292,9 +1816,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1319,15 +1841,9 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1341,6 +1857,20 @@ export class UserV2Client {
     }
 
     /**
+     * Requires bearer authentication. Creates a follow relationship from the authenticated user to the specified user and returns HTTP 204 with no response body on success.
+     *
+     * ### Live updates
+     *
+     * After a new follow is committed, authenticated clients subscribed to `user:profile` can receive asynchronous `USER_PROFILE` frames on the corresponding `user:{userId}` topics for both users. Each frame contains `topic`, `event` set to `USER_PROFILE`, `data` (`ProfileResponse`), and `meta`; delivery is best-effort, so HTTP 204 does not guarantee receipt. Repeating an existing follow returns HTTP 204 without publishing this update. The subscription remains active until the client unsubscribes using the acknowledgement's `subId` or the WebSocket connection closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_profile` (`user:profile`)
+     *
+     * Related messages:
+     * - `USER_PROFILE`
+     *
      * @param {OpendexApi.UserFollowRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1368,9 +1898,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1395,15 +1923,9 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1417,6 +1939,20 @@ export class UserV2Client {
     }
 
     /**
+     * Requires bearer authentication. Removes the authenticated user's follow relationship with the specified user. Returns `204 No Content` with no response body; returns `404` if no such follow relationship exists.
+     *
+     * ### Live updates
+     *
+     * After a successful unfollow, authenticated clients subscribed to either affected user's `user:profile` topic may receive an asynchronous `USER_PROFILE` broadcast on `user:{userId}` containing that user's updated profile in `data`. The subscription remains active until the client unsubscribes or the WebSocket closes.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `user_profile` (`user:profile`)
+     *
+     * Related messages:
+     * - `USER_PROFILE`
+     *
      * @param {OpendexApi.UserUnfollowRequest} request
      * @param {UserV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -1443,9 +1979,7 @@ export class UserV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1470,10 +2004,7 @@ export class UserV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,

@@ -15,7 +15,7 @@ export declare namespace PagesV2Client {
 }
 
 /**
- * Composite page endpoints — one API call per page. Each endpoint aggregates multiple resources needed to render a full page of the trading terminal (token terminal, scanner, memepool, watchlist, trading, bots, user/account). Sub-queries run concurrently and individual failures return null instead of failing the entire request. Designed for initial page load; use the dedicated fine-grained endpoints for subsequent pagination, filtering, or mutations.
+ * Composite endpoints for initial page loads. Independent operational failures may leave only the affected section `null` and are reported in `meta.sourceFailures`, while successful sections remain usable. Request validation, authentication, and authorization errors reject the whole request. Use the dedicated domain endpoints for later pagination, filtering, and mutations.
  */
 export class PagesV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<PagesV2Client.Options>;
@@ -25,46 +25,63 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the user's bots, aggregate stats, source catalogs, connected wallets, and first page of active/completed trades. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/bots` endpoints for bot management.
+     * Returns an authenticated user's initial bots-page snapshot, including bots, aggregate statistics, watchlist source catalogs, connected wallets, active and completed trades, logs, and balance changes. Sections are loaded concurrently; a section may be `null` if its sub-query fails independently, while successful sections are still returned. Use the dedicated `/v2/bots` endpoints for later pagination, filtering, or bot management.
      *
      * ### Live updates
      *
-     * Covers trades and connected wallet balances. Bot configs and source catalogs need catalog/config events.
+     * After subscribing with authentication, the server streams full-state updates for the bot list, aggregate statistics, watchlist source catalogs, user balance, active and completed trades, logs, and balance changes. Where defined, subscription parameters come from the HTTP request body. The authenticated user subscription for balance updates is created automatically. Updates continue until you unsubscribe or close the connection; use the subscription acknowledgement's `subId` to unsubscribe. Messages use the event types `BOTS`, `BOTS_STATS`, `WATCHLIST_SOURCES`, `USER_BALANCE`, `USER_DEPOSIT`, `USER_WITHDRAW`, `BOTS_TRADES`, `BOTS_LOGS`, and `BOTS_BALANCE_CHANGES`.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_bots` (`page:bots`)
+     * - `bots_list` (`bots:list`)
+     * - `bots_stats` (`bots:stats`)
+     * - `watchlist_sources_all` (`watchlist:sources:all`)
+     * - `watchlist_sources_callers` (`watchlist:sources:callers`)
+     * - `watchlist_sources_tg` (`watchlist:sources:tg`)
+     * - `watchlist_sources_lists` (`watchlist:sources:lists`)
+     * - `watchlist_sources_wallets` (`watchlist:sources:wallets`)
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `bots_trades_active` (`bots:trades:active`)
+     * - `bots_trades_completed` (`bots:trades:completed`)
+     * - `bots_logs` (`bots:logs`)
+     * - `bots_balance_changes` (`bots:balance-changes`)
      *
      * Related messages:
-     * - `USER_TRADES_UPDATE`
+     * - `BOTS`
+     * - `BOTS_STATS`
+     * - `WATCHLIST_SOURCES`
      * - `USER_BALANCE`
+     * - `USER_DEPOSIT`
+     * - `USER_WITHDRAW`
+     * - `BOTS_TRADES`
+     * - `BOTS_LOGS`
+     * - `BOTS_BALANCE_CHANGES`
      *
+     * @param {OpendexApi.BotsPageRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
-     *     await client.pagesV2.pagesBots()
+     *     await client.pagesV2.pagesBots({})
      */
     public pagesBots(
+        request: OpendexApi.BotsPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.BotsPageResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__pagesBots(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__pagesBots(request, requestOptions));
     }
 
     private async __pagesBots(
+        request: OpendexApi.BotsPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.BotsPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -73,9 +90,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 "v2/pages/bots",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -89,10 +109,7 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -102,46 +119,49 @@ export class PagesV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/bots");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/pages/bots");
     }
 
     /**
-     * Returns the first page of each bonding-curve phase (new, graduating, graduated) concurrently. Each field is nullable. Use `/v2/scanner/trenches/new`, `/v2/scanner/trenches/graduating`, or `/v2/scanner/trenches/graduated` for pagination within a specific phase.
+     * First page of the `new`, `graduating`, and `graduated` phases, fetched together. A phase that failed is `null`, with the reason in `meta.sourceFailures`; an empty `tokens` array means it loaded and matched nothing. Use `/v2/scanner/trenches/{phase}` for later pages.
      *
      * ### Live updates
+     *
+     * The related page subscription creates live `scanner:trenches` windows for `new`, `graduating`, and `graduated` and streams frames until you unsubscribe or close the WebSocket. Pass the page request’s `sources` settings as subscription parameters to configure those phase windows. Handle `SCANNER_TOKENS` as snapshots and `SCANNER_UPDATE` as token updates, reading payloads from `data`; use `meta.windowId` to distinguish phase windows and the acknowledgment’s `subId` to unsubscribe. For a direct `scanner:trenches` subscription, parameters require `phase`; omitting parameters defaults to `graduating`.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_memepool` (`page:memepool`)
+     * - `scanner_trenches` (`scanner:trenches`)
      *
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
+     * @param {OpendexApi.MemepoolPageRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.BadRequestError}
+     *
      * @example
-     *     await client.pagesV2.pagesMemepool()
+     *     await client.pagesV2.pagesMemepool({})
      */
     public pagesMemepool(
+        request: OpendexApi.MemepoolPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.MemepoolPageResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__pagesMemepool(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__pagesMemepool(request, requestOptions));
     }
 
     private async __pagesMemepool(
+        request: OpendexApi.MemepoolPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.MemepoolPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -150,9 +170,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 "v2/pages/memepool",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -164,53 +187,59 @@ export class PagesV2Client {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.OpendexApiError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/memepool");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/pages/memepool");
     }
 
     /**
-     * Returns the first page of each scanner tab (new, hot, volume, gainers) using default filters. All four queries execute concurrently. Each field is nullable — if one tab fails, the others still return. Use `/v2/scanner/tokens`, `/v2/scanner/tokens/new`, and the timeframe scanner token endpoints for custom filters or pagination.
+     * Returns one page for each of the `new`, `trending` (hot), `topVolume`, and `topGainers` scanner views. The four views are queried independently and concurrently. If one operational query fails, its result is `null` rather than an empty list, while the other results remain available. Authentication is optional.
      *
      * ### Live updates
+     *
+     * Related live stream for the four scanner token windows on the `scanner:tokens` topic. Subscribe with the scanner subscription parameters, handle `SCANNER_TOKENS` snapshot and `SCANNER_UPDATE` messages from `data`, and unsubscribe with the `subId` from the subscribe acknowledgement. The stream ends when unsubscribed or when the WebSocket closes. Use `meta.windowId` to distinguish concurrent scanner subscriptions.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_scanner` (`page:scanner`)
+     * - `scanner_tokens` (`scanner:tokens`)
      *
      * Related messages:
      * - `SCANNER_TOKENS`
      * - `SCANNER_UPDATE`
-     * - `SCANNER_NEW_TOKEN`
-     * - `SCANNER_REMOVE`
      *
+     * @param {OpendexApi.ScannerPageRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.pagesV2.pagesScanner()
+     *     await client.pagesV2.pagesScanner({})
      */
     public pagesScanner(
+        request: OpendexApi.ScannerPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.ScannerPageResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__pagesScanner(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__pagesScanner(request, requestOptions));
     }
 
     private async __pagesScanner(
+        request: OpendexApi.ScannerPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.ScannerPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -219,9 +248,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 "v2/pages/scanner",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -240,44 +272,36 @@ export class PagesV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/scanner");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/pages/scanner");
     }
 
     /**
-     * @param {OpendexApi.PagesSearchRequest} request
+     * Search scanner tokens by a non-blank text query, using 24-hour metrics by default, or look up up to 50 token or pair keys with fixed 24-hour metrics. These modes are mutually exclusive; the response includes metadata and results, with `results: null` when the source is omitted or fails operationally. Invalid search or lookup parameters return HTTP 400.
+     *
+     * @param {OpendexApi.SearchPageRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.BadRequestError}
      *
      * @example
-     *     await client.pagesV2.pagesSearch()
+     *     await client.pagesV2.pagesSearch({})
      */
     public pagesSearch(
-        request: OpendexApi.PagesSearchRequest = {},
+        request: OpendexApi.SearchPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.SearchPageResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesSearch(request, requestOptions));
     }
 
     private async __pagesSearch(
-        request: OpendexApi.PagesSearchRequest = {},
+        request: OpendexApi.SearchPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.SearchPageResponse>> {
-        const { query, chain, timeFrame, cursor, lookup } = request;
-        const _queryParams: Record<string, unknown> = {
-            query,
-            chain: chain != null ? chain : undefined,
-            timeFrame: timeFrame != null ? timeFrame : undefined,
-            cursor,
-            lookup,
-        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -286,13 +310,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 "v2/pages/search",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -306,10 +329,7 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 400:
-                    throw new OpendexApi.BadRequestError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -319,41 +339,44 @@ export class PagesV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/search");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/pages/search");
     }
 
     /**
-     * Aggregates token info, stats, trades, traders, holders, candles, dev tokens, safety, and caller signals into a single response. Each field is nullable — individual sub-call failures do not fail the entire request. Designed for initial page load; use the dedicated `/v2/token` endpoints for subsequent pagination or filter changes.
+     * Returns the requested token’s initial terminal data, including token details, swaps, holders, top traders, candles, developer tokens, safety information, and token-call data. Sections may be `null` when their individual loads fail; use the dedicated `/v2/token` endpoints for later pagination or filter changes.
      *
      * ### Live updates
      *
-     * Page topic covers token market, swaps, holders, traders, migration, and candles. Calls require broad watchlist topics plus token filtering. ATH, dev tokens, and safety are not live.
+     * Subscribe to `page:terminal:{chain}:{address}` for live updates for the token. You may include the optional `TerminalPageRequest` parameters. Frames use events including `TOKEN_STATS`, `TOKEN_SWAPS`, `TOKEN_HOLDER_COUNT`, `TOKEN_HOLDER_BALANCES`, `TOKEN_HOLDERS_CHANGE`, `TOKEN_HOLDERS`, `TOKEN_TOP_TRADERS`, `TOKEN_CANDLE`, `TOKEN_DEV_TOKENS`, `TOKEN_SAFETY`, `TOKEN_FEED_CALL`, `TOKEN_FEED_UPDATE`, and `TOKEN_FEED`. The subscription remains active until you unsubscribe or close the WebSocket; use the subscribe acknowledgement's `subId` to unsubscribe.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `page_terminal` (`page:terminal:{chain}:{address}`)
-     * - `token_feed` (`token:{chain}:{address}:feed`)
      *
      * Related messages:
-     * - `TOKEN_PRICE`
      * - `TOKEN_STATS`
      * - `TOKEN_SWAPS`
      * - `TOKEN_HOLDER_COUNT`
      * - `TOKEN_HOLDER_BALANCES`
      * - `TOKEN_HOLDERS_CHANGE`
+     * - `TOKEN_HOLDERS`
      * - `TOKEN_TOP_TRADERS`
-     * - `TOKEN_MIGRATION`
      * - `TOKEN_CANDLE`
+     * - `TOKEN_DEV_TOKENS`
+     * - `TOKEN_SAFETY`
      * - `TOKEN_FEED_CALL`
+     * - `TOKEN_FEED_UPDATE`
+     * - `TOKEN_FEED`
      *
      * @param {OpendexApi.PagesTerminalRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.pagesV2.pagesTerminal({
-     *         chain: "ETH",
-     *         address: "So11111111111111111111111111111111111111112"
+     *         chain: "SOL",
+     *         address: "So11111111111111111111111111111111111111112",
+     *         body: {}
      *     })
      */
     public pagesTerminal(
@@ -367,14 +390,12 @@ export class PagesV2Client {
         request: OpendexApi.PagesTerminalRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.TerminalPageResponse>> {
-        const { chain, address } = request;
+        const { chain, address, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -383,9 +404,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 `v2/pages/terminal/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(address)}`,
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -407,54 +431,62 @@ export class PagesV2Client {
         return handleNonStatusCodeError(
             _response.error,
             _response.rawResponse,
-            "GET",
+            "POST",
             "/v2/pages/terminal/{chain}/{address}",
         );
     }
 
     /**
-     * Returns the first page of active and completed trades, Trading preset slots, user settings, and connected wallets. All queries run concurrently. Requires authentication. Each field is nullable. Use `/v2/trade` endpoints for pagination, token-specific filtering, and preset updates.
+     * Initial snapshot for the trading page: active and completed trades, S1-S3 presets, settings, and wallets. Send `{}` when no options are needed. The two trade lists paginate independently, 20 per page. A section that failed to load is `null`, with the reason in `meta.sourceFailures`; an empty section loaded fine and has no data. Use the `/v2/trade` endpoints for pagination and updates.
      *
      * ### Live updates
      *
-     * Covers trade list/detail flow and wallet balances. Trade configs and settings have no config events.
+     * Authenticated live updates are available after subscribing to the related topics. The user topic can emit `USER_TRADE_UPDATE`, `USER_TRADE_UPDATE_ERROR`, `USER_BALANCE`, `USER_DEPOSIT`, `USER_WITHDRAW`, `TRADE_PRESETS`, and `USER_SETTINGS`; the active and completed trade topics emit `USER_TRADES` windows. Trade-window subscriptions accept optional `startCursor` and `endCursor` values, but `startCursor` requires `endCursor`. Keep the `subId` from the `subscribed` acknowledgement to unsubscribe, or close the WebSocket to stop updates. Authentication is required.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `page_trading` (`page:trading`)
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
+     * - `trade_presets` (`trade:presets`)
+     * - `user_settings` (`user:settings`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      * - `USER_BALANCE`
+     * - `USER_DEPOSIT`
+     * - `USER_WITHDRAW`
+     * - `TRADE_PRESETS`
+     * - `USER_SETTINGS`
      *
+     * @param {OpendexApi.TradingPageRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.BadRequestError}
      * @throws {@link OpendexApi.UnauthorizedError}
      *
      * @example
-     *     await client.pagesV2.pagesTrading()
+     *     await client.pagesV2.pagesTrading({})
      */
     public pagesTrading(
+        request: OpendexApi.TradingPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.TradingPageResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__pagesTrading(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__pagesTrading(request, requestOptions));
     }
 
     private async __pagesTrading(
+        request: OpendexApi.TradingPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.TradingPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -463,9 +495,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 "v2/pages/trading",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -478,11 +513,10 @@ export class PagesV2Client {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -492,27 +526,36 @@ export class PagesV2Client {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/trading");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/pages/trading");
     }
 
     /**
-     * Aggregates profile (stats, PnL, rank), wallets, favourites, trading preset slots, settings, referral code, commission summary, fee rates for all chains (ETH, SOL, BASE, BSC), Telegram login status, and Telegram chats into a single response. Requires authentication. Each field is nullable — individual sub-call failures do not fail the entire request. Use the dedicated endpoints for pagination, mutations, or per-resource actions.
+     * Initial snapshot for the user page: profile, wallets and balances, favourites, settings, referral code, and commission summary. Each section loads independently, so one that fails is `null` while the rest still return. Telegram login status and managed chats come from the watchlist page, not this one.
      *
      * ### Live updates
      *
-     * Covers wallets, Telegram actions, QR login, and trade-derived profile invalidation. Profile, favourites, trading preset slots, settings, referral, and fee rates lack direct events.
+     * The authenticated `page:user` live alias provides profile, wallet balances, favourites, settings, referral code, commission summary, and confirmed reward-claim events. Authentication automatically subscribes to `user:{userId}`; you can also subscribe to `user:profile`, `user:favourites`, `user:settings`, `referral:code`, and `referral:commissions_summary`. Events continue until you unsubscribe or the WebSocket closes. Use the `subId` from the subscribe acknowledgement to unsubscribe. Telegram login status and managed chats are available through `page:watchlist`, not this alias.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `user_profile` (`user:profile`)
+     * - `user_favourites` (`user:favourites`)
+     * - `user_settings` (`user:settings`)
+     * - `referral_code` (`referral:code`)
+     * - `referral_commissions_summary` (`referral:commissions_summary`)
      *
      * Related messages:
+     * - `USER_PROFILE`
      * - `USER_BALANCE`
-     * - `USER_TG_ACTION`
-     * - `USER_TG_QR_LOGIN`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_DEPOSIT`
+     * - `USER_WITHDRAW`
+     * - `USER_FAVOURITES`
+     * - `USER_SETTINGS`
+     * - `REFERRAL_CODE`
+     * - `REFERRAL_COMMISSIONS_SUMMARY`
+     * - `REWARDS_CLAIMED_CONFIRMED`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -534,9 +577,7 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -561,10 +602,7 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -578,11 +616,11 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the authenticated user's connected wallets with per-token balances, the aggregate total value across all wallets, referral commission withdraw destinations (current + legacy fee balances merged), and fee rates for all supported chains. All sub-queries run concurrently. Requires authentication.
+     * Returns the authenticated user's managed and connected wallets, per-asset balances, aggregate USD value in `wallets.totalAssetsUsd`, and page metadata. Send a valid Bearer JWT. Commission information is not included; use `page:user` or `/v2/referral/commissions/summary`.
      *
      * ### Live updates
      *
-     * Covers connected wallet balances. Withdraw destinations and fee rates lack direct events.
+     * After connecting, authenticate with `{ "type": "auth", "token": "<jwt>" }`. Successful authentication automatically subscribes you to `user:{userId}` and returns a `subId`; read updated wallet data from the `data` field of `USER_BALANCE` broadcasts, and confirmed deposit or withdraw data from `USER_DEPOSIT` and `USER_WITHDRAW`. Updates continue until you unsubscribe with that `subId` or close the connection. Withdraw destinations and fee rates have no direct events.
      *
      * WebSocket relation: `related`.
      *
@@ -591,6 +629,8 @@ export class PagesV2Client {
      *
      * Related messages:
      * - `USER_BALANCE`
+     * - `USER_DEPOSIT`
+     * - `USER_WITHDRAW`
      *
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -612,9 +652,7 @@ export class PagesV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -639,10 +677,7 @@ export class PagesV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -656,13 +691,11 @@ export class PagesV2Client {
     }
 
     /**
-     * Authenticates via a Solana signed message by forwarding the request to the auth-backend (`POST /auth/login-sol-legacy` with `x-org-id` from the gateway). On success, returns the JWT `token` along with the same wallet page payload as `GET /v2/pages/wallet`: connected wallets with balances, aggregate `totalValueUsd`, referral commission `withdrawDestinations`, and per-chain fee rates.
-     *
-     * The `x-org-id` header is injected by the gateway based on the request domain — the frontend does not need to send it explicitly.
+     * Starts or completes Solana wallet authentication and returns either a signing challenge or an authenticated wallet-page response.
      *
      * ### Live updates
      *
-     * After login/connect, wallet balances are live on the user topic.
+     * After a successful signed login, authenticate the WebSocket with the returned JWT. Authentication automatically subscribes the connection to `user:{userId}`, where balance updates are sent as `USER_BALANCE` events and confirmed transfers as `USER_DEPOSIT` and `USER_WITHDRAW`. The subscription remains active until you unsubscribe or close the connection.
      *
      * WebSocket relation: `related`.
      *
@@ -671,6 +704,8 @@ export class PagesV2Client {
      *
      * Related messages:
      * - `USER_BALANCE`
+     * - `USER_DEPOSIT`
+     * - `USER_WITHDRAW`
      *
      * @param {OpendexApi.WalletConnectRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -679,26 +714,27 @@ export class PagesV2Client {
      *
      * @example
      *     await client.pagesV2.pagesWalletConnect({
-     *         address: "So11111111111111111111111111111111111111112",
-     *         signature: "signature"
+     *         address: "So11111111111111111111111111111111111111112"
      *     })
      */
     public pagesWalletConnect(
         request: OpendexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): core.HttpResponsePromise<OpendexApi.WalletPageResponse> {
+    ): core.HttpResponsePromise<OpendexApi.WalletConnectResponse> {
         return core.HttpResponsePromise.fromPromise(this.__pagesWalletConnect(request, requestOptions));
     }
 
     private async __pagesWalletConnect(
         request: OpendexApi.WalletConnectRequest,
         requestOptions?: PagesV2Client.RequestOptions,
-    ): Promise<core.WithRawResponse<OpendexApi.WalletPageResponse>> {
+    ): Promise<core.WithRawResponse<OpendexApi.WalletConnectResponse>> {
+        const { requestChallenge, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            requestChallenge,
+        };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -710,9 +746,13 @@ export class PagesV2Client {
             method: "POST",
             headers: _headers,
             contentType: "application/json",
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -720,16 +760,13 @@ export class PagesV2Client {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as OpendexApi.WalletPageResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as OpendexApi.WalletConnectResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -743,11 +780,11 @@ export class PagesV2Client {
     }
 
     /**
-     * Returns the watchlist feed for each tab (callers, wallets, TG, lists), the source catalogs for picker UIs, and the user's Telegram login status. All queries run concurrently. Each field is nullable. Unauthenticated requests receive only public caller data. Use `/v2/watchlist/feed/*`, `/v2/watchlist/sources/*`, and `/v2/watchlist/ranking/*` endpoints for pagination or filtering.
+     * Initial watchlist feeds, source catalogs, and rankings for the `all`, `callers`, `tg`, `lists`, and `wallets` families. Authenticated responses also carry Telegram login status and managed chats; `tgChats` is not the same as the Telegram source catalog in `sources.tg`. The body is required but `{}` is valid, and omitted descriptors use their defaults. Unauthenticated callers get public caller data only.
      *
      * ### Live updates
      *
-     * Covers call feeds and Telegram connection status. Source catalogs need separate catalog events.
+     * After subscribing, related topics emit replacement-state updates until you unsubscribe or close the WebSocket. Events include `WATCHLIST_FEED`, `WATCHLIST_SOURCES`, `WATCHLIST_RANKING`, `USER_TG_STATUS`, `WATCHLIST_TG_CHATS`, `WATCHLIST_TG_CHAT_SENDERS`, and `WATCHLIST_TG_CHAT_TOPICS`. The caller feed topic `watchlist:callers` is public; list, wallet, Telegram, authenticated-user, and per-chat sender/topic subscriptions require authentication. `USER_TG_STATUS` and `WATCHLIST_TG_CHATS` use the authenticated `user:{userId}` topic. Subscribe to selected-chat catalogs with an integer `chatId` using `watchlist:tg_chats:{chatId}:senders` and/or `watchlist:tg_chats:{chatId}:topics`. Unsubscribe with the `subId` returned in the subscribe acknowledgement.
      *
      * WebSocket relation: `related`.
      *
@@ -757,33 +794,40 @@ export class PagesV2Client {
      * - `watchlist_wallets` (`watchlist:wallets`)
      * - `watchlist_tg` (`watchlist:tg`)
      * - `user` (`user:{userId}`)
+     * - `watchlist_tg_chat_senders` (`watchlist:tg_chats:{chatId}:senders`)
+     * - `watchlist_tg_chat_topics` (`watchlist:tg_chats:{chatId}:topics`)
      *
      * Related messages:
-     * - `WATCHLIST_CALL`
-     * - `USER_TG_ACTION`
-     * - `USER_TG_QR_LOGIN`
+     * - `WATCHLIST_FEED`
+     * - `WATCHLIST_SOURCES`
+     * - `WATCHLIST_RANKING`
+     * - `USER_TG_STATUS`
+     * - `WATCHLIST_TG_CHATS`
+     * - `WATCHLIST_TG_CHAT_SENDERS`
+     * - `WATCHLIST_TG_CHAT_TOPICS`
      *
+     * @param {OpendexApi.WatchlistPageRequest} request
      * @param {PagesV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
-     *     await client.pagesV2.pagesWatchlist()
+     *     await client.pagesV2.pagesWatchlist({})
      */
     public pagesWatchlist(
+        request: OpendexApi.WatchlistPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): core.HttpResponsePromise<OpendexApi.WatchlistPageResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__pagesWatchlist(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__pagesWatchlist(request, requestOptions));
     }
 
     private async __pagesWatchlist(
+        request: OpendexApi.WatchlistPageRequest,
         requestOptions?: PagesV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.WatchlistPageResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -792,9 +836,12 @@ export class PagesV2Client {
                     (await core.Supplier.get(this._options.environment)),
                 "v2/pages/watchlist",
             ),
-            method: "GET",
+            method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: request,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -813,6 +860,6 @@ export class PagesV2Client {
             });
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/pages/watchlist");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/pages/watchlist");
     }
 }

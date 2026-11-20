@@ -15,46 +15,7 @@ export declare namespace TradeV2Client {
 }
 
 /**
- * Manual trading operations — buy and sell tokens, manage active/completed trades, configure settings with targets and stop losses.
- *
- * ## Trade Lifecycle
- * 1. **Buy**: `POST /{chain}/{token}/buy` submits a token-scoped buy order. The action response returns accepted trade/execution state while execution continues asynchronously.
- * 2. **Manage**: While active, update token-scoped settings (slippage, gas, fees, targets, and other execution parameters) or add/update/delete live targets.
- * 3. **Sell**: `POST /{chain}/{token}/sell` sells a percentage of the current active trade balance.
- * 4. **Cancel**: `POST /{chain}/{token}/cancel` aborts pending/submitted swaps, stops tracking, or does both depending on the cancel mode.
- *
- * ## Execution Settings
- * Execution settings (gas, slippage, transport, fees) can be configured through the Trading contract:
- * - **At trade creation** — send either an inline buy intent with optional complete settings, or a preset buy that references configured slot `S1`, `S2`, or `S3`. Preset buys use stored preset settings; raw request settings are ignored.
- * - **Persistent changes** — use `POST /{chain}/{token}/settings` to replace the active trade settings. These settings apply to future automatic actions and accepted execution echoes.
- *
- * ## Sell Targets & Stop Loss
- * Sell targets automatically sell a percentage of holdings when a price condition is met. Stop-loss targets are normal target rows with stop-loss semantics and UUID target identity.
- *
- * **Sell target types** (tagged union via `sellTargetType`):
- * - `MULTIPLE` — sell when price reaches a multiple of entry price. `multiple`: `2.0` = 2x. `percentage`: `50.0` = sell 50%. E.g. `{"sellTargetType": "MULTIPLE", "multiple": 2.0, "percentage": 50.0}` = sell 50% at 2x.
- * - `PERCENTAGE` — sell when price increases by a percentage. `multiple`: multiplier trigger. `sellAtPercent`: percentage of tokens to sell. `percentage`: portion of total position.
- * - `MARKETCAP` — sell at a target market cap. `sellAtMarketcap`: decimal USD value. `percentage`: how much to sell.
- * - `USD` — sell at a specific USD price. `sellAtUsd`: decimal USD value. `percentage`: how much to sell.
- *
- * **Stop loss types** (tagged union via `stopLossType`):
- * - `NORMAL` / `TRAILING` — contains a stop loss object (tagged union via `stopLossTargetType`: `MULTIPLE`, `PERCENTAGE`, `PRICE`, `MARKETCAP`). `stopLossTrigger`: multiplier (e.g. `0.5` = 50% of entry). `stopLossPercent`: percentage to sell.
- *
- * **Buy at types** (tagged union via `buyAtType`):
- * - `DIP` — buy when price dips by a percentage. `percentage`: `10.0` = 10% dip.
- * - `USD` — buy at a specific USD price. `price` is a decimal.
- *
- * ## Numeric Conventions
- *
- * **Percentages** — plain decimals where `1.0` = 1%, `50.0` = 50%, `100.0` = 100%. Precision: 0.001% (3 dp) for most fields; `sellAtPercent` has 0.1% (1 dp) precision. Values beyond the supported precision are silently rounded. Used for `percentage`, `slippageBuy`, `slippageSell`, `maxBuyFee`, `maxSellFee`, `stopLossPercent`, `sellAtPercent`.
- *
- * **Multipliers** — plain decimals where `1.0` = 1x (break-even), `2.0` = 2x, `0.5` = 0.5x. Precision: 0.001x (3 dp). Values beyond the supported precision are silently rounded. Used for `multiple`, `stopLossTrigger`.
- *
- * ## Pagination
- * List endpoints use cursor-based pagination with `page` (0-indexed) and `limit` (default 20, max 100) query parameters. Response includes `hasMore` to indicate additional pages.
- *
- * ## Errors
- * All endpoints return `ErrorResponse` (`{error, message}`) on 400 Bad Request and 401 Unauthorized.
+ * Authenticated manual trading operations for buying and selling tokens, managing active and completed trades, applying presets, changing execution settings, and managing take-profit or stop-loss targets. Trade actions are asynchronous: a successful action response confirms acceptance, while authenticated WebSocket trade events report later lifecycle changes. List operations use the cursor or page controls documented on that operation; there is no tag-wide pagination shape. Percentage fields use percentage points (`50` means 50%), while multiplier fields use factors (`2` means 2×).
  */
 export class TradeV2Client {
     protected readonly _options: NormalizedClientOptionsWithAuth<TradeV2Client.Options>;
@@ -64,15 +25,22 @@ export class TradeV2Client {
     }
 
     /**
+     * Returns the authenticated user's active trades in cursor-paginated pages. Pass the opaque `nextCursor` value from a response as `cursor` to retrieve the next page. When provided, `chain` scopes both returned trades and totals.
+     *
      * ### Live updates
+     *
+     * Authenticated WebSocket stream for live updates to the active-trades list. Subscribe to `trades:active:{userId}` for an initial `USER_TRADES` snapshot followed by `USER_TRADES_UPDATE` messages; the authenticated `user:{userId}` topic can also send `USER_TRADE_UPDATE` messages. The subscription remains active until you unsubscribe or the connection closes. Unsubscribe with the subscription ID returned in the subscribe acknowledgment.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `user` (`user:{userId}`)
      *
      * Related messages:
+     * - `USER_TRADES`
      * - `USER_TRADES_UPDATE`
+     * - `USER_TRADE_UPDATE`
      *
      * @param {OpendexApi.TradeListActiveRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -90,18 +58,16 @@ export class TradeV2Client {
             async (
                 request: OpendexApi.TradeListActiveRequest,
             ): Promise<core.WithRawResponse<OpendexApi.ActiveTradesResponse>> => {
-                const { limit, cursor } = request;
+                const { cursor, chain } = request;
                 const _queryParams: Record<string, unknown> = {
-                    limit,
                     cursor,
+                    chain: chain != null ? chain : undefined,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -133,7 +99,7 @@ export class TradeV2Client {
                     switch (_response.error.statusCode) {
                         case 401:
                             throw new OpendexApi.UnauthorizedError(
-                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         default:
@@ -168,15 +134,22 @@ export class TradeV2Client {
     }
 
     /**
+     * Returns the authenticated user’s completed trades in cursor-paginated pages of up to 20 trades. When provided, `chain` scopes both returned trades and totals.
+     *
      * ### Live updates
+     *
+     * After WebSocket authentication, subscribe to `trades:completed` without window parameters, with only `endCursor`, or with both `startCursor` and `endCursor`; `startCursor` without `endCursor` is rejected. The subscription emits `USER_TRADES` snapshots and `USER_TRADES_UPDATE` list updates. Authentication also subscribes the connection to `user:{userId}` for `USER_TRADE_UPDATE` events. Both update event types can carry multiple trade lifecycle variants. Reconcile affected and removed trade IDs rather than treating updates as complete lists, and unsubscribe using the acknowledgement's `subId` or by closing the connection.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trades`
+     * - `trades_completed` (`trades:completed`)
+     * - `user` (`user:{userId}`)
      *
      * Related messages:
+     * - `USER_TRADES`
      * - `USER_TRADES_UPDATE`
+     * - `USER_TRADE_UPDATE`
      *
      * @param {OpendexApi.TradeListCompletedRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -194,18 +167,16 @@ export class TradeV2Client {
             async (
                 request: OpendexApi.TradeListCompletedRequest,
             ): Promise<core.WithRawResponse<OpendexApi.CompletedTradesResponse>> => {
-                const { limit, cursor } = request;
+                const { cursor, chain } = request;
                 const _queryParams: Record<string, unknown> = {
-                    limit,
                     cursor,
+                    chain: chain != null ? chain : undefined,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -237,7 +208,7 @@ export class TradeV2Client {
                     switch (_response.error.statusCode) {
                         case 401:
                             throw new OpendexApi.UnauthorizedError(
-                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         default:
@@ -272,6 +243,20 @@ export class TradeV2Client {
     }
 
     /**
+     * Returns the authenticated user's trading presets for slots S1, S2, and S3.
+     *
+     * ### Live updates
+     *
+     * For the authenticated `trade:presets` subscription, send a `subscribe` command for the wire topic `trade:presets`. The server acknowledges the subscription with a `subId`, then sends `TRADE_PRESETS` frames on `user:{userId}`; each frame's `data` contains the full `TradePresetsResponse` for slots S1, S2, and S3. Preset changes publish refreshed data. Use the acknowledgement's `subId` to unsubscribe, or close the connection, to stop the stream.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trade_presets` (`trade:presets`)
+     *
+     * Related messages:
+     * - `TRADE_PRESETS`
+     *
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link OpendexApi.UnauthorizedError}
@@ -292,9 +277,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -319,10 +302,7 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -336,6 +316,20 @@ export class TradeV2Client {
     }
 
     /**
+     * Replaces the authenticated user's trading preset in slot `S1`, `S2`, or `S3` and returns the updated preset.
+     *
+     * ### Live updates
+     *
+     * After authenticating and subscribing to `trade:presets`, receive preset changes as `TRADE_PRESETS` events on `user:{userId}`. Each broadcast contains `topic`, `event`, `data`, and `meta`; `event` is `TRADE_PRESETS` and `data` is a `TradePresetsResponse`. The stream ends when unsubscribed or disconnected.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
+     * - `trade_presets` (`trade:presets`)
+     *
+     * Related messages:
+     * - `TRADE_PRESETS`
+     *
      * @param {OpendexApi.TradeUpdatePresetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -386,9 +380,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -416,10 +408,7 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -438,14 +427,14 @@ export class TradeV2Client {
     }
 
     /**
+     * Returns a one-time, gas-only estimate of the network priority fee for a swap on the selected chain. The response includes the fee in native or quote-token units and its USD equivalent.
+     *
      * @param {OpendexApi.TradeGetFeeEstimateRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link OpendexApi.UnauthorizedError}
-     *
      * @example
      *     await client.tradeV2.tradeGetFeeEstimate({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         type: "AUTO"
      *     })
      */
@@ -464,13 +453,9 @@ export class TradeV2Client {
         const _queryParams: Record<string, unknown> = {
             type: type_,
         };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -497,19 +482,11 @@ export class TradeV2Client {
         }
 
         if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.OpendexApiError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
+            throw new errors.OpendexApiError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
         }
 
         return handleNonStatusCodeError(
@@ -521,17 +498,23 @@ export class TradeV2Client {
     }
 
     /**
+     * Returns the authenticated user's active trade for the specified token. The trade status is `PENDING` or `ACTIVE`, and its execution state may change asynchronously after trade actions. Bearer authentication is required.
+     *
      * ### Live updates
+     *
+     * Related authenticated WebSocket subscriptions cover `user:{userId}`, `trades:active`, and `trades:completed`. Authentication automatically subscribes to the user topic; subscribe to either trade-list topic as needed, optionally providing live-cursor window parameters. Relevant messages are `USER_TRADE_UPDATE`, `USER_TRADE_UPDATE_ERROR`, `USER_TRADES`, and `USER_TRADES_UPDATE`; process them as asynchronous trade snapshots, lifecycle changes, or update errors. Subscriptions remain active until unsubscribed or the connection closes. Unsubscribe with the `subId` returned in the `subscribed` acknowledgment.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
+     * - `USER_TRADES`
      * - `USER_TRADES_UPDATE`
      *
      * @param {OpendexApi.TradeGetTokenActiveRequest} request
@@ -539,10 +522,11 @@ export class TradeV2Client {
      *
      * @throws {@link OpendexApi.UnauthorizedError}
      * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.tradeV2.tradeGetTokenActive({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112"
      *     })
      */
@@ -562,9 +546,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -589,13 +571,12 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -616,18 +597,23 @@ export class TradeV2Client {
     }
 
     /**
+     * Requires bearer authentication. Creates a buy for the token in the path using either an inline buy intent or a preset for slot `S1`, `S2`, or `S3`. A successful response confirms acceptance, not on-chain completion.
+     *
      * ### Live updates
+     *
+     * Authenticated live updates remain available until you unsubscribe or the WebSocket closes. The `user:{userId}` topic is automatically subscribed after authentication and emits `USER_TRADE_UPDATE` and `USER_TRADE_UPDATE_ERROR`; `trades:active` and `trades:completed` emit live `USER_TRADES` snapshots and accept optional cursor-window parameters. Unsubscribe using the subscription ID from the subscribe acknowledgement.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.TradeCreateBuyRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -636,7 +622,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeCreateBuy({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
      *             preset: "S1"
@@ -659,9 +645,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -689,10 +673,7 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -711,31 +692,38 @@ export class TradeV2Client {
     }
 
     /**
+     * Requires bearer authentication. Cancels by id: send `swapId` to abort one pending swap, or `tradeId` to abort all pending swaps and remove the trade from the engine. HTTP 200 confirms acceptance only; observe authenticated WebSocket updates for completion or failure.
+     *
      * ### Live updates
+     *
+     * Cancellation results are delivered asynchronously on authenticated WebSocket streams. Subscribe to `user:{userId}` for `USER_TRADE_UPDATE` and `USER_TRADE_UPDATE_ERROR`, and to `trades:active:{userId}` or `trades:completed:{userId}` for `USER_TRADES` snapshots or updates. Successful cancellations publish an abort-confirmed trade message; failures publish a trade-cancelled error message. Streams remain live until unsubscribed or the connection closes.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.TradeCancelRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link OpendexApi.BadRequestError}
      * @throws {@link OpendexApi.UnauthorizedError}
      * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
      *
      * @example
      *     await client.tradeV2.tradeCancel({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
-     *             mode: "PENDING"
+     *             swapId: 1000000
      *         }
      *     })
      */
@@ -755,9 +743,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -784,14 +770,15 @@ export class TradeV2Client {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
                         _response.rawResponse,
                     );
                 default:
@@ -812,15 +799,22 @@ export class TradeV2Client {
     }
 
     /**
+     * Requires bearer authentication. Returns the authenticated user's completed trades for the specified chain and token in a cursor-paginated list. Each page contains up to 20 trades.
+     *
      * ### Live updates
+     *
+     * Requires an authenticated WebSocket connection. Subscribe to `trades:completed`, optionally providing `from` window parameters, to receive the authenticated user's completed-trade window. This stream is user-wide rather than filtered by the HTTP `chain` and `token` path, so filter trades client-side when matching this endpoint. The initial window is delivered in the `data` payload of `USER_TRADES`, with window cursors in `meta`; `USER_TRADES_UPDATE` carries updated trade data and update metadata. After authentication, `user:{userId}` is subscribed automatically and may emit `USER_TRADE_UPDATE`; do not subscribe to it separately. Unsubscribe with the relevant subscription acknowledgement's `subId`, or close the connection.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
-     * - `trades`
+     * - `trades_completed` (`trades:completed`)
+     * - `user` (`user:{userId}`)
      *
      * Related messages:
+     * - `USER_TRADES`
      * - `USER_TRADES_UPDATE`
+     * - `USER_TRADE_UPDATE`
      *
      * @param {OpendexApi.TradeListTokenCompletedRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -829,7 +823,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeListTokenCompleted({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112"
      *     })
      */
@@ -841,18 +835,15 @@ export class TradeV2Client {
             async (
                 request: OpendexApi.TradeListTokenCompletedRequest,
             ): Promise<core.WithRawResponse<OpendexApi.TokenCompletedTradesResponse>> => {
-                const { chain, token, limit, cursor } = request;
+                const { chain, token, cursor } = request;
                 const _queryParams: Record<string, unknown> = {
-                    limit,
                     cursor,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
                     _authRequest.headers,
                     this._options?.headers,
-                    mergeOnlyDefinedHeaders({
-                        INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-                    }),
+                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
                     requestOptions?.headers,
                 );
                 const _response = await core.fetcher({
@@ -884,7 +875,7 @@ export class TradeV2Client {
                     switch (_response.error.statusCode) {
                         case 401:
                             throw new OpendexApi.UnauthorizedError(
-                                _response.error.body as OpendexApi.ErrorResponse,
+                                _response.error.body as unknown,
                                 _response.rawResponse,
                             );
                         default:
@@ -924,18 +915,237 @@ export class TradeV2Client {
     }
 
     /**
+     * @param {OpendexApi.TradeUpdatePendingBuyTriggerRequest} request
+     * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.UnauthorizedError}
+     * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.ConflictError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.tradeV2.tradeUpdatePendingBuyTrigger({
+     *         chain: "SOL",
+     *         token: "So11111111111111111111111111111111111111112",
+     *         swap_id: 1000000,
+     *         body: {
+     *             strategy: {
+     *                 type: "DIP",
+     *                 dipPct: 1.1
+     *             }
+     *         }
+     *     })
+     */
+    public tradeUpdatePendingBuyTrigger(
+        request: OpendexApi.TradeUpdatePendingBuyTriggerRequest,
+        requestOptions?: TradeV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.UpdatePendingBuyTriggerTradeResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tradeUpdatePendingBuyTrigger(request, requestOptions));
+    }
+
+    private async __tradeUpdatePendingBuyTrigger(
+        request: OpendexApi.TradeUpdatePendingBuyTriggerRequest,
+        requestOptions?: TradeV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.UpdatePendingBuyTriggerTradeResponse>> {
+        const { chain, token, swap_id: swapId, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/trade/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(token)}/pending-buy/${core.url.encodePathParam(swapId)}/trigger`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as OpendexApi.UpdatePendingBuyTriggerTradeResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new OpendexApi.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/trade/{chain}/{token}/pending-buy/{swap_id}/trigger",
+        );
+    }
+
+    /**
+     * The expected output of a BUY or SELL of `amount` now, through the route the
+     * router would take, with the platform fee. Without authentication the fee is
+     * the base fee (or the organization's, on an organization host); with it, the
+     * user's own fee and execution slot.
+     *
+     * The quote is an estimate from a snapshot of pool state. Network fees are
+     * not included (see `fee-estimate`). Solana only.
+     *
      * ### Live updates
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
+     * - `trade_quote` (`quote:{chain}:{token}`)
+     *
+     * Related messages:
+     * - `TRADE_QUOTE`
+     *
+     * @param {OpendexApi.TradeQuoteRequest} request
+     * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.NotFoundError}
+     * @throws {@link OpendexApi.UnprocessableEntityError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.tradeV2.tradeQuote({
+     *         chain: "SOL",
+     *         token: "So11111111111111111111111111111111111111112",
+     *         side: "BUY",
+     *         amount: "1234567890.123456789",
+     *         slippagePct: "1234567890.123456789"
+     *     })
+     */
+    public tradeQuote(
+        request: OpendexApi.TradeQuoteRequest,
+        requestOptions?: TradeV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.TradeQuoteResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tradeQuote(request, requestOptions));
+    }
+
+    private async __tradeQuote(
+        request: OpendexApi.TradeQuoteRequest,
+        requestOptions?: TradeV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TradeQuoteResponse>> {
+        const { chain, token, side, amount, amountType, currency, slippagePct } = request;
+        const _queryParams: Record<string, unknown> = {
+            side,
+            amount,
+            amountType: amountType != null ? amountType : undefined,
+            currency: currency != null ? currency : undefined,
+            slippagePct,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/trade/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(token)}/quote`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TradeQuoteResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new OpendexApi.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/trade/{chain}/{token}/quote",
+        );
+    }
+
+    /**
+     * Requests an asynchronous sale from the authenticated user's active trade for the specified chain and token. Send `pct` in percentage points: `50` sells half of the current trade balance, and `100` sells the full balance.
+     *
+     * ### Live updates
+     *
+     * Authenticated WebSocket subscriptions may receive asynchronous trade execution and trade-list updates until unsubscribed or the connection closes. The `user:{userId}` topic emits `USER_TRADE_UPDATE` and `USER_TRADE_UPDATE_ERROR`; the authenticated user's `trades:active` and `trades:completed` topics emit `USER_TRADES` and may use request cursor-window parameters. Unsubscribe with the subscription acknowledgement's `subId`.
+     *
+     * WebSocket relation: `related`.
+     *
+     * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.TradeCreateSellRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -945,7 +1155,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeCreateSell({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
      *             pct: 1.1
@@ -968,9 +1178,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -998,15 +1206,9 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1025,18 +1227,23 @@ export class TradeV2Client {
     }
 
     /**
+     * Requires bearer authentication. Replaces the fields represented by TradeSettings for the active trade identified by the chain and token. Provide `buyGas`, `sellGas`, `buySlippagePct`, `sellSlippagePct`, `antiMev`, and targets. The position-level buy trigger and every pending conditional buy are preserved. Changes apply to future trade actions and cannot modify completed trades.
+     *
      * ### Live updates
+     *
+     * Authenticated subscriptions can receive USER_TRADE_UPDATE and USER_TRADE_UPDATE_ERROR on the user topic, plus USER_TRADES refresh events for active and completed trade topics. These events report update success or failure and refreshed trade state. Subscriptions continue until unsubscribed or the connection closes; unsubscribe with the `subId` from the subscribe acknowledgement.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.TradeUpdateSettingsRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -1046,7 +1253,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeUpdateSettings({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
      *             antiMev: true,
@@ -1081,9 +1288,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1114,15 +1319,9 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1141,18 +1340,23 @@ export class TradeV2Client {
     }
 
     /**
+     * Adds a validated sell target to the authenticated user's active trade for the specified chain and token.
+     *
      * ### Live updates
+     *
+     * Subscribe to `user:{userId}` for `USER_TRADE_UPDATE` and `USER_TRADE_UPDATE_ERROR` events, and to the authenticated `trades:active` or `trades:completed` topics for `USER_TRADES` refreshes. Messages continue until you unsubscribe or close the connection; use the subscription acknowledgement `subId` to unsubscribe.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.TradeAddTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -1162,7 +1366,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeAddTarget({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         body: {
      *             sellPct: 1.1,
@@ -1190,9 +1394,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1220,15 +1422,9 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1247,17 +1443,21 @@ export class TradeV2Client {
     }
 
     /**
+     * Requires bearer authentication. Removes the specified sell target from the authenticated user's active trade without selling tokens. Returns the updated trade and a `REMOVE_TARGET` execution record.
+     *
      * ### Live updates
+     *
+     * After successful removal, authenticated subscribers can receive `USER_TRADE_UPDATE` and `USER_TRADES_UPDATE` events with `meta.tradeUpdate` set to `TARGET_REMOVED` on the user, active-trades, and completed-trades topics. Messages include removal details and refreshed trade data; subscriptions remain active until unsubscribed or the connection closes.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
-     * - `USER_TRADE_UPDATE_ERROR`
      * - `USER_TRADES_UPDATE`
      *
      * @param {OpendexApi.TradeRemoveTargetRequest} request
@@ -1268,7 +1468,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeRemoveTarget({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         id: "id"
      *     })
@@ -1289,9 +1489,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1316,15 +1514,9 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,
@@ -1343,18 +1535,23 @@ export class TradeV2Client {
     }
 
     /**
+     * Replaces an existing sell target owned by the authenticated user in the active trade for the specified chain and token. Provide a complete `TAKE_PROFIT` or `STOP_LOSS` configuration and identify the target with `{id}`. The response includes the refreshed active trade and an `UPDATE_TARGET` execution record.
+     *
      * ### Live updates
+     *
+     * Authenticated WebSocket streams may report this update. Subscribe to `user:{userId}` for `USER_TRADE_UPDATE` and `USER_TRADE_UPDATE_ERROR`, or to the authenticated `trades:active` and `trades:completed` topics for `USER_TRADES`. Subscriptions remain active until unsubscribed or the connection closes; the active and completed trade topics accept optional live-cursor parameters.
      *
      * WebSocket relation: `related`.
      *
      * Related topics:
      * - `user` (`user:{userId}`)
-     * - `trades`
+     * - `trades_active` (`trades:active`)
+     * - `trades_completed` (`trades:completed`)
      *
      * Related messages:
      * - `USER_TRADE_UPDATE`
      * - `USER_TRADE_UPDATE_ERROR`
-     * - `USER_TRADES_UPDATE`
+     * - `USER_TRADES`
      *
      * @param {OpendexApi.TradeUpdateTargetRequest} request
      * @param {TradeV2Client.RequestOptions} requestOptions - Request-specific configuration.
@@ -1364,7 +1561,7 @@ export class TradeV2Client {
      *
      * @example
      *     await client.tradeV2.tradeUpdateTarget({
-     *         chain: "ETH",
+     *         chain: "SOL",
      *         token: "So11111111111111111111111111111111111111112",
      *         id: "id",
      *         body: {
@@ -1393,9 +1590,7 @@ export class TradeV2Client {
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                INTERNAL_REQ_KEY: requestOptions?.internalReqKey ?? this._options?.internalReqKey,
-            }),
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -1423,15 +1618,9 @@ export class TradeV2Client {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 401:
-                    throw new OpendexApi.UnauthorizedError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
-                    throw new OpendexApi.NotFoundError(
-                        _response.error.body as OpendexApi.ErrorResponse,
-                        _response.rawResponse,
-                    );
+                    throw new OpendexApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.OpendexApiError({
                         statusCode: _response.error.statusCode,

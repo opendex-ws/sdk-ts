@@ -7,5 +7,8 @@
  *     }
  */
 export type EnableChatsBulkRequest = {
+    /**
+     * Telegram chat IDs to enable, 1 to 50 of them. Repeats are dropped.
+     */
     chatIds: number[];
 };

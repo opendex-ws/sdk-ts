@@ -2,9 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Complete instruction for buying a token, including the purchase amount and unit, when to buy, and optionally the address of the token pair.
+ */
 export type BuyIntent = OpendexApi.BuyCore & {
     /**
-     * Blockchain address. Format depends on chain: base58 for Solana (up to 44 chars), hex 0x-prefixed for EVM chains (42 chars).
+     * Pair to trade on. Omit it and the server picks an active pair for the token.
      */
     pairAddress?: string | undefined;
 };

@@ -2,37 +2,40 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Message-selection settings for a tracked Telegram chat. The boolean flags select pinned, administrator, bot, regular-user, reply, and forwarded messages. Non-empty sender and topic lists restrict matching messages; empty lists impose no restriction.
+ */
 export type TgChatFilterConfig = {
     /**
-     * Include messages sent by chat administrators.
+     * Whether to include messages sent by chat administrators.
      */
     admin: boolean;
     /**
-     * Include messages sent by bots.
+     * Whether to include messages sent by bots.
      */
     bot: boolean;
     /**
-     * Include forwarded messages.
+     * Whether to include forwarded messages.
      */
     forwarded: boolean;
     /**
-     * Include messages that are pinned in the chat.
+     * Whether to include messages pinned in the chat.
      */
     pinned: boolean;
     /**
-     * Include reply messages.
+     * Whether to include messages that are replies to other messages.
      */
     reply: boolean;
     /**
-     * Sender restriction. Empty means unrestricted.
+     * Senders whose messages pass. An empty list means no sender restriction.
      */
     senders: OpendexApi.TgSenderEntry[];
     /**
-     * Forum topic restriction. Empty means unrestricted.
+     * Forum topics whose messages pass. An empty list means no topic restriction.
      */
     topics: OpendexApi.TgTopicEntry[];
     /**
-     * Include messages sent by regular users.
+     * Whether to include messages sent by regular users when no sender restriction is configured.
      */
     users: boolean;
 };

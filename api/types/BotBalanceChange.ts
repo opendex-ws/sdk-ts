@@ -2,7 +2,16 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * Represents a bot balance change and the time it was recorded.
+ */
 export type BotBalanceChange = {
+    /**
+     * Balance change amount in US dollars.
+     */
     amountUsd: number;
+    /**
+     * When the balance changed.
+     */
     timestamp: OpendexApi.ReadableTimestamp;
 };

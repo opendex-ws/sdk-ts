@@ -2,6 +2,12 @@
 
 import type * as OpendexApi from "../index.js";
 
+/**
+ * A cursor-paginated page of trader token swap records with opaque pagination cursors.
+ */
 export type TraderTokenSwapsResponse = OpendexApi.CursorPagination & {
+    /**
+     * Swap records on this page.
+     */
     swaps: OpendexApi.TraderTokenSwapEntry[];
 };
