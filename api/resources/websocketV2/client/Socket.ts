@@ -63,8 +63,14 @@ export class WebsocketV2Socket {
     > = new Map();
     private readonly lifecycleSubscriptions: Map<
         string,
-        { topic: string; onMessage: Set<(message: TopicMessage) => void> }
+        {
+            topic: string;
+            onMessage: Set<(message: TopicMessage) => void>;
+            routingTopics: Set<string>;
+            windowIds: Set<string>;
+        }
     > = new Map();
+    private authUserId: string | undefined;
     private handleOpen: () => void = () => {
         this.eventHandlers.open?.();
     };
@@ -73,6 +79,14 @@ export class WebsocketV2Socket {
         if (parsed.kind === "diagnostic") {
             this.eventHandlers.diagnostic?.(parsed);
             return;
+        }
+
+        if (parsed.kind === "control") {
+            if (parsed.message.type === "auth_success" && typeof parsed.message.userId === "string") {
+                this.authUserId = parsed.message.userId;
+            } else if (parsed.message.type === "unauth_success") {
+                this.authUserId = undefined;
+            }
         }
 
         this.eventHandlers.message?.(parsed.message);
@@ -218,9 +232,16 @@ export class WebsocketV2Socket {
             throw new Error("WebSocket subscribe response did not include a topic.");
         }
 
+        const routingTopics = new Set<string>([message.topic, topic]);
+        const windowIds = new Set<string>();
+        collectRoutingMetadata(response, routingTopics, windowIds);
+        addDerivedRoutingTopics(message.topic, this.authUserId, routingTopics);
+        addDerivedRoutingTopics(topic, this.authUserId, routingTopics);
         const state = {
             topic,
             onMessage: new Set<(message: TopicMessage) => void>(),
+            routingTopics,
+            windowIds,
         };
         this.lifecycleSubscriptions.set(subId, state);
         return {
@@ -315,8 +336,11 @@ export class WebsocketV2Socket {
     }
 
     private handleTopicMessage(message: TopicMessage): void {
+        const windowId = readMessageWindowId(message);
         for (const subscription of this.lifecycleSubscriptions.values()) {
-            if (subscription.topic !== message.topic) {
+            const topicMatches = subscription.routingTopics.has(message.topic);
+            const windowMatches = windowId != null && subscription.windowIds.has(windowId);
+            if (!topicMatches && !windowMatches) {
                 continue;
             }
 
@@ -381,5 +405,62 @@ export class WebsocketV2Socket {
     ): void {
         const jsonPayload = toJson(payload);
         this.socket.send(jsonPayload);
+    }
+}
+
+
+function readMessageWindowId(message: TopicMessage): string | undefined {
+    const raw = message.raw;
+    if (raw == null || typeof raw !== "object") {
+        return undefined;
+    }
+    const record = raw as Record<string, unknown>;
+    if (typeof record.windowId === "string") {
+        return record.windowId;
+    }
+    const meta = record.meta;
+    if (meta != null && typeof meta === "object" && typeof (meta as Record<string, unknown>).windowId === "string") {
+        return (meta as Record<string, unknown>).windowId as string;
+    }
+    return undefined;
+}
+
+function collectRoutingMetadata(
+    value: unknown,
+    topics: Set<string>,
+    windowIds: Set<string>,
+    seen: Set<object> = new Set(),
+): void {
+    if (value == null || typeof value !== "object" || seen.has(value)) {
+        return;
+    }
+    seen.add(value);
+    if (Array.isArray(value)) {
+        for (const item of value) {
+            collectRoutingMetadata(item, topics, windowIds, seen);
+        }
+        return;
+    }
+    const record = value as Record<string, unknown>;
+    if (typeof record.topic === "string") {
+        topics.add(record.topic);
+    }
+    if (typeof record.windowId === "string") {
+        windowIds.add(record.windowId);
+    }
+    for (const child of Object.values(record)) {
+        collectRoutingMetadata(child, topics, windowIds, seen);
+    }
+}
+
+function addDerivedRoutingTopics(topic: string, authUserId: string | undefined, topics: Set<string>): void {
+    if (authUserId == null) {
+        return;
+    }
+    if (topic.startsWith("user:") || topic.startsWith("trade:") || topic.startsWith("referral:")) {
+        topics.add(`user:${authUserId}`);
+    }
+    if (topic.startsWith("trades:")) {
+        topics.add(`trades:${authUserId}`);
     }
 }

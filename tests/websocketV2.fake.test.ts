@@ -292,6 +292,92 @@ test("sg-6x6z: data frames route to matching topic handlers and skip unrelated t
     assert.deepEqual((delivered[0] as { data: unknown }).data, { sol: "150.00" });
 });
 
+test("sg-payj: socket routes page source topics from the subscription ack", async () => {
+    const { fake, socket } = createHarness();
+    const subscriptionPromise = socket.subscribe({ topic: "page:scanner", requestId: "req-page-socket" });
+    fake.emitJson({
+        type: "subscribed",
+        topic: "page:scanner",
+        subId: "sub-page-socket",
+        requestId: "req-page-socket",
+        sourceStates: { new: { topic: "scanner:tokens", kind: "window", ownership: "parent" } }
+    });
+    const subscription = await subscriptionPromise;
+    const delivered: unknown[] = [];
+    subscription.onMessage((message) => delivered.push(message));
+
+    fake.emitJson({ topic: "scanner:tokens", event: "SCANNER_TOKENS", data: { tokens: [], stats: {} } });
+    fake.emitJson({ topic: "scanner:unrelated", event: "SCANNER_TOKENS", data: { tokens: [], stats: {} } });
+
+    assert.equal(delivered.length, 1);
+    assert.equal((delivered[0] as { topic: string }).topic, "scanner:tokens");
+});
+
+test("sg-xykp sg-payj: session routes page sources, windows, and user aliases", async () => {
+    const fake = new FakeReconnectingWebSocket();
+    const requestIds = ["req-page", "req-trades", "req-user"];
+    const session = createClient().websocketV2.session({
+        transportFactory: () => fake,
+        requestIdFactory: () => requestIds.shift() ?? "req-fallback",
+    });
+
+    const pagePromise = session.subscribe({ topic: "page:scanner" }, { timeoutMs: 100 });
+    await flush();
+    fake.emitJson({
+        type: "subscribed",
+        topic: "page:scanner",
+        subId: "sub-page",
+        requestId: "req-page",
+        sourceStates: {
+            new: { topic: "scanner:tokens", kind: "window", ownership: "parent" }
+        }
+    });
+    const page = await pagePromise;
+    const pageMessages: unknown[] = [];
+    page.onMessage((message) => pageMessages.push(message));
+
+    const tradesPromise = session.subscribe({ topic: "trades:active" }, { timeoutMs: 100 });
+    await flush();
+    fake.emitJson({
+        type: "subscribed",
+        topic: "trades:active",
+        subId: "sub-trades",
+        requestId: "req-trades",
+        windows: { "trades:active": { windowId: "window-trades" } }
+    });
+    const trades = await tradesPromise;
+    const tradeMessages: unknown[] = [];
+    trades.onMessage((message) => tradeMessages.push(message));
+
+    const auth = session.auth("token");
+    await flush();
+    fake.emitJson({ type: "auth_success", userId: "user-1" });
+    await auth;
+
+    const userPromise = session.subscribe({ topic: "user:settings" }, { timeoutMs: 100 });
+    await flush();
+    fake.emitJson({
+        type: "subscribed",
+        topic: "user:settings",
+        subId: "sub-user",
+        requestId: "req-user"
+    });
+    const user = await userPromise;
+    const userMessages: unknown[] = [];
+    user.onMessage((message) => userMessages.push(message));
+
+    fake.emitJson({ topic: "scanner:tokens", event: "SCANNER_TOKENS", data: {} });
+    fake.emitJson({ topic: "trades:user-1", event: "USER_TRADES_UPDATE", meta: { windowId: "window-trades", eventType: "USER_TRADES_UPDATE" }, data: {} });
+    fake.emitJson({ topic: "user:user-1", event: "USER_SETTINGS", data: {} });
+
+    assert.equal(pageMessages.length, 1);
+    assert.equal(tradeMessages.length, 1);
+    assert.equal(userMessages.length, 1);
+    assert.equal((pageMessages[0] as { topic: string }).topic, "scanner:tokens");
+    assert.equal((tradeMessages[0] as { topic: string }).topic, "trades:user-1");
+    assert.equal((userMessages[0] as { topic: string }).topic, "user:user-1");
+});
+
 test("sg-aovl sg-9md4: parser inventory covers every x-websocket-v2 event family", () => {
     const registryInventory = WEBSOCKET_V2_PARSER_REGISTRY.map(({ parse: _parse, ...entry }) =>
         inventoryForAssertion(entry),

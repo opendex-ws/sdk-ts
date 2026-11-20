@@ -66,6 +66,8 @@ interface BackendSubscription {
     refCount: number;
     handles: Set<TopicSubscriptionImpl<any>>;
     authOwned: boolean;
+    routingTopics: Set<string>;
+    windowIds: Set<string>;
 }
 
 export declare namespace WebSocketSession {
@@ -103,6 +105,7 @@ export class WebSocketSession {
     private transport: WebSocketSessionTransport | undefined;
     private requestCounter = 0;
     private authState: "anonymous" | "authenticating" | "authenticated" | "deauthenticating" = "anonymous";
+    private authUserId: string | undefined;
     private authOperation:
         | {
               resolve: () => void;
@@ -177,6 +180,7 @@ export class WebSocketSession {
         await this.sendJson({ type: "unauth", requestId });
         await responsePromise;
         this.authState = "anonymous";
+        this.authUserId = undefined;
         this.closeAuthOwnedSubscriptions();
     }
 
@@ -239,6 +243,11 @@ export class WebSocketSession {
                 throw new Error("WebSocket subscribe response did not include subId.");
             }
             const topic = typeof response.topic === "string" ? response.topic : request.topic;
+            const routingTopics = new Set<string>([request.topic, topic]);
+            const windowIds = new Set<string>();
+            collectRoutingMetadata(response, routingTopics, windowIds);
+            addDerivedRoutingTopics(request.topic, this.authUserId, routingTopics);
+            addDerivedRoutingTopics(topic, this.authUserId, routingTopics);
             const backend: BackendSubscription = {
                 key,
                 topic,
@@ -247,6 +256,8 @@ export class WebSocketSession {
                 refCount: 0,
                 handles: new Set(),
                 authOwned: metadata?.authRequired === true || metadata?.autoSubscribedBy === "auth",
+                routingTopics,
+                windowIds,
             };
             this.subscriptionsByKey.set(key, backend);
             this.subscriptionsBySubId.set(subId, backend);
@@ -382,9 +393,13 @@ export class WebSocketSession {
         clearTimeout(operation.timeout);
         if (messageType === "auth_success") {
             this.authState = "authenticated";
+            if (typeof message.userId === "string") {
+                this.authUserId = message.userId;
+            }
             operation.resolve();
         } else {
             this.authState = "anonymous";
+            this.authUserId = undefined;
             operation.reject(new Error(readErrorMessage(message)));
         }
         return true;
@@ -438,6 +453,10 @@ export class WebSocketSession {
         if (this.subscriptionsByKey.has(key) || this.subscriptionsBySubId.has(subId)) {
             return true;
         }
+        const routingTopics = new Set<string>([topic]);
+        const windowIds = new Set<string>();
+        collectRoutingMetadata(message, routingTopics, windowIds);
+        addDerivedRoutingTopics(topic, this.authUserId, routingTopics);
         const backend: BackendSubscription = {
             key,
             topic,
@@ -445,6 +464,8 @@ export class WebSocketSession {
             refCount: 0,
             handles: new Set(),
             authOwned: true,
+            routingTopics,
+            windowIds,
         };
         this.subscriptionsByKey.set(key, backend);
         this.subscriptionsBySubId.set(subId, backend);
@@ -457,9 +478,12 @@ export class WebSocketSession {
             this.emitProtocol({ type: "unknown", message });
             return;
         }
+        const windowId = readWindowId(message);
         let routed = false;
         for (const backend of this.subscriptionsByKey.values()) {
-            if (backend.topic !== topic) {
+            const topicMatches = backend.routingTopics.has(topic);
+            const windowMatches = windowId != null && backend.windowIds.has(windowId);
+            if (!topicMatches && !windowMatches) {
                 continue;
             }
             routed = true;
@@ -484,6 +508,7 @@ export class WebSocketSession {
         }
         this.transport = undefined;
         this.authState = "anonymous";
+        this.authUserId = undefined;
     };
 
     private handleError = (event: ErrorEvent | Error): void => {
@@ -641,6 +666,60 @@ function normalizeJsonValue(value: unknown, seen: Set<object>): unknown {
     }
     seen.delete(value);
     return normalized;
+}
+
+function readWindowId(message: WebSocketSessionMessage): string | undefined {
+    if (typeof message.windowId === "string") {
+        return message.windowId;
+    }
+    const meta = message.meta;
+    if (meta != null && typeof meta === "object" && typeof (meta as Record<string, unknown>).windowId === "string") {
+        return (meta as Record<string, unknown>).windowId as string;
+    }
+    return undefined;
+}
+
+function collectRoutingMetadata(
+    value: unknown,
+    topics: Set<string>,
+    windowIds: Set<string>,
+    seen: Set<object> = new Set(),
+): void {
+    if (value == null || typeof value !== "object") {
+        return;
+    }
+    if (seen.has(value)) {
+        return;
+    }
+    seen.add(value);
+    if (Array.isArray(value)) {
+        for (const item of value) {
+            collectRoutingMetadata(item, topics, windowIds, seen);
+        }
+        return;
+    }
+    const record = value as Record<string, unknown>;
+    if (typeof record.topic === "string") {
+        topics.add(record.topic);
+    }
+    if (typeof record.windowId === "string") {
+        windowIds.add(record.windowId);
+    }
+    for (const child of Object.values(record)) {
+        collectRoutingMetadata(child, topics, windowIds, seen);
+    }
+}
+
+function addDerivedRoutingTopics(topic: string, authUserId: string | undefined, topics: Set<string>): void {
+    if (authUserId == null) {
+        return;
+    }
+    if (topic.startsWith("user:") || topic.startsWith("trade:") || topic.startsWith("referral:")) {
+        topics.add(`user:${authUserId}`);
+    }
+    if (topic.startsWith("trades:")) {
+        topics.add(`trades:${authUserId}`);
+    }
 }
 
 function parseSessionMessage(data: unknown): WebSocketSessionMessage {
