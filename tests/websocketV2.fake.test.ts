@@ -321,6 +321,11 @@ test("sg-xykp sg-payj: session routes page sources, windows, and user aliases", 
         requestIdFactory: () => requestIds.shift() ?? "req-fallback",
     });
 
+    const auth = session.auth("token");
+    await flush();
+    fake.emitJson({ type: "auth_success", userId: "user-1" });
+    await auth;
+
     const pagePromise = session.subscribe({ topic: "page:scanner" }, { timeoutMs: 100 });
     await flush();
     fake.emitJson({
@@ -348,11 +353,6 @@ test("sg-xykp sg-payj: session routes page sources, windows, and user aliases", 
     const trades = await tradesPromise;
     const tradeMessages: unknown[] = [];
     trades.onMessage((message) => tradeMessages.push(message));
-
-    const auth = session.auth("token");
-    await flush();
-    fake.emitJson({ type: "auth_success", userId: "user-1" });
-    await auth;
 
     const userPromise = session.subscribe({ topic: "user:settings" }, { timeoutMs: 100 });
     await flush();
@@ -583,18 +583,18 @@ test("sg-vkcr: duplicate topic-plus-params subscriptions share one backend subsc
         requestIdFactory: () => requestIds.shift() ?? "missing-request-id",
     });
 
-    const firstPromise = session.subscribe({ topic: "scanner", params: { b: 2, a: 1 } }, { timeoutMs: 100 });
-    const secondPromise = session.subscribe({ topic: "scanner", params: { a: 1, b: 2 } }, { timeoutMs: 100 });
+    const firstPromise = session.subscribe({ topic: "page:terminal:SOL:abc", params: { b: 2, a: 1 } }, { timeoutMs: 100 });
+    const secondPromise = session.subscribe({ topic: "page:terminal:SOL:abc", params: { a: 1, b: 2 } }, { timeoutMs: 100 });
     await flush();
     assert.equal(fake.sent.length, 1);
     assert.deepEqual(sentFrame(fake), {
         type: "subscribe",
-        topic: "scanner",
+        topic: "page:terminal:SOL:abc",
         params: { b: 2, a: 1 },
         requestId: "req-sub-refcount",
     });
 
-    fake.emitJson({ type: "subscribed", topic: "scanner:resolved", subId: "sub-refcount", requestId: "req-sub-refcount" });
+    fake.emitJson({ type: "subscribed", topic: "page:terminal:SOL:abc", subId: "sub-refcount", requestId: "req-sub-refcount" });
     const first = await firstPromise;
     const second = await secondPromise;
     assert.equal(first.subId, "sub-refcount");
@@ -604,9 +604,9 @@ test("sg-vkcr: duplicate topic-plus-params subscriptions share one backend subsc
     const secondMessages: unknown[] = [];
     first.onMessage((message) => firstMessages.push(message));
     second.onMessage((message) => secondMessages.push(message));
-    fake.emitJson({ topic: "scanner:resolved", event: "SCANNER_TOKENS", data: { items: [] } });
-    assert.deepEqual(firstMessages, [{ topic: "scanner:resolved", event: "SCANNER_TOKENS", data: { items: [] } }]);
-    assert.deepEqual(secondMessages, [{ topic: "scanner:resolved", event: "SCANNER_TOKENS", data: { items: [] } }]);
+    fake.emitJson({ topic: "page:terminal:SOL:abc", event: "SCANNER_TOKENS", data: { items: [] } });
+    assert.deepEqual(firstMessages, [{ topic: "page:terminal:SOL:abc", event: "SCANNER_TOKENS", data: { items: [] } }]);
+    assert.deepEqual(secondMessages, [{ topic: "page:terminal:SOL:abc", event: "SCANNER_TOKENS", data: { items: [] } }]);
 
     await first.unsubscribe({ timeoutMs: 100 });
     assert.equal(fake.sent.length, 1);

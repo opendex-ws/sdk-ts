@@ -5,6 +5,8 @@ import { type NormalizedClientOptions, normalizeClientOptions } from "../../../.
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { WebsocketV2Socket } from "./Socket.js";
+import { resolveWebsocketV2TopicMetadata } from "./parser.js";
+import type { KnownTopicInput, MessageForTopic } from "./parser.js";
 
 export declare namespace WebsocketV2Client {
     export type Options = BaseClientOptions;
@@ -25,6 +27,13 @@ export declare namespace WebsocketV2Client {
         /** A signal to abort the WebSocket connection. */
         abortSignal?: AbortSignal;
     }
+
+    export type Session = Omit<core.WebSocketSession, "subscribe"> & {
+        subscribe<TTopic extends KnownTopicInput>(
+            request: TTopic,
+            options?: core.WebSocketSession.CommandOptions,
+        ): Promise<core.TopicSubscription<MessageForTopic<TTopic>>>;
+    };
 
     export interface SessionOptions extends Partial<WebsocketV2Client.ConnectArgs> {
         transportFactory?: core.WebSocketSessionTransportFactory;
@@ -66,7 +75,7 @@ export class WebsocketV2Client {
     }
 
     /** Return the singleton WebSocket session for this client instance. The underlying socket is opened lazily on the first auth, deauth, subscribe, or send operation. */
-    public session(options: WebsocketV2Client.SessionOptions = {}): core.WebSocketSession {
+    public session(options: WebsocketV2Client.SessionOptions = {}): WebsocketV2Client.Session {
         if (this._webSocketSession == null) {
             const { transportFactory, requestIdFactory, topicMetadata, commandTimeoutMs, ...connectArgs } = options;
             this._webSocketSession = new core.WebSocketSession({
@@ -74,11 +83,11 @@ export class WebsocketV2Client {
                     transportFactory ??
                     (async () => (await this.connect(connectArgs as WebsocketV2Client.ConnectArgs)).socket),
                 requestIdFactory,
-                topicMetadata,
+                topicMetadata: topicMetadata ?? resolveWebsocketV2TopicMetadata,
                 commandTimeoutMs,
             });
         }
 
-        return this._webSocketSession;
+        return this._webSocketSession as WebsocketV2Client.Session;
     }
 }
