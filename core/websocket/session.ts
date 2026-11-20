@@ -42,6 +42,7 @@ export type WebSocketProtocolEvent =
     | { type: "transport-error"; error: Error }
     | { type: "transport-close"; event: CloseEvent }
     | { type: "reconnect"; attempt: number }
+    | { type: "reconnected"; attempt: number }
     | { type: "reconnect-failed"; error: Error };
 
 export type WebSocketParserEvent = { type: "parser-error"; raw: WebSocketSessionMessage; error: Error };
@@ -588,6 +589,7 @@ export class WebSocketSession {
                 await this.auth(this.authToken);
             }
             await this.resubscribeAll();
+            this.emitProtocol({ type: "reconnected", attempt: this.reconnectAttempts });
             this.reconnectAttempts = 0;
         } catch (error) {
             this.emitProtocol({ type: "reconnect-failed", error: asError(error) });
