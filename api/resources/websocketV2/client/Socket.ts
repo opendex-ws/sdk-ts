@@ -4,8 +4,8 @@ import * as core from "../../../../core/index.js";
 import { toJson } from "../../../../core/json.js";
 import type * as OpendexApi from "../../../index.js";
 import {
-    parseWebsocketV2Frame,
     type MessageForTopic,
+    parseWebsocketV2Frame,
     type TopicMessage,
     type WebsocketV2ControlMessage,
     type WebsocketV2Diagnostic,
@@ -19,18 +19,17 @@ export declare namespace WebsocketV2Socket {
     export type Response = WebsocketV2ControlMessage | TopicMessage;
     type EventHandlers = {
         open?: () => void;
-        message?: (message: Response) => void;
+        message?: (message: WebsocketV2Socket.Response) => void;
         diagnostic?: (diagnostic: WebsocketV2Diagnostic) => void;
         close?: (event: core.CloseEvent) => void;
         error?: (error: Error) => void;
     };
+    type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
     export type SubscribeArgs<TTopic extends string = string> = Omit<
         Extract<OpendexApi.WsSubscribeCommand, { topic: TTopic }>,
         "type" | "topic"
-    > & {
-        topic: TTopic;
-    };
-    export type UnsubscribeArgs = Omit<OpendexApi.WsUnsubscribeCommand, "type">;
+    > & { topic: TTopic };
+    export type UnsubscribeArgs = DistributiveOmit<OpendexApi.WsUnsubscribeCommand, "type">;
 
     export interface LifecycleRequestOptions {
         timeoutMs?: number;
@@ -94,8 +93,9 @@ export class WebsocketV2Socket {
             this.handleLifecycleMessage(parsed.message);
             return;
         }
-
-        this.handleTopicMessage(parsed.message);
+        if (parsed.kind === "topic") {
+            this.handleTopicMessage(parsed.message);
+        }
     };
     private handleClose: (event: core.CloseEvent) => void = (event) => {
         this.eventHandlers.close?.(event);
@@ -140,12 +140,27 @@ export class WebsocketV2Socket {
         this.sendJson(message);
     }
 
+    public sendUnauth(message: OpendexApi.WsUnauthCommand): void {
+        this.assertSocketIsOpen();
+        this.sendJson(message);
+    }
+
     public sendSubscribe(message: OpendexApi.WsSubscribeCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
 
     public sendUnsubscribe(message: OpendexApi.WsUnsubscribeCommand): void {
+        this.assertSocketIsOpen();
+        this.sendJson(message);
+    }
+
+    public sendUpdateSource(message: OpendexApi.WsUpdateSourceCommand): void {
+        this.assertSocketIsOpen();
+        this.sendJson(message);
+    }
+
+    public sendUpdateParams(message: OpendexApi.WsUpdateParamsCommand): void {
         this.assertSocketIsOpen();
         this.sendJson(message);
     }
@@ -279,6 +294,35 @@ export class WebsocketV2Socket {
         }
     }
 
+    private handleTopicMessage(message: TopicMessage): void {
+        const windowId = readMessageWindowId(message);
+        for (const subscription of this.lifecycleSubscriptions.values()) {
+            const topicMatches = subscription.routingTopics.has(message.topic);
+            const windowMatches = windowId != null && subscription.windowIds.has(windowId);
+            if (!topicMatches && !windowMatches) {
+                continue;
+            }
+
+            for (const callback of subscription.onMessage) {
+                callback(message);
+            }
+        }
+    }
+
+    private emitUnmatchedControl(message: WebsocketV2Socket.Response, messageType: unknown, requestId: unknown): void {
+        this.eventHandlers.diagnostic?.({
+            kind: "diagnostic",
+            code: "unmatched_control",
+            reason:
+                typeof requestId === "string"
+                    ? `No pending WebSocket lifecycle request matched ${messageType ?? "control"} ${requestId}.`
+                    : `${messageType ?? "Control"} frame did not include a matching requestId.`,
+            rawFrame: message,
+            controlType: typeof messageType === "string" ? messageType : undefined,
+            requestId: typeof requestId === "string" ? requestId : undefined,
+        });
+    }
+
     private handleLifecycleMessage(message: WebsocketV2Socket.Response): void {
         const messageType = this.readLifecyclePath(message, "$.type");
         const requestId = this.readLifecyclePath(message, "$.requestId");
@@ -290,6 +334,7 @@ export class WebsocketV2Socket {
                     if (pending.timeout != null) {
                         clearTimeout(pending.timeout);
                     }
+
                     const errorMessage = this.readLifecyclePath(message, "$.message");
                     pending.reject(
                         new Error(
@@ -304,49 +349,15 @@ export class WebsocketV2Socket {
                     if (pending.timeout != null) {
                         clearTimeout(pending.timeout);
                     }
+
                     pending.resolve(message);
                     return;
                 }
-
-                this.emitUnmatchedControl(message);
-                return;
             }
         }
 
         if (messageType === "subscribed" || messageType === "unsubscribed" || messageType === "error") {
-            this.emitUnmatchedControl(message);
-            return;
-        }
-    }
-
-    private emitUnmatchedControl(message: WebsocketV2Socket.Response): void {
-        const messageType = this.readLifecyclePath(message, "$.type");
-        const requestId = this.readLifecyclePath(message, "$.requestId");
-        this.eventHandlers.diagnostic?.({
-            kind: "diagnostic",
-            code: "unmatched_control",
-            reason:
-                typeof requestId === "string"
-                    ? `No pending WebSocket lifecycle request matched ${messageType ?? "control"} ${requestId}.`
-                    : `${messageType ?? "Control"} frame did not include a matching requestId.`,
-            rawFrame: message,
-            controlType: typeof messageType === "string" ? messageType : undefined,
-            requestId: typeof requestId === "string" ? requestId : undefined,
-        });
-    }
-
-    private handleTopicMessage(message: TopicMessage): void {
-        const windowId = readMessageWindowId(message);
-        for (const subscription of this.lifecycleSubscriptions.values()) {
-            const topicMatches = subscription.routingTopics.has(message.topic);
-            const windowMatches = windowId != null && subscription.windowIds.has(windowId);
-            if (!topicMatches && !windowMatches) {
-                continue;
-            }
-
-            for (const callback of subscription.onMessage) {
-                callback(message);
-            }
+            this.emitUnmatchedControl(message, messageType, requestId);
         }
     }
 
@@ -398,8 +409,11 @@ export class WebsocketV2Socket {
     protected sendJson(
         payload:
             | OpendexApi.WsAuthCommand
+            | OpendexApi.WsUnauthCommand
             | OpendexApi.WsSubscribeCommand
             | OpendexApi.WsUnsubscribeCommand
+            | OpendexApi.WsUpdateSourceCommand
+            | OpendexApi.WsUpdateParamsCommand
             | OpendexApi.WsTgQrLoginCommand
             | OpendexApi.WsPingCommand,
     ): void {
@@ -407,8 +421,6 @@ export class WebsocketV2Socket {
         this.socket.send(jsonPayload);
     }
 }
-
-
 function readMessageWindowId(message: TopicMessage): string | undefined {
     const raw = message.raw;
     if (raw == null || typeof raw !== "object") {

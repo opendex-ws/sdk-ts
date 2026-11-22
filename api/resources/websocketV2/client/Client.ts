@@ -4,9 +4,8 @@ import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptions, normalizeClientOptions } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { type KnownTopicInput, type MessageForTopic, resolveWebsocketV2TopicMetadata } from "./parser.js";
 import { WebsocketV2Socket } from "./Socket.js";
-import { resolveWebsocketV2TopicMetadata } from "./parser.js";
-import type { KnownTopicInput, MessageForTopic } from "./parser.js";
 
 export declare namespace WebsocketV2Client {
     export type Options = BaseClientOptions;
@@ -28,13 +27,6 @@ export declare namespace WebsocketV2Client {
         abortSignal?: AbortSignal;
     }
 
-    export type Session = Omit<core.WebSocketSession, "subscribe"> & {
-        subscribe<TTopic extends KnownTopicInput>(
-            request: TTopic,
-            options?: core.WebSocketSession.CommandOptions,
-        ): Promise<core.TopicSubscription<MessageForTopic<TTopic>>>;
-    };
-
     export interface SessionOptions extends Partial<WebsocketV2Client.ConnectArgs> {
         transportFactory?: core.WebSocketSessionTransportFactory;
         requestIdFactory?: core.WebSocketSessionRequestIdFactory;
@@ -42,6 +34,13 @@ export declare namespace WebsocketV2Client {
         commandTimeoutMs?: number;
         subscriptionQueueSize?: number;
     }
+
+    export type Session = Omit<core.WebSocketSession, "subscribe"> & {
+        subscribe<TTopic extends KnownTopicInput>(
+            request: TTopic,
+            options?: core.WebSocketSession.CommandOptions,
+        ): Promise<core.TopicSubscription<MessageForTopic<TTopic>>>;
+    };
 }
 
 export class WebsocketV2Client {
@@ -78,7 +77,14 @@ export class WebsocketV2Client {
     /** Return the singleton WebSocket session for this client instance. The underlying socket is opened lazily on the first auth, deauth, subscribe, or send operation. */
     public session(options: WebsocketV2Client.SessionOptions = {}): WebsocketV2Client.Session {
         if (this._webSocketSession == null) {
-            const { transportFactory, requestIdFactory, topicMetadata, commandTimeoutMs, subscriptionQueueSize, ...connectArgs } = options;
+            const {
+                transportFactory,
+                requestIdFactory,
+                topicMetadata,
+                commandTimeoutMs,
+                subscriptionQueueSize,
+                ...connectArgs
+            } = options;
             this._webSocketSession = new core.WebSocketSession({
                 transportFactory:
                     transportFactory ??
