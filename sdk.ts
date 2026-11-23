@@ -2,7 +2,13 @@ import type { BaseClientOptions } from "./BaseClient.js";
 import { OpendexApiClient } from "./Client.js";
 import * as realtime from "./realtime.js";
 import { createRestSnapshotSource } from "./realtime.js";
+import { createWalletWithdrawalClient } from "./withdrawals.js";
 export { createRestSnapshotSource } from "./realtime.js";
+export { createWalletWithdrawalClient } from "./withdrawals.js";
+export type {
+  ExactWalletWithdrawalRequest,
+  WalletWithdrawalClient
+} from "./withdrawals.js";
 
 export type RestSnapshotOptions = realtime.RestSnapshotOptions;
 
@@ -27,6 +33,8 @@ export function createOpenDexSdk(options: OpenDexSdkOptions) {
     fetch: options.fetch
   });
 
+  const withdrawals = createWalletWithdrawalClient(options);
+
   const createSession = (
     sessionOptions: realtime.SessionOptions
   ): realtime.RealtimeSession =>
@@ -40,6 +48,9 @@ export function createOpenDexSdk(options: OpenDexSdkOptions) {
     rest,
     realtime,
     snapshots,
+    withdrawals,
+    prepareWalletWithdrawalExact: (request: Parameters<typeof withdrawals.prepare>[0]) =>
+      withdrawals.prepare(request),
     createSession
   };
 }

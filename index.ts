@@ -7,4 +7,9 @@ export * from "./exports.js";
 export * as realtime from "./realtime.js";
 
 export { createOpenDexSdk, createRestSnapshotSource } from "./sdk.js";
+export { createWalletWithdrawalClient } from "./withdrawals.js";
+export type {
+  ExactWalletWithdrawalRequest,
+  WalletWithdrawalClient
+} from "./withdrawals.js";
 export type { OpenDexSdkOptions, RestSnapshotOptions } from "./sdk.js";
