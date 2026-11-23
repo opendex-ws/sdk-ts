@@ -3,6 +3,7 @@ import {
   clone,
   compareCodePoints,
   emptyState,
+  estimateJsonBytes,
   isPlainObject,
   type StateKind
 } from "./canonical.ts";
@@ -1287,10 +1288,12 @@ export class RealtimeSession {
   // ------------------------------------------------------------------
   receive(data: unknown): void {
     if (this.closed) return;
-    if (typeof data === "string" && utf8Bytes(data) > this.config.maxFrameBytes) {
+    const frameBytes =
+      typeof data === "string" ? utf8Bytes(data) : estimateJsonBytes(data);
+    if (frameBytes > this.config.maxFrameBytes) {
       this.emitProtocol({
         type: "frame-too-large",
-        bytes: utf8Bytes(data),
+        bytes: frameBytes,
         limit: this.config.maxFrameBytes
       });
       return;

@@ -1,3 +1,4 @@
+import type { RestTransport } from "../rest-transport.js";
 import { REST_OPERATIONS } from "./rest-operations.generated.ts";
 import type { SnapshotFetch } from "./session.ts";
 
@@ -10,6 +11,9 @@ export interface RestSnapshotOptions {
   token?: SnapshotSupplier<string | null | undefined>;
   headers?: Record<string, SnapshotSupplier<string | null | undefined> | null | undefined>;
   fetch?: typeof fetch;
+  timeoutInSeconds?: number;
+  maxRetries?: number;
+  transport?: RestTransport;
 }
 
 async function resolve<T>(value: SnapshotSupplier<T> | undefined): Promise<T | undefined> {
@@ -42,8 +46,6 @@ export function createRestSnapshotSource(options: RestSnapshotOptions): Snapshot
     const operation = REST_OPERATIONS[operationId];
     if (!operation) throw new Error(`unknown snapshot operation ${operationId}`);
 
-    const baseUrl = (await resolve(options.baseUrl)) ?? (await resolve(options.environment));
-    if (!baseUrl) throw new Error("snapshot base URL is not configured");
     const merged: Record<string, unknown> = {
       ...(context.keyParams ?? {}),
       ...params
@@ -76,26 +78,53 @@ export function createRestSnapshotSource(options: RestSnapshotOptions): Snapshot
       }
     }
     const query = search.size > 0 ? `?${search.toString()}` : "";
-    const headers: Record<string, string> = { ...(await resolveHeaders(options.headers)) };
-    const token = await resolve(options.token);
-    if (token) headers.Authorization = `Bearer ${token}`;
-    const apiKey = await resolve(options.apiKey);
-    if (apiKey) headers["X-API-Key"] = apiKey;
 
     let body: string | undefined;
     if (operation.body) {
       const payload: Record<string, unknown> = { ...merged };
       for (const name of operation.queryParams) delete payload[name];
       body = JSON.stringify(payload);
-      headers["Content-Type"] = operation.contentType ?? "application/json";
     }
+
+    if (options.transport) {
+      const snapshotQuery: Record<string, string | string[]> = {};
+      for (const name of operation.queryParams) {
+        const value = merged[name];
+        if (value == null) continue;
+        snapshotQuery[name] = Array.isArray(value)
+          ? value.filter((item) => item != null).map((item) => String(item))
+          : String(value);
+      }
+      return options.transport.request<unknown>({
+        path,
+        method: operation.method,
+        query: snapshotQuery,
+        body: operation.body ? body : undefined,
+        requestType: "other",
+        headers: body ? { "Content-Type": operation.contentType ?? "application/json" } : undefined,
+        timeoutInSeconds: options.timeoutInSeconds,
+        maxRetries: options.maxRetries
+      });
+    }
+
+    const baseUrl = (await resolve(options.baseUrl)) ?? (await resolve(options.environment));
+    if (!baseUrl) throw new Error("snapshot base URL is not configured");
+    const headers: Record<string, string> = { ...(await resolveHeaders(options.headers)) };
+    const token = await resolve(options.token);
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const apiKey = await resolve(options.apiKey);
+    if (apiKey) headers["X-API-Key"] = apiKey;
+    if (body) headers["Content-Type"] = operation.contentType ?? "application/json";
 
     const response = await (options.fetch ?? fetch)(
       `${String(baseUrl).replace(/\/$/, "")}${path}${query}`,
       {
         method: operation.method,
         headers,
-        body
+        body,
+        signal: options.timeoutInSeconds
+          ? AbortSignal.timeout(options.timeoutInSeconds * 1000)
+          : undefined
       }
     );
     if (!response.ok) {

@@ -1,5 +1,6 @@
 import type * as OpendexApi from "./api/index.js";
 import type { BaseClientOptions } from "./BaseClient.js";
+import type { RestTransport } from "./rest-transport.js";
 
 /**
  * A wallet-withdrawal request whose amount is an exact decimal string.
@@ -27,6 +28,10 @@ export type ExactWalletWithdrawalRequest =
       withdrawNative?: never;
     };
 
+export interface WalletWithdrawalOptions extends BaseClientOptions {
+  transport?: RestTransport;
+}
+
 export interface WalletWithdrawalClient {
   /** Prepare a native or token withdrawal without losing decimal precision. */
   prepare(request: ExactWalletWithdrawalRequest): Promise<OpendexApi.WalletWithdrawResponse>;
@@ -43,12 +48,6 @@ async function resolve<T>(value: Supplier<T> | undefined | null): Promise<T | un
   return typeof value === "function" ? await (value as () => T | Promise<T>)() : await value;
 }
 
-function validateAmount(amount: string): void {
-  if (!AMOUNT_PATTERN.test(amount) || !/[1-9]/.test(amount)) {
-    throw new Error(`Invalid withdrawal amount: ${JSON.stringify(amount)}`);
-  }
-}
-
 async function resolveHeaders(options: BaseClientOptions): Promise<Record<string, string>> {
   const headers: Record<string, string> = {};
   for (const [name, value] of Object.entries(options.headers ?? {})) {
@@ -58,42 +57,60 @@ async function resolveHeaders(options: BaseClientOptions): Promise<Record<string
   return headers;
 }
 
+function validateAmount(amount: string): void {
+  if (!AMOUNT_PATTERN.test(amount) || !/[1-9]/.test(amount)) {
+    throw new Error(`Invalid withdrawal amount: ${JSON.stringify(amount)}`);
+  }
+}
+
+function exactBody(request: ExactWalletWithdrawalRequest): string {
+  validateAmount(request.amount);
+  const payload: Record<string, unknown> = {
+    amount: EXACT_AMOUNT_SENTINEL,
+    chain: request.chain,
+    destinationAddress: request.destinationAddress
+  };
+  if ("tokenAddress" in request && request.tokenAddress != null) {
+    payload.tokenAddress = request.tokenAddress;
+  } else {
+    if (request.withdrawNative !== true) {
+      throw new Error("withdrawNative must be true for a native withdrawal");
+    }
+    payload.withdrawNative = true;
+  }
+  if (request.fundingOperationId != null) {
+    payload.fundingOperationId = request.fundingOperationId;
+  }
+  return JSON.stringify(payload).replace(`"${EXACT_AMOUNT_SENTINEL}"`, request.amount);
+}
+
 /**
  * Create an authenticated exact-amount withdrawal client.
  *
- * `createOpenDexSdk` wires this automatically and exposes it as
- * `prepareWalletWithdrawalExact`.
+ * The combined SDK supplies a transport built from the generated client
+ * options, so auth, API key, timeout, retries, logging, and fetch are shared
+ * with REST. When no transport is supplied, a standalone fetch fallback keeps
+ * the helper usable in isolation.
  */
-export function createWalletWithdrawalClient(options: BaseClientOptions): WalletWithdrawalClient {
+export function createWalletWithdrawalClient(
+  options: WalletWithdrawalOptions
+): WalletWithdrawalClient {
   return {
     async prepare(request) {
-      validateAmount(request.amount);
+      const body = exactBody(request);
+
+      if (options.transport) {
+        return options.transport.request<OpendexApi.WalletWithdrawResponse>({
+          path: WITHDRAW_PATH,
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          requestType: "other"
+        });
+      }
 
       const baseUrl = (await resolve(options.baseUrl)) ?? (await resolve(options.environment));
       if (!baseUrl) throw new Error("withdrawal base URL is not configured");
-
-      const payload: Record<string, unknown> = {
-        amount: EXACT_AMOUNT_SENTINEL,
-        chain: request.chain,
-        destinationAddress: request.destinationAddress
-      };
-      if ("tokenAddress" in request && request.tokenAddress != null) {
-        payload.tokenAddress = request.tokenAddress;
-      } else {
-        if (request.withdrawNative !== true) {
-          throw new Error("withdrawNative must be true for a native withdrawal");
-        }
-        payload.withdrawNative = true;
-      }
-      if (request.fundingOperationId != null) {
-        payload.fundingOperationId = request.fundingOperationId;
-      }
-
-      const body = JSON.stringify(payload).replace(
-        `"${EXACT_AMOUNT_SENTINEL}"`,
-        request.amount
-      );
-
       const headers = await resolveHeaders(options);
       headers["Content-Type"] = "application/json";
       const token = await resolve(options.token);
@@ -103,7 +120,14 @@ export function createWalletWithdrawalClient(options: BaseClientOptions): Wallet
 
       const response = await (options.fetch ?? fetch)(
         `${String(baseUrl).replace(/\/$/, "")}${WITHDRAW_PATH}`,
-        { method: "POST", headers, body }
+        {
+          method: "POST",
+          headers,
+          body,
+          signal: options.timeoutInSeconds
+            ? AbortSignal.timeout(options.timeoutInSeconds * 1000)
+            : undefined
+        }
       );
       const text = await response.text();
       if (!response.ok) {

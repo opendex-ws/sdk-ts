@@ -53,6 +53,43 @@ test("exact wallet withdrawal sends amount as an unquoted decimal token", async 
   assert.match(body, /"withdrawNative":true/);
 });
 
+test("exact withdrawal uses the injected generated transport", async () => {
+  let request:
+    | { path: string; method: string; body?: unknown; requestType?: string }
+    | undefined;
+  const client = createWalletWithdrawalClient({
+    environment: "https://api.test",
+    apiKey: "key",
+    transport: {
+      async request<T>(value: {
+        path: string;
+        method: string;
+        body?: unknown;
+        requestType?: string;
+      }): Promise<T> {
+        request = value;
+        return {
+          transactionToSign: "tx",
+          sourceAddress: ADDRESS,
+          signatureModel: "server"
+        } as T;
+      }
+    }
+  });
+
+  await client.prepare({
+    amount: "0.123456789012345678",
+    chain: "RH",
+    destinationAddress: ADDRESS,
+    withdrawNative: true
+  });
+
+  assert.equal(request?.path, "/v2/user/wallets/withdraw");
+  assert.equal(request?.method, "POST");
+  assert.equal(request?.requestType, "other");
+  assert.match(String(request?.body), /"amount":0\.123456789012345678/);
+});
+
 test("exact token withdrawal sends tokenAddress and no native flag", async () => {
   let body = "";
   const client = createWalletWithdrawalClient({

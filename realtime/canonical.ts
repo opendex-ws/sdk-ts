@@ -1,3 +1,5 @@
+const textEncoder = new TextEncoder();
+
 export function compareCodePoints(left: string, right: string): number {
   const a = Array.from(left);
   const b = Array.from(right);
@@ -27,12 +29,41 @@ export function canonicalJson(value: unknown): string {
 }
 
 export function deepEqual(left: unknown, right: unknown): boolean {
-  return canonicalJson(left) === canonicalJson(right);
+  if (Object.is(left, right)) return true;
+  if (Array.isArray(left)) {
+    if (!Array.isArray(right) || left.length !== right.length) return false;
+    for (let index = 0; index < left.length; index++) {
+      if (!deepEqual(left[index], right[index])) return false;
+    }
+    return true;
+  }
+  if (isPlainObject(left)) {
+    if (!isPlainObject(right)) return false;
+    const leftKeys = Object.keys(left);
+    if (leftKeys.length !== Object.keys(right).length) return false;
+    for (const key of leftKeys) {
+      if (!(key in right) || !deepEqual(left[key], right[key])) return false;
+    }
+    return true;
+  }
+  return false;
 }
 
+/**
+ * Structural clone for JSON-shaped values.
+ *
+ * The realtime reducer owns mutable plain objects/arrays. A recursive copy is
+ * cheaper than JSON.parse(JSON.stringify(...)) and keeps undefined object keys
+ * out of snapshots, matching the previous JSON semantics.
+ */
 export function clone<T>(value: T): T {
-  if (value === undefined) return value;
-  return JSON.parse(JSON.stringify(value)) as T;
+  if (value === null || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map((item) => clone(item)) as T;
+  const out: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+    if (item !== undefined) out[key] = clone(item);
+  }
+  return out as T;
 }
 
 export function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -135,4 +166,32 @@ export function emptyState(kind: StateKind | undefined): unknown {
     default:
       return null;
   }
+}
+
+
+/** Estimate UTF-8 JSON size without serializing the value. */
+export function estimateJsonBytes(value: unknown): number {
+  if (value === null) return 4;
+  if (typeof value === "string") return textEncoder.encode(value).length + 2;
+  if (typeof value === "boolean") return value ? 4 : 5;
+  if (typeof value === "number") return String(value).length;
+  if (Array.isArray(value)) {
+    let total = 2;
+    for (let index = 0; index < value.length; index++) {
+      if (index > 0) total += 1;
+      total += estimateJsonBytes(value[index]);
+    }
+    return total;
+  }
+  if (typeof value === "object") {
+    let total = 2;
+    let first = true;
+    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+      if (!first) total += 1;
+      first = false;
+      total += textEncoder.encode(key).length + 3 + estimateJsonBytes(item);
+    }
+    return total;
+  }
+  return 0;
 }
