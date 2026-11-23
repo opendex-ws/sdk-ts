@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES6",
+    "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "node",
     "strict": true,
@@ -10,11 +10,16 @@
     "declaration": true,
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": [
       "node"
     ]
   },
   "include": [
     "**/*.ts"
+  ],
+  "exclude": [
+    "realtime/tests/**",
+    "realtime/examples/**"
   ]
 }

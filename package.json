@@ -1,6 +1,6 @@
 {
   "name": "@opendex/sdk",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "./index.ts",
@@ -10,7 +10,11 @@
       "types": "./index.ts",
       "import": "./index.ts"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./realtime": {
+      "types": "./realtime/index.ts",
+      "import": "./realtime/index.ts"
+    }
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
