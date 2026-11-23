@@ -12,6 +12,13 @@ export type {
 
 export type RestSnapshotOptions = realtime.RestSnapshotOptions;
 
+type Supplier<T> = T | (() => T | Promise<T>);
+
+async function resolve<T>(value: Supplier<T> | undefined | null): Promise<T | undefined> {
+  if (value == null) return undefined;
+  return typeof value === "function" ? await (value as () => T | Promise<T>)() : await value;
+}
+
 export interface OpenDexSdkOptions extends BaseClientOptions {
   realtime?: Omit<realtime.SessionOptions, "transport" | "snapshotProvider"> & {
     transport?: realtime.SessionOptions["transport"];
@@ -23,7 +30,19 @@ export interface OpenDexSdkOptions extends BaseClientOptions {
  * runtime. Snapshot bootstrap uses the REST transport by default.
  */
 export function createOpenDexSdk(options: OpenDexSdkOptions) {
-  const rest = new OpendexApiClient(options);
+  // A missing token must not make public endpoints unusable. The generated
+  // client calls the auth provider before every request, so use a supplier that
+  // returns no Authorization header until a token is available. This also lets
+  // the same client go from `authChallenge` to authenticated calls in place.
+  const auth =
+    options.auth ??
+    (async () => {
+      const token = await resolve(options.token);
+      const headers: Record<string, string> = {};
+      if (token) headers.Authorization = `Bearer ${token}`;
+      return { headers };
+    });
+  const rest = new OpendexApiClient({ ...options, auth });
   const snapshots = createRestSnapshotSource({
     baseUrl: options.baseUrl,
     environment: options.environment,

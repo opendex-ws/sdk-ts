@@ -1,4 +1,12 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["*.ts", "examples/**/*.ts"]
+  "include": [
+    "*.ts",
+    "examples/**/*.ts"
+  ],
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  }
 }
