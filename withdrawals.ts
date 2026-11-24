@@ -1,6 +1,7 @@
 import type * as OpendexApi from "./api/index.js";
 import type { BaseClientOptions } from "./BaseClient.js";
 import type { RestTransport } from "./rest-transport.js";
+import { asOpendexError, OpendexApiError, OpendexValidationError } from "./errors/index.ts";
 
 /**
  * A wallet-withdrawal request whose amount is an exact decimal string.
@@ -59,7 +60,10 @@ async function resolveHeaders(options: BaseClientOptions): Promise<Record<string
 
 function validateAmount(amount: string): void {
   if (!AMOUNT_PATTERN.test(amount) || !/[1-9]/.test(amount)) {
-    throw new Error(`Invalid withdrawal amount: ${JSON.stringify(amount)}`);
+    throw new OpendexValidationError({
+      code: "INVALID_AMOUNT",
+      message: `Invalid withdrawal amount: ${JSON.stringify(amount)}`
+    });
   }
 }
 
@@ -74,7 +78,10 @@ function exactBody(request: ExactWalletWithdrawalRequest): string {
     payload.tokenAddress = request.tokenAddress;
   } else {
     if (request.withdrawNative !== true) {
-      throw new Error("withdrawNative must be true for a native withdrawal");
+      throw new OpendexValidationError({
+        code: "INVALID_WITHDRAWAL",
+        message: "withdrawNative must be true for a native withdrawal"
+      });
     }
     payload.withdrawNative = true;
   }
@@ -110,7 +117,12 @@ export function createWalletWithdrawalClient(
       }
 
       const baseUrl = (await resolve(options.baseUrl)) ?? (await resolve(options.environment));
-      if (!baseUrl) throw new Error("withdrawal base URL is not configured");
+      if (!baseUrl) {
+        throw new OpendexValidationError({
+          code: "BASE_URL_MISSING",
+          message: "withdrawal base URL is not configured"
+        });
+      }
       const headers = await resolveHeaders(options);
       headers["Content-Type"] = "application/json";
       const token = await resolve(options.token);
@@ -118,17 +130,26 @@ export function createWalletWithdrawalClient(
       const apiKey = await resolve(options.apiKey);
       if (apiKey) headers["X-API-Key"] = apiKey;
 
-      const response = await (options.fetch ?? fetch)(
-        `${String(baseUrl).replace(/\/$/, "")}${WITHDRAW_PATH}`,
-        {
-          method: "POST",
-          headers,
-          body,
-          signal: options.timeoutInSeconds
-            ? AbortSignal.timeout(options.timeoutInSeconds * 1000)
-            : undefined
-        }
-      );
+      let response: Response;
+      try {
+        response = await (options.fetch ?? fetch)(
+          `${String(baseUrl).replace(/\/$/, "")}${WITHDRAW_PATH}`,
+          {
+            method: "POST",
+            headers,
+            body,
+            signal: options.timeoutInSeconds
+              ? AbortSignal.timeout(options.timeoutInSeconds * 1000)
+              : undefined
+          }
+        );
+      } catch (error) {
+        throw asOpendexError(error, {
+          layer: "transport",
+          code: "TRANSPORT_REQUEST_FAILED",
+          retryable: true
+        });
+      }
       const text = await response.text();
       if (!response.ok) {
         let message = text;
@@ -140,10 +161,11 @@ export function createWalletWithdrawalClient(
         } catch {
           // Keep the raw response text.
         }
-        throw Object.assign(
-          new Error(message || `withdrawal prepare failed with ${response.status}`),
-          { status: response.status, body: text }
-        );
+        throw new OpendexApiError({
+          message: message || `withdrawal prepare failed with ${response.status}`,
+          statusCode: response.status,
+          body: text
+        });
       }
       return JSON.parse(text) as OpendexApi.WalletWithdrawResponse;
     }

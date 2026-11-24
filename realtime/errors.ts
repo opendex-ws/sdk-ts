@@ -1,3 +1,5 @@
+import { OpendexError } from "../errors/OpendexError.ts";
+
 export type ErrorCategory =
   | "transport"
   | "protocol"
@@ -51,29 +53,37 @@ export interface RealtimeErrorOptions {
   cause?: unknown;
 }
 
-export class RealtimeError extends Error {
+export class RealtimeError extends OpendexError {
   public readonly category: ErrorCategory;
-  public readonly code: ErrorCode;
-  public readonly retryable: boolean;
   public readonly requestId?: string;
   public readonly subId?: string;
   public readonly topic?: string;
   public readonly params?: unknown;
   public readonly reason?: string;
-  public readonly cause?: unknown;
 
   constructor(options: RealtimeErrorOptions) {
-    super(options.message ?? options.code);
+    super({
+      layer: "realtime",
+      code: options.code,
+      message: options.message ?? options.code,
+      retryable: options.retryable,
+      details: {
+        category: options.category,
+        requestId: options.requestId,
+        subId: options.subId,
+        topic: options.topic,
+        params: options.params,
+        reason: options.reason
+      },
+      cause: options.cause
+    });
     this.name = "RealtimeError";
     this.category = options.category;
-    this.code = options.code;
-    this.retryable = options.retryable ?? false;
     this.requestId = options.requestId;
     this.subId = options.subId;
     this.topic = options.topic;
     this.params = options.params;
     this.reason = options.reason;
-    this.cause = options.cause;
   }
 }
 

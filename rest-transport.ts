@@ -1,6 +1,6 @@
 import { normalizeClientOptionsWithAuth, type BaseClientOptions } from "./BaseClient.js";
 import * as core from "./core/index.js";
-import { OpendexApiError } from "./errors/index.js";
+import { OpendexApiError, OpendexValidationError } from "./errors/index.ts";
 
 export interface RestTransportRequest {
   path: string;
@@ -64,7 +64,12 @@ export function createRestTransport(options: BaseClientOptions): RestTransport {
       const baseUrl =
         (await core.Supplier.get(options.baseUrl)) ??
         (await core.Supplier.get(options.environment));
-      if (!baseUrl) throw new Error("REST base URL is not configured");
+      if (!baseUrl) {
+        throw new OpendexValidationError({
+          code: "BASE_URL_MISSING",
+          message: "REST base URL is not configured"
+        });
+      }
 
       const authRequest = await normalized.authProvider.getAuthRequest();
       const headers = {
