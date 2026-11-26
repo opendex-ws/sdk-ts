@@ -5,6 +5,11 @@
   "type": "module",
   "main": "./index.ts",
   "types": "./index.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opendex-ws/sdk-typescript"
+  },
+  "homepage": "https://docs.opendex.ws",
   "exports": {
     ".": {
       "types": "./index.ts",
