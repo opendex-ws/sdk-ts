@@ -5477,18 +5477,18 @@ export type UserSettingsData = SettingsResponse;
 export type UserTgActionData = WsTgAction;
 export type UserTgQrLoginData = QrLoginEventSerde;
 export type UserTgStatusData = TgLoginStatusResponse;
+export type UserTradeUpdateData = UserTradeUpdatePayload | UserTradeUpdatePayload2 | UserTradeUpdatePayload3 | UserTradeUpdatePayload4 | UserTradeUpdatePayload5 | UserTradeUpdatePayload6 | UserTradeUpdatePayload7 | UserTradeUpdatePayload8 | UserTradeUpdatePayload9 | UserTradeUpdatePayload10 | UserTradeUpdatePayload11 | UserTradeUpdatePayload12 | UserTradeUpdatePayload13;
 export type UserTradesData = UserTradesLivecursorResponse;
 export type UserTradesUpdateData = UserTradesUpdatePayload | UserTradesUpdatePayload2 | UserTradesUpdatePayload3 | UserTradesUpdatePayload4 | UserTradesUpdatePayload5 | UserTradesUpdatePayload6 | UserTradesUpdatePayload7 | UserTradesUpdatePayload8 | UserTradesUpdatePayload9 | UserTradesUpdatePayload10 | UserTradesUpdatePayload11 | UserTradesUpdatePayload12;
-export type UserTradeUpdateData = UserTradeUpdatePayload | UserTradeUpdatePayload2 | UserTradeUpdatePayload3 | UserTradeUpdatePayload4 | UserTradeUpdatePayload5 | UserTradeUpdatePayload6 | UserTradeUpdatePayload7 | UserTradeUpdatePayload8 | UserTradeUpdatePayload9 | UserTradeUpdatePayload10 | UserTradeUpdatePayload11 | UserTradeUpdatePayload12 | UserTradeUpdatePayload13;
 export type UserWithdrawData = WsUserTransfer;
 export type VenueFundingStatusData = FundingStatus;
 export type WatchlistCallData = WatchlistCallItem;
 export type WatchlistFeedData = WatchlistFeedResponse;
 export type WatchlistRankingData = WatchlistRankingResponse;
 export type WatchlistSourcesData = WatchlistSourcesResponse;
-export type WatchlistTgChatsData = Array<Vec>;
 export type WatchlistTgChatSendersData = TgSendersResponse;
 export type WatchlistTgChatTopicsData = TgTopicsResponse;
+export type WatchlistTgChatsData = Array<Vec>;
 export type WatchlistUpdateData = WatchlistCallItem;
 
 export type AutoBotBalanceChangesParams = BotBalanceChangesTopicParams;
@@ -5728,7 +5728,7 @@ export type TokenSwapsEvent = Array<TokenSwap>;
 export type WatchlistFeedParams = WatchlistAllTopicParams | WatchlistCallersTopicParams | WatchlistListsTopicParams | WatchlistWalletsTopicParams | WatchlistTgTopicParams | WatchlistCallersIdTopicParams | WatchlistListsIdTopicParams | WatchlistWalletsIdTopicParams | WatchlistTgFilterTopicParams;
 export type WatchlistFeedEvent = WatchlistFeedResponse | WatchlistCallItem;
 
-export type KnownRealtimeTopic = "bots:trades:active" | "bots:trades:completed" | "wallets:thesis:personal" | "watchlist:ranking:all" | "watchlist:ranking:callers" | "watchlist:ranking:lists" | "watchlist:ranking:tg" | "watchlist:ranking:wallets" | "watchlist:sources:all" | "watchlist:sources:callers" | "watchlist:sources:lists" | "watchlist:sources:tg" | "watchlist:sources:wallets" | "bots:balance-changes" | "bots:list" | "bots:logs" | "bots:stats" | "page:bots" | "page:memepool" | "page:scanner" | "page:search" | "page:trading" | "page:user" | "page:wallet" | "page:watchlist" | "referral:code" | "referral:commissions_summary" | "rings:feed" | "scanner:lookup" | "scanner:stats" | "scanner:tokens" | "scanner:trenches" | "trade:presets" | "traders:ranking" | "trades:active" | "trades:completed" | "twitter:feed" | "twitter:personal" | "user:favourites" | "user:profile" | "user:settings" | "user:wallets" | "wallets:feed" | "wallets:personal" | "wallets:thesis" | "watchlist:all" | "watchlist:callers" | "watchlist:integrations" | "watchlist:lists" | "watchlist:tg" | "watchlist:tg_chats" | "watchlist:tg_login_status" | "watchlist:wallets" | "peg-prices" | "USER_PNL" | `token:${string}:${string}:candle:${string}:${string}` | `traders:${string}:${string}:tokens:${string}:pnl` | `traders:${string}:${string}:tokens:${string}:swaps` | `token:${string}:${string}:candle:${string}` | `bots:${string}:trades:active` | `bots:${string}:trades:completed` | `page:terminal:${string}:${string}` | `token:${string}:${string}:chart_markers` | `token:${string}:${string}:dev_tokens` | `token:${string}:${string}:feed` | `token:${string}:${string}:holders` | `token:${string}:${string}:migration` | `token:${string}:${string}:price` | `token:${string}:${string}:safety` | `token:${string}:${string}:stats` | `token:${string}:${string}:swaps` | `token:${string}:${string}:top_traders` | `traders:${string}:${string}:overview` | `traders:${string}:${string}:swaps` | `traders:${string}:${string}:tokens` | `watchlist:integrations:${string}:${string}` | `watchlist:ranking:integrations:${string}` | `watchlist:tg_chats:${string}:senders` | `watchlist:tg_chats:${string}:topics` | `bots:${string}:balance-changes` | `bots:${string}:logs` | `quote:${string}:${string}` | `token:${string}:${string}` | `watchlist:callers:${string}` | `watchlist:integrations:${string}` | `watchlist:lists:${string}` | `watchlist:tg:${string}` | `watchlist:wallets:${string}` | `fee-estimate:${string}` | `user:${string}`;
+export type KnownRealtimeTopic = "bots:trades:active" | "bots:trades:completed" | "wallets:thesis:personal" | "watchlist:ranking:all" | "watchlist:ranking:callers" | "watchlist:ranking:lists" | "watchlist:ranking:tg" | "watchlist:ranking:wallets" | "watchlist:sources:all" | "watchlist:sources:callers" | "watchlist:sources:lists" | "watchlist:sources:tg" | "watchlist:sources:wallets" | "bots:balance-changes" | "bots:list" | "bots:logs" | "bots:stats" | "page:bots" | "page:memepool" | "page:scanner" | "page:search" | "page:trading" | "page:user" | "page:wallet" | "page:watchlist" | "referral:code" | "referral:commissions_summary" | "rings:feed" | "scanner:lookup" | "scanner:stats" | "scanner:tokens" | "scanner:trenches" | "trade:presets" | "traders:ranking" | "trades:active" | "trades:completed" | "twitter:feed" | "twitter:personal" | "user:favourites" | "user:profile" | "user:settings" | "user:wallets" | "wallets:feed" | "wallets:personal" | "wallets:thesis" | "watchlist:all" | "watchlist:callers" | "watchlist:integrations" | "watchlist:lists" | "watchlist:tg" | "watchlist:tg_chats" | "watchlist:tg_login_status" | "watchlist:wallets" | "USER_PNL" | "peg-prices" | `token:${string}:${string}:candle:${string}:${string}` | `traders:${string}:${string}:tokens:${string}:pnl` | `traders:${string}:${string}:tokens:${string}:swaps` | `token:${string}:${string}:candle:${string}` | `bots:${string}:trades:active` | `bots:${string}:trades:completed` | `page:terminal:${string}:${string}` | `token:${string}:${string}:chart_markers` | `token:${string}:${string}:dev_tokens` | `token:${string}:${string}:feed` | `token:${string}:${string}:holders` | `token:${string}:${string}:migration` | `token:${string}:${string}:price` | `token:${string}:${string}:safety` | `token:${string}:${string}:stats` | `token:${string}:${string}:swaps` | `token:${string}:${string}:top_traders` | `traders:${string}:${string}:overview` | `traders:${string}:${string}:swaps` | `traders:${string}:${string}:tokens` | `watchlist:integrations:${string}:${string}` | `watchlist:ranking:integrations:${string}` | `watchlist:tg_chats:${string}:senders` | `watchlist:tg_chats:${string}:topics` | `bots:${string}:balance-changes` | `bots:${string}:logs` | `quote:${string}:${string}` | `token:${string}:${string}` | `watchlist:callers:${string}` | `watchlist:integrations:${string}` | `watchlist:lists:${string}` | `watchlist:tg:${string}` | `watchlist:wallets:${string}` | `fee-estimate:${string}` | `user:${string}`;
 
 export type ParamsForTopic<T> =
   T extends "bots:trades:active" ? BotsLivecursorParams :
@@ -5784,8 +5784,8 @@ export type ParamsForTopic<T> =
   T extends "watchlist:tg_chats" ? WatchlistTgChatsSubscriptionParams :
   T extends "watchlist:tg_login_status" ? WatchlistTgLoginStatusSubscriptionParams :
   T extends "watchlist:wallets" ? WatchlistLivecursorParams :
-  T extends "peg-prices" ? PegPricesSubscriptionParams :
   T extends "USER_PNL" ? UserPnlParams :
+  T extends "peg-prices" ? PegPricesSubscriptionParams :
   T extends `token:${string}:${string}:candle:${string}:${string}` ? TokenCandleSubscriptionParams :
   T extends `traders:${string}:${string}:tokens:${string}:pnl` ? TraderTokenPnlDetailLivecursorParams :
   T extends `traders:${string}:${string}:tokens:${string}:swaps` ? TraderSwapsLivecursorParams :
@@ -5877,8 +5877,8 @@ export type EventsForTopic<T> =
   T extends "watchlist:tg_chats" ? Array<Vec> :
   T extends "watchlist:tg_login_status" ? TgLoginStatusResponse :
   T extends "watchlist:wallets" ? WatchlistCallItem | WatchlistFeedResponse :
-  T extends "peg-prices" ? NativePricesResponse :
   T extends "USER_PNL" ? UserPnlResponse :
+  T extends "peg-prices" ? NativePricesResponse :
   T extends `token:${string}:${string}:candle:${string}:${string}` ? TokenCandleUpdate :
   T extends `traders:${string}:${string}:tokens:${string}:pnl` ? TraderTokenPnlDetailResponse :
   T extends `traders:${string}:${string}:tokens:${string}:swaps` ? TraderTokenSwapsResponse :
