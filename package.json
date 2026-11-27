@@ -7,7 +7,7 @@
   "types": "./dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/opendex-ws/sdk-typescript.git"
+    "url": "git+https://github.com/opendex-ws/sdk-ts.git"
   },
   "homepage": "https://docs.opendex.ws/docs/sdk/typescript",
   "exports": {
@@ -47,7 +47,7 @@
     "provenance": true
   },
   "bugs": {
-    "url": "https://github.com/opendex-ws/sdk-typescript/issues"
+    "url": "https://github.com/opendex-ws/sdk-ts/issues"
   },
   "engines": {
     "node": ">=18"
