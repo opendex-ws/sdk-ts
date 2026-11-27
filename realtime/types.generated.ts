@@ -2627,6 +2627,7 @@ export interface RingFeedRow {
   kind: "deposit" | "withdrawal" | "transfer";
   mint: string | null;
   receiver: RingReceiver | null;
+  relayer?: string;
   slot: number;
   tx: string;
   usdValue: number | null;
@@ -2637,6 +2638,7 @@ export interface RingsFeedFilterParams {
   asset?: null | RingAssetFilter;
   hideBots?: boolean | null;
   kind?: null | RingFeedKind;
+  maxAmount?: string | null;
   minAmount?: string | null;
   wallet?: string | null;
 }
@@ -3046,14 +3048,6 @@ export interface ScannerItemsUpdate {
   tokens: Array<ScannerItem>;
 }
 
-export interface ScannerListResponse {
-  stats: ScannerFeedStats;
-  tokens: Array<ScannerItem>;
-  cursor: string;
-  nextCursor?: string;
-  prevCursor?: string;
-}
-
 export interface ScannerLookupSubscriptionParams {
   endCursor?: string | null;
   startCursor?: string | null;
@@ -3081,6 +3075,11 @@ export interface ScannerPageRequest {
 }
 
 export interface ScannerStatsSubscriptionParams {
+}
+
+export interface ScannerTokensSnapshot {
+  stats: ScannerFeedStats;
+  tokens: Array<ScannerItem>;
 }
 
 export interface ScannerTokensSubscriptionParamsCallCountVariant2 {
@@ -5441,7 +5440,7 @@ export type ReferralCommissionsSummaryData = CommissionSummaryResponse;
 export type RewardsClaimedConfirmedData = RewardsClaimedConfirmed;
 export type RingsFeedRowData = RingFeedRow;
 export type ScannerOverviewData = MarketOverviewResponse;
-export type ScannerTokensData = ScannerListResponse;
+export type ScannerTokensData = ScannerTokensSnapshot;
 export type ScannerUpdateData = ScannerItemsUpdate;
 export type ThesisData = ThesisItem;
 export type TokenCandleData = TokenCandleUpdate;
@@ -5528,13 +5527,13 @@ export type AutoPageBotsParams = BotsPageRequest;
 export type AutoPageBotsEvent = BotsResponse | BotStats | WatchlistSourcesResponse | WsUserBalance | WsUserTransfer | BotsTradesLivecursorResponse | BotLogsResponse | BotBalanceChangesResponse;
 
 export type AutoPageMemepoolParams = MemepoolPageRequest;
-export type AutoPageMemepoolEvent = ScannerListResponse | ScannerItemsUpdate;
+export type AutoPageMemepoolEvent = ScannerTokensSnapshot | ScannerItemsUpdate;
 
 export type AutoPageScannerParams = ScannerPageRequest;
-export type AutoPageScannerEvent = ScannerListResponse | ScannerItemsUpdate;
+export type AutoPageScannerEvent = ScannerTokensSnapshot | ScannerItemsUpdate;
 
 export type AutoPageSearchParams = SearchPageRequest;
-export type AutoPageSearchEvent = ScannerListResponse | ScannerItemsUpdate;
+export type AutoPageSearchEvent = ScannerTokensSnapshot | ScannerItemsUpdate;
 
 export type AutoPageTerminalParams = PageTerminalTopicParams;
 export type AutoPageTerminalEvent = TokenSnapshot | Array<TokenSwap> | TokenHoldersSnapshot | TokenHolderBalanceUpdate | TokenHolderDistributionUpdate | TokenHoldersResponse | TokenTopTradersSnapshot | TokenCandleUpdate | null | DevTokensResponse | TokenSafetyResponse | WatchlistCallItem | TokenCallsResponse;
@@ -5714,7 +5713,7 @@ export type PegPricesParams = PegPricesSubscriptionParams;
 export type PegPricesEvent = NativePricesResponse;
 
 export type ScannerTokensWindowParams = ScannerTokensSubscriptionParams | ScannerTrenchesSubscriptionParams | ScannerLookupSubscriptionParams;
-export type ScannerTokensWindowEvent = ScannerListResponse | ScannerItemsUpdate;
+export type ScannerTokensWindowEvent = ScannerTokensSnapshot | ScannerItemsUpdate;
 
 export type TokenCandlesParams = TokenCandleTopicParams | TokenCandleDefaultTopicParams;
 export type TokenCandlesEvent = TokenCandleUpdate;
@@ -5842,9 +5841,9 @@ export type EventsForTopic<T> =
   T extends "bots:logs" ? BotLogsResponse :
   T extends "bots:stats" ? BotStats :
   T extends "page:bots" ? BotsResponse | BotStats | WatchlistSourcesResponse | WsUserBalance | WsUserTransfer | BotsTradesLivecursorResponse | BotLogsResponse | BotBalanceChangesResponse :
-  T extends "page:memepool" ? ScannerListResponse | ScannerItemsUpdate :
-  T extends "page:scanner" ? ScannerListResponse | ScannerItemsUpdate :
-  T extends "page:search" ? ScannerListResponse | ScannerItemsUpdate :
+  T extends "page:memepool" ? ScannerTokensSnapshot | ScannerItemsUpdate :
+  T extends "page:scanner" ? ScannerTokensSnapshot | ScannerItemsUpdate :
+  T extends "page:search" ? ScannerTokensSnapshot | ScannerItemsUpdate :
   T extends "page:trading" ? UserTradesLivecursorResponse | TradePresetsResponse | SettingsResponse | WsUserBalance | WsUserTransfer :
   T extends "page:user" ? ProfileResponse | WsUserBalance | WsUserTransfer | UserFavouritesResponse | SettingsResponse | ReferralCodeResponse | CommissionSummaryResponse | RewardsClaimedConfirmed :
   T extends "page:wallet" ? WsUserBalance | WsUserTransfer :
@@ -5852,10 +5851,10 @@ export type EventsForTopic<T> =
   T extends "referral:code" ? ReferralCodeResponse :
   T extends "referral:commissions_summary" ? CommissionSummaryResponse :
   T extends "rings:feed" ? RingFeedRow :
-  T extends "scanner:lookup" ? ScannerListResponse | ScannerItemsUpdate :
+  T extends "scanner:lookup" ? ScannerTokensSnapshot | ScannerItemsUpdate :
   T extends "scanner:stats" ? MarketOverviewResponse :
-  T extends "scanner:tokens" ? ScannerListResponse | ScannerItemsUpdate :
-  T extends "scanner:trenches" ? ScannerListResponse | ScannerItemsUpdate :
+  T extends "scanner:tokens" ? ScannerTokensSnapshot | ScannerItemsUpdate :
+  T extends "scanner:trenches" ? ScannerTokensSnapshot | ScannerItemsUpdate :
   T extends "trade:presets" ? TradePresetsResponse :
   T extends "traders:ranking" ? TraderRankingResponse :
   T extends "trades:active" ? UserTradesLivecursorResponse | UserTradesUpdatePayload | UserTradesUpdatePayload2 | UserTradesUpdatePayload3 | UserTradesUpdatePayload4 | UserTradesUpdatePayload5 | UserTradesUpdatePayload6 | UserTradesUpdatePayload7 | UserTradesUpdatePayload8 | UserTradesUpdatePayload9 | UserTradesUpdatePayload10 | UserTradesUpdatePayload11 | UserTradesUpdatePayload12 :

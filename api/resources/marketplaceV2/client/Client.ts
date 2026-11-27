@@ -463,17 +463,7 @@ export class MarketplaceV2Client {
      * @example
      *     await client.marketplaceV2.getFeed({
      *         listId: "listId",
-     *         filters: {
-     *             chains: ["SOL", "SOL"],
-     *             maxMarketcap: "maxMarketcap",
-     *             maxMultiplier: "maxMultiplier",
-     *             maxPrice: "maxPrice",
-     *             minMarketcap: "minMarketcap",
-     *             minMultiplier: "minMultiplier",
-     *             minPrice: "minPrice",
-     *             swapType: "BUY"
-     *         },
-     *         cursor: "cursor"
+     *         filters: {}
      *     })
      */
     public async getFeed(

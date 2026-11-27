@@ -54,11 +54,12 @@ export class RingsV2Client {
         request: OpendexApi.RingsFeedRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.RingsFeedResponse>> {
-        const { kind, asset, minAmount, wallet, hideBots, from: from_, to, cursor, limit } = request;
+        const { kind, asset, minAmount, maxAmount, wallet, hideBots, from: from_, to, cursor, limit } = request;
         const _queryParams: Record<string, unknown> = {
             kind: kind != null ? kind : undefined,
             asset: asset != null ? asset : undefined,
             minAmount,
+            maxAmount,
             wallet,
             hideBots,
             from: from_,
@@ -136,10 +137,11 @@ export class RingsV2Client {
         request: OpendexApi.RingsFunnelRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.RingsFunnelResponse>> {
-        const { from: from_, to } = request;
+        const { from: from_, to, hideBots } = request;
         const _queryParams: Record<string, unknown> = {
             from: from_,
             to,
+            hideBots,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
@@ -211,10 +213,11 @@ export class RingsV2Client {
         request: OpendexApi.RingsHoursRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.RingsHoursResponse>> {
-        const { from: from_, to } = request;
+        const { from: from_, to, hideBots } = request;
         const _queryParams: Record<string, unknown> = {
             from: from_,
             to,
+            hideBots,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
@@ -286,11 +289,12 @@ export class RingsV2Client {
         request: OpendexApi.RingsLinksRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.RingsLinksResponse>> {
-        const { from: from_, to, minLabel } = request;
+        const { from: from_, to, minLabel, hideBots } = request;
         const _queryParams: Record<string, unknown> = {
             from: from_,
             to,
             minLabel: minLabel != null ? minLabel : undefined,
+            hideBots,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
@@ -342,6 +346,88 @@ export class RingsV2Client {
     }
 
     /**
+     * @param {OpendexApi.RingsOverviewRequest} request
+     * @param {RingsV2Client.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link OpendexApi.BadRequestError}
+     * @throws {@link OpendexApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.ringsV2.ringsOverview()
+     */
+    public ringsOverview(
+        request: OpendexApi.RingsOverviewRequest = {},
+        requestOptions?: RingsV2Client.RequestOptions,
+    ): core.HttpResponsePromise<OpendexApi.RingsOverviewResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__ringsOverview(request, requestOptions));
+    }
+
+    private async __ringsOverview(
+        request: OpendexApi.RingsOverviewRequest = {},
+        requestOptions?: RingsV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.RingsOverviewResponse>> {
+        const { range, from: from_, to, hideBots, kind, asset, wallet, minAmount, maxAmount } = request;
+        const _queryParams: Record<string, unknown> = {
+            range,
+            from: from_,
+            to,
+            hideBots,
+            kind: kind != null ? kind : undefined,
+            asset: asset != null ? asset : undefined,
+            wallet,
+            minAmount,
+            maxAmount,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                "v2/rings/overview",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.RingsOverviewResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new OpendexApi.ServiceUnavailableError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/rings/overview");
+    }
+
+    /**
      * @param {OpendexApi.RingsReceiversRequest} request
      * @param {RingsV2Client.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -362,11 +448,12 @@ export class RingsV2Client {
         request: OpendexApi.RingsReceiversRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.ReceiversBody>> {
-        const { from: from_, to, limit } = request;
+        const { from: from_, to, limit, hideBots } = request;
         const _queryParams: Record<string, unknown> = {
             from: from_,
             to,
             limit,
+            hideBots,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
@@ -438,11 +525,12 @@ export class RingsV2Client {
         request: OpendexApi.RingsSendersRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.SendersBody>> {
-        const { from: from_, to, limit } = request;
+        const { from: from_, to, limit, hideBots } = request;
         const _queryParams: Record<string, unknown> = {
             from: from_,
             to,
             limit,
+            hideBots,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,
@@ -591,11 +679,12 @@ export class RingsV2Client {
         request: OpendexApi.RingsSizesRequest = {},
         requestOptions?: RingsV2Client.RequestOptions,
     ): Promise<core.WithRawResponse<OpendexApi.RingsSizesResponse>> {
-        const { from: from_, to, asset } = request;
+        const { from: from_, to, asset, hideBots } = request;
         const _queryParams: Record<string, unknown> = {
             from: from_,
             to,
             asset: asset != null ? asset : undefined,
+            hideBots,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             this._options?.headers,

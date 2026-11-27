@@ -10,4 +10,5 @@ export type RingsSizesRequest = {
     from?: string;
     to?: string;
     asset?: OpendexApi.RingSizeAsset;
+    hideBots?: boolean;
 };

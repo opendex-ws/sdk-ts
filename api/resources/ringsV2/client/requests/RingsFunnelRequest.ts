@@ -7,4 +7,5 @@
 export type RingsFunnelRequest = {
     from?: string;
     to?: string;
+    hideBots?: boolean;
 };

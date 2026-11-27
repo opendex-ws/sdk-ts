@@ -10,6 +10,7 @@ export type RingsFeedRequest = {
     kind?: OpendexApi.RingFeedKind;
     asset?: OpendexApi.RingAssetFilter;
     minAmount?: string;
+    maxAmount?: string;
     wallet?: string;
     hideBots?: boolean;
     from?: string;

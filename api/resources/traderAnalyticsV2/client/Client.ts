@@ -570,91 +570,70 @@ export class TraderAnalyticsV2Client {
      *         timeRange: "ONE_HOUR"
      *     })
      */
-    public async tradersTokens(
+    public tradersTokens(
         request: OpendexApi.TradersTokensRequest,
         requestOptions?: TraderAnalyticsV2Client.RequestOptions,
-    ): Promise<core.Page<OpendexApi.TraderTokenPnlItem, OpendexApi.TraderTokenPnlResponse>> {
-        const list = core.HttpResponsePromise.interceptFunction(
-            async (
-                request: OpendexApi.TradersTokensRequest,
-            ): Promise<core.WithRawResponse<OpendexApi.TraderTokenPnlResponse>> => {
-                const { chain, walletAddress, timeRange, cursor, status } = request;
-                const _queryParams: Record<string, unknown> = {
-                    timeRange,
-                    cursor,
-                    status: status != null ? status : undefined,
-                };
-                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-                    this._options?.headers,
-                    mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
-                    requestOptions?.headers,
-                );
-                const _response = await core.fetcher({
-                    url: core.url.join(
-                        (await core.Supplier.get(this._options.baseUrl)) ??
-                            (await core.Supplier.get(this._options.environment)),
-                        `v2/traders/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(walletAddress)}/tokens`,
-                    ),
-                    method: "GET",
-                    headers: _headers,
-                    queryString: core.url
-                        .queryBuilder()
-                        .addMany(_queryParams)
-                        .mergeAdditional(requestOptions?.queryParams)
-                        .build(),
-                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-                    abortSignal: requestOptions?.abortSignal,
-                    fetchFn: this._options?.fetch,
-                    logging: this._options.logging,
-                });
-                if (_response.ok) {
-                    return {
-                        data: _response.body as OpendexApi.TraderTokenPnlResponse,
-                        rawResponse: _response.rawResponse,
-                    };
-                }
-                if (_response.error.reason === "status-code") {
-                    switch (_response.error.statusCode) {
-                        case 400:
-                            throw new OpendexApi.BadRequestError(
-                                _response.error.body as unknown,
-                                _response.rawResponse,
-                            );
-                        default:
-                            throw new errors.OpendexApiError({
-                                statusCode: _response.error.statusCode,
-                                body: _response.error.body,
-                                rawResponse: _response.rawResponse,
-                            });
-                    }
-                }
-                return handleNonStatusCodeError(
-                    _response.error,
-                    _response.rawResponse,
-                    "GET",
-                    "/v2/traders/{chain}/{walletAddress}/tokens",
-                );
-            },
+    ): core.HttpResponsePromise<OpendexApi.TraderTokenPnlResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__tradersTokens(request, requestOptions));
+    }
+
+    private async __tradersTokens(
+        request: OpendexApi.TradersTokensRequest,
+        requestOptions?: TraderAnalyticsV2Client.RequestOptions,
+    ): Promise<core.WithRawResponse<OpendexApi.TraderTokenPnlResponse>> {
+        const { chain, walletAddress, timeRange, cursor, status } = request;
+        const _queryParams: Record<string, unknown> = {
+            timeRange,
+            cursor,
+            status: status != null ? status : undefined,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "X-API-Key": requestOptions?.apiKey ?? this._options?.apiKey }),
+            requestOptions?.headers,
         );
-        const dataWithRawResponse = await list(request).withRawResponse();
-        return new core.Page<OpendexApi.TraderTokenPnlItem, OpendexApi.TraderTokenPnlResponse>({
-            response: dataWithRawResponse.data,
-            rawResponse: dataWithRawResponse.rawResponse,
-            hasNextPage: (response) =>
-                response?.nextCursor != null &&
-                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
-            getItems: (response) => response?.items ?? [],
-            loadPage: (response) => {
-                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
-            },
-            hasPreviousPage: (response) =>
-                response?.prevCursor != null &&
-                !(typeof response?.prevCursor === "string" && response?.prevCursor === ""),
-            loadPreviousPage: (response) => {
-                return list(core.setObjectProperty(request, "cursor", response?.prevCursor));
-            },
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)),
+                `v2/traders/${core.url.encodePathParam(chain)}/${core.url.encodePathParam(walletAddress)}/tokens`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
         });
+        if (_response.ok) {
+            return { data: _response.body as OpendexApi.TraderTokenPnlResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new OpendexApi.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.OpendexApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/traders/{chain}/{walletAddress}/tokens",
+        );
     }
 
     /**

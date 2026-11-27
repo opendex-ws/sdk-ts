@@ -10,4 +10,5 @@ export type RingsLinksRequest = {
     from?: string;
     to?: string;
     minLabel?: OpendexApi.RingLinkLabel;
+    hideBots?: boolean;
 };

@@ -6,17 +6,7 @@ import type * as OpendexApi from "../../../../index.js";
  * @example
  *     {
  *         listId: "listId",
- *         filters: {
- *             chains: ["SOL", "SOL"],
- *             maxMarketcap: "maxMarketcap",
- *             maxMultiplier: "maxMultiplier",
- *             maxPrice: "maxPrice",
- *             minMarketcap: "minMarketcap",
- *             minMultiplier: "minMultiplier",
- *             minPrice: "minPrice",
- *             swapType: "BUY"
- *         },
- *         cursor: "cursor"
+ *         filters: {}
  *     }
  */
 export type GetFeedRequest = {

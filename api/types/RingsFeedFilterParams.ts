@@ -9,6 +9,7 @@ export type RingsFeedFilterParams = {
     asset?: (OpendexApi.RingAssetFilter | null) | undefined;
     hideBots?: (boolean | null) | undefined;
     kind?: (OpendexApi.RingFeedKind | null) | undefined;
+    maxAmount?: (string | null) | undefined;
     minAmount?: (string | null) | undefined;
     wallet?: (string | null) | undefined;
 };

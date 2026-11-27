@@ -7,4 +7,5 @@
 export type RingsHoursRequest = {
     from?: string;
     to?: string;
+    hideBots?: boolean;
 };

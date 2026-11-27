@@ -3,11 +3,7 @@
 /**
  * @example
  *     {
- *         photoId: "photoId",
- *         w: 1,
- *         h: 1,
- *         fit: "fit",
- *         q: 1
+ *         photoId: "photoId"
  *     }
  */
 export type AvatarRequest = {

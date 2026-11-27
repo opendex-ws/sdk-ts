@@ -2,6 +2,7 @@ export type { RingsFeedRequest } from "./RingsFeedRequest.js";
 export type { RingsFunnelRequest } from "./RingsFunnelRequest.js";
 export type { RingsHoursRequest } from "./RingsHoursRequest.js";
 export type { RingsLinksRequest } from "./RingsLinksRequest.js";
+export type { RingsOverviewRequest } from "./RingsOverviewRequest.js";
 export type { RingsReceiversRequest } from "./RingsReceiversRequest.js";
 export type { RingsSendersRequest } from "./RingsSendersRequest.js";
 export type { RingsSeriesRequest } from "./RingsSeriesRequest.js";

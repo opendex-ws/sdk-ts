@@ -5,11 +5,14 @@ import type * as OpendexApi from "../index.js";
 export type RingsWalletResponse = {
     address: string;
     balances: OpendexApi.RingsWalletBalance[];
+    counts: OpendexApi.RingsWalletCounts;
     deposits: OpendexApi.RingFeedRow[];
+    firstSeen: number | null;
     isBot: boolean;
     linked: OpendexApi.RingsLinkRow[];
     paid: OpendexApi.RingsWalletPaidRow[];
     paidBy: OpendexApi.RingsWalletPaidByRow[];
+    pool: OpendexApi.RingsWalletPool;
     registeredAt: number | null;
     withdrawals: OpendexApi.RingFeedRow[];
 };

@@ -12,6 +12,10 @@ export type RingFeedRow = {
     kind: RingFeedRow.Kind;
     mint: string | null;
     receiver: OpendexApi.RingReceiver | null;
+    /**
+     * Wallet that paid the transaction fee when it is not the owner (a relayer). Absent when the owner paid.
+     */
+    relayer?: string | undefined;
     slot: number;
     tx: string;
     usdValue: number | null;

@@ -8,4 +8,5 @@ export type RingsSendersRequest = {
     from?: string;
     to?: string;
     limit?: number;
+    hideBots?: boolean;
 };
