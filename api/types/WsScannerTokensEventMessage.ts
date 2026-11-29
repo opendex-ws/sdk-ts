@@ -6,7 +6,7 @@ import type * as OpendexApi from "../index.js";
  * WebSocket message carrying `SCANNER_TOKENS` event data.
  */
 export type WsScannerTokensEventMessage = {
-    data: OpendexApi.ScannerTokensSnapshot;
+    data: OpendexApi.ScannerListResponse;
     /**
      * Event type. Always `SCANNER_TOKENS`.
      */

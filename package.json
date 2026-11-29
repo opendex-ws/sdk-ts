@@ -16,8 +16,8 @@
       "import": "./dist/index.js"
     },
     "./realtime": {
-      "types": "./dist/realtime/index.d.ts",
-      "import": "./dist/realtime/index.js"
+      "types": "./realtime/index.ts",
+      "import": "./realtime/index.ts"
     },
     "./package.json": "./package.json"
   },

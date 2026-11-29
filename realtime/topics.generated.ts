@@ -4,7 +4,7 @@
 import type { RealtimeEvent, RealtimeSession, SnapshotSubscribeOptions, Subscription } from "./session.ts";
 import { canonicalJson } from "./canonical.ts";
 const CURSOR_FIELDS = new Set(["cursor", "startCursor", "endCursor", "nextCursor", "prevCursor"]);
-import type { AllCustomSignalsFeedLivecursorParams, BotBalanceChangesLivecursorParams, BotBalanceChangesPathParams, BotBalanceChangesResponse, BotLogsLivecursorParams, BotLogsPathParams, BotLogsResponse, BotStats, BotTradesActivePathParams, BotTradesCompletedPathParams, BotsBalanceChangesLivecursorParams, BotsLivecursorParams, BotsLogsLivecursorParams, BotsPageRequest, BotsResponse, BotsStatsPageSource, BotsTradesLivecursorResponse, ChartMarker, CommissionSummaryResponse, CustomSignalFeedLivecursorParams, DevTokensResponse, FeeEstimate, FeeEstimatePathParams, FeeEstimateSubscriptionParams, FundingStatus, LabeledWalletFilterParams, LabeledWalletSwap, LivecursorWindowParams, MarketOverviewResponse, MemepoolPageRequest, NativePricesResponse, PageTerminalPathParams, PegPricesSubscriptionParams, ProfileResponse, QrLoginEventSerde, ReferralCodeResponse, ReferralCodeSubscriptionParams, ReferralCommissionsSummarySubscriptionParams, RewardsClaimedConfirmed, RingFeedRow, RingsFeedFilterParams, ScannerItemsUpdate, ScannerLookupSubscriptionParams, ScannerPageRequest, ScannerStatsSubscriptionParams, ScannerTokensSnapshot, ScannerTokensSubscriptionParams, ScannerTrenchesSubscriptionParams, SearchPageRequest, SettingsResponse, TerminalPageRequest, TgLoginStatusResponse, TgSendersResponse, TgTopicsResponse, ThesisFilterParams, ThesisItem, TokenAllPathParams, TokenAllSubscriptionParams, TokenCallsResponse, TokenCandleDefaultPathParams, TokenCandleDefaultSubscriptionParams, TokenCandlePathParams, TokenCandleSubscriptionParams, TokenCandleUpdate, TokenChartMarkersFilterParams, TokenChartMarkersPathParams, TokenDevTokensPathParams, TokenFeedPathParams, TokenHolderBalanceUpdate, TokenHolderDistributionUpdate, TokenHoldersPathParams, TokenHoldersResponse, TokenHoldersSnapshot, TokenMarketLiveSnapshot, TokenMigrationPathParams, TokenMigrationSubscriptionParams, TokenMigrationUpdate, TokenPricePathParams, TokenPriceSubscriptionParams, TokenSafetyPathParams, TokenSafetyResponse, TokenSafetySubscriptionParams, TokenSnapshot, TokenStatsPathParams, TokenStatsSubscriptionParams, TokenSwap, TokenSwapsFilterParams, TokenSwapsPathParams, TokenTopTradersPathParams, TokenTopTradersSnapshot, TokenTopTradersSubscriptionParams, TradePresetsResponse, TradePresetsSubscriptionParams, TradeQuotePathParams, TradeQuoteStreamFrame, TradeQuoteSubscriptionParams, TraderOverview, TraderOverviewLivecursorParams, TraderOverviewPathParams, TraderRankingLivecursorParams, TraderRankingResponse, TraderSwapsLivecursorParams, TraderSwapsPathParams, TraderTokenPnlDetailLivecursorParams, TraderTokenPnlDetailPathParams, TraderTokenPnlDetailResponse, TraderTokenPnlLivecursorParams, TraderTokenPnlPathParams, TraderTokenPnlResponse, TraderTokenSwapsPathParams, TraderTokenSwapsResponse, TradingPageRequest, TwitterEvent, TwitterFeedFilterParams, UserFavouritesResponse, UserPageRequest, UserPathParams, UserPnlParams, UserPnlResponse, UserProfileSubscriptionParams, UserSettingsSubscriptionParams, UserSubscriptionParams, UserTradeUpdateErrorData, UserTradeUpdatePayload, UserTradeUpdatePayload10, UserTradeUpdatePayload11, UserTradeUpdatePayload12, UserTradeUpdatePayload13, UserTradeUpdatePayload2, UserTradeUpdatePayload3, UserTradeUpdatePayload4, UserTradeUpdatePayload5, UserTradeUpdatePayload6, UserTradeUpdatePayload7, UserTradeUpdatePayload8, UserTradeUpdatePayload9, UserTradesLivecursorResponse, UserTradesUpdatePayload, UserTradesUpdatePayload10, UserTradesUpdatePayload11, UserTradesUpdatePayload12, UserTradesUpdatePayload2, UserTradesUpdatePayload3, UserTradesUpdatePayload4, UserTradesUpdatePayload5, UserTradesUpdatePayload6, UserTradesUpdatePayload7, UserTradesUpdatePayload8, UserTradesUpdatePayload9, UserWalletsSubscriptionParams, Vec, WalletPageRequest, WatchlistCallItem, WatchlistCallersIdPathParams, WatchlistFeedResponse, WatchlistIntegrationsIdCallerPathParams, WatchlistIntegrationsIdPathParams, WatchlistListsIdPathParams, WatchlistLivecursorParams, WatchlistPageRequest, WatchlistRankingIntegrationPathParams, WatchlistRankingLivecursorParams, WatchlistRankingResponse, WatchlistSourceLivecursorParams, WatchlistSourcesLivecursorParams, WatchlistSourcesResponse, WatchlistTgChatSendersPathParams, WatchlistTgChatSendersSubscriptionParams, WatchlistTgChatTopicsPathParams, WatchlistTgChatTopicsSubscriptionParams, WatchlistTgChatsSubscriptionParams, WatchlistTgFilterPathParams, WatchlistTgLoginStatusSubscriptionParams, WatchlistWalletsIdPathParams, WsTgAction, WsUserBalance, WsUserTransfer } from "./types.generated.ts";
+import type { AllCustomSignalsFeedLivecursorParams, BotBalanceChangesLivecursorParams, BotBalanceChangesPathParams, BotBalanceChangesResponse, BotLogsLivecursorParams, BotLogsPathParams, BotLogsResponse, BotStats, BotTradesActivePathParams, BotTradesCompletedPathParams, BotsBalanceChangesLivecursorParams, BotsLivecursorParams, BotsLogsLivecursorParams, BotsPageRequest, BotsResponse, BotsStatsPageSource, BotsTradesLivecursorResponse, ChartMarker, CommissionSummaryResponse, CustomSignalFeedLivecursorParams, DevTokensResponse, FeeEstimate, FeeEstimatePathParams, FeeEstimateSubscriptionParams, FundingStatus, LabeledWalletFilterParams, LabeledWalletSwap, LivecursorWindowParams, MarketOverviewResponse, MemepoolPageRequest, NativePricesResponse, PageTerminalPathParams, PegPricesSubscriptionParams, ProfileResponse, QrLoginEventSerde, ReferralCodeResponse, ReferralCodeSubscriptionParams, ReferralCommissionsSummarySubscriptionParams, RewardsClaimedConfirmed, RingFeedRow, RingsFeedFilterParams, ScannerItemsUpdate, ScannerListResponse, ScannerLookupSubscriptionParams, ScannerPageRequest, ScannerStatsSubscriptionParams, ScannerTokensSubscriptionParams, ScannerTrenchesSubscriptionParams, SearchPageRequest, SettingsResponse, TerminalPageRequest, TgLoginStatusResponse, TgSendersResponse, TgTopicsResponse, ThesisFilterParams, ThesisItem, TokenAllPathParams, TokenAllSubscriptionParams, TokenCallsResponse, TokenCandleDefaultPathParams, TokenCandleDefaultSubscriptionParams, TokenCandlePathParams, TokenCandleSubscriptionParams, TokenCandleUpdate, TokenChartMarkersFilterParams, TokenChartMarkersPathParams, TokenDevTokensPathParams, TokenFeedPathParams, TokenHolderBalanceUpdate, TokenHolderDistributionUpdate, TokenHoldersPathParams, TokenHoldersResponse, TokenHoldersSnapshot, TokenMarketLiveSnapshot, TokenMigrationPathParams, TokenMigrationSubscriptionParams, TokenMigrationUpdate, TokenPricePathParams, TokenPriceSubscriptionParams, TokenSafetyPathParams, TokenSafetyResponse, TokenSafetySubscriptionParams, TokenSnapshot, TokenStatsPathParams, TokenStatsSubscriptionParams, TokenSwap, TokenSwapsFilterParams, TokenSwapsPathParams, TokenTopTradersPathParams, TokenTopTradersSnapshot, TokenTopTradersSubscriptionParams, TradePresetsResponse, TradePresetsSubscriptionParams, TradeQuotePathParams, TradeQuoteStreamFrame, TradeQuoteSubscriptionParams, TraderOverview, TraderOverviewLivecursorParams, TraderOverviewPathParams, TraderRankingLivecursorParams, TraderRankingResponse, TraderSwapsLivecursorParams, TraderSwapsPathParams, TraderTokenPnlDetailLivecursorParams, TraderTokenPnlDetailPathParams, TraderTokenPnlDetailResponse, TraderTokenPnlLivecursorParams, TraderTokenPnlPathParams, TraderTokenPnlResponse, TraderTokenSwapsPathParams, TraderTokenSwapsResponse, TradingPageRequest, TwitterEvent, TwitterFeedFilterParams, UserFavouritesResponse, UserPageRequest, UserPathParams, UserPnlParams, UserPnlResponse, UserProfileSubscriptionParams, UserSettingsSubscriptionParams, UserSubscriptionParams, UserTradeUpdateErrorData, UserTradeUpdatePayload, UserTradeUpdatePayload10, UserTradeUpdatePayload11, UserTradeUpdatePayload12, UserTradeUpdatePayload13, UserTradeUpdatePayload2, UserTradeUpdatePayload3, UserTradeUpdatePayload4, UserTradeUpdatePayload5, UserTradeUpdatePayload6, UserTradeUpdatePayload7, UserTradeUpdatePayload8, UserTradeUpdatePayload9, UserTradesLivecursorResponse, UserTradesUpdatePayload, UserTradesUpdatePayload10, UserTradesUpdatePayload11, UserTradesUpdatePayload12, UserTradesUpdatePayload2, UserTradesUpdatePayload3, UserTradesUpdatePayload4, UserTradesUpdatePayload5, UserTradesUpdatePayload6, UserTradesUpdatePayload7, UserTradesUpdatePayload8, UserTradesUpdatePayload9, UserWalletsSubscriptionParams, Vec, WalletPageRequest, WatchlistCallItem, WatchlistCallersIdPathParams, WatchlistFeedResponse, WatchlistIntegrationsIdCallerPathParams, WatchlistIntegrationsIdPathParams, WatchlistListsIdPathParams, WatchlistLivecursorParams, WatchlistPageRequest, WatchlistRankingIntegrationPathParams, WatchlistRankingLivecursorParams, WatchlistRankingResponse, WatchlistSourceLivecursorParams, WatchlistSourcesLivecursorParams, WatchlistSourcesResponse, WatchlistTgChatSendersPathParams, WatchlistTgChatSendersSubscriptionParams, WatchlistTgChatTopicsPathParams, WatchlistTgChatTopicsSubscriptionParams, WatchlistTgChatsSubscriptionParams, WatchlistTgFilterPathParams, WatchlistTgLoginStatusSubscriptionParams, WatchlistWalletsIdPathParams, WsTgAction, WsUserBalance, WsUserTransfer } from "./types.generated.ts";
 
 export function subscribeBotBalanceChanges(session: RealtimeSession, topicParams: BotBalanceChangesPathParams, params: BotBalanceChangesLivecursorParams = {} as BotBalanceChangesLivecursorParams): Subscription<RealtimeEvent<BotBalanceChangesResponse>, BotBalanceChangesLivecursorParams> {
   const handle = session.subscribe({
@@ -258,36 +258,36 @@ export function subscribePageBots(session: RealtimeSession, params: BotsPageRequ
   return handle;
 }
 
-export function subscribePageMemepool(session: RealtimeSession, params: MemepoolPageRequest = {} as MemepoolPageRequest): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, MemepoolPageRequest> {
+export function subscribePageMemepool(session: RealtimeSession, params: MemepoolPageRequest = {} as MemepoolPageRequest): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, MemepoolPageRequest> {
   const handle = session.subscribe({
     topic: "page:memepool",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, MemepoolPageRequest>;
+  } as never) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, MemepoolPageRequest>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
   return handle;
 }
 
-export function subscribePageScanner(session: RealtimeSession, params: ScannerPageRequest = {} as ScannerPageRequest): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerPageRequest> {
+export function subscribePageScanner(session: RealtimeSession, params: ScannerPageRequest = {} as ScannerPageRequest): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerPageRequest> {
   const handle = session.subscribe({
     topic: "page:scanner",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerPageRequest>;
+  } as never) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerPageRequest>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
   return handle;
 }
 
-export function subscribePageSearch(session: RealtimeSession, params: SearchPageRequest = {} as SearchPageRequest): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, SearchPageRequest> {
+export function subscribePageSearch(session: RealtimeSession, params: SearchPageRequest = {} as SearchPageRequest): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, SearchPageRequest> {
   const handle = session.subscribe({
     topic: "page:search",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, SearchPageRequest>;
+  } as never) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, SearchPageRequest>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
@@ -438,24 +438,24 @@ export function bootstrapRingsFeed(session: RealtimeSession, params: RingsFeedFi
   return handle;
 }
 
-export function subscribeScannerLookup(session: RealtimeSession, params: ScannerLookupSubscriptionParams): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerLookupSubscriptionParams> {
+export function subscribeScannerLookup(session: RealtimeSession, params: ScannerLookupSubscriptionParams): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerLookupSubscriptionParams> {
   const handle = session.subscribe({
     topic: "scanner:lookup",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerLookupSubscriptionParams>;
+  } as never) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerLookupSubscriptionParams>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
   return handle;
 }
 
-export function bootstrapScannerLookup(session: RealtimeSession, params: ScannerLookupSubscriptionParams, options: SnapshotSubscribeOptions = {}): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerLookupSubscriptionParams> {
+export function bootstrapScannerLookup(session: RealtimeSession, params: ScannerLookupSubscriptionParams, options: SnapshotSubscribeOptions = {}): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerLookupSubscriptionParams> {
   const handle = session.subscribeWithSnapshot({
     topic: "scanner:lookup",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never, options) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerLookupSubscriptionParams>;
+  } as never, options) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerLookupSubscriptionParams>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
@@ -486,48 +486,48 @@ export function bootstrapScannerStats(session: RealtimeSession, params: ScannerS
   return handle;
 }
 
-export function subscribeScannerTokens(session: RealtimeSession, params: ScannerTokensSubscriptionParams = {} as ScannerTokensSubscriptionParams): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTokensSubscriptionParams> {
+export function subscribeScannerTokens(session: RealtimeSession, params: ScannerTokensSubscriptionParams = {} as ScannerTokensSubscriptionParams): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTokensSubscriptionParams> {
   const handle = session.subscribe({
     topic: "scanner:tokens",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTokensSubscriptionParams>;
+  } as never) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTokensSubscriptionParams>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
   return handle;
 }
 
-export function bootstrapScannerTokens(session: RealtimeSession, params: ScannerTokensSubscriptionParams = {} as ScannerTokensSubscriptionParams, options: SnapshotSubscribeOptions = {}): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTokensSubscriptionParams> {
+export function bootstrapScannerTokens(session: RealtimeSession, params: ScannerTokensSubscriptionParams = {} as ScannerTokensSubscriptionParams, options: SnapshotSubscribeOptions = {}): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTokensSubscriptionParams> {
   const handle = session.subscribeWithSnapshot({
     topic: "scanner:tokens",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never, options) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTokensSubscriptionParams>;
+  } as never, options) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTokensSubscriptionParams>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
   return handle;
 }
 
-export function subscribeScannerTrenches(session: RealtimeSession, params: ScannerTrenchesSubscriptionParams = {} as ScannerTrenchesSubscriptionParams): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams> {
+export function subscribeScannerTrenches(session: RealtimeSession, params: ScannerTrenchesSubscriptionParams = {} as ScannerTrenchesSubscriptionParams): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams> {
   const handle = session.subscribe({
     topic: "scanner:trenches",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams>;
+  } as never) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }
   return handle;
 }
 
-export function bootstrapScannerTrenches(session: RealtimeSession, params: ScannerTrenchesSubscriptionParams = {} as ScannerTrenchesSubscriptionParams, options: SnapshotSubscribeOptions = {}): Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams> {
+export function bootstrapScannerTrenches(session: RealtimeSession, params: ScannerTrenchesSubscriptionParams = {} as ScannerTrenchesSubscriptionParams, options: SnapshotSubscribeOptions = {}): Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams> {
   const handle = session.subscribeWithSnapshot({
     topic: "scanner:trenches",
     keyParams: Object.fromEntries(Object.entries(params).filter(([key]) => !CURSOR_FIELDS.has(key))),
     params
-  } as never, options) as unknown as Subscription<RealtimeEvent<ScannerTokensSnapshot | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams>;
+  } as never, options) as unknown as Subscription<RealtimeEvent<ScannerListResponse | ScannerItemsUpdate>, ScannerTrenchesSubscriptionParams>;
   if (handle.subId && canonicalJson(handle.params) !== canonicalJson(params)) {
     void handle.updateParams(params).catch(() => undefined);
   }

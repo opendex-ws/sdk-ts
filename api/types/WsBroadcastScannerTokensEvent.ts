@@ -9,7 +9,7 @@ export type WsBroadcastScannerTokensEvent = {
     /**
      * Complete scanner snapshot with the current token list and scanner feed statistics.
      */
-    data: OpendexApi.ScannerTokensSnapshot;
+    data: OpendexApi.ScannerListResponse;
     /**
      * Event name for this frame; always `SCANNER_TOKENS`.
      */
