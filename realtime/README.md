@@ -1,4 +1,4 @@
-# @opendex/sdk/realtime (TypeScript)
+# @opendex-ws/sdk/realtime (TypeScript)
 
 Native TypeScript runtime for the OpenDEX realtime contract. No runtime dependencies.
 
@@ -11,7 +11,7 @@ import {
   standardRules,
   bindLiveQuery,
   type TopicMetadata
-} from "@opendex/sdk/realtime";
+} from "@opendex-ws/sdk/realtime";
 
 // Or use connectRealtimeSession({ url, rules, topics }) which connects immediately.
 
@@ -78,7 +78,7 @@ available through `subscription.canonicalSnapshot()` and is used by conformance.
 `setQueryData`. It works with TanStack Query without importing it:
 
 ```ts
-import { bindLiveQuery } from "@opendex/sdk/realtime";
+import { bindLiveQuery } from "@opendex-ws/sdk/realtime";
 
 const stop = bindLiveQuery({
   subscription: scanner,
@@ -125,7 +125,7 @@ import {
   subscribeScannerTokens,
   subscribeTokenCandle,
   subscribeTokenSwaps
-} from "@opendex/sdk/realtime";
+} from "@opendex-ws/sdk/realtime";
 
 const scanner = subscribeScannerTokens(session, { view: "new", timeFrame: "1H" });
 const candles = subscribeTokenCandle(
@@ -153,7 +153,7 @@ bot topics, and every other IR topic.
 Topics whose rule declares a snapshot operation also get a typed bootstrap helper:
 
 ```ts
-import { RealtimeSession, bootstrapTokenSwaps } from "@opendex/sdk/realtime";
+import { RealtimeSession, bootstrapTokenSwaps } from "@opendex-ws/sdk/realtime";
 
 const session = new RealtimeSession({
   transport,
