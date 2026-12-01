@@ -14,4 +14,4 @@ const page = await sdk.rest.scannerV2.scannerTokens({ timeFrame: "1H" });
 ```
 
 Generated from the OpenDEX OpenAPI + AsyncAPI documents. See
-<https://docs.opendex.ws/docs/sdk/typescript>.
+<https://portal.opendex.ws/docs/sdk/typescript>.

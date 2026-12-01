@@ -1,6 +1,6 @@
 {
   "name": "@opendex-ws/sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "type": "module",
   "main": "./dist/index.js",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/opendex-ws/sdk-ts.git"
   },
-  "homepage": "https://docs.opendex.ws/docs/sdk/typescript",
+  "homepage": "https://portal.opendex.ws/docs/sdk/typescript",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
